@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"path/filepath"
 	"sort"
@@ -34,6 +35,26 @@ type pulseComparableReference struct {
 	Network               string  `json:"network"`
 	DataBasis             string  `json:"data_basis"`
 	TypicalAnnualUsageKWh float64 `json:"typical_annual_usage_kwh"`
+}
+
+type pulsePowerCompareReference struct {
+	Plan           string  `json:"plan"`
+	Source         string  `json:"source"`
+	DataBasis      string  `json:"data_basis"`
+	TaxBasis       string  `json:"tax_basis"`
+	Network        string  `json:"network"`
+	Daily          float64 `json:"daily_nzd_per_day"`
+	Anytime        float64 `json:"anytime_nzd_per_kwh"`
+	Credit         float64 `json:"welcome_credit_nzd"`
+	CreditExpires  string  `json:"credit_expires"`
+	ContractMonths int     `json:"minimum_term_months"`
+	Usage          float64 `json:"default_usage_kwh_per_period"`
+	PeriodDays     int     `json:"default_period_days"`
+	Estimate       float64 `json:"displayed_estimate_30_days_nzd"`
+	NewResidential bool    `json:"new_residential_customers_only"`
+	FixedPrice     bool    `json:"fixed_price"`
+	ConfiguredICP  bool    `json:"configured_icp_qualification"`
+	EarlyExitRepay string  `json:"early_exit_credit_repayment"`
 }
 
 type telnetPublicPlan struct {
@@ -178,6 +199,37 @@ func pulseComparableRate(root string) (*pulseComparableReference, error) {
 	return r, nil
 }
 
+func pulsePowerCompareRate(root string) (*pulsePowerCompareReference, error) {
+	var all map[string]struct {
+		Status  string `json:"status"`
+		Partial struct {
+			Reference *pulsePowerCompareReference `json:"power_compare_reference"`
+		} `json:"partial_components"`
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = json.Unmarshal(raw, &all); err != nil {
+		return nil, err
+	}
+	entry := all["Pulse Energy Alliance"]
+	r := entry.Partial.Reference
+	if entry.Status != "scraped" || r == nil || r.Plan != "Price Promise Standard (Standard User)" || r.Source != "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print" || !strings.Contains(r.DataBasis, "approximate") || !strings.Contains(r.TaxBasis, "No GST basis stated") {
+		return nil, nil
+	}
+	if !validMarketAmount(r.Daily) || !validMarketAmount(r.Anytime) || !validMarketAmount(r.Credit) || r.PeriodDays <= 0 || r.Usage <= 0 || r.ContractMonths != 12 || !r.NewResidential || r.FixedPrice || r.ConfiguredICP || !strings.Contains(r.Network, "Auckland") || r.Estimate <= 0 {
+		return nil, nil
+	}
+	if math.Abs(r.Daily*float64(r.PeriodDays)+r.Anytime*r.Usage-r.Estimate) > 0.02 {
+		return nil, nil
+	}
+	return r, nil
+}
+
 // The Selectra card is a public third-party reference for Auckland/Vector,
 // not an official Pulse quote. Replay its numeric rates against real half-hour
 // use while applying Pulse's official weekday bands and weekend half-price rule.
@@ -214,7 +266,36 @@ func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publish
 	if count == 0 {
 		return nil, nil
 	}
-	return []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (Selectra Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: "Selectra Energy Core's public Power Shift reference is dated by page update, not by a Pulse tariff effective date, and is not a Pulse quote. It displays $3.22/day, weekday peak $0.4459/kWh, off-peak $0.345/kWh, and night $0.2805/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Pulse's Help Centre says Power Shift is limited to new residential customers at their primary residence, an eligible communicating smart meter, a standard single-phase connection outside a private network, and its credit-check criteria; this is a conditional scenario, not verified ICP eligibility. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup failed at its CORS preflight / API response.", Unconditional: false}}, nil
+	costs := []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (Selectra Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: "Selectra Energy Core's public Power Shift reference is dated by page update, not by a Pulse tariff effective date, and is not a Pulse quote. It displays $3.22/day, weekday peak $0.4459/kWh, off-peak $0.345/kWh, and night $0.2805/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Pulse's Help Centre says Power Shift is limited to new residential customers at their primary residence, an eligible communicating smart meter, a standard single-phase connection outside a private network, and its credit-check criteria; this is a conditional scenario, not verified ICP eligibility. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup failed at its CORS preflight / API response.", Unconditional: false}}
+	pc, err := pulsePowerCompareRate(root)
+	if err != nil {
+		return nil, err
+	}
+	if pc != nil {
+		powerCompareTotal, powerCompareCount := 0.0, 0
+		for _, m := range months {
+			if !m.full() {
+				continue
+			}
+			cost, err := replayElectricity(m.Readings, m.Start, m.End, pc.Daily, func(time.Time) (float64, error) { return pc.Anytime, nil })
+			if err != nil {
+				return nil, err
+			}
+			powerCompareTotal += cost
+			powerCompareCount++
+		}
+		if powerCompareCount > 0 {
+			base := powerCompareTotal / float64(powerCompareCount)
+			note := fmt.Sprintf("Power Compare explicitly labels this card approximate; its $%.2f/30-day example equals $%.4f/day × %d days + $%.4f/kWh × %.0f default kWh. The displayed rates have no stated GST basis or ICP qualification and are applied as displayed to actual half-hour consumption using the Anytime rate; other TOU values lack a public time schedule. Not a Pulse quote. The $%.2f credit is for new residential customers through %s with a 12-month minimum term and pro-rata repayment on early exit. No separate levy is itemized.", pc.Estimate, pc.Daily, pc.PeriodDays, pc.Anytime, pc.Usage, pc.Credit, pc.CreditExpires)
+			costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (Power Compare approximate anytime reference)", Source: pc.Source, Monthly: base, Basis: "Third-party consumer-facing daily and anytime values replayed over actual half-hour consumption; GST basis not stated", Note: note, Unconditional: false})
+			if pc.CreditExpires != "" {
+				if expiry, err := time.ParseInLocation("2006-01-02", pc.CreditExpires, nz); err == nil && !time.Now().In(nz).After(expiry.Add(24*time.Hour)) {
+					costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (12-month credit-amortized reference)", Source: pc.Source, Monthly: base - pc.Credit/float64(pc.ContractMonths), Basis: "Power Compare approximate anytime reference, with $180 joining credit amortized across the advertised 12-month minimum", Note: note + " The one-time credit is shown as a 12-month average, not as a recurring tariff discount.", Unconditional: false})
+				}
+			}
+		}
+	}
+	return costs, nil
 }
 
 func stackPublicRate(root string) (*stackPublishedRate, error) {

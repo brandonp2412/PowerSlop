@@ -54,6 +54,31 @@ func TestPulseSelectraReferenceReplaysPublishedBandsAndWeekendDiscount(t *testin
 	}
 }
 
+func TestPowerComparePulseApproximateRatesReplayActualUsageAndSeparateWelcomeCredit(t *testing.T) {
+	root := t.TempDir()
+	fixture := `{"Pulse Energy Alliance":{"status":"scraped","partial_components":{"selectra_comparable_reference":{"plan":"Power Shift Plan","daily_nzd_per_day":3.22,"weekday_peak_nzd_per_kwh":0.4459,"weekday_off_peak_nzd_per_kwh":0.345,"weekday_night_nzd_per_kwh":0.2805,"source":"https://selectra.nz/energy/providers/pulse-energy","tax_basis":"GST-inclusive per Selectra Auckland comparator","network":"Vector Auckland","data_basis":"Selectra third-party comparable rate reference","typical_annual_usage_kwh":7000},"power_compare_reference":{"plan":"Price Promise Standard (Standard User)","source":"https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print","data_basis":"Third-party public plan page; explicitly labeled approximate, calculated from its default data and may differ from the actual monthly bill.","tax_basis":"No GST basis stated on the plan page; consumer-facing amounts are used as displayed.","network":"Auckland (Power Compare default context)","configured_icp_qualification":false,"daily_nzd_per_day":3.4178,"anytime_nzd_per_kwh":0.2844,"welcome_credit_nzd":180,"credit_expires":"2026-12-31","minimum_term_months":12,"default_usage_kwh_per_period":800,"default_period_days":30,"displayed_estimate_30_days_nzd":330.05,"new_residential_customers_only":true,"fixed_price":false,"early_exit_credit_repayment":"Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months."}}}}`
+	if err := os.WriteFile(filepath.Join(root, "public-scraping-a.json"), []byte(fixture), 0600); err != nil {
+		t.Fatal(err)
+	}
+	start, _ := day("2026-01-01")
+	end := start.AddDate(0, 1, 0)
+	readings := make([]Interval, int(end.Sub(start)/(30*time.Minute)))
+	for i := range readings {
+		readings[i] = Interval{At: start.Add(time.Duration(i) * 30 * time.Minute), KWh: 1}
+	}
+	got, err := pulseComparableMonthlyCosts(root, []observedMonth{{Start: start, End: end, Readings: readings}})
+	if err != nil || len(got) < 2 || len(got) > 3 {
+		t.Fatalf("cost=%+v err=%v", got, err)
+	}
+	expected := 31*3.4178 + 1488*.2844
+	if math.Abs(got[1].Monthly-expected) > 1e-8 || got[1].Unconditional || !strings.Contains(got[1].Basis, "GST basis not stated") || !strings.Contains(got[1].Note, "Not a Pulse quote") {
+		t.Fatalf("unexpected Power Compare base scenario: got %.8f want %.8f (%+v)", got[1].Monthly, expected, got[1])
+	}
+	if len(got) == 3 && math.Abs(got[2].Monthly-(expected-15)) > 1e-8 {
+		t.Fatalf("unexpected credit-amortized scenario: %.8f want %.8f", got[2].Monthly, expected-15)
+	}
+}
+
 func TestTelnetPublishedVectorPlansReplayActualIntervalsAndUserClass(t *testing.T) {
 	root := t.TempDir()
 	fixture := `{"Telnet Energy":{"status":"scraped","network":"Vector","rates":[{"name":"Everyday Anytime","user_class":"standard","mode":"anytime","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":3.06,"anytime_nzd_per_kwh_inc_gst":0.267},{"name":"Time of Use Saver","user_class":"standard","mode":"time_of_use","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":3.39,"daytime_nzd_per_kwh_inc_gst":0.314,"night_nzd_per_kwh_inc_gst":0.153},{"name":"Everyday Anytime","user_class":"low_user","mode":"anytime","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":1.97,"anytime_nzd_per_kwh_inc_gst":0.316},{"name":"Time of Use Saver","user_class":"low_user","mode":"time_of_use","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":1.97,"daytime_nzd_per_kwh_inc_gst":0.378,"night_nzd_per_kwh_inc_gst":0.189}]}}`

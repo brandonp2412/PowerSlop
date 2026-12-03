@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
 
 test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
  const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
@@ -67,6 +67,13 @@ test('Pulse third-party Auckland rate card is parsed only as a dated comparable 
  const r=parsePulseSelectraReference(text,'2026-10-13','2026-12-03T00:00:00Z');
  assert.equal(r.daily_nzd_per_day,3.22);assert.equal(r.weekday_peak_nzd_per_kwh,.4459);assert.equal(r.weekday_off_peak_nzd_per_kwh,.345);assert.equal(r.weekday_night_nzd_per_kwh,.2805);assert.equal(r.typical_annual_price_nzd,3318);assert.equal(r.typical_annual_usage_kwh,7000);assert.equal(r.page_last_updated,'2026-10-13');assert.match(r.data_basis,/third-party comparable rate reference/);
  assert.throws(()=>parsePulseSelectraReference(text.replace('Daily 322.00c','Daily unknown'),'2026-10-13'));
+});
+
+test('Power Compare Pulse card retains approximate numeric rates, default formula and credit without treating it as official',()=>{
+ const text='Price Promise Standard Provider Pulse Energy 3.4 Estimated price $330.05/30 days Fixed price - Welcome Credit $180.00 Usage Standard Contract 12 months Get $180 off your first power bill! Use code 180OFF Available to eligible new residential customers switching to Pulse Energy until 31 December 2026. A 12-month minimum electricity term applies. If you leave early, a pro-rata portion of the $180 joining credit must be repaid based on the days remaining in your term. Anytime $0.2844/kWh Controlled $0.2844/kWh Night $0.2562/kWh Daily charge $3.4178/day Inclusive $0.2580/kWh Day $0.3013/kWh Night Only $0.2562/kWh The price is approximate, it is calculated from the data entered and may differ from your actual monthly bill';
+ const context='var common = {"consumption_context":{"region_id":2,"usage":{"days":30,"cons":[800]},"usageIsDefault":true},"regions":{"2":"Auckland"}}; var electricityPricesTooltip = "The price is approximate, it is calculated from the data entered and may differ from your actual monthly bill";';
+ const r=parsePulsePowerCompareReference(text,context,'2026-12-03T00:00:00.000Z');assert.equal(r.daily_nzd_per_day,3.4178);assert.equal(r.anytime_nzd_per_kwh,.2844);assert.equal(r.inclusive_nzd_per_kwh,.2580);assert.equal(r.day_nzd_per_kwh,.3013);assert.equal(r.night_only_nzd_per_kwh,.2562);assert.equal(r.displayed_estimate_formula,'$3.4178/day × 30 days + $0.2844/kWh × 800 kWh');assert.equal(r.network,'Auckland (Power Compare default context)');assert.equal(r.welcome_credit_nzd,180);assert.equal(r.fixed_price,false);assert.match(r.data_basis,/approximate/);assert.match(r.tax_basis,/No GST basis stated/);
+ assert.throws(()=>parsePulsePowerCompareReference(text.replace('$0.2844/kWh','$0.3044/kWh'),context));assert.throws(()=>parsePulsePowerCompareReference(text,context.replace('usageIsDefault":true','usageIsDefault":false')));
 });
 
 test('Telnet first-party Auckland rate cards capture every user class, daily charge, usage rate and live GST display',()=>{
