@@ -20,7 +20,7 @@
       "https://selectra.nz/energy/providers/pulse-energy",
       "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan"
     ],
-    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday. Newly discovered official Help Centre eligibility article states Power Shift is limited to new residential customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria; these are plan conditions, not an exact configured-ICP result.",
+    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday. Newly discovered official Help Centre eligibility article states Power Shift is limited to new residential customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria; these are plan conditions, not an exact configured-ICP result. Live fee-page scrape also captures Special or Final Read $30, Customer Site Visit $80, Physical Bill Delivery $2.50, and Certificate of Verification $170; each is GST-inclusive and event based. The same source charges a 1.0% GST-inclusive surcharge for Mastercard/Visa payments; it is payment-method dependent, not a recurring supply tariff.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -193,6 +193,36 @@
         "optional_or_event_based": true,
         "gstInclusive": true,
         "source": "https://pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Residential-Standard-Terms-and-Conditions_20260301.pdf"
+      },
+      {
+        "label": "Special or Final Read",
+        "amount": "$30.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Customer Site Visit",
+        "amount": "$80.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Physical Bill Delivery Fee",
+        "amount": "$2.50",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "COV (Certificate of Verification)",
+        "amount": "$170.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Credit card surcharge (Mastercard/Visa)",
+        "amount": "1.0% of payment",
+        "optional_or_event_based": true,
+        "gstInclusive": true
       }
     ],
     "pricing_gaps": [

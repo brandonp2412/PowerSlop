@@ -27,6 +27,12 @@ test('Pulse captures Power Shift time windows and smart-meter qualification whil
  assert.equal(result.partial_components.power_shift_peak_hours,'07:00–11:00 and 17:00–21:00');assert.equal(result.partial_components.power_shift_night_hours,'23:00–07:00');assert.equal(result.partial_components.weekend_discount_period,'Saturday 00:00 through Sunday 23:59 at half price (current Help Centre definition)');assert.equal(result.service_fees[0].amount,15);assert.ok(result.service_fees[0].first_per_year_free);assert.match(result.public_rate_contact_flow,/name, phone and email/);assert.equal(result.partial_components.unit_rates_and_discounted_amounts_published,false);assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://pulseenergy.co.nz/power-shift-plan/'));
 });
 
+test('Pulse captures further electricity fee rows from its current public fee schedule',()=>{
+ const rows=[['Special or Final Read','$30.00'],['Customer Site Visit','$80.00'],['Physical Bill Delivery Fee','$2.50'],['COV (Certificate of Verification)','$170.00'],['Credit card surcharge (Mastercard/Visa)','1.0% of payment'],['Gas Same Day Reconnection','$175.00']];
+ const r=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',rows,'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.');
+ assert.deepEqual(r.service_fees.map(x=>[x.label,x.amount]),rows.slice(0,5));assert.ok(r.service_fees.every(x=>x.optional_or_event_based&&x.gstInclusive));
+});
+
 test('Pulse retains the newly published new-customer and property eligibility restrictions',()=>{
  const help='To be eligible for the Power Shift plan you must have an eligible, and actively communicating, electricity smart meter; be a new residential customer of Pulse Energy; be supplied electricity by Pulse Energy at your primary residence; satisfy our credit checking criteria; and be on a standard, single-phase residential connection and not on a private network.';
  const result=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','Half Price Weekends: Saturday 12am - Sunday 11:59pm.','','','', '', '',null,help);

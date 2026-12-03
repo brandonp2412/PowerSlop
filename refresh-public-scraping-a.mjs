@@ -65,6 +65,8 @@ try{
   const promo=await pageText(page,'https://signup.pulseenergy.co.nz/150off');
   await pageText(page,'https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/');
   const fees=await page.locator('table').first().evaluate(t=>[...t.querySelectorAll('tr')].map(r=>[...r.cells].map(x=>x.innerText.trim())));
+  const feesPageText=await page.locator('body').innerText();
+  if(/A 1\.0% credit card surcharge fee will be charged and added to payments made by Mastercard and Visa/i.test(feesPageText))fees.push(['Credit card surcharge (Mastercard/Visa)','1.0% of payment']);
   return {plans,powerShift,priceInfo,rateHelp,residentialTerms,productSchedule,addressQuotePage,selectraText,selectraPageLastUpdated,eligibilityHelp,rateContactPage,promo,fees};
  });
   const preview=await owned(async page=>{
