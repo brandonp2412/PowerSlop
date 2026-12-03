@@ -1,0 +1,82 @@
+[
+  {
+    "retailer": "Switch",
+    "email": "energycompliance@2degrees.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Wise Prepay Energy",
+    "email": "enquiries@wiseprepay.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "For Our Good",
+    "email": "contact@forourgood.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Hanergy",
+    "email": "hello@hanergy.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Simply Energy",
+    "email": "compliance@simplyenergy.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Plus Energy",
+    "email": "support@communitypower.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Gallagher & Co Consultants",
+    "email": "reception@gallagherandco.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Stack Energy",
+    "email": "info@cnergy.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "PowerHub",
+    "email": "info@powerhubgroup.com",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Power Edge",
+    "email": "support@poweredge.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Ecosmart",
+    "email": "info@ecosmart.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Telnet Energy",
+    "email": "info@telnetnz.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Lodestone Energy",
+    "email": "retailops@lodestoneenergy.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Paua to the People",
+    "email": "ask@pauatothepeople.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Tensor NZ",
+    "email": "info@tensor.co.nz",
+    "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Toast Electric",
+    "email": "hello@toastelectric.nz",
+    "initialRequestDate": "2026-12-04"
+  }
+]

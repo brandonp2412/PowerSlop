@@ -1,0 +1,63 @@
+name: Public tariff catalogue
+on:
+  schedule:
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-tariffs
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && vars.TARIFF_MAIL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./... && go build -o bin/powerslop .
+      - run: python3 -m unittest discover -s automation -p 'test_*.py'
+      - name: Collect and sanitize dedicated mailbox
+        env:
+          TARIFF_MAIL_ADDRESS: ${{ secrets.TARIFF_MAIL_ADDRESS }}
+          TARIFF_MAIL_PASSWORD: ${{ secrets.TARIFF_MAIL_PASSWORD }}
+          TARIFF_MAIL_HOST: ${{ secrets.TARIFF_MAIL_HOST }}
+          TARIFF_SEND_ENABLED: ${{ vars.TARIFF_SEND_ENABLED }}
+        run: python3 automation/tariff_mail.py
+      - name: Verify public database
+        run: python3 automation/verify_public.py public-tariffs.sqlite
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: public-tariffs
+          path: public-tariffs.sqlite
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: collect
+    if: github.ref == 'refs/heads/main' && vars.TARIFF_PUBLISH_ENABLED == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: public-tariffs
+      - name: Publish sanitized database only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Never replace an existing public dataset with an empty snapshot.
+          python3 -c 'import sqlite3,sys; db=sqlite3.connect("public-tariffs.sqlite"); sys.exit(0 if db.execute("select count(*) from tariff_rates").fetchone()[0] else 2)' || { echo 'No validated rates; existing release retained.'; exit 0; }
+          if gh release view public-tariffs >/dev/null 2>&1; then
+            gh release upload public-tariffs public-tariffs.sqlite --clobber
+          else
+            gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Validated general tariff components. No household data. Rates are not a personalized quote.'
+          fi

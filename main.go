@@ -501,6 +501,11 @@ func main() {
 		must(e)
 		root = filepath.Join(h, "powerslop")
 	}
+	if len(os.Args) > 1 && os.Args[1] == "public-catalogue" {
+		must(check(len(os.Args) == 5, "usage: powerslop public-catalogue INPUT CONTACTS OUTPUT"))
+		must(buildPublicCatalogue(os.Args[2], os.Args[3], os.Args[4]))
+		return
+	}
 	if len(os.Args) > 1 && os.Args[1] == "credentials" {
 		must(runCredentials(root, os.Args[2:]))
 		return
