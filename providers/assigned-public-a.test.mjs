@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
 
 const powerEdgeFeeText=`The following service fees will apply to the below additional services:
 Bond (minimum charge where applicable)
@@ -243,6 +243,11 @@ test('Aotea parser normalizes all published regional schedules including extract
 test('Aotea billing FAQ retains the published $20 price and switch contradiction without resolving eligibility',()=>{
  const faq=parseAoteaBillingFAQ("What does the power plan cost? $20 a month, and that's the whole fee. There's no markup on power – energy, lines and network charges are all passed through at cost. Why do I need to be on your power plan? To trade on the wholesale market, you need a licensed electricity retailer. We're yours. Do I have to switch from my current provider? Yes. We handle the switchover as part of getting you set up.");
  assert.equal(faq.plan_fee_nzd_per_month,20);assert.match(faq.switching_statement,/must switch/);assert.match(faq.conflicts_with_power_plan_page,/optional/);assert.throws(()=>parseAoteaBillingFAQ('Plan costs are private'));
+});
+
+test('Aotea public API docs distinguish authenticated battery prices from a public tariff catalogue',()=>{
+ const text='API reference Every endpoint an Aotea Energy API key can call. Create a key in the Aotea app then send it as a Bearer token to https://api.aoteaenergy.com. Keys only read data, and only for batteries your account can see. pricing:read allows Cost summaries, tariff rates and the daily fixed charge.';
+ const r=parseAoteaApiAccessDocs(text);assert.equal(r.source,assignedPublicSources['Aotea Energy'][5]);assert.equal(r.authentication,'Bearer API key created inside the Aotea app');assert.equal(r.key_scope,'pricing:read');assert.equal(r.account_scope,'Only batteries visible to the key owner account');assert.equal(r.public_anonymous_tariff_catalogue,false);assert.throws(()=>parseAoteaApiAccessDocs(text.replace('Keys only read data, and only for batteries your account can see.','')));
 });
 
 test('Vector public schedule normalizes Auckland and Northern GXP transmission rates and allocation formula',()=>{
