@@ -21,7 +21,7 @@
       "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
       "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print"
     ],
-    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday. Newly discovered official Help Centre eligibility article states Power Shift is limited to new residential customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria; these are plan conditions, not an exact configured-ICP result. Live fee-page scrape also captures Special or Final Read $30, Customer Site Visit $80, Physical Bill Delivery $2.50, and Certificate of Verification $170; each is GST-inclusive and event based. The same source charges a 1.0% GST-inclusive surcharge for Mastercard/Visa payments; it is payment-method dependent, not a recurring supply tariff. Power Compare publishes a separate approximate Pulse Price Promise Standard card: $3.4178/day + $0.2844/kWh Anytime, matching its $330.05 example for default Auckland 800 kWh/30 days. It also lists Controlled 28.44c, Night 25.62c, Inclusive 25.80c, Day 30.13c and Night Only 25.62c/kWh, but publishes no usable schedule for the alternative bands. Its $180 credit runs through 31 December 2026 with a 12-month term and pro-rata early repayment. GST basis is unstated; this remains a third-party modeled reference, not a Pulse quote.",
+    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components but no numeric daily or usage rates. The newly checked official Help Centre eligibility article says the plan is for new residential Pulse customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria. The ordinary public address preview still yielded no rates. Power Compare exposes a separate approximate Price Promise Standard card with numeric rates and the $180 offer; it has no stated GST basis or configured ICP qualification and remains a third-party modeled reference, not a Pulse quote.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -54,29 +54,6 @@
         "fair_use": "If weekend consumption exceeds 50% of total consumption, or energy is exported at the primary residence, Pulse may ask the customer to alter usage or move them to another plan with 30 days notice.",
         "daily_charge_weekend": "Standard daily charge applies during weekend discount period.",
         "numeric_rates_published": false
-      },
-      "power_shift_address_quote": {
-        "source": "https://pulseenergy.co.nz/power-shift-rates/",
-        "page_offers_address_qualified_rates": true,
-        "plan_change_requires_contact_details": true,
-        "configured_property_lookup_result": "OpenJev filled the ordinary address field; the page attempted getICPFromEMI, but the preflight was blocked because the public endpoint redirected. No suggestions or rates appeared. Patchright fallback replayed the frontend POST: the no-slash URL returned HTML rather than JSON and the slash URL returned HTTP 503. No contact or plan-change form was submitted.",
-        "rates_returned": false
-      },
-      "selectra_comparable_reference": {
-        "plan": "Power Shift Plan",
-        "eligibility": "Standard user",
-        "daily_nzd_per_day": 3.22,
-        "weekday_peak_nzd_per_kwh": 0.4459,
-        "weekday_off_peak_nzd_per_kwh": 0.345,
-        "weekday_night_nzd_per_kwh": 0.2805,
-        "source": "https://selectra.nz/energy/providers/pulse-energy",
-        "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
-        "tax_basis": "GST-inclusive per Selectra Auckland comparator",
-        "network": "Vector Auckland",
-        "captured_at": "2026-12-03T04:39:50.049Z",
-        "page_last_updated": "2026-10-13T00:00:00+00:00",
-        "typical_annual_price_nzd": 3318,
-        "typical_annual_usage_kwh": 7000
       },
       "power_shift_current_eligibility": {
         "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
@@ -122,7 +99,30 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T05:33:21.818Z"
+        "captured_at": "2026-12-03T05:43:10.802Z"
+      },
+      "power_shift_address_quote": {
+        "source": "https://pulseenergy.co.nz/power-shift-rates/",
+        "page_offers_address_qualified_rates": true,
+        "plan_change_requires_contact_details": true,
+        "configured_property_lookup_result": "OpenJev filled the ordinary address field; the page attempted getICPFromEMI, but the preflight was blocked because the public endpoint redirected. No suggestions or rates appeared. Patchright fallback replayed the frontend POST: the no-slash URL returned HTML rather than JSON and the slash URL returned HTTP 503. No contact or plan-change form was submitted.",
+        "rates_returned": false
+      },
+      "selectra_comparable_reference": {
+        "plan": "Power Shift Plan",
+        "eligibility": "Standard user",
+        "daily_nzd_per_day": 3.22,
+        "weekday_peak_nzd_per_kwh": 0.4459,
+        "weekday_off_peak_nzd_per_kwh": 0.345,
+        "weekday_night_nzd_per_kwh": 0.2805,
+        "source": "https://selectra.nz/energy/providers/pulse-energy",
+        "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
+        "tax_basis": "GST-inclusive per Selectra Auckland comparator",
+        "network": "Vector Auckland",
+        "captured_at": "2026-12-03T05:43:10.801Z",
+        "page_last_updated": "2026-10-13T00:00:00+00:00",
+        "typical_annual_price_nzd": 3318,
+        "typical_annual_usage_kwh": 7000
       }
     },
     "selectra_comparable_reference": {
@@ -136,13 +136,46 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T04:39:50.049Z",
+      "captured_at": "2026-12-03T05:43:10.801Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
     },
-    "eligibility": "Help Centre says Power Shift requires a new residential customer, primary residence, eligible actively communicating smart meter, standard single-phase connection outside a private network, and Pulse credit-check criteria. Configured-ICP eligibility is not verified. The $180 first-bill promotion separately requires a new residential customer.",
+    "power_compare_reference": {
+      "plan": "Price Promise Standard (Standard User)",
+      "source": "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
+      "data_basis": "Third-party public plan page; explicitly labeled approximate, calculated from its default data and may differ from the actual monthly bill.",
+      "tax_basis": "No GST basis stated on the plan page; consumer-facing amounts are used as displayed.",
+      "network": "Auckland (Power Compare default context)",
+      "configured_icp_qualification": false,
+      "daily_nzd_per_day": 3.4178,
+      "anytime_nzd_per_kwh": 0.2844,
+      "controlled_nzd_per_kwh": 0.2844,
+      "night_nzd_per_kwh": 0.2562,
+      "inclusive_nzd_per_kwh": 0.258,
+      "day_nzd_per_kwh": 0.3013,
+      "night_only_nzd_per_kwh": 0.2562,
+      "default_usage_kwh_per_period": 800,
+      "default_period_days": 30,
+      "displayed_estimate_30_days_nzd": 330.05,
+      "displayed_estimate_formula": "$3.4178/day × 30 days + $0.2844/kWh × 800 kWh",
+      "welcome_credit_nzd": 180,
+      "credit_code": "180OFF",
+      "credit_expires": "2026-12-31",
+      "minimum_term_months": 12,
+      "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
+      "new_residential_customers_only": true,
+      "fixed_price": false,
+      "captured_at": "2026-12-03T05:43:10.802Z"
+    },
+    "eligibility": "Power Shift requires an eligible actively communicating smart meter; $180 credit requires a new residential customer.",
     "service_fees": [
+      {
+        "label": "Special or Final Read",
+        "amount": "$30.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
       {
         "label": "Manual Meter Read Fee",
         "amount": "$12.00",
@@ -164,6 +197,12 @@
       {
         "label": "Electricity After Hours Reconnection**",
         "amount": "$170.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Customer Site Visit",
+        "amount": "$80.00",
         "optional_or_event_based": true,
         "gstInclusive": true
       },
@@ -204,8 +243,20 @@
         "gstInclusive": true
       },
       {
+        "label": "Physical Bill Delivery Fee",
+        "amount": "$2.50",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
         "label": "Credit Refund (Direct Credit only. Free on Closed Accounts).",
         "amount": "$15.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "COV (Certificate of Verification)",
+        "amount": "$170.00",
         "optional_or_event_based": true,
         "gstInclusive": true
       },
@@ -222,6 +273,12 @@
         "gstInclusive": true
       },
       {
+        "label": "Credit card surcharge (Mastercard/Visa)",
+        "amount": "1.0% of payment",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
         "label": "Pricing plan change",
         "amount": 15,
         "first_per_year_free": true,
@@ -229,52 +286,13 @@
         "optional_or_event_based": true,
         "gstInclusive": true,
         "source": "https://pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Residential-Standard-Terms-and-Conditions_20260301.pdf"
-      },
-      {
-        "label": "Special or Final Read",
-        "amount": "$30.00",
-        "optional_or_event_based": true,
-        "gstInclusive": true
-      },
-      {
-        "label": "Customer Site Visit",
-        "amount": "$80.00",
-        "optional_or_event_based": true,
-        "gstInclusive": true
-      },
-      {
-        "label": "Physical Bill Delivery Fee",
-        "amount": "$2.50",
-        "optional_or_event_based": true,
-        "gstInclusive": true
-      },
-      {
-        "label": "COV (Certificate of Verification)",
-        "amount": "$170.00",
-        "optional_or_event_based": true,
-        "gstInclusive": true
-      },
-      {
-        "label": "Credit card surcharge (Mastercard/Visa)",
-        "amount": "1.0% of payment",
-        "optional_or_event_based": true,
-        "gstInclusive": true
       }
     ],
     "pricing_gaps": [
-      "Official Pulse numeric rates remain unavailable from public direct routes. Selectra provides dated third-party numeric references with no retailer tariff effective date; the comparison is modeled and labeled as a proxy."
+      "Official Pulse numeric rates remain unavailable from public direct routes. Selectra and Power Compare provide dated/page-captured third-party numeric references without a Pulse tariff effective date; both are labeled reference scenarios."
     ],
     "investigation_evidence": {
-      "product_schedule": "Official Power Shift Product Schedule states energy rates include delivery charges, network services, metering, billing, administration and the EA levy; daily charge remains standard over the weekend. It records smart-meter, primary-residence, single-phase and fair-use eligibility, but no numerical rates.",
-      "power_shift_address_quote": "Official page says entering an address shows Power Shift rates and that plan changes require a separate contact form. OpenJev filled the configured address and observed a blocked CORS preflight redirect from getICPFromEMI. Patchright fallback found the ordinary frontend request in public JavaScript; POST without trailing slash returned HTML rather than JSON, while slash URL returned 503. No rate card appeared and no contact or plan change was submitted.",
-      "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a retailer quote; the page is last updated 2026-10-13T00:00:00+00:00 and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.",
-      "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates do not appear before contact.",
-      "price_info_page": "OpenJev read the official account price page. The displayed notice says there are no changes to current electricity rates and that rates effective 1 October 2026 apply to natural gas only. The page states prices exclude GST and requires an account number; it exposes no numeric household electricity tariff.",
-      "current_weekend_schedule": "Help Centre says Saturday 12am through Sunday 11:59pm is half price; the Product Schedule states midnight Friday to midnight Sunday.",
-      "compliance_disclosure": "Retailer states complete pricing schedules are obtained by email; no email sent.",
-      "public_backend": "home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.",
-      "client_bundle": "Public React bundle exposes callPriceCalculator and loadRates endpoints. Configured ICP callPriceCalculator returned success:false, empty data and “unable to find your rates”; no apiData was available for loadRates.",
-      "ordinary_signup": "Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted.",
+      "product_schedule": "Official Power Shift Product Schedule states energy rates include delivery charges, network services, metering, billing, administration and the EA levy; daily charge remains standard over the weekend. No numeric tariff is present.",
       "current_eligibility_help": {
         "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
         "requirements": [
@@ -286,6 +304,8 @@
         ],
         "eligibility_not_independently_verified": true
       },
+      "existing_quote_attempt": "OpenJev and Patchright address lookup on the official Power Shift rates route made no numeric rates available; the public getICPFromEMI request failed and returned no address suggestions. No contact or plan-change form was submitted.",
+      "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a Pulse quote; the page is last updated 2026-10-13T00:00:00+00:00 and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.",
       "power_compare_page": {
         "plan": "Price Promise Standard (Standard User)",
         "source": "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
@@ -311,8 +331,15 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T05:33:21.818Z"
-      }
+        "captured_at": "2026-12-03T05:43:10.802Z"
+      },
+      "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
+      "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
+      "current_weekend_schedule": "Help Centre says Saturday 12am through Sunday 11:59pm is half price; the Product Schedule states midnight Friday to midnight Sunday.",
+      "compliance_disclosure": "Retailer states complete pricing schedules are obtained by email; no email sent.",
+      "public_backend": "home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.",
+      "client_bundle": "Public React bundle exposes callPriceCalculator and loadRates endpoints. Configured ICP callPriceCalculator returned success:false, empty data and “unable to find your rates”; no apiData was available for loadRates.",
+      "ordinary_signup": "Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted."
     }
   },
   "Adonis Energy": {
@@ -1516,7 +1543,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T04:40:21.780Z",
+    "captured_at": "2026-12-03T05:43:39.728Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1559,9 +1586,9 @@
       "https://poweredge.nz/faq/",
       "https://poweredge.co.nz/"
     ],
-    "live_validation": "Live residential export offer remains 17c/kWh year-round and 27c/kWh winter peak. The alternate public homepage advertises peak/off-peak import options but no amounts. Its ordinary quote link leads to a public form asking for contact details, address/ICP and solar/usage information; no quote was submitted. The existing FAQ gives night hours and service fees, but no import price.",
+    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; current service fees are GST-inclusive. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T04:40:29.174Z",
+    "captured_at": "2026-12-03T05:43:49.282Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -1627,29 +1654,7 @@
     "terms_evidence": "Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.",
     "pricing_gaps": [
       "Peak/off-peak imports are advertised, but exact rates are not displayed; the ordinary quote route requires contact details and ICP before pricing. No quote was submitted."
-    ],
-    "alternate_home_import_statement": {
-      "source": "https://poweredge.co.nz/",
-      "statement": "Peak and Off Peak import rates are available.",
-      "numeric_prices_published": false
-    },
-    "quote_route_observation": {
-      "source": "https://poweredge.nz/joinnow/",
-      "http_status": 200,
-      "rate_values_before_submission": false,
-      "fields_observed": [
-        "Name",
-        "Email",
-        "Phone",
-        "Address",
-        "ICP Number",
-        "solar/export offer",
-        "user class",
-        "solar installer",
-        "storage/EV/night usage"
-      ],
-      "submitted": false
-    }
+    ]
   },
   "Telnet Energy": {
     "status": "scraped",
@@ -1669,7 +1674,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T04:40:31.953Z",
+    "captured_at": "2026-12-03T05:43:51.966Z",
     "network": "Vector",
     "rates": [
       {
