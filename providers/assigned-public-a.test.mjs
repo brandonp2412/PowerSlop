@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub,parsePowerHubMembershipGuidance} from './assigned-public-a.mjs';
 
 const powerEdgeFeeText=`The following service fees will apply to the below additional services:
 Bond (minimum charge where applicable)
@@ -174,6 +174,12 @@ test('PowerHub captures answer text from its current public FAQ renderer',()=>{
  const answers=extractPowerHubFaqAnswers(body,questions);
  assert.match(answers[questions[0]],/wholesale spot price/);assert.match(answers[questions[1]],/payment provider fees/);assert.match(answers[questions[2]],/Cat 1 is \$368/);
  assert.throws(()=>extractPowerHubFaqAnswers(body,questions.concat('Missing FAQ')));
+});
+
+test('PowerHub keeps public spend thresholds separate from tariff charges',()=>{
+ const home='About $300 a month or more Membership starts to pay. You buy at the half-hourly market price plus a flat 2.3 cents a kilowatt-hour, with no retail margin on top. Network, metering and Electricity Authority levy charges are passed through at cost. About $450 a month or more A battery subscription starts to pay as well.';
+ const guidance=parsePowerHubMembershipGuidance(home);assert.equal(guidance.membership_break_even_spend_nzd_per_month,300);assert.equal(guidance.battery_subscription_break_even_spend_nzd_per_month,450);assert.match(guidance.operator,/approximate/);assert.ok(assignedPublicSources.PowerHub.includes('https://www.powerhubgroup.com/'));
+ assert.throws(()=>parsePowerHubMembershipGuidance(home.replace('About $450 a month or more','About $500 a month or more')));
 });
 
 test('PowerHub retains the public fee schedule current-at date and mandatory fee amounts',()=>{

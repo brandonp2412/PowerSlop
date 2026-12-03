@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:59:33.348Z"
+        "captured_at": "2026-12-03T07:05:14.591Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T06:59:33.347Z",
+        "captured_at": "2026-12-03T07:05:14.590Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T06:59:33.347Z",
+      "captured_at": "2026-12-03T07:05:14.590Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T06:59:33.348Z"
+      "captured_at": "2026-12-03T07:05:14.591Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -450,7 +450,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:59:33.348Z"
+        "captured_at": "2026-12-03T07:05:14.591Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -791,9 +791,10 @@
       "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf",
       "https://www.intellihub.com.au/help-centre/nz-customers/",
       "https://www.ea.govt.nz/documents/5193/Intellihub_Limited_-_6_May_Audit_report.pdf",
-      "https://poweredge.nz/wp-admin/admin-ajax.php"
+      "https://poweredge.nz/wp-admin/admin-ajax.php",
+      "https://www.powerhubgroup.com/"
     ],
-    "live_validation": "Live public schedule (current at 30 September 2026): 2.3c/kWh consumption service; $5.75/month billing; 0.3335c/kWh Authority levy; Cat 1 memberships $368, $661.25, $1213.25; metering and Vector transmission are passed through, with household allocation inputs unresolved. Current Vector WRHSC distribution tariff: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST; wholesale loss factor 1.0659. Current Vector GXP transmission schedule is 1 April 2026, GST-exclusive; configured GXP ALB rate $23.1156/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate. The export deduction is 10% of GST-inclusive wholesale export value; customer retains 90%.",
+    "live_validation": "Live public schedule (current at 30 September 2026): 2.3c/kWh consumption service; $5.75/month billing; 0.3335c/kWh Authority levy; Cat 1 memberships $368, $661.25, $1213.25; metering and Vector transmission are passed through, with household allocation inputs unresolved. Public pricing guidance says membership starts to pay at about $300/month and battery subscription at about $450/month; these are approximate spend thresholds, not additional tariff charges or guaranteed savings. Current Vector WRHSC distribution tariff: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST; wholesale loss factor 1.0659. Current Vector GXP transmission schedule is 1 April 2026, GST-exclusive; configured GXP ALB rate $23.1156/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate. The export deduction is 10% of GST-inclusive wholesale export value; customer retains 90%.",
     "adapter": "providers/assigned-public-a.mjs",
     "fees": [
       {
@@ -954,6 +955,13 @@
       1213.25
     ],
     "optional_battery_monthly_nzd": 171.35,
+    "membership_guidance": {
+      "membership_break_even_spend_nzd_per_month": 300,
+      "battery_subscription_break_even_spend_nzd_per_month": 450,
+      "operator": "approximately; retailer describes these as guidance thresholds, not guaranteed savings or tariff charges",
+      "underlying_energy_price": "Half-hourly market price plus 2.3c/kWh incl GST, with network, metering and EA levy passed through at cost",
+      "source": "https://www.powerhubgroup.com/"
+    },
     "billing_source": "https://www.powerhubgroup.com/billexplainer",
     "billing_component_terms": "Meter charge is MEP-set at cost. Vector transmission is a separate pass-through; public amount depends on invoice.",
     "configured_icp_network": {
@@ -1126,9 +1134,9 @@
       "Vector’s official schedule supplies the configured GXP monthly price and invoice formula, but not PowerHub’s GXP percentage share; that share is based on PowerHub’s historic ICP submissions and cannot be assigned to this household from the public schedule. The configured MEP’s New Zealand support page directs billing questions to the retailer and publishes no lease amount; PowerHub only says its meter charge is passed through at cost. The Ecosmart metering amount is a proxy only, not PowerHub’s actual MEP charge."
     ],
     "research_fallback": {
-      "browser": "Patchright",
-      "jev_attempt": "Jev showed membership and optional-equipment prices but its snapshot omitted the lower fee schedule. An indexed July schedule showed 0.29c/kWh Authority levy; its search result is older than the live page.",
-      "reason": "A hidden Patchright tab captured the full public plan-page DOM and current-at date of 30 September 2026; it displays a 0.3335c/kWh levy, GST-inclusive pricing, the 10% export fee on GST-inclusive value, and full payment/security schedules. The July 0.29c search result was retained as older evidence, not used in comparison. No pricing API call or authenticated action was needed."
+      "browser": "OpenJev then Patchright",
+      "jev_attempt": "Jev followed the prior joinpowerhub.co.nz address, which redirects to the current PowerHub site, and read the homepage guidance: about $300/month for membership to start paying and about $450/month for the battery subscription.",
+      "reason": "The homepage guidance was readable in Jev. Hidden Patchright is used by the deterministic refresh to capture all live tariff components and validate the fee schedule; no form was entered."
     }
   },
   "Aotea Energy": {
@@ -1676,7 +1684,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:00:12.283Z",
+    "captured_at": "2026-12-03T07:05:55.409Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1723,7 +1731,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; a separate solar-package landing page advertises 14.37c/kWh export but no effective date, GST basis or associated import tariff; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; the versioned contract states quoted prices are GST-exclusive unless otherwise stated; exact ICP levy amount is unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The homepage says “NO exit fee”, while the fee schedule lists a $150 contract-breaking fee applicable for 24 months; public pages do not reconcile them. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:00:23.759Z",
+    "captured_at": "2026-12-03T07:06:07.341Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -2136,7 +2144,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:00:26.464Z",
+    "captured_at": "2026-12-03T07:06:10.095Z",
     "network": "Vector",
     "rates": [
       {
