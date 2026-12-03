@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T07:05:14.591Z"
+        "captured_at": "2026-12-03T07:29:58.168Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T07:05:14.590Z",
+        "captured_at": "2026-12-03T07:29:58.167Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T07:05:14.590Z",
+      "captured_at": "2026-12-03T07:29:58.167Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T07:05:14.591Z"
+      "captured_at": "2026-12-03T07:29:58.168Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -450,7 +450,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T07:05:14.591Z"
+        "captured_at": "2026-12-03T07:29:58.168Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -1156,7 +1156,7 @@
       "https://www.vector.co.nz/our-services/electricity/electricity-pricing",
       "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf"
     ],
-    "live_validation": "Live public AE Power Plan: AE-1 from $10500 plus installation $2000 is the published access prerequisite; the plan fee is $20.00/month. Its Power Plan page says the plan is optional and customers may keep their existing retailer, while its FAQ says a customer must switch to Aotea during setup; the public eligibility claims conflict. Vector Electricity — Northern Network Northland & Upper North Island, category WRHSC: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST, effective 1 April 2026; official Vector loss factor 1.0659, with Aotea's customer treatment unstated. Current Auckland Vector residential rates, GST-inclusive derived at 15% from the 1 April 2026 ex-GST schedule: ARHLU 1.035/day; peak 0.17400/kWh; off-peak 0.05359/kWh; ARHLC 1.035/day; peak 0.17296/kWh; off-peak 0.05255/kWh; ARHLD 1.035/day; peak 0.16560/kWh; off-peak 0.04519/kWh; ARHSU 2.210/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSC 2.187/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSD 2.026/day; peak 0.12040/kWh; off-peak 0.00000/kWh. Pricing policy lists metering $0.29/day and levy $0.0015/kWh; their effective date and GST basis are not stated. The newly checked public API reference documents battery-specific cost/rate access only with an API key created in the Aotea app; no anonymous public tariff endpoint was found.",
+    "live_validation": "Live public AE Power Plan: AE-1 from $10500 plus installation $2000 is the published access prerequisite; the plan fee is $20.00/month. Its Power Plan page says the plan is optional and customers may keep their existing retailer, while its FAQ says a customer must switch to Aotea during setup; the public eligibility claims conflict. Vector Electricity — Northern Network Northland & Upper North Island, category WRHSC: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST, effective 1 April 2026; official Vector loss factor 1.0659. Aotea's API billing formula states wholesale GXP price plus network import rate; its treatment of loss adjustments is not stated. Current Auckland Vector residential rates, GST-inclusive derived at 15% from the 1 April 2026 ex-GST schedule: ARHLU 1.035/day; peak 0.17400/kWh; off-peak 0.05359/kWh; ARHLC 1.035/day; peak 0.17296/kWh; off-peak 0.05255/kWh; ARHLD 1.035/day; peak 0.16560/kWh; off-peak 0.04519/kWh; ARHSU 2.210/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSC 2.187/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSD 2.026/day; peak 0.12040/kWh; off-peak 0.00000/kWh. Pricing policy lists metering $0.29/day and levy $0.0015/kWh; their effective date and GST basis are not stated. Public API docs expose billing formulas for account-key-authorized batteries, not an anonymous tariff catalogue: the billing-period formula includes wholesale GXP price, EDB network rates and EA levy; GST is added to imports and exports are GST-free. The API also says per-period market/network prices are before GST and levy; no account or battery access was used.",
     "adapter": "providers/assigned-public-a.mjs",
     "fees": [
       {
@@ -1199,7 +1199,24 @@
       "key_scope": "pricing:read",
       "account_scope": "Only batteries visible to the key owner account",
       "public_anonymous_tariff_catalogue": false,
-      "available_customer_data": "Authenticated battery-specific cost summaries, tariff rates and daily fixed charge; not an unauthenticated public regional tariff catalogue."
+      "available_customer_data": "Authenticated battery-specific cost summaries, tariff rates and daily fixed charge; not an unauthenticated public regional tariff catalogue.",
+      "tariff_formula": {
+        "source_type": "Public API documentation; the described endpoints require an account-created bearer key and only expose batteries that account can access.",
+        "battery_period": {
+          "formula": "Wholesale GXP price + network rate, before GST and Electricity Authority levy.",
+          "fixed_daily_charge_included": false
+        },
+        "billing_data": {
+          "import": "Per half-hour wholesale GXP price + network import rate.",
+          "export": "Per half-hour wholesale GXP price + network export credit when applicable.",
+          "fixed_daily_charge_included": false
+        },
+        "billing_period": {
+          "formula": "Per half-hour wholesale GXP price + EDB network rates + Electricity Authority levy.",
+          "imports_tax": "GST added to import charges.",
+          "exports_tax": "Exports are paid GST-free."
+        }
+      }
     },
     "configured_icp_network_rate": {
       "category": "WRHSC",
@@ -1670,8 +1687,13 @@
       "treatment": "Industry levy schedule is not substituted for Aotea’s published consumer-facing 0.15c/kWh charge; no conversion or incidence formula is disclosed."
     },
     "pricing_gaps": [
-      "Aotea publishes the wholesale plan and regional delivery rates, but its customer loss-factor treatment and exact MEP daily charge are not given. The Vector bill flyer’s transmission labeling does not resolve the retailer’s treatment; transmission share needs the GXP allocation input. The policy links the EA levy to its 2024/25 schedule and states 0.15c/kWh; the current official EA industry schedule differs and Aotea publishes no reconciliation. Metering 29c/day has no effective date or GST label. AE-1 dispatch changes household imports; this output does not simulate battery operation."
-    ]
+      "Aotea publishes the wholesale GXP + EDB import-rate formula and GST/levy treatment, but does not disclose whether its wholesale input includes loss adjustment. Its API outputs require an account-created bearer key and are limited to batteries visible to that account, so no public configured-ICP response is available. Exact Intellihub MEP daily charge and Vector GXP transmission allocation remain unknown; Ecosmart transmission is only a sourced proxy. The published 0.15c/kWh levy and 29c/day metering have no stated effective date or GST basis. AE-1 dispatch changes household imports; this output does not simulate battery operation."
+    ],
+    "research_fallback": {
+      "browser": "OpenJev then Patchright",
+      "jev_attempt": "Jev opened the official API docs and identified the battery-specific pricing:read endpoints and wholesale/GXP/network formula; its full-document read truncated before the billing endpoint detail.",
+      "reason": "Hidden Patchright read the public API documentation DOM for the billing/data and billing/period sections. The docs require a bearer key created in the Aotea app and limit it to batteries visible to that account; no API call or authentication was attempted."
+    }
   },
   "Stack Energy": {
     "status": "scraped",
@@ -1684,7 +1706,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:05:55.409Z",
+    "captured_at": "2026-12-03T07:30:39.676Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1731,7 +1753,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; a separate solar-package landing page advertises 14.37c/kWh export but no effective date, GST basis or associated import tariff; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; the versioned contract states quoted prices are GST-exclusive unless otherwise stated; exact ICP levy amount is unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The homepage says “NO exit fee”, while the fee schedule lists a $150 contract-breaking fee applicable for 24 months; public pages do not reconcile them. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:06:07.341Z",
+    "captured_at": "2026-12-03T07:30:51.391Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -2142,9 +2164,9 @@
       "https://www.telnetnz.co.nz/en/energy-service-fees/",
       "https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100"
     ],
-    "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
+    "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. Terms say plan export credits are the applicable cents/kWh plus GST if any; the public cards provide no numeric export rate. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T07:06:10.095Z",
+    "captured_at": "2026-12-03T07:30:54.072Z",
     "network": "Vector",
     "rates": [
       {
@@ -2217,6 +2239,11 @@
       "low_user": "Homes using under 8,000 kWh/year; under 9,000 kWh/year in lower South Island",
       "time_of_use": "Smart meter required"
     },
+    "export_rate": {
+      "amount_nzd_per_kwh": null,
+      "tax_treatment": "Pricing plan export rate is credited at the rate per kWh plus GST (if any), as applicable to the plan; amount is not in the public Auckland plan cards.",
+      "source": "https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf"
+    },
     "public_weekend_claim": "Cheaper power on weekends is advertised without a separate numerical weekend rate; day/night card bands state they apply every day.",
     "fees": {
       "mandatory_recurring": "Daily charge and applicable usage rates shown on the public plan cards.",
@@ -2231,10 +2258,11 @@
       "patchright": "Hidden Patchright typed the configured address and observed zero address suggestions. Page load called only the public GET /api/account route (HTTP 200), which returned account/session status; no ICP pricing request or rate result appeared. No property, personal, review or join action was taken."
     },
     "pricing_gaps": [
-      "Plan cards are Auckland/Vector examples, not rates qualified for the exact ICP; Telnet says prices vary by address. The published Time of Use Saver claims cheaper weekend use but exposes no distinct numerical weekend price. Non-regular service fees and credit-card surcharge amounts are not published on the linked plan page; no such amount is included in the comparison."
+      "Plan cards are Auckland/Vector examples, not rates qualified for the exact ICP; Telnet says prices vary by address. The public plan cards do not show a numeric export credit, and the terms make GST conditional on the plan. The published Time of Use Saver claims cheaper weekend use but exposes no distinct numerical weekend price. Non-regular service fees and credit-card surcharge amounts are not published on the linked plan page; no such amount is included in the comparison."
     ],
     "investigation_evidence": {
       "public_rate_page": "The first-party Telnet Energy page labels its displayed figures “Example prices for Auckland (Vector network), before GST”, and the With GST toggle says it applies 15%. All four standard/low-user plan cards were scraped in both tax modes.",
+      "export_credit_terms": "Residential Energy Terms clause 5.6(h) says electricity supplied by the customer is credited at the pricing-plan rate per kWh plus GST (if any). No numerical export credit is displayed in the four public plan cards.",
       "address_quote": "Ordinary Jev address fill found no declared exact popup option. Hidden Patchright also found zero suggestions for the configured property; no Find plans/application step was submitted.",
       "public_frontend_api": "Page load called GET /api/account (HTTP 200); response contains account/session status and no plan prices. Numeric rates are rendered in first-party page plan cards, not that API.",
       "fee_documents": "Current linked Energy terms say credit-card payment surcharges apply without an amount, allow pass-through regulatory/network/meter-owner fees, and refer special service fees to a schedule not linked from the plan page. Telnet’s Consumer Care Policy says no residential conditional discounts or early termination fees.",
