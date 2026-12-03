@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseDeep,parseDeepJoin,deepJoinURL,parseHanergy,parseAdonis,parsePowerHub,parseSimply,parsePlusDonation,parseStatus,sources,refreshAssigned,simplySpotPricing,simplyTransmissionPricing,plusTerms} from './assigned-auckland.mjs';
+import {plusFees} from './seven-terms.mjs';
 import {globugAreaForProperty,globugJoinStatus} from './direct-browser.mjs';
 const fixture=n=>readFileSync(new URL('./assigned-auckland-fixtures/'+n+'.txt',import.meta.url),'utf8');
 test('exactly ten assigned traders, no overlap with other workstream',()=>assert.equal(Object.keys(sources).length,10));
@@ -61,6 +62,27 @@ test('Plus Energy separates the included 1c/kWh donation from extra household ch
  assert.equal(result.Rates.length,0);assert.equal(result.Catalogues[0].Components[0].Amount,.01);
  assert.match(result.Catalogues[0].Status,/no standard unit\/daily rate/);
  assert.throws(()=>parsePlusDonation('The donation amount is included in the charge.'));
+});
+test('Plus ancillary schedule keeps each dated GST-exclusive fee in its own category',()=>{
+ const fees=`All fees are exclusive of GST. Prices are effective 1 February 2017 and subject to change.
+ Reconnection of supply if reconnection can be done remotely $25 if a site visit is required $120
+ Disconnection of supply if disconnection can be done remotely $25 if a site visit is required $120
+ Special/final read if reading can be done remotely $25 if a site visit is required $95
+ Price plan change if price plan change can be done remotely $35 if a site visit is required $95
+ Meter configuration change to change your meter configuration $150
+ New connection price from distributor. Certification additional visit required to certify site after energisation $95
+ Installing or changing meter equipment no charge for a new meter installation or for changing your meter when using our preferred meter equipment provider
+ Meter investigations/test to investigate/test your meter $250
+ Capacity upgrade/downgrade to upgrade/downgrade your capacity $175
+ Site visit for a requested site visit $95
+ Cancelled site visit where you cancel a pre arranged site visit $95
+ Rural and Remote Locations additional travel charges may apply.`;
+ const result=plusFees(fees);
+ for(const expected of ['$28.75','$138.00','$109.25','$40.25','$172.50','$287.50','$201.25']) assert.ok(result.includes(expected),expected);
+ assert.match(result,/remote disconnection \$28\.75; site-visit disconnection \$138\.00/);
+ assert.match(result,/site-visit plan change \$109\.25/);
+ assert.match(result,/site-visit special\/final read \$109\.25/);
+ assert.match(result,/certification visit \$109\.25/);
 });
 test('Simply spot fee and half-hour GXP formula are captured as non-comparable components',()=>{
  const [supply,spot]=fixture('simply').split('\n\n');

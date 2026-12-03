@@ -17,18 +17,39 @@ export function plusFees(text){
  text=text.replace(/\s+/g,' ');
  need(/all fees are exclusive of GST/i.test(text),'Fee GST basis missing');
  need(/Prices are effective 1 February 2017/i.test(text),'Fee schedule date changed');
- const fee=(label,re)=>{const m=text.match(re);need(m,'Missing published Plus fee: '+label);return label+' '+cash(Number(m[1])*1.15)};
+ const lower=text.toLowerCase();
+ const section=(start,end)=>{
+  const i=lower.indexOf(start.toLowerCase());need(i>=0,'Missing published Plus fee section: '+start);
+  const j=end?lower.indexOf(end.toLowerCase(),i+start.length):-1;
+  return text.slice(i,j>i?j:Math.min(text.length,i+240));
+ };
+ const amount=(body,pattern,label)=>{const m=body.match(pattern);need(m,'Missing published Plus fee: '+label);return Number(m[1])*1.15};
+ const fee=(label,body,pattern)=>label+' '+cash(amount(body,pattern,label));
+ const reconnect=section('Reconnection of supply','Disconnection of supply');
+ const disconnect=section('Disconnection of supply','Special/final read');
+ const read=section('Special/final read','Price plan change');
+ const planChange=section('Price plan change','Meter configuration change');
+ const meterConfig=section('Meter configuration change','New connection');
+ const certification=section('Certification','Installing or changing meter equipment');
+ const investigation=section('Meter investigations/test','Capacity upgrade/downgrade');
+ const capacity=section('Capacity upgrade/downgrade','Site visit for a requested site visit');
+ const siteVisit=section('Site visit for a requested site visit','Cancelled site visit');
+ const cancelledVisit=section('Cancelled site visit','Rural and Remote Locations');
  const fees=[
-  fee('remote reconnection/disconnection',/reconnection of supply if reconnection can be done remotely \$([\d.]+)/i),
-  fee('site-visit reconnection/disconnection',/if a site visit is required \$([\d.]+)/i),
-  fee('remote special/final read',/special\/final read if reading can be done remotely \$([\d.]+)/i),
-  fee('remote plan change',/price plan change if price plan change can be done remotely \$([\d.]+)/i),
-  fee('site-visit plan change',/if a site visit is required \$([\d.]+).*?meter configuration change/i),
-  fee('meter configuration change',/meter configuration change to change your meter configuration \$([\d.]+)/i),
-  fee('meter investigation/test',/to investigate\/test your meter \$([\d.]+)/i),
-  fee('capacity upgrade/downgrade',/to upgrade\/downgrade your capacity \$([\d.]+)/i),
-  fee('requested site visit',/for a requested site visit \$([\d.]+)/i),
-  fee('cancelled site visit',/where you cancel a pre arranged site visit \$([\d.]+)/i),
+  fee('remote reconnection',reconnect,/if reconnection can be done remotely \$([\d.]+)/i),
+  fee('site-visit reconnection',reconnect,/if a site visit is required \$([\d.]+)/i),
+  fee('remote disconnection',disconnect,/if disconnection can be done remotely \$([\d.]+)/i),
+  fee('site-visit disconnection',disconnect,/if a site visit is required \$([\d.]+)/i),
+  fee('remote special/final read',read,/if reading can be done remotely \$([\d.]+)/i),
+  fee('site-visit special/final read',read,/if a site visit is required \$([\d.]+)/i),
+  fee('remote plan change',planChange,/if price plan change can be done remotely \$([\d.]+)/i),
+  fee('site-visit plan change',planChange,/if a site visit is required \$([\d.]+)/i),
+  fee('meter configuration change',meterConfig,/to change your meter configuration \$([\d.]+)/i),
+  fee('certification visit',certification,/additional visit required to certify site after energisation \$([\d.]+)/i),
+  fee('meter investigation/test',investigation,/to investigate\/test your meter \$([\d.]+)/i),
+  fee('capacity upgrade/downgrade',capacity,/to upgrade\/downgrade your capacity \$([\d.]+)/i),
+  fee('requested site visit',siteVisit,/for a requested site visit \$([\d.]+)/i),
+  fee('cancelled site visit',cancelledVisit,/where you cancel a pre arranged site visit \$([\d.]+)/i),
  ];
  need(/no charge for a new meter installation or for changing your meter when using our preferred meter equipment provider/i.test(text),'Preferred meter-provider terms changed');
  return ' Published ancillary fees (schedule effective 1 Feb 2017; source says subject to change), GST-inclusive conversions: '+fees.join('; ')+'. Preferred-provider meter installation/change is free; other providers are time and materials. Not recurring supply charges.';
