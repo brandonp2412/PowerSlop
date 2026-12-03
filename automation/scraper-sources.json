@@ -88,5 +88,149 @@
     "retailer": "Pulse Energy",
     "url": "https://pulseenergy.co.nz/plans/",
     "scope": "public-terms"
+  },
+  {
+    "id": "deep",
+    "retailer": "Deep Energy",
+    "url": "https://www.deepenergy.co.nz/pricing/",
+    "scope": "regional-list-rate"
+  },
+  {
+    "id": "hanergy-bundle",
+    "retailer": "Hanergy",
+    "url": "https://hanergy.nz/event/hanergy-12-month-fixed-price-electricity-broadband-bundle/",
+    "scope": "conditional-bundle"
+  },
+  {
+    "id": "hanergy-freedom",
+    "retailer": "Hanergy",
+    "url": "https://hanergy.nz/join/",
+    "scope": "regional-list-rate"
+  },
+  {
+    "id": "local",
+    "retailer": "Local Energy",
+    "url": "https://switch.local.energy/en_NZ",
+    "scope": "regional-example"
+  },
+  {
+    "id": "globug",
+    "retailer": "Glo-Bug",
+    "url": "https://www.globug.co.nz/pricing-plans/",
+    "scope": "regional-existing-customer"
+  },
+  {
+    "id": "globug-join",
+    "retailer": "Glo-Bug",
+    "url": "https://www.globug.co.nz/join/",
+    "scope": "availability"
+  },
+  {
+    "id": "paua",
+    "retailer": "Paua to the People",
+    "url": "https://pauatothepeople.co.nz/electricity/",
+    "scope": "public-components"
+  },
+  {
+    "id": "plus",
+    "retailer": "Plus Energy",
+    "url": "https://communitypower.co.nz/about-us/terms-and-conditions/",
+    "scope": "public-components"
+  },
+  {
+    "id": "simply",
+    "retailer": "Simply Energy",
+    "url": "https://simplyenergy.co.nz/help-and-support/spot-pricing/",
+    "scope": "commercial-components"
+  },
+  {
+    "id": "switch",
+    "retailer": "Switch",
+    "url": "https://www.2degrees.nz/power",
+    "scope": "conditional-bundle"
+  },
+  {
+    "id": "poweredge-export",
+    "retailer": "Power Edge",
+    "url": "https://poweredge.nz/get-a-quote-lp/",
+    "scope": "export-only"
+  },
+  {
+    "id": "poweredge-fees",
+    "retailer": "Power Edge",
+    "url": "https://poweredge.nz/fees/",
+    "scope": "ancillary-fees"
+  },
+  {
+    "id": "tensor",
+    "retailer": "Tensor NZ",
+    "url": "https://www.tensor.co.nz/prices/",
+    "scope": "ancillary-fees"
+  },
+  {
+    "id": "toast",
+    "retailer": "Toast Electric",
+    "url": "https://www.toastelectric.nz/electricity-pricing",
+    "scope": "other-networks"
+  },
+  {
+    "id": "lodestone",
+    "retailer": "Lodestone Energy",
+    "url": "https://lodestone.co.nz/your-bill/",
+    "scope": "illustrative-only"
+  },
+  {
+    "id": "wise",
+    "retailer": "Wise Prepay Energy",
+    "url": "https://www.wiseprepay.co.nz/plans",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "forourgood",
+    "retailer": "For Our Good",
+    "url": "https://www.forourgood.nz/",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "stack",
+    "retailer": "Stack Energy",
+    "url": "https://cnergy.co.nz/",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "orange",
+    "retailer": "Orange Services",
+    "url": "https://smartorange.co.nz/",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "mercury",
+    "retailer": "Mercury",
+    "url": "https://www.mercury.co.nz/electricity-open-term",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "nova",
+    "retailer": "Nova Energy",
+    "url": "https://www.novaenergy.co.nz/join",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "ecotricity",
+    "retailer": "Ecotricity",
+    "url": "https://onboarding.ecotricity.co.nz/",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "kiwi-prices",
+    "retailer": "Electric Kiwi",
+    "url": "https://www.electrickiwi.co.nz/power/prices",
+    "scope": "catalogue-only"
+  },
+  {
+    "id": "octopus-prices",
+    "retailer": "Octopus Energy",
+    "url": "https://octopusenergy.nz/signup?rates",
+    "scope": "catalogue-only"
   }
 ]

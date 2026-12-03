@@ -1,5 +1,30 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "patchright";
+import {
+  parseDeep,
+  parseHanergy,
+  parsePlusDonation,
+} from "../providers/assigned-auckland.mjs";
+import { liveFreedom } from "../providers/seven-followup.mjs";
+import {
+  captureLocal,
+  selectGlobugArea,
+  captureGlobug,
+  globugJoinStatus,
+  captureWise,
+} from "../providers/direct-browser.mjs";
+import {
+  parsePauaFees,
+  parseTensorServiceCharges,
+  parseLodestoneBillExample,
+} from "../providers/remaining-nine.mjs";
+import { liveToastRegionalTariffs } from "../providers/toast-rates.mjs";
+import { simplySpot } from "../providers/seven-terms.mjs";
+import { switchPowerDiscount } from "../providers/seven-exact.mjs";
+import {
+  parsePowerEdgeSolarOffer,
+  parsePowerEdgeFeeSchedule,
+} from "../providers/assigned-public-a.mjs";
 import { parseTerms } from "../providers/major-terms.mjs";
 import { parseHub, parseEco, parseAotea } from "../providers/wholesale-six.mjs";
 import {
@@ -19,181 +44,390 @@ const results = [];
 
 try {
   for (const source of sources) {
-    const page = await context.newPage();
-    const facts = [];
-    const add = (
-      plan,
-      component,
-      unit,
-      amount,
-      gst = "unknown",
-      start = null,
-      end = null,
-      days = "",
-    ) => {
-      if (
-        amount !== null &&
-        (!Number.isFinite(amount) || Math.abs(amount) > 1000000)
-      ) {
-        throw Error("invalid amount");
-      }
-      facts.push({ plan, component, unit, amount, gst, start, end, days });
-    };
-    try {
-      const response = await page.goto(source.url, {
-        waitUntil: "domcontentloaded",
-        timeout: 25000,
-      });
-      if (
-        !response?.ok() ||
-        new URL(page.url()).hostname.replace(/^www\./, "") !==
-          new URL(source.url).hostname.replace(/^www\./, "")
-      ) {
-        throw Error("unexpected public page");
-      }
-      await page.waitForTimeout(1200);
-      const text = await page.locator("body").innerText({ timeout: 10000 });
-      if (source.id === "telnet") {
-        const cards = page.locator("#plans article");
-        await cards.first().waitFor({ timeout: 8000 });
-        const before = await cards.allInnerTexts();
-        const pre = await page.locator("body").innerText();
-        await page
-          .locator("label")
-          .filter({ hasText: "With GST" })
-          .click({ timeout: 5000 });
-        await page.waitForFunction(
-          () =>
-            document.body.innerText.includes("Prices shown include GST at 15%"),
-          {},
-          { timeout: 5000 },
-        );
-        const plans = captureTelnetPublicPricing(
-          before,
-          await cards.allInnerTexts(),
-          pre + "\n" + (await page.locator("body").innerText()),
-        ).rates;
-        for (const p of plans) {
-          const key = p.user_class + " " + p.mode;
-          add(
-            key,
-            "Daily charge",
-            "day",
-            p.daily_nzd_per_day_ex_gst,
-            "exclusive",
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const page = await context.newPage();
+      const facts = [];
+      const add = (
+        plan,
+        component,
+        unit,
+        amount,
+        gst = "unknown",
+        start = null,
+        end = null,
+        days = "",
+      ) => {
+        if (
+          amount !== null &&
+          (!Number.isFinite(amount) || Math.abs(amount) > 1000000)
+        ) {
+          throw Error("invalid amount");
+        }
+        facts.push({ plan, component, unit, amount, gst, start, end, days });
+      };
+      try {
+        const response = await page.goto(source.url, {
+          waitUntil: "domcontentloaded",
+          timeout: 25000,
+        });
+        if (
+          !response?.ok() ||
+          new URL(page.url()).hostname.replace(/^www\./, "") !==
+            new URL(source.url).hostname.replace(/^www\./, "")
+        ) {
+          throw Error("unexpected public page");
+        }
+        await page.waitForTimeout(1200);
+        if (source.id === "ecosmart") {
+          const link = await page.evaluate(
+            () =>
+              [...document.links].find(
+                (a) =>
+                  /Rates effective/i.test(a.innerText) &&
+                  /Current/i.test(a.parentElement?.innerText ?? ""),
+              )?.href,
           );
-          if (p.mode === "anytime") {
+          if (!link || new URL(link).origin !== new URL(source.url).origin) {
+            throw Error("current rate link missing");
+          }
+          const response = await page.goto(link, {
+            waitUntil: "domcontentloaded",
+            timeout: 22000,
+          });
+          if (
+            !response?.ok() ||
+            new URL(page.url()).origin !== new URL(source.url).origin
+          ) {
+            throw Error("current rate page unavailable");
+          }
+          await page.waitForTimeout(1200);
+        }
+        const text = await page.locator("body").innerText({ timeout: 10000 });
+        if (source.id === "telnet") {
+          const cards = page.locator("#plans article");
+          await cards.first().waitFor({ timeout: 8000 });
+          const before = await cards.allInnerTexts();
+          const pre = await page.locator("body").innerText();
+          await page
+            .locator("label")
+            .filter({ hasText: "With GST" })
+            .click({ timeout: 5000 });
+          await page.waitForFunction(
+            () =>
+              document.body.innerText.includes(
+                "Prices shown include GST at 15%",
+              ),
+            {},
+            { timeout: 5000 },
+          );
+          const plans = captureTelnetPublicPricing(
+            before,
+            await cards.allInnerTexts(),
+            pre + "\n" + (await page.locator("body").innerText()),
+          ).rates;
+          for (const p of plans) {
+            const key = p.user_class + " " + p.mode;
             add(
               key,
-              "Anytime usage",
-              "kWh",
-              p.anytime_nzd_per_kwh_ex_gst,
+              "Daily charge",
+              "day",
+              p.daily_nzd_per_day_ex_gst,
               "exclusive",
             );
-          } else {
+            if (p.mode === "anytime") {
+              add(
+                key,
+                "Anytime usage",
+                "kWh",
+                p.anytime_nzd_per_kwh_ex_gst,
+                "exclusive",
+              );
+            } else {
+              add(
+                key,
+                "Daytime usage",
+                "kWh",
+                p.daytime_nzd_per_kwh_ex_gst,
+                "exclusive",
+                420,
+                1260,
+                "0123456",
+              );
+              add(
+                key,
+                "Night usage",
+                "kWh",
+                p.night_nzd_per_kwh_ex_gst,
+                "exclusive",
+                1260,
+                1440,
+                "0123456",
+              );
+              add(
+                key,
+                "Night usage",
+                "kWh",
+                p.night_nzd_per_kwh_ex_gst,
+                "exclusive",
+                0,
+                420,
+                "0123456",
+              );
+            }
+          }
+        } else if (source.id === "adonis") {
+          for (const p of adonisPublicRates(text).rates) {
+            // Location-dependent daily figures are examples only, not verified Vector prices.
+            add(p.Name, "Advertised daily charge", "day", p.Daily, "inclusive");
+            add(p.Name, "Peak including levy", "kWh", p.Peak, "inclusive");
             add(
-              key,
-              "Daytime usage",
+              p.Name,
+              "Off peak including levy",
               "kWh",
-              p.daytime_nzd_per_kwh_ex_gst,
-              "exclusive",
-              420,
-              1260,
-              "0123456",
-            );
-            add(
-              key,
-              "Night usage",
-              "kWh",
-              p.night_nzd_per_kwh_ex_gst,
-              "exclusive",
-              1260,
-              1440,
-              "0123456",
-            );
-            add(
-              key,
-              "Night usage",
-              "kWh",
-              p.night_nzd_per_kwh_ex_gst,
-              "exclusive",
-              0,
-              420,
-              "0123456",
+              p.OffPeak,
+              "inclusive",
             );
           }
-        }
-      } else if (source.id === "adonis") {
-        for (const p of adonisPublicRates(text).rates) {
-          // Location-dependent daily figures are examples only, not verified Vector prices.
-          add(p.Name, "Advertised daily charge", "day", p.Daily, "inclusive");
-          add(p.Name, "Peak including levy", "kWh", p.Peak, "inclusive");
-          add(p.Name, "Off peak including levy", "kWh", p.OffPeak, "inclusive");
-        }
-      } else if (["ecosmart", "powerhub", "aotea"].includes(source.id)) {
-        const fees =
-          source.id === "ecosmart"
-            ? parseEco(
-                await page
-                  .locator("tr")
-                  .evaluateAll((rs) =>
-                    rs.map((r) =>
-                      [...r.querySelectorAll("td,th")].map((c) =>
-                        c.innerText.trim(),
+        } else if (["ecosmart", "powerhub", "aotea"].includes(source.id)) {
+          const fees =
+            source.id === "ecosmart"
+              ? parseEco(
+                  await page
+                    .locator("tr")
+                    .evaluateAll((rs) =>
+                      rs.map((r) =>
+                        [...r.querySelectorAll("td,th")].map((c) =>
+                          c.innerText.trim(),
+                        ),
                       ),
                     ),
-                  ),
-                text,
-              )
-            : source.id === "powerhub"
-              ? parseHub(text)
-              : parseAotea(text);
-        for (const f of fees) {
-          if (f.Label.endsWith("UNET")) {
-            continue;
-          }
-          add(
-            "Published components",
-            f.Label,
-            f.Unit,
-            f.Amount,
-            source.id === "aotea" ? "unknown" : "inclusive",
-          );
-        }
-      } else {
-        const terms = parseTerms(source.retailer, text);
-        for (const rule of terms.rules) {
-          for (const w of rule.windows) {
+                  text,
+                )
+              : source.id === "powerhub"
+                ? parseHub(text)
+                : parseAotea(text);
+          for (const f of fees) {
+            if (f.Label.endsWith("UNET")) {
+              continue;
+            }
             add(
-              source.retailer,
-              rule.label,
-              "multiplier",
-              w.multiplier,
-              "unknown",
-              w.start,
-              w.end,
-              [...w.days].sort().join(""),
+              "Published components",
+              f.Label,
+              f.Unit,
+              f.Amount,
+              source.id === "aotea" ? "unknown" : "inclusive",
             );
           }
+        } else if (source.id === "deep") {
+          for (const r of parseDeep(text).Rates) {
+            add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
+            add(r.Name, "Usage including levy", "kWh", r.Flat, "inclusive");
+          }
+        } else if (source.id === "hanergy-bundle") {
+          for (const r of parseHanergy(text).Catalogues[0].ConditionalRates) {
+            add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
+            add(r.Name, "Usage", "kWh", r.Peak, "inclusive");
+            add(r.Name, "Broadband first year", "year", r.BroadbandFirstYear);
+          }
+        } else if (source.id === "hanergy-freedom") {
+          for (const r of await liveFreedom(page, "Vector")) {
+            add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
+            add(r.Name, "Anytime including levy", "kWh", r.Peak, "inclusive");
+            add(
+              r.Name,
+              "Controlled including levy",
+              "kWh",
+              r.ControlledRate,
+              "inclusive",
+            );
+          }
+        } else if (source.id === "local") {
+          const r = await page.evaluate(captureLocal);
+          add(
+            "Auckland advertised rate",
+            "Daily charge",
+            "day",
+            r.Daily,
+            "inclusive",
+          );
+          add("Auckland advertised rate", "Usage", "kWh", r.Flat, "inclusive");
+        } else if (source.id === "globug") {
+          for (const name of [
+            "Auckland North/West",
+            "Auckland Central/Manukau",
+            "Counties",
+          ]) {
+            await page.evaluate(selectGlobugArea, name);
+            await page.waitForFunction(
+              (n) =>
+                document.querySelector("#area-header")?.innerText.trim() === n,
+              name,
+              { timeout: 6000 },
+            );
+            const r = await page.evaluate(captureGlobug, {
+              name,
+              evidence: "",
+            });
+            add(name, "Standard daily", "day", r.Daily, "inclusive");
+            add(name, "Standard usage", "kWh", r.Flat, "inclusive");
+          }
+        } else if (source.id === "globug-join") {
+          globugJoinStatus(text);
+          add(
+            "New customer availability",
+            "New enrolments paused",
+            "boolean",
+            1,
+          );
+        } else if (source.id === "paua") {
+          const r = parsePauaFees(text);
+          for (const user of ["standard", "low"]) {
+            add(
+              user,
+              "Metering and administration daily",
+              "day",
+              r[user].daily,
+            );
+            add(
+              user,
+              "Retailer components including levy",
+              "kWh",
+              r[user].variable,
+            );
+          }
+        } else if (source.id === "plus") {
+          const r = parsePlusDonation(text);
+          add("Residential", "Donation included in rate", "kWh", r.Amount);
+        } else if (source.id === "simply") {
+          simplySpot(text);
+          const fee =
+            Number(text.match(/This is set at ([\d.]+) c\/kWh/i)[1]) / 100;
+          add("Commercial spot formula", "Spot fee", "kWh", fee);
+        } else if (source.id === "switch") {
+          add(
+            "Broadband required",
+            "Electricity discount",
+            "fraction",
+            switchPowerDiscount(text),
+          );
+        } else if (source.id === "poweredge-export") {
+          add(
+            "Solar package",
+            "Export credit",
+            "kWh",
+            parsePowerEdgeSolarOffer(text).rate_nzd_per_kwh,
+          );
+        } else if (source.id === "poweredge-fees") {
+          const r = parsePowerEdgeFeeSchedule(text);
+          for (const fee of r) {
+            if (!/business|builder/i.test(fee.label ?? "")) {
+              add(
+                "Service fees",
+                fee.label,
+                fee.unit,
+                fee.amount,
+                fee.gstInclusive === true ? "inclusive" : "unknown",
+              );
+            }
+          }
+        } else if (source.id === "tensor") {
+          const rows = await page
+            .locator("tr")
+            .evaluateAll((rs) =>
+              rs
+                .map((r) =>
+                  [...r.querySelectorAll("td")].map((c) => c.innerText.trim()),
+                )
+                .filter((r) => r.length > 1 && /^\$\d/.test(r.at(-1))),
+            );
+          for (const r of parseTensorServiceCharges(rows)) {
+            add("Service fees", r.service, "event", r.amount, "inclusive");
+          }
+        } else if (source.id === "toast") {
+          const r = await liveToastRegionalTariffs(page);
+          for (const area of r) {
+            for (const plan of area.plans) {
+              const key = area.area + " " + plan.name;
+              for (const c of [
+                "daily",
+                "uncontrolled",
+                "controlled",
+                "composite",
+                "day",
+                "night",
+                "nightBoost",
+                "solarBuyback",
+              ]) {
+                add(
+                  key,
+                  c,
+                  c === "daily" ? "day" : "kWh",
+                  plan[c],
+                  "inclusive",
+                );
+              }
+            }
+          }
+        } else if (source.id === "lodestone") {
+          const r = parseLodestoneBillExample(text);
+          add(
+            "Illustrative bill only",
+            "Fixed daily charge",
+            "day",
+            r.fixedDailyChargeNZD,
+          );
+          add(
+            "Illustrative bill only",
+            "Annual allocation",
+            "kWh/year",
+            r.annualAllocationKWh,
+          );
+        } else if (source.id === "wise") {
+          await page.evaluate(captureWise);
+        } else if (source.scope === "catalogue-only") {
+          // Discovery-only pages do not qualify as numeric coverage. Never invent a rate from marketing copy.
+        } else {
+          const terms = parseTerms(source.retailer, text);
+          for (const rule of terms.rules) {
+            for (const w of rule.windows) {
+              add(
+                source.retailer,
+                rule.label,
+                "multiplier",
+                w.multiplier,
+                "unknown",
+                w.start,
+                w.end,
+                [...w.days].sort().join(""),
+              );
+            }
+          }
+          for (const c of terms.credits) {
+            add(source.retailer, c.label, "month", c.monthly);
+            add(source.retailer, c.label, "months", c.months);
+          }
         }
-        for (const c of terms.credits) {
-          add(source.retailer, c.label, "month", c.monthly);
-          add(source.retailer, c.label, "months", c.months);
+        results.push({
+          id: source.id,
+          status: facts.length
+            ? "verified-components"
+            : "no-numeric-components",
+          facts,
+        });
+        break;
+      } catch {
+        if (attempt < 2) {
+          await page.waitForTimeout(1500 * (attempt + 1));
+          continue;
         }
+        results.push({
+          id: source.id,
+          status: "source-unavailable-or-changed",
+          facts: [],
+        });
+      } finally {
+        await page.close();
       }
-      results.push({
-        id: source.id,
-        status: facts.length ? "verified-components" : "no-numeric-components",
-        facts,
-      });
-    } catch {
-      results.push({
-        id: source.id,
-        status: "source-unavailable-or-changed",
-        facts: [],
-      });
-    } finally {
-      await page.close();
     }
   }
 } finally {

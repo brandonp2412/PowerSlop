@@ -41,7 +41,7 @@ jobs:
   scrape:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -93,6 +93,8 @@ jobs:
           fi
       - name: Merge and validate both sources
         run: python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite
+      - name: Report actual retailer coverage
+        run: python3 automation/coverage_report.py public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
       - name: Publish sanitized database only
         env:
           GH_TOKEN: ${{ github.token }}

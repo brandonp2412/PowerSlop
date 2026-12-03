@@ -80,33 +80,33 @@ export function parseTerms(name, body) {
     rule(label, days, m[1], m[2], multiplier);
   };
   if (name.startsWith("Contact ")) {
-    const b = match(
-      t,
+    const b = t.match(
       /Add broadband to your electricity plan and get \$(\d+) off your power bill every month for a year \(\$(\d+) total\)/i,
     );
-    const m = match(
-      t,
+    const m = t.match(
       /Add mobile as well and get another \$(\d+) off your power bill every month for a year \(that's a total of \$(\d+) in credits\)/i,
     );
-    if (+b[1] * 12 !== +b[2] || (+b[1] + +m[1]) * 12 !== +m[2]) {
-      throw Error("Contact credit totals disagree");
+    if (b && m) {
+      if (+b[1] * 12 !== +b[2] || (+b[1] + +m[1]) * 12 !== +m[2]) {
+        throw Error("Contact credit totals disagree");
+      }
+      credits.push(
+        {
+          label: "Broadband add-on",
+          monthly: +b[1],
+          months: 12,
+          condition:
+            "Eligible broadband; separate subscription price and promotion conditions required",
+        },
+        {
+          label: "Additional mobile add-on",
+          monthly: +m[1],
+          months: 12,
+          condition:
+            "Eligible broadband and Endless mobile; activate SIM within 30 days; subscription costs excluded",
+        },
+      );
     }
-    credits.push(
-      {
-        label: "Broadband add-on",
-        monthly: +b[1],
-        months: 12,
-        condition:
-          "Eligible broadband; separate subscription price and promotion conditions required",
-      },
-      {
-        label: "Additional mobile add-on",
-        monthly: +m[1],
-        months: 12,
-        condition:
-          "Eligible broadband and Endless mobile; activate SIM within 30 days; subscription costs excluded",
-      },
-    );
     if (name === "Contact Good Nights") {
       capture(
         new RegExp("Free power from " + span + ", Monday to Friday", "i"),

@@ -22,6 +22,8 @@ EXTRA = {
 
 
 def normalized_scrape(path):
+    registry = json.loads((Path(__file__).parent / "retailers.json").read_text())
+    assert set(registry["traders"]) == {registry["aliases"].get(x["retailer"], x["retailer"]) for x in SOURCES.values()}
     rows = json.loads(Path(path).read_text())
     assert isinstance(rows, list) and len(rows) == len(SOURCES)
     assert {r["id"] for r in rows} == set(SOURCES)
