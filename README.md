@@ -24,8 +24,6 @@ stay together. `npm run format` also applies the Go formatting rules.
 
 ## Auckland retailer pricing
 
-Powerslop extracts public tariffs for 21 of 31 retailers, including regional examples and plans outside Auckland. A checkmark indicates tariff extraction. The other ten retailers have [recorded adapters and pricing outcomes](OPERATIONS.md#public-pricing-check-for-the-remaining-retailers).
-
 [Electricity Authority residential trader register (October 2026)](https://www.emi.ea.govt.nz/Retail/Reports/HR5D1V?MarketSegment=Res&ParentCompany=N&RegionType=REG_COUNCIL&Show=ICPs).
 
 - [x] [Mercury](https://www.mercury.co.nz/)
@@ -62,9 +60,7 @@ Powerslop extracts public tariffs for 21 of 31 retailers, including regional exa
 
 ## Run
 
-By default, Powerslop only emails recommendations. Switching providers, setting up direct debits, consenting to credit checks and making purchases require separate approval. Configure the private recommendation email recipient and SMTP account from [the example](examples/recommendation-email.example.json). See [onboarding and opt-in automation](ONBOARDING.md) and [password manager and SMTP settings](CREDENTIALS.md).
-
-Install Poppler's `pdftotext` for PDF imports and `notmuch` for mailbox workflows. The Go CLI handles bill imports (`bills`), tariff attachment archiving (`incoming`), and tariff request drafts (`tariff-requests`). The opt-in mail commands are `onboarding-mail --poll` and `credit-consent --automatic`.
+Install Poppler's `pdftotext` for PDF imports and `notmuch` for mailbox workflows. The Go CLI handles bill imports (`bills`), tariff attachment archiving (`incoming`), and tariff request submission (`tariff-requests`). The opt-in mail commands are `onboarding-mail --poll` and `credit-consent --automatic`.
 
 Configure `data/household.json` from [household.example.json](examples/household.example.json), then:
 
@@ -73,8 +69,6 @@ go build -o bin/powerslop .
 ./bin/powerslop import-meter readings.csv
 ./bin/powerslop report
 ```
-
-See [operations](OPERATIONS.md) for retailer refreshes, invoices, EIEP imports, notifications and Powershop purchases; [calculation policy](CALCULATION-RELIABILITY.md) for comparison methodology.
 
 ## Licence
 
