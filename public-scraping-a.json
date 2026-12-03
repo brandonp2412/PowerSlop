@@ -87,6 +87,14 @@
           "Satisfy Pulse credit-check criteria"
         ],
         "eligibility_not_independently_verified": true
+      },
+      "account_price_page_notice": {
+        "source": "https://pulseenergy.co.nz/price-info/",
+        "displayed_notice": "The page says there are no changes to current electricity rates and that new rates apply to natural gas only.",
+        "notice_effective_date": "2026-10-01",
+        "tax_basis": "Page states prices exclude GST.",
+        "exact_rates_require_account_number": true,
+        "numeric_electricity_rates_public": false
       }
     },
     "selectra_comparable_reference": {
@@ -233,7 +241,7 @@
       "power_shift_address_quote": "Official page says entering an address shows Power Shift rates and that plan changes require a separate contact form. OpenJev filled the configured address and observed a blocked CORS preflight redirect from getICPFromEMI. Patchright fallback found the ordinary frontend request in public JavaScript; POST without trailing slash returned HTML rather than JSON, while slash URL returned 503. No rate card appeared and no contact or plan change was submitted.",
       "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a retailer quote; the page is last updated 2026-10-13T00:00:00+00:00 and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.",
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates do not appear before contact.",
-      "price_info_page": "Current official price-info page states the account holder must enter a 7–10 digit account number; no public rate table is exposed before entry.",
+      "price_info_page": "OpenJev read the official account price page. The displayed notice says there are no changes to current electricity rates and that rates effective 1 October 2026 apply to natural gas only. The page states prices exclude GST and requires an account number; it exposes no numeric household electricity tariff.",
       "current_weekend_schedule": "Help Centre says Saturday 12am through Sunday 11:59pm is half price; the Product Schedule states midnight Friday to midnight Sunday.",
       "compliance_disclosure": "Retailer states complete pricing schedules are obtained by email; no email sent.",
       "public_backend": "home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.",
