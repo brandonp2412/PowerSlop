@@ -216,7 +216,8 @@ func pulseComparableRate(root string) (*pulseComparableReference, error) {
 	var all map[string]struct {
 		Status  string `json:"status"`
 		Partial struct {
-			Selectra *pulseComparableReference `json:"selectra_comparable_reference"`
+			Selectra   *pulseComparableReference `json:"selectra_comparable_reference"`
+			KiwiSwitch *pulseComparableReference `json:"kiwiswitch_comparable_reference"`
 		} `json:"partial_components"`
 	}
 	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
@@ -230,9 +231,13 @@ func pulseComparableRate(root string) (*pulseComparableReference, error) {
 		return nil, err
 	}
 	entry := all["Pulse Energy Alliance"]
-	r := entry.Partial.Selectra
-	if entry.Status != "scraped" || r == nil || r.Plan != "Power Shift Plan" || r.Network != "Vector Auckland" || r.TaxBasis != "GST-inclusive per Selectra Auckland comparator" ||
-		!strings.Contains(r.DataBasis, "third-party comparable rate reference") || r.Source != "https://selectra.nz/energy/providers/pulse-energy" {
+	r := entry.Partial.KiwiSwitch
+	if r == nil {
+		r = entry.Partial.Selectra
+	}
+	validSource := r != nil && ((r.Source == "https://kiwiswitch.co.nz/power-companies/" && r.TaxBasis == "GST-inclusive per KiwiSwitch citation to Billy" && strings.Contains(r.DataBasis, "citing the Electricity Authority Billy result")) ||
+		(r.Source == "https://selectra.nz/energy/providers/pulse-energy" && r.TaxBasis == "GST-inclusive per Selectra Auckland comparator" && strings.Contains(r.DataBasis, "third-party comparable rate reference")))
+	if entry.Status != "scraped" || r == nil || r.Plan != "Power Shift Plan" || r.Network != "Vector Auckland" || !validSource {
 		return nil, nil
 	}
 	if !validMarketAmount(r.Daily) || !validMarketAmount(r.WeekdayPeak) || !validMarketAmount(r.WeekdayOffPeak) || !validMarketAmount(r.WeekdayNight) || r.TypicalAnnualUsageKWh <= 0 {
@@ -273,7 +278,7 @@ func pulsePowerCompareRate(root string) (*pulsePowerCompareReference, error) {
 	return r, nil
 }
 
-// The Selectra card is a public third-party reference for Auckland/Vector,
+// The public comparison card is a third-party Auckland/Vector reference,
 // not an official Pulse quote. Replay its numeric rates against real half-hour
 // use while applying Pulse's official weekday bands and weekend half-price rule.
 func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publishedCost, error) {
@@ -309,7 +314,12 @@ func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publish
 	if count == 0 {
 		return nil, nil
 	}
-	costs := []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (Selectra Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: "Selectra Energy Core's public Power Shift reference is dated by page update, not by a Pulse tariff effective date, and is not a Pulse quote. It displays $3.22/day, weekday peak $0.4459/kWh, off-peak $0.345/kWh, and night $0.2805/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Pulse's Help Centre says Power Shift is limited to new residential customers at their primary residence, an eligible communicating smart meter, a standard single-phase connection outside a private network, and its credit-check criteria; this is a conditional scenario, not verified ICP eligibility. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup failed at its CORS preflight / API response.", Unconditional: false}}
+	sourceName := "Selectra"
+	if strings.Contains(r.Source, "kiwiswitch.co.nz") {
+		sourceName = "KiwiSwitch (Billy-cited)"
+	}
+	note := fmt.Sprintf("%s public Power Shift comparison is a third-party Auckland/Vector reference, not a Pulse quote or tariff effective date. It displays $%.3f/day, weekday peak $%.4f/kWh, off-peak $%.4f/kWh and night $%.4f/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Pulse's Help Centre says Power Shift is limited to new residential customers at their primary residence, an eligible communicating smart meter, a standard single-phase connection outside a private network, and its credit-check criteria; this is a conditional scenario, not verified ICP eligibility. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup returned no rates.", sourceName, r.Daily, r.WeekdayPeak, r.WeekdayOffPeak, r.WeekdayNight)
+	costs := []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (" + sourceName + " Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: note, Unconditional: false}}
 	pc, err := pulsePowerCompareRate(root)
 	if err != nil {
 		return nil, err

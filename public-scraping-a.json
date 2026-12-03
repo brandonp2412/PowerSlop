@@ -21,9 +21,10 @@
       "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
       "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
       "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
-      "https://help.pulseenergy.co.nz/hc/en-us/articles/54607622761113-1-April-2026-Price-Change"
+      "https://help.pulseenergy.co.nz/hc/en-us/articles/54607622761113-1-April-2026-Price-Change",
+      "https://kiwiswitch.co.nz/power-companies/"
     ],
-    "live_validation": "Official Power Shift and Price Promise schedules publish components, discount duration and eligibility, but no numeric daily or usage rates. Its 1 April 2026 price-change notice says updated electricity rates could be viewed from 1 March using an existing account number, but publishes no amounts. The ordinary public address preview still yielded no rates. The official fee schedule now captures 21 GST-inclusive conditional/event entries across electricity, metering and payment categories, including two rows priced “As quoted”. Power Compare rendered a third-party estimated card, but Patchright found no first-party page context qualifying its default usage and region for Auckland replay; the numeric reference is omitted rather than assigning an unverified network.",
+    "live_validation": "Official Power Shift and Price Promise schedules publish components, discount duration and eligibility, but no numeric daily or usage rates. KiwiSwitch's live Auckland reference cites Billy for an 18 October 2026 GST-inclusive Vector address and is captured as a modeled numeric comparison, not a Pulse quote. Its published rates are $3.243/day, 44.59c peak, 34.50c off-peak and 28.05c night; weekend rates are half. The official fee schedule captures 21 GST-inclusive conditional/event entries across electricity, metering and payment categories, including two rows priced “As quoted”.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -135,10 +136,28 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T08:01:30.251Z",
+        "captured_at": "2026-12-03T08:11:39.413Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
+      },
+      "kiwiswitch_comparable_reference": {
+        "plan": "Power Shift Plan",
+        "eligibility": "Standard user",
+        "daily_nzd_per_day": 3.243,
+        "weekday_peak_nzd_per_kwh": 0.4459,
+        "weekday_off_peak_nzd_per_kwh": 0.345,
+        "weekday_night_nzd_per_kwh": 0.2805,
+        "weekend_peak_nzd_per_kwh": 0.2229,
+        "weekend_off_peak_nzd_per_kwh": 0.1725,
+        "weekend_night_nzd_per_kwh": 0.1402,
+        "source": "https://kiwiswitch.co.nz/power-companies/",
+        "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
+        "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
+        "network": "Vector Auckland",
+        "captured_at": "2026-12-03T08:11:39.415Z",
+        "billy_checked_date": "18 Oct 2026",
+        "typical_annual_usage_kwh": 8000
       }
     },
     "selectra_comparable_reference": {
@@ -152,10 +171,28 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T08:01:30.251Z",
+      "captured_at": "2026-12-03T08:11:39.413Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
+    },
+    "kiwiswitch_comparable_reference": {
+      "plan": "Power Shift Plan",
+      "eligibility": "Standard user",
+      "daily_nzd_per_day": 3.243,
+      "weekday_peak_nzd_per_kwh": 0.4459,
+      "weekday_off_peak_nzd_per_kwh": 0.345,
+      "weekday_night_nzd_per_kwh": 0.2805,
+      "weekend_peak_nzd_per_kwh": 0.2229,
+      "weekend_off_peak_nzd_per_kwh": 0.1725,
+      "weekend_night_nzd_per_kwh": 0.1402,
+      "source": "https://kiwiswitch.co.nz/power-companies/",
+      "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
+      "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
+      "network": "Vector Auckland",
+      "captured_at": "2026-12-03T08:11:39.415Z",
+      "billy_checked_date": "18 Oct 2026",
+      "typical_annual_usage_kwh": 8000
     },
     "power_compare_reference_status": {
       "source": "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
@@ -352,7 +389,7 @@
       }
     ],
     "pricing_gaps": [
-      "Official Pulse Price Promise schedule publishes component inclusion and the duration/handling of any signup discount, but no numeric daily or usage rates. Selectra and Power Compare provide third-party reference scenarios without a Pulse tariff effective date."
+      "Official Pulse Price Promise schedule publishes component inclusion and signup-discount handling but no numeric daily or usage rates. KiwiSwitch/Billy supplies a sourced Auckland comparison scenario, not a retailer quote or current exact-ICP tariff."
     ],
     "investigation_evidence": {
       "price_promise_schedule": {
@@ -397,7 +434,8 @@
       },
       "live_public_icp_preview": "Unable to find your rates",
       "existing_quote_attempt": "OpenJev and Patchright address lookup on the official Power Shift rates route made no numeric rates available; the public getICPFromEMI request failed and returned no address suggestions. No contact or plan-change form was submitted.",
-      "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a Pulse quote; the page is last updated 2026-10-13T00:00:00+00:00 and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.",
+      "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift reference. It is a secondary source and not a Pulse quote.",
+      "kiwiswitch_reference": "KiwiSwitch public page cites Billy, the Electricity Authority comparison site, for Auckland/Vector GST-inclusive rates checked 18 October 2026. The captured rates are a comparison scenario only, without an official Pulse tariff effective date.",
       "power_compare_page_status": {
         "source": "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
         "status": "temporarily_unavailable",

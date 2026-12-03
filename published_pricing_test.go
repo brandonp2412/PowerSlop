@@ -54,6 +54,28 @@ func TestPulseSelectraReferenceReplaysPublishedBandsAndWeekendDiscount(t *testin
 	}
 }
 
+func TestPulseBillyCitedKiwiSwitchReferenceReplaysAndSupersedesOlderSelectraCard(t *testing.T) {
+	root := t.TempDir()
+	fixture := `{"Pulse Energy Alliance":{"status":"scraped","partial_components":{"selectra_comparable_reference":{"plan":"Power Shift Plan","daily_nzd_per_day":3.22,"weekday_peak_nzd_per_kwh":0.4459,"weekday_off_peak_nzd_per_kwh":0.345,"weekday_night_nzd_per_kwh":0.2805,"source":"https://selectra.nz/energy/providers/pulse-energy","tax_basis":"GST-inclusive per Selectra Auckland comparator","network":"Vector Auckland","data_basis":"Selectra third-party comparable rate reference","typical_annual_usage_kwh":7000},"kiwiswitch_comparable_reference":{"plan":"Power Shift Plan","daily_nzd_per_day":3.243,"weekday_peak_nzd_per_kwh":0.4459,"weekday_off_peak_nzd_per_kwh":0.345,"weekday_night_nzd_per_kwh":0.2805,"weekend_peak_nzd_per_kwh":0.2229,"weekend_off_peak_nzd_per_kwh":0.1725,"weekend_night_nzd_per_kwh":0.1402,"source":"https://kiwiswitch.co.nz/power-companies/","tax_basis":"GST-inclusive per KiwiSwitch citation to Billy","network":"Vector Auckland","data_basis":"Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address; not a Pulse quote","typical_annual_usage_kwh":8000}}}}`
+	if err := os.WriteFile(filepath.Join(root, "public-scraping-a.json"), []byte(fixture), 0600); err != nil {
+		t.Fatal(err)
+	}
+	start, _ := day("2026-01-01")
+	end := start.AddDate(0, 1, 0)
+	readings := make([]Interval, int(end.Sub(start)/(30*time.Minute)))
+	for i := range readings {
+		readings[i] = Interval{At: start.Add(time.Duration(i) * 30 * time.Minute), KWh: 1}
+	}
+	got, err := pulseComparableMonthlyCosts(root, []observedMonth{{Start: start, End: end, Readings: readings}})
+	if err != nil || len(got) != 1 {
+		t.Fatalf("cost=%+v err=%v", got, err)
+	}
+	expected := 31*3.243 + 22*16*(.4459+.345+.2805) + 9*16*(.4459+.345+.2805)/2
+	if math.Abs(got[0].Monthly-expected) > 1e-8 || !strings.Contains(got[0].Name, "Billy-cited") || !strings.Contains(got[0].Note, "$3.243/day") {
+		t.Fatalf("unexpected newer Pulse comparison scenario: got %.8f want %.8f (%+v)", got[0].Monthly, expected, got[0])
+	}
+}
+
 func TestPowerComparePulseApproximateRatesReplayActualUsageAndSeparateWelcomeCredit(t *testing.T) {
 	root := t.TempDir()
 	fixture := `{"Pulse Energy Alliance":{"status":"scraped","partial_components":{"selectra_comparable_reference":{"plan":"Power Shift Plan","daily_nzd_per_day":3.22,"weekday_peak_nzd_per_kwh":0.4459,"weekday_off_peak_nzd_per_kwh":0.345,"weekday_night_nzd_per_kwh":0.2805,"source":"https://selectra.nz/energy/providers/pulse-energy","tax_basis":"GST-inclusive per Selectra Auckland comparator","network":"Vector Auckland","data_basis":"Selectra third-party comparable rate reference","typical_annual_usage_kwh":7000},"power_compare_reference":{"plan":"Price Promise Standard (Standard User)","source":"https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print","data_basis":"Third-party public plan page; explicitly labeled approximate, calculated from its default data and may differ from the actual monthly bill.","tax_basis":"No GST basis stated on the plan page; consumer-facing amounts are used as displayed.","network":"Auckland (Power Compare default context)","configured_icp_qualification":false,"daily_nzd_per_day":3.4178,"anytime_nzd_per_kwh":0.2844,"welcome_credit_nzd":180,"credit_expires":"2026-12-31","minimum_term_months":12,"default_usage_kwh_per_period":800,"default_period_days":30,"displayed_estimate_30_days_nzd":330.05,"new_residential_customers_only":true,"fixed_price":false,"early_exit_credit_repayment":"Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months."},"price_promise_schedule":{"source":"https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf","numeric_energy_rates_published":false,"signup_discount":{"duration_months":12,"applies_monthly_to_account":true,"nontransferable":true},"included_components":["Delivery Charges","Network Services","Metering","Billing","Electricity Authority Levy"],"delivery_charges":"Pulse seeks to pass through Network Service Charges in accordance with Standard Terms","late_payment_fee_nzd":10,"late_payment_fee_condition":"Invoice not paid in full within 10 days after due date"}}}}`

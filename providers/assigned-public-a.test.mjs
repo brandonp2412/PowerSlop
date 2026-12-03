@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseElectricityChangeNotice,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub,parsePowerHubMembershipGuidance} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseElectricityChangeNotice,parsePulseSelectraReference,parsePulseKiwiSwitchReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub,parsePowerHubMembershipGuidance} from './assigned-public-a.mjs';
 
 const powerEdgeFeeText=`The following service fees will apply to the below additional services:
 Bond (minimum charge where applicable)
@@ -148,6 +148,13 @@ test('Pulse third-party Auckland rate card is parsed only as a dated comparable 
  const r=parsePulseSelectraReference(text,'2026-10-13','2026-12-03T00:00:00Z');
  assert.equal(r.daily_nzd_per_day,3.22);assert.equal(r.weekday_peak_nzd_per_kwh,.4459);assert.equal(r.weekday_off_peak_nzd_per_kwh,.345);assert.equal(r.weekday_night_nzd_per_kwh,.2805);assert.equal(r.typical_annual_price_nzd,3318);assert.equal(r.typical_annual_usage_kwh,7000);assert.equal(r.page_last_updated,'2026-10-13');assert.match(r.data_basis,/third-party comparable rate reference/);
  assert.throws(()=>parsePulseSelectraReference(text.replace('Daily 322.00c','Daily unknown'),'2026-10-13'));
+});
+
+test('Pulse KiwiSwitch card preserves its Billy-cited Auckland rates, weekend rates, date and GST basis',()=>{
+ const text='Prices marked "checked" were read from the retailer\'s own published rates (Auckland, Vector network, GST included). Pulse Energy Power Shift plan: weekend rates half the weekday ones Daily charge $2.07/day Unit rate $0.387/kWh Price checked 5 Nov 2026. Prices from Billy (billy.govt.nz, the Electricity Authority’s comparison site) for an Auckland (Vector network) address, GST included, 18 Oct 2026. Standard user. Power Shift plan: $3.243 a day; weekdays peak 44.59c, off-peak 34.50c, night 28.05c; weekend rates are half (22.29c, 17.25c, 14.02c).';
+ const r=parsePulseKiwiSwitchReference(text,'2026-12-03T00:00:00Z');
+ assert.equal(r.daily_nzd_per_day,3.243);assert.equal(r.weekday_peak_nzd_per_kwh,.4459);assert.equal(r.weekday_off_peak_nzd_per_kwh,.345);assert.equal(r.weekday_night_nzd_per_kwh,.2805);assert.equal(r.weekend_peak_nzd_per_kwh,.2229);assert.equal(r.weekend_off_peak_nzd_per_kwh,.1725);assert.equal(r.weekend_night_nzd_per_kwh,.1402);assert.equal(r.billy_checked_date,'18 Oct 2026');assert.equal(r.tax_basis,'GST-inclusive per KiwiSwitch citation to Billy');assert.match(r.data_basis,/not a Pulse quote/);assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://kiwiswitch.co.nz/power-companies/'));
+ assert.throws(()=>parsePulseKiwiSwitchReference(text.replace('Prices from Billy','Prices sourced from unknown')));
 });
 
 test('Power Compare Pulse card retains approximate numeric rates, default formula and credit without treating it as official',()=>{
