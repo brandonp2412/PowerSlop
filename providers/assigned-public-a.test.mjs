@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
 
 test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
  const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
@@ -31,6 +31,14 @@ test('Pulse published prices still refresh when its optional ICP preview UI fail
  const result=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],{status:'automation_unavailable',reason:'Patchright selector engine TypeError in preview UI'},'Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.');
  assert.equal(result.Status,'scraped');assert.match(result.rate_preview_result,/was not verified/);assert.equal(result.partial_components.unit_rates_and_discounted_amounts_published,false);
  assert.throws(()=>capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'unexpected numeric quote response','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.'));
+});
+
+test('Pulse Price Promise official schedule captures discount duration and included charges without numeric rates',()=>{
+ const text='Product Schedule for Pulse Energy Price Promise. Price Promise refers to any discount that was given at the time of sign up. Discounts apply to your account for 12 months from the date you sign up. If you have been offered this, it will appear as a discount on your bill each month. This discount is non transferrable to other properties, accounts, or networks. Your Energy rates include Delivery Charges, Network Services, Metering, Billing and the Electricity Authority Levy. Pulse Energy seeks to pass through Network Service Charges in accordance with Our Standard Terms. Late Payment Fee of $10 will apply if invoice not paid within 10 days after due date.';
+ const r=parsePulsePricePromiseSchedule(text);
+ assert.equal(r.source,assignedPublicSources['Pulse Energy Alliance'][18]);assert.equal(r.numeric_energy_rates_published,false);assert.equal(r.signup_discount.duration_months,12);assert.equal(r.signup_discount.applies_monthly_to_account,true);assert.equal(r.signup_discount.nontransferable,true);assert.deepEqual(r.included_components,['Delivery Charges','Network Services','Metering','Billing','Electricity Authority Levy']);assert.equal(r.late_payment_fee_nzd,10);
+ assert.throws(()=>parsePulsePricePromiseSchedule(text.replace('Delivery Charges, Network Services','Delivery Charges only')));
+ assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf'));
 });
 
 test('Pulse captures further electricity fee rows from its current public fee schedule',()=>{

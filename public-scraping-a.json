@@ -19,9 +19,10 @@
       "https://pulseenergy.co.nz/power-shift-rates/",
       "https://selectra.nz/energy/providers/pulse-energy",
       "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
-      "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print"
+      "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
+      "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf"
     ],
-    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components but no numeric daily or usage rates. The newly checked official Help Centre eligibility article says the plan is for new residential Pulse customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria. The ordinary public address preview still yielded no rates. Power Compare exposes a separate approximate Price Promise Standard card with numeric rates and the $180 offer; it has no stated GST basis or configured ICP qualification and remains a third-party modeled reference, not a Pulse quote.",
+    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components but no numeric daily or usage rates. The newly checked official Price Promise schedule states that any signup discount applies monthly for 12 months and is nontransferable; its component list includes delivery, network, metering, billing and EA levy, with delivery passed through under Standard Terms. It publishes no numeric rates. The official Help Centre eligibility article says Power Shift is for new residential Pulse customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria. The ordinary public address preview still yielded no rates. Power Compare exposes a separate approximate Price Promise Standard card with numeric rates and a $180 offer; it has no stated GST basis or configured ICP qualification and remains a third-party modeled reference, not a Pulse quote.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -55,13 +56,41 @@
         "daily_charge_weekend": "Standard daily charge applies during weekend discount period.",
         "numeric_rates_published": false
       },
+      "price_promise_schedule": {
+        "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
+        "document_version": "260301-v2",
+        "numeric_energy_rates_published": false,
+        "signup_discount": {
+          "duration_months": 12,
+          "applies_monthly_to_account": true,
+          "nontransferable": true
+        },
+        "included_components": [
+          "Delivery Charges",
+          "Network Services",
+          "Metering",
+          "Billing",
+          "Electricity Authority Levy"
+        ],
+        "delivery_charges": "Pulse seeks to pass through Network Service Charges in accordance with Standard Terms",
+        "late_payment_fee_nzd": 10,
+        "late_payment_fee_condition": "Invoice not paid in full within 10 days after due date",
+        "captured_text": [
+          "Product Schedule for Pulse Energy Price Promise",
+          "Price Promise refers to any discount that was given at the time of sign up",
+          "Discounts apply to your account for 12 months from the date you sign up",
+          "This discount is non transferrable to other properties, accounts, or networks",
+          "Your Energy rates include Delivery Charges, Network Services, Metering, Billing and the Electricity Authority Levy",
+          "Pulse Energy seeks to pass through Network Service Charges in accordance with Our Standard Terms"
+        ]
+      },
       "power_shift_current_eligibility": {
         "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
         "requirements": [
           "New residential Pulse customer",
           "Pulse supplies the primary residence",
           "Eligible actively communicating electricity smart meter",
-          "Standard single-phase residential connection; not a private network",
+          "Standard single-phase residential connection; not on a private network",
           "Satisfy Pulse credit-check criteria"
         ],
         "eligibility_not_independently_verified": true
@@ -99,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T05:53:07.050Z"
+        "captured_at": "2026-12-03T06:06:41.621Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -119,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T05:53:07.048Z",
+        "captured_at": "2026-12-03T06:06:41.620Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -136,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T05:53:07.048Z",
+      "captured_at": "2026-12-03T06:06:41.620Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -166,7 +195,35 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T05:53:07.050Z"
+      "captured_at": "2026-12-03T06:06:41.621Z"
+    },
+    "price_promise_schedule": {
+      "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
+      "document_version": "260301-v2",
+      "numeric_energy_rates_published": false,
+      "signup_discount": {
+        "duration_months": 12,
+        "applies_monthly_to_account": true,
+        "nontransferable": true
+      },
+      "included_components": [
+        "Delivery Charges",
+        "Network Services",
+        "Metering",
+        "Billing",
+        "Electricity Authority Levy"
+      ],
+      "delivery_charges": "Pulse seeks to pass through Network Service Charges in accordance with Standard Terms",
+      "late_payment_fee_nzd": 10,
+      "late_payment_fee_condition": "Invoice not paid in full within 10 days after due date",
+      "captured_text": [
+        "Product Schedule for Pulse Energy Price Promise",
+        "Price Promise refers to any discount that was given at the time of sign up",
+        "Discounts apply to your account for 12 months from the date you sign up",
+        "This discount is non transferrable to other properties, accounts, or networks",
+        "Your Energy rates include Delivery Charges, Network Services, Metering, Billing and the Electricity Authority Levy",
+        "Pulse Energy seeks to pass through Network Service Charges in accordance with Our Standard Terms"
+      ]
     },
     "rate_preview_result": "Unable to find your rates",
     "eligibility": "Power Shift requires an eligible actively communicating smart meter; $180 credit requires a new residential customer.",
@@ -290,9 +347,37 @@
       }
     ],
     "pricing_gaps": [
-      "Official Pulse numeric rates remain unavailable from public direct routes. Selectra and Power Compare provide dated/page-captured third-party numeric references without a Pulse tariff effective date; both are labeled reference scenarios."
+      "Official Pulse Price Promise schedule publishes component inclusion and the duration/handling of any signup discount, but no numeric daily or usage rates. Selectra and Power Compare provide third-party reference scenarios without a Pulse tariff effective date."
     ],
     "investigation_evidence": {
+      "price_promise_schedule": {
+        "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
+        "document_version": "260301-v2",
+        "numeric_energy_rates_published": false,
+        "signup_discount": {
+          "duration_months": 12,
+          "applies_monthly_to_account": true,
+          "nontransferable": true
+        },
+        "included_components": [
+          "Delivery Charges",
+          "Network Services",
+          "Metering",
+          "Billing",
+          "Electricity Authority Levy"
+        ],
+        "delivery_charges": "Pulse seeks to pass through Network Service Charges in accordance with Standard Terms",
+        "late_payment_fee_nzd": 10,
+        "late_payment_fee_condition": "Invoice not paid in full within 10 days after due date",
+        "captured_text": [
+          "Product Schedule for Pulse Energy Price Promise",
+          "Price Promise refers to any discount that was given at the time of sign up",
+          "Discounts apply to your account for 12 months from the date you sign up",
+          "This discount is non transferrable to other properties, accounts, or networks",
+          "Your Energy rates include Delivery Charges, Network Services, Metering, Billing and the Electricity Authority Levy",
+          "Pulse Energy seeks to pass through Network Service Charges in accordance with Our Standard Terms"
+        ]
+      },
       "product_schedule": "Official Power Shift Product Schedule states energy rates include delivery charges, network services, metering, billing, administration and the EA levy; daily charge remains standard over the weekend. No numeric tariff is present.",
       "current_eligibility_help": {
         "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
@@ -300,7 +385,7 @@
           "New residential Pulse customer",
           "Pulse supplies the primary residence",
           "Eligible actively communicating electricity smart meter",
-          "Standard single-phase residential connection; not a private network",
+          "Standard single-phase residential connection; not on a private network",
           "Satisfy Pulse credit-check criteria"
         ],
         "eligibility_not_independently_verified": true
@@ -333,7 +418,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T05:53:07.050Z"
+        "captured_at": "2026-12-03T06:06:41.621Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -1545,7 +1630,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T05:53:40.855Z",
+    "captured_at": "2026-12-03T06:07:16.112Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1590,7 +1675,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; current service fees are GST-inclusive. FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T05:53:50.507Z",
+    "captured_at": "2026-12-03T06:07:25.300Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -1683,7 +1768,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T05:53:53.144Z",
+    "captured_at": "2026-12-03T06:07:28.101Z",
     "network": "Vector",
     "rates": [
       {

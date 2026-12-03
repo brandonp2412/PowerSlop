@@ -57,6 +57,48 @@ type pulsePowerCompareReference struct {
 	EarlyExitRepay string  `json:"early_exit_credit_repayment"`
 }
 
+type pulsePricePromiseSchedule struct {
+	Source       string `json:"source"`
+	NumericRates bool   `json:"numeric_energy_rates_published"`
+	Discount     struct {
+		Months          int  `json:"duration_months"`
+		Monthly         bool `json:"applies_monthly_to_account"`
+		Nontransferable bool `json:"nontransferable"`
+	} `json:"signup_discount"`
+	Components           []string `json:"included_components"`
+	DeliveryPassThrough  string   `json:"delivery_charges"`
+	LatePaymentFee       float64  `json:"late_payment_fee_nzd"`
+	LatePaymentCondition string   `json:"late_payment_fee_condition"`
+}
+
+func pulsePricePromise(root string) (*pulsePricePromiseSchedule, error) {
+	var all map[string]struct {
+		Status  string `json:"status"`
+		Partial struct {
+			Schedule *pulsePricePromiseSchedule `json:"price_promise_schedule"`
+		} `json:"partial_components"`
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = json.Unmarshal(raw, &all); err != nil {
+		return nil, err
+	}
+	e := all["Pulse Energy Alliance"]
+	if e.Status != "scraped" || e.Partial.Schedule == nil {
+		return nil, nil
+	}
+	r := e.Partial.Schedule
+	if r.Source == "" || r.NumericRates || r.Discount.Months != 12 || !r.Discount.Monthly || !r.Discount.Nontransferable || len(r.Components) < 5 || r.DeliveryPassThrough == "" || r.LatePaymentFee <= 0 || r.LatePaymentCondition == "" {
+		return nil, nil
+	}
+	return r, nil
+}
+
 type telnetPublicPlan struct {
 	Name          string  `json:"name"`
 	UserClass     string  `json:"user_class"`
@@ -203,7 +245,8 @@ func pulsePowerCompareRate(root string) (*pulsePowerCompareReference, error) {
 	var all map[string]struct {
 		Status  string `json:"status"`
 		Partial struct {
-			Reference *pulsePowerCompareReference `json:"power_compare_reference"`
+			Reference    *pulsePowerCompareReference `json:"power_compare_reference"`
+			PricePromise *pulsePricePromiseSchedule  `json:"price_promise_schedule"`
 		} `json:"partial_components"`
 	}
 	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
@@ -286,7 +329,12 @@ func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publish
 		}
 		if powerCompareCount > 0 {
 			base := powerCompareTotal / float64(powerCompareCount)
-			note := fmt.Sprintf("Power Compare explicitly labels this card approximate; its $%.2f/30-day example equals $%.4f/day × %d days + $%.4f/kWh × %.0f default kWh. The displayed rates have no stated GST basis or ICP qualification and are applied as displayed to actual half-hour consumption using the Anytime rate; other TOU values lack a public time schedule. Not a Pulse quote. The $%.2f credit is for new residential customers through %s with a 12-month minimum term and pro-rata repayment on early exit. No separate levy is itemized.", pc.Estimate, pc.Daily, pc.PeriodDays, pc.Anytime, pc.Usage, pc.Credit, pc.CreditExpires)
+			note := fmt.Sprintf("Power Compare explicitly labels this card approximate; its $%.2f/30-day example equals $%.4f/day × %d days + $%.4f/kWh × %.0f default kWh. The displayed rates have no stated GST basis or ICP qualification and are applied as displayed to actual half-hour consumption using the Anytime rate; other TOU values lack a public time schedule. Not a Pulse quote. The $%.2f credit is for new residential customers through %s with a 12-month minimum term and pro-rata repayment on early exit.", pc.Estimate, pc.Daily, pc.PeriodDays, pc.Anytime, pc.Usage, pc.Credit, pc.CreditExpires)
+			if schedule, err := pulsePricePromise(root); err != nil {
+				return nil, err
+			} else if schedule != nil {
+				note += fmt.Sprintf(" Official Pulse Price Promise schedule (%s) says any signup discount is applied monthly for 12 months and is nontransferable. It says energy rates include %s; %s. It also publishes an optional $%.2f late-payment fee if %s. The schedule publishes no numeric energy rates. No separate levy was added to this third-party reference.", schedule.Source, strings.Join(schedule.Components, ", "), schedule.DeliveryPassThrough, schedule.LatePaymentFee, schedule.LatePaymentCondition)
+			}
 			costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (Power Compare approximate anytime reference)", Source: pc.Source, Monthly: base, Basis: "Third-party consumer-facing daily and anytime values replayed over actual half-hour consumption; GST basis not stated", Note: note, Unconditional: false})
 			if pc.CreditExpires != "" {
 				if expiry, err := time.ParseInLocation("2006-01-02", pc.CreditExpires, nz); err == nil && !time.Now().In(nz).After(expiry.Add(24*time.Hour)) {
@@ -587,7 +635,7 @@ func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, 
 			completeMonths++
 		}
 	}
-	fmt.Fprintf(w, "\n## Ranked published electricity prices — recurring monthly cost\n\nEvery row averages the same %d complete observed calendar months; no annual usage is extrapolated. Official advertised amounts are used as displayed. Missing wholesale components use sourced proxies and remain visibly estimated. One-off fees and hardware are listed separately. This ranking covers priced plans and modeled scenarios, not the whole market.\n\n| Retailer / plan | Average full month | Basis and assumptions |\n|---|---:|---|\n", completeMonths)
+	fmt.Fprintf(w, "\n## Published electricity prices by recurring monthly cost\n\nAll rows use the same %d complete calendar months of observed usage, without extrapolating to a full year. Official advertised amounts are used as displayed. When wholesale charges are unavailable, the ranking uses sourced proxies and labels the resulting costs as estimates. One-off fees and hardware are listed separately. The ranking covers only the plans and modeled scenarios shown.\n\n| Retailer / plan | Average full month | Basis and assumptions |\n|---|---:|---|\n", completeMonths)
 	var best *publishedCost
 	for _, c := range costs {
 		if c.Unconditional && best == nil {
