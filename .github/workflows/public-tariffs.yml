@@ -38,26 +38,70 @@ jobs:
           path: public-tariffs.sqlite
           if-no-files-found: error
           retention-days: 1
+  scrape:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install patchright install --with-deps chromium
+      - run: node automation/public_scrape.mjs website-tariffs.json
+      - run: python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: website-tariffs
+          path: website-tariffs.json
+          if-no-files-found: error
+          retention-days: 1
   publish:
-    needs: collect
+    needs: [collect, scrape]
     if: github.ref == 'refs/heads/main' && vars.TARIFF_PUBLISH_ENABLED == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         with:
           name: public-tariffs
+          path: incoming-email
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: website-tariffs
+          path: incoming-web
+      - name: Retrieve previous public dataset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p previous
+          if gh release view public-tariffs >/dev/null 2>&1; then
+            gh release download public-tariffs --pattern public-tariffs.sqlite --dir previous
+          else
+            # Distinguish a missing release from an API or authentication failure.
+            gh release list --limit 100 --json tagName > /tmp/release-tags.json
+            python3 -c 'import json; assert not any(r["tagName"] == "public-tariffs" for r in json.load(open("/tmp/release-tags.json")))'
+          fi
+      - name: Merge and validate both sources
+        run: python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite
       - name: Publish sanitized database only
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           # Never replace an existing public dataset with an empty snapshot.
-          python3 -c 'import sqlite3,sys; db=sqlite3.connect("public-tariffs.sqlite"); sys.exit(0 if db.execute("select count(*) from tariff_rates").fetchone()[0] else 2)' || { echo 'No validated rates; existing release retained.'; exit 0; }
+          python3 -c 'import sqlite3,sys; db=sqlite3.connect("public-tariffs.sqlite"); sys.exit(0 if db.execute("select (select count(*) from tariff_rates)+(select count(*) from website_rates)").fetchone()[0] else 2)' || { echo 'No validated rates; existing release retained.'; exit 0; }
           if gh release view public-tariffs >/dev/null 2>&1; then
             gh release upload public-tariffs public-tariffs.sqlite --clobber
           else
-            gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Validated general tariff components. No household data. Rates are not a personalized quote.'
+            gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Historical public website and email tariff components. No household data. Rates are not a personalized quote.'
           fi

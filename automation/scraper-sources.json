@@ -1,0 +1,92 @@
+[
+  {
+    "id": "telnet",
+    "retailer": "Telnet Energy",
+    "url": "https://energy.telnetnz.co.nz/",
+    "scope": "regional-example"
+  },
+  {
+    "id": "ecosmart",
+    "retailer": "Ecosmart",
+    "url": "https://www.ecosmart.co.nz/legal/rates/",
+    "scope": "public-components"
+  },
+  {
+    "id": "powerhub",
+    "retailer": "PowerHub",
+    "url": "https://www.powerhubgroup.com/powerhub-plans",
+    "scope": "public-components"
+  },
+  {
+    "id": "adonis",
+    "retailer": "Adonis Energy",
+    "url": "https://adonisenergy.net/electricity",
+    "scope": "public-example"
+  },
+  {
+    "id": "aotea",
+    "retailer": "Aotea Energy",
+    "url": "https://www.aoteaenergy.com/power-plan",
+    "scope": "public-components"
+  },
+  {
+    "id": "terms-0",
+    "retailer": "Contact Good Nights",
+    "url": "https://contact.co.nz/personal/all-plans/good-nights",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-1",
+    "retailer": "Contact Good Weekends",
+    "url": "https://contact.co.nz/personal/all-plans/good-weekends",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-2",
+    "retailer": "Contact Good Charge",
+    "url": "https://contact.co.nz/personal/all-plans/good-charge",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-3",
+    "retailer": "Contact Basic",
+    "url": "https://contact.co.nz/personal/all-plans/basic",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-4",
+    "retailer": "Powershop",
+    "url": "https://www.powershop.co.nz/help/powerpacks/",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-5",
+    "retailer": "Electric Kiwi",
+    "url": "https://www.electrickiwi.co.nz/power/plans",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-6",
+    "retailer": "Meridian",
+    "url": "https://www.meridianenergy.co.nz/for-home/pricing-rates",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-7",
+    "retailer": "Octopus Energy",
+    "url": "https://octopusenergy.nz/plans",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-8",
+    "retailer": "Genesis",
+    "url": "https://www.genesisenergy.co.nz/for-home/products",
+    "scope": "public-terms"
+  },
+  {
+    "id": "terms-9",
+    "retailer": "Pulse Energy",
+    "url": "https://pulseenergy.co.nz/plans/",
+    "scope": "public-terms"
+  }
+]

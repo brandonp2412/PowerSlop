@@ -17,16 +17,22 @@ import (
 type publicContact struct {
 	Retailer string `json:"retailer"`
 }
+
 type publicSnapshot struct {
 	revision catalogueRevision
 	hash     string
 }
 
 var publicFile = regexp.MustCompile(`^([0-9]+)-([a-f0-9]{64})\.eiep$`)
+
 var publicCategory = regexp.MustCompile(`^[A-Z][A-Z0-9]{0,7}$`)
+
 var publicNSP = regexp.MustCompile(`^[A-Z]{3}[0-9]{4}VECT$`)
+
 var publicDays = regexp.MustCompile(`^(MON|TUE|WED|THU|FRI|SAT|SUN|ANY)$`)
+
 var publicMonths = regexp.MustCompile(`^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|ANY)$`)
+
 var publicRegister = regexp.MustCompile(`^[A-Z0-9]{1,5}-[A-Z0-9]{1,5}$`)
 
 func publicTokens(s string, pattern *regexp.Regexp) (string, bool) {
@@ -41,6 +47,7 @@ func publicTokens(s string, pattern *regexp.Regexp) (string, bool) {
 	}
 	return strings.Join(fields, " "), true
 }
+
 func publicDate(s string) (string, bool) {
 	if s == "" {
 		return "", true
@@ -51,7 +58,9 @@ func publicDate(s string) (string, bool) {
 	}
 	return v.Format("2006-01-02"), true
 }
+
 func publicID(s string) string { return fmt.Sprintf("%x", sha256.Sum256([]byte(s))) }
+
 func publicEnum(v string, choices ...string) bool {
 	for _, x := range choices {
 		if v == x {
