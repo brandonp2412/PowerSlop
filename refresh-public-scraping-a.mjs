@@ -8,7 +8,7 @@ import {captureAssignedPublic,assignedPublicSources,adonisPublicRates,parseCnerg
 import {adonisFeeDocument} from './providers/seven-terms.mjs';
 import {parseAotea,parseAoteaPolicy,parseICP,parseVector} from './providers/wholesale-six.mjs';
 import {livePulsePreview} from './providers/pulse.mjs';
-import {capturePowerEdge,capturePulse,captureAdonis,capturePowerHub,captureStack,captureTelnet,captureAotea,publicScrapingEntry,adonisLiveValidation,powerHubLiveValidation,parseIntellihubMeteringSupport,assignedPublicNames} from './providers/assigned-public-a.mjs';
+import {capturePowerEdge,capturePulse,captureAdonis,capturePowerHub,captureStack,captureTelnetPublicPricing,captureAotea,publicScrapingEntry,adonisLiveValidation,powerHubLiveValidation,parseIntellihubMeteringSupport,assignedPublicNames} from './providers/assigned-public-a.mjs';
 
 const require=createRequire(import.meta.url);
 let chromium;
@@ -187,29 +187,29 @@ try{
   result['Power Edge']=publicScrapingEntry('Power Edge',captured,`Live residential export offer: ${captured.export_rates.year_round_nzd_per_kwh*100}c/kWh year-round and ${captured.export_rates.winter_peak_nzd_per_kwh*100}c/kWh winter peak; current service fees are GST-inclusive. FAQ states night import periods are ${captured.time_schedule.general_night_hours} generally and ${captured.time_schedule.orion_and_wellington_night_hours} on Orion/Wellington. It publishes no import rate values; terms place those in the customer summary.`,[...assignedPublicSources['Power Edge']],{captured_at:new Date().toISOString(),export_rates:captured.export_rates,service_fees:captured.service_fees,time_schedule:captured.time_schedule,free_meter_upgrade:captured.free_meter_upgrade,eligibility:captured.eligibility,terms_evidence:'Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.',pricing_gaps:['No import usage rates or daily charge are published in the checked public pages or terms. Solar export rates and conditional/event service fees are partial components only.']});
  }catch(e){console.error('Power Edge public scrape: '+e.message);}
 
- // Telnet: follow the public application and terms PDFs. A fee schedule route
- // mentioned in the terms is checked and currently returns no page.
+ // Telnet now publishes numeric Auckland/Vector example rate cards on its
+ // first-party Energy subdomain. Capture both tax-toggle states; never enter
+ // the signup flow or infer an unlisted weekend price.
  try{const c=await owned(async page=>{
-  const url=assignedPublicSources['Telnet Energy'][0];const text=await pageText(page,url),modernPage=await pageText(page,assignedPublicSources['Telnet Energy'][1]);const links=await pageLinks(page);
-  const app=links.find(x=>x.text==='Download application form')?.href;
-  const terms=rateSources['Telnet Energy'][3];
-  if(!app)throw Error('Telnet application link missing');
-  const application=await pdfText(page,app),termsText=await pdfText(page,terms),consumerPolicy=await pdfText(page,'https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf');
-  const feeChecks=[];
-  for(const candidate of ['https://www.telnetnz.co.nz/en/service-fees/','https://www.telnetnz.co.nz/en/energy-service-fees/']){
-   const response=await page.request.get(candidate,{timeout:10000});feeChecks.push({url:candidate,status:response.status()});
-  }
-  const sitemaps=[];for(const candidate of ['https://www.telnetnz.co.nz/sitemap.xml','https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml']){const response=await page.request.get(candidate,{timeout:12000});sitemaps.push({url:candidate,status:response.status(),routes:(await response.text()).match(/<loc>[^<]+/g)?.map(x=>x.slice(5)).filter(x=>/energy|fee|charge|rate|pricing/i.test(x))??[]});}
-  const restUrl=assignedPublicSources['Telnet Energy'].find(x=>x.includes('/wp-json/'));
-  const restResponse=await page.request.get(restUrl,{timeout:12000});const restSearch=await restResponse.text();
-  if(!restResponse.ok()||!/\[/.test(restSearch))throw Error('Telnet public WordPress search route changed');
-  const mediaUrl='https://www.telnetnz.co.nz/en/wp-json/wp/v2/media?search=energy%20fee&per_page=100',mediaResponse=await page.request.get(mediaUrl,{timeout:12000}),mediaSearch=await mediaResponse.text();
-  if(!mediaResponse.ok()||!/^\s*\[/.test(mediaSearch))throw Error('Telnet public WordPress media search route changed');
-  return {text,modernPage,app,terms,application,termsText,consumerPolicy,feeChecks,sitemaps,restSearch:{url:restUrl,status:restResponse.status(),resultCount:(JSON.parse(restSearch)||[]).length,titles:(JSON.parse(restSearch)||[]).map(x=>x.title).filter(Boolean)},mediaSearch:{url:mediaUrl,status:mediaResponse.status(),resultCount:(JSON.parse(mediaSearch)||[]).length,titles:(JSON.parse(mediaSearch)||[]).map(x=>x.title?.rendered??x.title).filter(Boolean)}};
+  await pageText(page,assignedPublicSources['Telnet Energy'][0]);
+  const cards=page.locator('#plans article');
+  const before=await cards.evaluateAll(xs=>xs.map(x=>x.innerText));
+  const fullPageBefore=await page.evaluate(()=>document.body.innerText);
+  if(before.length!==4)throw Error('Telnet public plan card set missing');
+  const clicked=await page.evaluate(()=>{const label=[...document.querySelectorAll('label')].find(x=>x.innerText.includes('With GST'));if(!label)return false;label.click();return true});
+  if(!clicked)throw Error('Telnet GST display control missing');
+  await page.waitForFunction(()=>document.body?.innerText?.includes('Prices shown include GST at 15%'),{},{timeout:5000});
+  const after=await cards.evaluateAll(xs=>xs.map(x=>x.innerText));
+  const fullPageText=await page.evaluate(()=>document.body.innerText);
+  const termsText=await pdfText(page,assignedPublicSources['Telnet Energy'][2]);
+  const consumerPolicy=await pdfText(page,assignedPublicSources['Telnet Energy'][3]);
+  const accountResponse=await page.request.get('https://energy.telnetnz.co.nz/api/account',{timeout:12000});
+  const accountBody=await accountResponse.text();
+  return {before,after,fullPageText:fullPageBefore+'\n'+fullPageText,termsText,consumerPolicy,accountApi:{status:accountResponse.status(),contentType:accountResponse.headers()['content-type']??'',containsPlanRates:/Anytime usage|Time of Use Saver|\d+\.\d+c\/kWh/i.test(accountBody)}};
  });
-  const captured=captureTelnet(c.text,c.termsText,c.application,c.feeChecks,c.consumerPolicy,c.modernPage);
-  const missingRoutes=c.sitemaps.flatMap(x=>x.routes).filter(u=>/pricing|rate|fees|charges/i.test(u));
-  result['Telnet Energy']=publicScrapingEntry('Telnet Energy',captured,'Older/current public energy pages and application/terms PDFs contain no rate card. Two fee routes return 404; sitemaps expose calling-rate pages unrelated to energy. WordPress page pricing search returns '+c.restSearch.resultCount+' general pages; public media search for energy fees returns '+c.mediaSearch.resultCount+' files. No numeric plan tariff or solar buyback is published.',rateSources['Telnet Energy'],{checked_routes:[...rateSources['Telnet Energy'],c.app,c.terms,c.mediaSearch.url],sitemap_checks:c.sitemaps,rest_search:c.restSearch,media_search:c.mediaSearch,unresolved_sitemap_pricing_routes:missingRoutes,document_findings:captured.document_findings,consumer_policy_finding:captured.consumer_policy_finding,fee_page_checks:captured.fee_page_checks,solar_buyback_disclosure:'Current Telnet Energy page promotes a solar buyback plan and an exclusive new-customer rebate; no cents/kWh or rebate amount is displayed.'});
+  const captured=captureTelnetPublicPricing(c.before,c.after,c.fullPageText,c.termsText,c.consumerPolicy);
+  if(c.accountApi.status!==200||c.accountApi.containsPlanRates)throw Error('Telnet public account endpoint behavior changed');
+  result['Telnet Energy']=publicScrapingEntry('Telnet Energy',captured,'Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.',rateSources['Telnet Energy'],{captured_at:new Date().toISOString(),network:captured.rates[0].network??'Vector',rates:captured.rates,tax_basis:captured.tax_basis,rate_effective_date:null,eligibility:captured.eligibility,public_weekend_claim:captured.public_weekend_claim,fees:captured.fees,exact_address_lookup:captured.exact_address_lookup,pricing_gaps:captured.pricing_gaps,investigation_evidence:{public_rate_page:'The first-party Telnet Energy page labels its displayed figures “Example prices for Auckland (Vector network), before GST”, and the With GST toggle says it applies 15%. All four standard/low-user plan cards were scraped in both tax modes.',address_quote:'Ordinary Jev address fill found no declared exact popup option. Hidden Patchright also found zero suggestions for the configured property; no Find plans/application step was submitted.',public_frontend_api:'Page load called GET /api/account (HTTP 200); response contains account/session status and no plan prices. Numeric rates are rendered in first-party page plan cards, not that API.',fee_documents:'Current linked Energy terms say credit-card payment surcharges apply without an amount, allow pass-through regulatory/network/meter-owner fees, and refer special service fees to a schedule not linked from the plan page. Telnet’s Consumer Care Policy says no residential conditional discounts or early termination fees.',weekend_schedule:'Marketing says Time of Use Saver is cheaper at night and weekends; the only numeric schedule lists daytime 07:00–21:00 and night 21:00–07:00 “every day”. No separate weekend unit rate was published, so the adapter does not infer one.'}});
  }catch(e){console.error('Telnet public scrape: '+e.message);}
 
  const missing=assignedPublicNames.filter(n=>!result[n]);if(missing.length)throw Error('Assigned live scraping incomplete: '+missing.join(', '));

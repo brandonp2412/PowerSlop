@@ -8,7 +8,7 @@ export const assignedPublicSources = {
  'Aotea Energy':['https://www.aoteaenergy.com/power-plan','https://offload-assets.framercoder.com/','https://www.ea.govt.nz/news/general-news/annual-levy-rates-calculated-for-202627/','https://gazette.govt.nz/notice/id/2026-au3672/','https://www.aoteaenergy.com/faq'],
  'Stack Energy':['https://cnergy.co.nz/','https://cnergy.co.nz/support.html#terms','https://app.cnergy.co.nz/quote','https://app.cnergy.co.nz/apply','https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates'],
  'Power Edge':['https://poweredge.nz/','https://poweredge.nz/joinnow/','https://poweredge.nz/tc/','https://poweredge.nz/fees/','https://poweredge.nz/faq/'],
- 'Telnet Energy':['https://www.telnetnz.co.nz/en/energy/','https://www.telnetnz.co.nz/en/energy-2/','https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf','https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf','https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf','https://www.telnetnz.co.nz/sitemap.xml','https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml','https://www.telnetnz.co.nz/en/service-fees/','https://www.telnetnz.co.nz/en/energy-service-fees/','https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100']
+ 'Telnet Energy':['https://energy.telnetnz.co.nz/','https://energy.telnetnz.co.nz/join','https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf','https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf','https://www.telnetnz.co.nz/en/energy/','https://www.telnetnz.co.nz/en/energy-2/','https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf','https://www.telnetnz.co.nz/sitemap.xml','https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml','https://www.telnetnz.co.nz/en/service-fees/','https://www.telnetnz.co.nz/en/energy-service-fees/','https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100']
 };
 const evidence=(Retailer,Status,Note,Source)=>({Retailer,Status,Note,Source});
 export function adonisPublicRates(text){
@@ -228,6 +228,51 @@ export function captureTelnet(page,terms,application,feePageChecks,consumerPolic
  if(consumerPolicy&&!/conditional discounts?/i.test(consumerPolicy))throw Error('Telnet consumer-care discount statement changed');
  if(modernPage&&(!/Solar-friendly/i.test(modernPage)||!/generous buyback plan/i.test(modernPage)||!/exclusive rebate/i.test(modernPage)||/\$\s*\d|\d+(?:\.\d+)?\s*c\/kWh/i.test(modernPage)))throw Error('Telnet current residential solar/buyback offer changed');
  return {...captured,fee_page_checks:feePageChecks,consumer_policy_finding:consumerPolicy?'Official Consumer Care Policy states no conditional discounts; numeric service charges are not listed.':'',document_findings:'Official older and current energy pages plus application and terms contain no rate card or numeric import tariff. Current energy page advertises an unquantified solar buyback/rebate. Terms refer to a separate service-fee schedule.'};
+}
+
+export function parseTelnetPublicPricing(exGstCards,gstCards,pageText){
+ if(!Array.isArray(exGstCards)||!Array.isArray(gstCards)||exGstCards.length!==4||gstCards.length!==4)throw Error('Telnet public Auckland plan card count changed');
+ if(!/Example prices for Auckland \(Vector network\), before GST/i.test(pageText)||!/Prices shown are before GST/i.test(pageText)||!/Prices shown include GST at 15%/i.test(pageText))throw Error('Telnet region or GST disclosure changed');
+ const specs=[
+  {name:'Everyday Anytime',user_class:'standard',mode:'anytime',restriction:'More than 8,000 kWh/year'},
+  {name:'Time of Use Saver',user_class:'standard',mode:'time_of_use',restriction:'More than 8,000 kWh/year; smart meter required'},
+  {name:'Everyday Anytime',user_class:'low_user',mode:'anytime',restriction:'Under 8,000 kWh/year; under 9,000 kWh/year in lower South Island'},
+  {name:'Time of Use Saver',user_class:'low_user',mode:'time_of_use',restriction:'Under 8,000 kWh/year; under 9,000 kWh/year in lower South Island; smart meter required'}
+ ];
+ const money=(text,regex,label)=>{const m=text.match(regex);if(!m)throw Error('Telnet public plan component missing: '+label);return Number(m[1])};
+ const plans=specs.map((spec,i)=>{
+  const before=exGstCards[i].replace(/\s+/g,' ').trim(),after=gstCards[i].replace(/\s+/g,' ').trim();
+  if(!before.includes(spec.name)||!after.includes(spec.name)||!(spec.user_class==='standard'?/STANDARD USER/i:/LOW USER/i).test(before))throw Error('Telnet public plan order/name changed: '+i);
+  const dailyEx=money(before,/Daily charge\s+\$([\d.]+)\s*\/day/i,'ex-GST daily charge'),dailyInc=money(after,/Daily charge\s+\$([\d.]+)\s*\/day/i,'GST-inclusive daily charge');
+  const plan={...spec,source:assignedPublicSources['Telnet Energy'][0],tax_basis:'Auckland Vector example shown before GST; separate live toggle shows prices including 15% GST',daily_nzd_per_day_ex_gst:dailyEx,daily_nzd_per_day_inc_gst:dailyInc};
+  if(spec.mode==='anytime'){
+   plan.anytime_nzd_per_kwh_ex_gst=money(before,/Anytime usage\s+([\d.]+)c\s*\/kWh/i,'ex-GST anytime rate')/100;
+   plan.anytime_nzd_per_kwh_inc_gst=money(after,/Anytime usage\s+([\d.]+)c\s*\/kWh/i,'GST-inclusive anytime rate')/100;
+  }else{
+   plan.daytime_nzd_per_kwh_ex_gst=money(before,/Daytime\s+Every day\s+07:00\s*[–-]\s*21:00\s+([\d.]+)c\s*\/kWh/i,'ex-GST daytime rate')/100;
+   plan.night_nzd_per_kwh_ex_gst=money(before,/Night\s+Every day\s+21:00\s*[–-]\s*07:00\s+([\d.]+)c\s*\/kWh/i,'ex-GST night rate')/100;
+   plan.daytime_nzd_per_kwh_inc_gst=money(after,/Daytime\s+Every day\s+07:00\s*[–-]\s*21:00\s+([\d.]+)c\s*\/kWh/i,'GST-inclusive daytime rate')/100;
+   plan.night_nzd_per_kwh_inc_gst=money(after,/Night\s+Every day\s+21:00\s*[–-]\s*07:00\s+([\d.]+)c\s*\/kWh/i,'GST-inclusive night rate')/100;
+   plan.time_bands={daytime:'Every day 07:00–21:00',night:'Every day 21:00–07:00'};
+   plan.weekend_claim='Page describes cheaper power on weekends, but the published rates label these two periods Every day and show no separate weekend price; no additional discount is inferred.';
+  }
+  return plan;
+ });
+ for(const [i,p] of plans.entries()){
+  const ex=p.mode==='anytime'?p.anytime_nzd_per_kwh_ex_gst:p.daytime_nzd_per_kwh_ex_gst;
+  const inc=p.mode==='anytime'?p.anytime_nzd_per_kwh_inc_gst:p.daytime_nzd_per_kwh_inc_gst;
+  if(Math.abs(p.daily_nzd_per_day_inc_gst-Math.round(p.daily_nzd_per_day_ex_gst*1.15*100)/100)>.011||Math.abs(inc-Math.round(ex*1.15*1000)/1000)>.0011)throw Error('Telnet displayed GST rate does not match its stated 15% conversion for plan '+i);
+ }
+ return {network:'Vector',region:'Auckland example',effective_date:null,tax_rate:0.15,tax_basis:'Retailer explicitly labels example prices before GST and provides a live With GST display at 15%; inc-GST fields preserve displayed rounding.',plans,source:assignedPublicSources['Telnet Energy'][0],observed_api:'Live public page load called GET https://energy.telnetnz.co.nz/api/account (HTTP 200); it returned account/session status, not tariff data. The four public plan cards were rendered in the first-party page.'};
+}
+
+export function captureTelnetPublicPricing(exGstCards,gstCards,pageText,termsText='',consumerPolicy=''){
+ const plans=parseTelnetPublicPricing(exGstCards,gstCards,pageText);
+ const terms=String(termsText).replace(/\s+/g,' '),policy=String(consumerPolicy).replace(/\s+/g,' ');
+ if(terms&&!/We will charge you for energy supply and any other services we provide to you at the rates set out in our pricing plans/i.test(terms))throw Error('Telnet energy terms no longer refer to rates in public plans');
+ if(terms&&!/additional surcharges apply for payments made by credit card/i.test(terms))throw Error('Telnet payment surcharge terms changed');
+ if(policy&&(!/We do not charge early termination fees/i.test(policy)||!/conditional discounts/i.test(policy)))throw Error('Telnet consumer policy public fee disclosure changed');
+ return {Retailer:'Telnet Energy',Status:'scraped',Source:plans.source,Note:'First-party Telnet Energy page publishes four Auckland/Vector residential examples: standard-user and low-user Everyday Anytime and Time of Use Saver rates. It states rates are before GST and the live With GST toggle shows 15%-inclusive rounded prices. The page says exact prices depend on address and calls these Auckland examples; they are modeled regional rates, not an exact ICP quote. TOU needs a smart meter. The page also describes cheaper weekend power but its numeric day/night rates are each labeled Every day and it publishes no distinct weekend rate, so none is inferred.',rates:plans.plans,tax_basis:plans.tax_basis,rate_effective_date:null,public_price_api:plans.observed_api,eligibility:{standard_user:'Homes using more than 8,000 kWh/year',low_user:'Homes using under 8,000 kWh/year; under 9,000 kWh/year in lower South Island',time_of_use:'Smart meter required'},public_weekend_claim:'Cheaper power on weekends is advertised without a separate numerical weekend rate; day/night card bands state they apply every day.',fees:{mandatory_recurring:'Daily charge and applicable usage rates shown on the public plan cards.',credit_card_surcharge:'Terms say an additional card surcharge applies; amount not published. Avoided in base comparison by not assuming credit-card payment.',other_services:'Terms allow pass-through regulatory, network and meter-owner fees and say non-regular service charges are published on a separate schedule or provided when requested; public amount schedule was not linked from the new plans page. No unlisted recurring charge was added.',early_termination:'Consumer Care Policy says no early termination fees for residential plans.',conditional_discounts:'Consumer Care Policy says no conditional discounts on residential plans.'},exact_address_lookup:{route:assignedPublicSources['Telnet Energy'][1],jev:'Jev filled the ordinary Your address combobox, but no exact option appeared in its declared popup; no Find plans action was taken.',patchright:'Hidden Patchright typed the configured address and observed zero address suggestions. Page load called only the public GET /api/account route (HTTP 200), which returned account/session status; no ICP pricing request or rate result appeared. No property, personal, review or join action was taken.'},pricing_gaps:['Plan cards are Auckland/Vector examples, not rates qualified for the exact ICP; Telnet says prices vary by address. The published Time of Use Saver claims cheaper weekend use but exposes no distinct numerical weekend price. Non-regular service fees and credit-card surcharge amounts are not published on the linked plan page; no such amount is included in the comparison.']};
 }
 
 export function captureAotea(planText,policyText,schedules,faqText=''){

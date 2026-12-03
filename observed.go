@@ -289,6 +289,13 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 		return err
 	}
 	extra = append(extra, pulse...)
+	if err == nil && household.ICP == icp {
+		telnet, err := telnetMonthlyCosts(root, household.Network, months, totalKWh, days)
+		if err != nil {
+			return err
+		}
+		extra = append(extra, telnet...)
+	}
 	writePublishedRanking(w, d, months, totalKWh, extra...)
 	return writeWholesaleReplay(w, root, icp, rows, a, z)
 }

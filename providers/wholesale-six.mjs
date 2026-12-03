@@ -5,7 +5,7 @@ export const urls={
  'Power Edge':'https://poweredge.nz/joinnow/',
  'Aotea Energy':'https://www.aoteaenergy.com/power-plan',
  'Ecosmart':'https://www.ecosmart.co.nz/legal/rates/',
- 'Telnet Energy':'https://www.telnetnz.co.nz/en/energy/'
+ 'Telnet Energy':'https://energy.telnetnz.co.nz/'
 };
 export const emi='https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices';
 const normalize=t=>t.replace(/\s+/g,' ').trim();
@@ -93,7 +93,22 @@ export function capture(name,text,extra={}){
  case 'Power Edge':need(t,/exclusively for owners of solar systems/i);need(t,/ICP will attempt to autofill/i);base.Note='Solar eligibility unconfirmed; export rates are not import rates. Quote form requires personal details and bill; read-only ICP lookup is separate from offer.';break;
  case 'Aotea Energy':base.Fees=parseAotea(t);base.Note='Mandatory AE-1 and installation, subscription plus wholesale pass-through; advertised amounts GST basis not verified here. Battery simulation and actual half-hours required. Public network schedule links available; bill analysis requires upload.';base.Schedules=extra.schedules??[];break;
  case 'Ecosmart':base.Fees=parseEco(extra.rows??[],t);base.Source=extra.url??base.Source;base.Note='Published GST-inclusive components including separate Vector transmission charge. Delivery, loss factor, actual half-hours and acceptance still required; signup gated by email verification and customer API keyed.';break;
- case 'Telnet Energy':need(t,/residential and commercial customers/i);need(t,/discuss the offer/i);base.Note='Individual offer after downloadable application; no import tariff, solar rebate amount or eligibility verified.';break;
+ case 'Telnet Energy':{
+  need(t,/Example prices for Auckland \(Vector network\), before GST/i);need(t,/Prices shown are before GST/i);need(t,/Everyday Anytime/i);need(t,/Time of Use Saver/i);
+  const cards=extra.cards;
+  if(!Array.isArray(cards)||cards.length!==4)throw Error('Telnet example card set changed');
+  const specs=[
+   [['Daily charge',/Daily charge\s+\$([\d.]+)\/day/i,'day'],['Anytime usage',/Anytime usage\s+([\d.]+)c\/kWh/i,'kWh']],
+   [['Daily charge',/Daily charge\s+\$([\d.]+)\/day/i,'day'],['Daytime usage',/Daytime Every day\s+07:00\s*[–-]\s*21:00\s+([\d.]+)c\/kWh/i,'kWh'],['Night usage',/Night Every day\s+21:00\s*[–-]\s*07:00\s+([\d.]+)c\/kWh/i,'kWh']],
+   [['Daily charge',/Daily charge\s+\$([\d.]+)\/day/i,'day'],['Anytime usage',/Anytime usage\s+([\d.]+)c\/kWh/i,'kWh']],
+   [['Daily charge',/Daily charge\s+\$([\d.]+)\/day/i,'day'],['Daytime usage',/Daytime Every day\s+07:00\s*[–-]\s*21:00\s+([\d.]+)c\/kWh/i,'kWh'],['Night usage',/Night Every day\s+21:00\s*[–-]\s*07:00\s+([\d.]+)c\/kWh/i,'kWh']]
+  ];
+  const userTypes=['Standard','Standard','Low-user','Low-user'],planTypes=['Anytime','Time of Use','Anytime','Time of Use'];
+  base.Fees=specs.flatMap((rows,i)=>rows.map(([label,re,unit])=>{const value=amount(normalize(cards[i]),re);return fee(`${userTypes[i]} ${planTypes[i]} ${label}`,unit==='kWh'?value/100:value,unit)}));
+  base.Status='Regional example rates; exact ICP prices vary by address';
+  base.Note='First-party Auckland/Vector example rates are parsed from the four public cards (ex GST); exact address prices may vary. The separate assigned-public adapter retains GST-inclusive toggle values and replays these plans against actual half-hour consumption. TOU requires a smart meter; standard/low-user thresholds apply. The numeric page offers no separate weekend rate. Credit-card surcharge and other pass-through/service-fee amounts are not published here.';
+  break;
+ }
  default:throw Error('Unknown retailer');
  }
  return base;

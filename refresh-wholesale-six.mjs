@@ -17,7 +17,7 @@ async function visit(name){try{return await owned(async page=>{
  await page.goto(urls[name],{waitUntil:'domcontentloaded',timeout:22000});
  if(name==='Ecosmart'){const link=await page.evaluate(()=>[...document.links].find(a=>/Rates effective/i.test(a.innerText)&&/Current/i.test(a.parentElement?.innerText??''))?.href);if(!link||new URL(link).origin!==new URL(urls[name]).origin)throw Error('Current rate link missing');await page.goto(link,{waitUntil:'domcontentloaded',timeout:22000})}
  let err;for(let i=0;i<5;i++){try{
- const d=await page.evaluate(()=>({text:document.body.innerText,rows:[...document.querySelectorAll('table tr')].map(r=>[...r.cells].map(c=>c.innerText.trim())),url:location.href,schedules:[...document.links].filter(a=>a.innerText.trim()==='Download'&&a.href.endsWith('.pdf')).map(a=>a.href)}));
+ const d=await page.evaluate(()=>({text:document.body.innerText,rows:[...document.querySelectorAll('table tr')].map(r=>[...r.cells].map(c=>c.innerText.trim())),cards:[...document.querySelectorAll('#plans article')].map(x=>x.innerText),url:location.href,schedules:[...document.links].filter(a=>a.innerText.trim()==='Download'&&a.href.endsWith('.pdf')).map(a=>a.href)}));
  const captured=capture(name,d.text,d);
  if(name==='PowerHub'){
  const url='https://www.powerhubgroup.com/billexplainer';

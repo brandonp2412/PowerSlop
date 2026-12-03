@@ -54,6 +54,44 @@ func TestPulseSelectraReferenceReplaysPublishedBandsAndWeekendDiscount(t *testin
 	}
 }
 
+func TestTelnetPublishedVectorPlansReplayActualIntervalsAndUserClass(t *testing.T) {
+	root := t.TempDir()
+	fixture := `{"Telnet Energy":{"status":"scraped","network":"Vector","rates":[{"name":"Everyday Anytime","user_class":"standard","mode":"anytime","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":3.06,"anytime_nzd_per_kwh_inc_gst":0.267},{"name":"Time of Use Saver","user_class":"standard","mode":"time_of_use","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":3.39,"daytime_nzd_per_kwh_inc_gst":0.314,"night_nzd_per_kwh_inc_gst":0.153},{"name":"Everyday Anytime","user_class":"low_user","mode":"anytime","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":1.97,"anytime_nzd_per_kwh_inc_gst":0.316},{"name":"Time of Use Saver","user_class":"low_user","mode":"time_of_use","source":"https://energy.telnetnz.co.nz/","daily_nzd_per_day_inc_gst":1.97,"daytime_nzd_per_kwh_inc_gst":0.378,"night_nzd_per_kwh_inc_gst":0.189}]}}`
+	if err := os.WriteFile(filepath.Join(root, "public-scraping-a.json"), []byte(fixture), 0600); err != nil {
+		t.Fatal(err)
+	}
+	start, _ := day("2026-01-01")
+	end := start.AddDate(0, 1, 0)
+	readings := make([]Interval, int(end.Sub(start)/(30*time.Minute)))
+	for i := range readings {
+		readings[i] = Interval{At: start.Add(time.Duration(i) * 30 * time.Minute), KWh: 1}
+	}
+	month := observedMonth{Start: start, End: end, Readings: readings}
+	got, err := telnetMonthlyCosts(root, "Vector", []observedMonth{month}, 1488, 31)
+	if err != nil || len(got) != 2 {
+		t.Fatalf("standard plans=%+v err=%v", got, err)
+	}
+	wantAnytime := 31*3.06 + 1488*.267
+	wantTOU := 31*3.39 + 31*(28*.314+20*.153)
+	if math.Abs(got[0].Monthly-wantAnytime) > 1e-8 || math.Abs(got[1].Monthly-wantTOU) > 1e-8 || got[0].Unconditional || got[1].Unconditional {
+		t.Fatalf("unexpected standard Telnet costs: got=%+v anytime=%.8f tou=%.8f", got, wantAnytime, wantTOU)
+	}
+	for i := range readings {
+		readings[i].KWh = .1
+	}
+	month.Readings = readings
+	low, err := telnetMonthlyCosts(root, "Vector", []observedMonth{month}, 148.8, 31)
+	if err != nil || len(low) != 2 || !strings.Contains(low[0].Name, "low_user") || math.Abs(low[0].Monthly-(31*1.97+148.8*.316)) > 1e-8 {
+		t.Fatalf("low-user pricing not selected from observed usage: %+v err=%v", low, err)
+	}
+	if exact, err := telnetMonthlyCosts(root, "Vector", []observedMonth{month}, 8000*31.0/365, 31); err != nil || len(exact) != 0 {
+		t.Fatalf("exact 8,000-kWh threshold should remain unresolved: %+v err=%v", exact, err)
+	}
+	if foreign, err := telnetMonthlyCosts(root, "Powerco", []observedMonth{month}, 148.8, 31); err != nil || len(foreign) != 0 {
+		t.Fatalf("Vector example used on non-Vector network: %+v err=%v", foreign, err)
+	}
+}
+
 func TestPlusPriceMatchIsShownAsConditionalScenario(t *testing.T) {
 	got := plusPriceMatchScenario([]publishedCost{{Retailer: "Powershop", Name: "Standard Power (current tariff, no packs)", Monthly: 321.45}})
 	if len(got) != 1 || got[0].Monthly != 321.45 || got[0].Unconditional || !strings.Contains(got[0].Note, "may be unable to match") {

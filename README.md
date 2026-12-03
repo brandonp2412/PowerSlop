@@ -4,7 +4,7 @@ Find the cheapest electricity plan for your ICP using independently retrieved re
 
 ## Auckland retailer pricing
 
-**19/31** with working public tariff extraction. Partial public price components are documented where full tariff costs are unavailable. Checkmarks describe extracted tariff coverage, not eligibility at your ICP.
+**20/31** with working public tariff extraction. Partial public price components are documented where full tariff costs are unavailable. Checkmarks describe extracted tariff coverage, not eligibility at your ICP.
 
 [Electricity Authority residential trader register (October 2026)](https://www.emi.ea.govt.nz/Retail/Reports/HR5D1V?MarketSegment=Res&ParentCompany=N&RegionType=REG_COUNCIL&Show=ICPs).
 
@@ -33,7 +33,7 @@ Find the cheapest electricity plan for your ICP using independently retrieved re
 - [ ] [Aotea Energy](https://www.aoteaenergy.com/power-plan) — partial
 - [x] [Local Energy](https://switch.local.energy/en_NZ)
 - [x] [Ecosmart](https://www.ecosmart.co.nz/legal/rates/2026-09-01/) — historical wholesale import replay
-- [ ] [Telnet Energy](https://www.telnetnz.co.nz/en/energy/)
+- [x] [Telnet Energy](https://energy.telnetnz.co.nz/) — published Auckland/Vector example rates; exact ICP prices vary by address
 - [ ] [Lodestone Energy](https://lodestoneenergy.co.nz/) — allocation/settlement terms are public; numeric tariff amounts are not
 - [ ] Paua to the People — wholesale billing model and daily/usage fees published; spot and delivery total incomplete
 - [ ] Tensor NZ — public GST-inclusive service charges; residential import quote is contact-only

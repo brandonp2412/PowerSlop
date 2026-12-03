@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
 
 test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
  const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
@@ -45,6 +45,27 @@ test('Pulse third-party Auckland rate card is parsed only as a dated comparable 
  const r=parsePulseSelectraReference(text,'2026-10-13','2026-12-03T00:00:00Z');
  assert.equal(r.daily_nzd_per_day,3.22);assert.equal(r.weekday_peak_nzd_per_kwh,.4459);assert.equal(r.weekday_off_peak_nzd_per_kwh,.345);assert.equal(r.weekday_night_nzd_per_kwh,.2805);assert.equal(r.typical_annual_price_nzd,3318);assert.equal(r.typical_annual_usage_kwh,7000);assert.equal(r.page_last_updated,'2026-10-13');assert.match(r.data_basis,/third-party comparable rate reference/);
  assert.throws(()=>parsePulseSelectraReference(text.replace('Daily 322.00c','Daily unknown'),'2026-10-13'));
+});
+
+test('Telnet first-party Auckland rate cards capture every user class, daily charge, usage rate and live GST display',()=>{
+ const before=[
+  'STANDARD USER Everyday Anytime Homes using more than 8,000 kWh a year Daily charge $2.66/day Anytime usage 23.2c/kWh',
+  'STANDARD USER Time of Use Saver Homes using more than 8,000 kWh a year smart meter required Daily charge $2.95/day Daytime Every day 07:00–21:00 27.3c/kWh Night Every day 21:00–07:00 13.3c/kWh Cheaper power at night and on weekends',
+  'LOW USER Everyday Anytime Smaller homes using under 8,000 kWh a year Daily charge $1.71/day Anytime usage 27.5c/kWh',
+  'LOW USER Time of Use Saver Smaller homes using under 8,000 kWh a year smart meter required Daily charge $1.71/day Daytime Every day 07:00–21:00 32.9c/kWh Night Every day 21:00–07:00 16.4c/kWh'
+ ];
+ const withGst=[
+  before[0].replace('$2.66/day',' $3.06/day').replace('23.2c/kWh','26.7c/kWh'),
+  before[1].replace('$2.95/day','$3.39/day').replace('27.3c/kWh','31.4c/kWh').replace('13.3c/kWh','15.3c/kWh'),
+  before[2].replace('$1.71/day','$1.97/day').replace('27.5c/kWh','31.6c/kWh'),
+  before[3].replace('$1.71/day','$1.97/day').replace('32.9c/kWh','37.8c/kWh').replace('16.4c/kWh','18.9c/kWh')
+ ];
+ const info='Example prices for Auckland (Vector network), before GST. Prices shown are before GST. Prices shown include GST at 15%.';
+ const parsed=parseTelnetPublicPricing(before,withGst,info);
+ assert.equal(parsed.plans.length,4);assert.equal(parsed.plans[0].daily_nzd_per_day_inc_gst,3.06);assert.equal(parsed.plans[0].anytime_nzd_per_kwh_inc_gst,.267);assert.equal(parsed.plans[1].daytime_nzd_per_kwh_inc_gst,.314);assert.equal(parsed.plans[1].night_nzd_per_kwh_inc_gst,.153);assert.match(parsed.plans[1].weekend_claim,/no separate weekend price/);assert.equal(parsed.plans[3].user_class,'low_user');
+ const captured=captureTelnetPublicPricing(before,withGst,info,'We will charge you for energy supply and any other services we provide to you at the rates set out in our pricing plans. Additional surcharges apply for payments made by credit card.','We do not charge early termination fees or conditional discounts on residential plans.');
+ assert.equal(captured.Status,'scraped');assert.equal(captured.rates.length,4);assert.equal(captured.rates[1].time_bands.night,'Every day 21:00–07:00');assert.match(captured.pricing_gaps[0],/Auckland\/Vector examples/);assert.ok(assignedPublicSources['Telnet Energy'].includes('https://energy.telnetnz.co.nz/'));
+ assert.throws(()=>parseTelnetPublicPricing(before,withGst,info.replace('Vector network','Powerco network')));
 });
 
 test('Power Edge captures the new GST-inclusive service fee card without treating event charges as recurring rates',()=>{
@@ -112,7 +133,7 @@ test('live assigned results retain numeric tariffs and keep unresolved provider 
  const data=JSON.parse(readFileSync(new URL('../public-scraping-a.json',import.meta.url),'utf8'));
  assert.equal(data['Stack Energy'].status,'scraped');assert.equal(data['Stack Energy'].rates[0].Daily,2.6);assert.equal(data['Stack Energy'].rates[0].Volume,.21);
  assert.equal(data.PowerHub.configured_vector_distribution.loss_factor,1.0659);assert.equal(data.PowerHub.configured_gxp_transmission_rate.monthly_nzd_per_0_001_percent_gxp_share_ex_gst,23.1156);assert.equal(data.PowerHub.metering_provider_evidence.numeric_lease_rate_nzd_per_day,null);
- assert.equal(data['Aotea Energy'].configured_icp_network_rate.category,'WRHSC');assert.match(data['Aotea Energy'].eligibility,/claims conflict/);assert.equal(data['Telnet Energy'].status,'no_public_tariff');
+ assert.equal(data['Aotea Energy'].configured_icp_network_rate.category,'WRHSC');assert.match(data['Aotea Energy'].eligibility,/claims conflict/);assert.equal(data['Telnet Energy'].status,'scraped');assert.equal(data['Telnet Energy'].rates.length,4);assert.equal(data['Telnet Energy'].rates[0].daily_nzd_per_day_inc_gst,3.06);
 });
 
 test('Adonis PDF service fees retain published event costs and payment terms',()=>{

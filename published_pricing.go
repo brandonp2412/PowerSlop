@@ -36,6 +36,119 @@ type pulseComparableReference struct {
 	TypicalAnnualUsageKWh float64 `json:"typical_annual_usage_kwh"`
 }
 
+type telnetPublicPlan struct {
+	Name          string  `json:"name"`
+	UserClass     string  `json:"user_class"`
+	Mode          string  `json:"mode"`
+	Restriction   string  `json:"restriction"`
+	Source        string  `json:"source"`
+	DailyIncGST   float64 `json:"daily_nzd_per_day_inc_gst"`
+	AnytimeIncGST float64 `json:"anytime_nzd_per_kwh_inc_gst"`
+	DaytimeIncGST float64 `json:"daytime_nzd_per_kwh_inc_gst"`
+	NightIncGST   float64 `json:"night_nzd_per_kwh_inc_gst"`
+}
+
+func telnetPublicPlans(root, network string) ([]telnetPublicPlan, error) {
+	var entry struct {
+		Status  string             `json:"status"`
+		Network string             `json:"network"`
+		Rates   []telnetPublicPlan `json:"rates"`
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var all map[string]json.RawMessage
+	if err = json.Unmarshal(raw, &all); err != nil {
+		return nil, err
+	}
+	data, ok := all["Telnet Energy"]
+	if !ok || json.Unmarshal(data, &entry) != nil || entry.Status != "scraped" || entry.Network != network || network != "Vector" || len(entry.Rates) != 4 {
+		return nil, nil
+	}
+	for _, p := range entry.Rates {
+		if p.Source != "https://energy.telnetnz.co.nz/" || (p.UserClass != "standard" && p.UserClass != "low_user") || !validMarketAmount(p.DailyIncGST) {
+			return nil, nil
+		}
+		if p.Mode == "anytime" {
+			if !validMarketAmount(p.AnytimeIncGST) {
+				return nil, nil
+			}
+		} else if p.Mode == "time_of_use" {
+			if !validMarketAmount(p.DaytimeIncGST) || !validMarketAmount(p.NightIncGST) {
+				return nil, nil
+			}
+		} else {
+			return nil, nil
+		}
+	}
+	return entry.Rates, nil
+}
+
+// Telnet's first-party page gives GST-inclusive display amounts for Auckland/
+// Vector examples, not an ICP quote. Replay only the user class supported by
+// measured actual annual use and keep all rows marked as regional scenarios.
+func telnetMonthlyCosts(root, network string, months []observedMonth, observedKWh float64, observedDays int) ([]publishedCost, error) {
+	plans, err := telnetPublicPlans(root, network)
+	if err != nil || len(plans) == 0 || len(months) == 0 || observedDays <= 0 {
+		return nil, err
+	}
+	annualized := observedKWh * 365 / float64(observedDays)
+	userClass := ""
+	if annualized > 8000 {
+		userClass = "standard"
+	} else if annualized < 8000 {
+		userClass = "low_user"
+	} else {
+		return nil, nil // Public terms leave exactly 8,000 kWh outside both labels.
+	}
+	var costs []publishedCost
+	for _, p := range plans {
+		if p.UserClass != userClass {
+			continue
+		}
+		total, count := 0.0, 0
+		for _, m := range months {
+			if !m.full() {
+				continue
+			}
+			var rate func(time.Time) (float64, error)
+			if p.Mode == "anytime" {
+				rate = func(time.Time) (float64, error) { return p.AnytimeIncGST, nil }
+			} else {
+				rate = func(at time.Time) (float64, error) {
+					t := at.In(nz)
+					if t.Hour() >= 7 && t.Hour() < 21 {
+						return p.DaytimeIncGST, nil
+					}
+					return p.NightIncGST, nil
+				}
+			}
+			cost, err := replayElectricity(m.Readings, m.Start, m.End, p.DailyIncGST, rate)
+			if err != nil {
+				return nil, err
+			}
+			total += cost
+			count++
+		}
+		if count == 0 {
+			continue
+		}
+		name := p.Name + " (Auckland/Vector " + p.UserClass + " example)"
+		basis := "Published GST-inclusive Auckland/Vector example rates applied to actual half-hour consumption; user class selected from measured annualized usage"
+		note := "Telnet's public page says exact prices depend on address and labels these as Auckland/Vector examples, not an exact ICP quote; no tariff effective date is displayed. Terms allow regulatory, network and meter-owner pass-throughs and the public page does not quantify any additional amount, so none is assumed zero or added."
+		if p.Mode == "time_of_use" {
+			basis += "; every-day daytime 07:00–21:00 and night 21:00–07:00 rates replayed"
+			note += " The page claims cheaper weekend use but publishes no distinct weekend rate; the displayed day/night rates are labeled every day, so no extra weekend discount is inferred. This plan also requires a smart meter."
+		}
+		costs = append(costs, publishedCost{Retailer: "Telnet Energy", Name: name, Source: p.Source, Monthly: total / float64(count), Basis: basis, Note: note, Unconditional: false})
+	}
+	return costs, nil
+}
+
 func pulseComparableRate(root string) (*pulseComparableReference, error) {
 	var all map[string]struct {
 		Status  string `json:"status"`
