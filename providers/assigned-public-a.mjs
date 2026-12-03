@@ -225,6 +225,10 @@ export function captureAdonis(pageText,feeDoc,regional){
 
 export function capturePowerHub(plans,billExplainer,faq){
  const captured=captureAssignedPublic('PowerHub',plans,{feesText:plans});
+ const currentAt=String(plans).match(/Current at\s+(\d{1,2} [A-Za-z]+ \d{4})/i);
+ if(!currentAt)throw Error('PowerHub fee schedule publication date missing');
+ const effectiveDate=new Date(currentAt[1]+' UTC');
+ if(!Number.isFinite(effectiveDate.getTime()))throw Error('PowerHub fee schedule publication date invalid');
  if(!/meter's daily operating and reading charge[\s\S]{0,80}passed through at cost/i.test(billExplainer))throw Error('PowerHub metering pass-through disclosure changed');
  if(!/Vector is the exception[\s\S]{0,100}distinct charge/i.test(billExplainer))throw Error('PowerHub Vector transmission explanation changed');
  const answers=faq??{};
@@ -234,7 +238,22 @@ export function capturePowerHub(plans,billExplainer,faq){
  if(!/Only to what you export/i.test(exportTerms)||!/never applies to the power you consume/i.test(exportTerms))throw Error('PowerHub export fee scope changed');
  const monthly=answers['What do I actually pay each month?']??'';
  if(!/wholesale spot price/i.test(monthly)||!/2.3 cents per kWh/i.test(monthly)||!/\$5\.75 a month for billing/i.test(monthly)||!/include GST/i.test(monthly))throw Error('PowerHub monthly charge disclosure changed');
- return {...captured,billing_source:assignedPublicSources.PowerHub[2],billing_component_terms:'Meter charge is MEP-set at cost. Vector transmission is a separate pass-through; public amount depends on invoice.',prudential:{status:'Refundable security, not a fee',estimated_nzd_per_expected_annual_kwh:0.05,examples_nzd:{10000:500,14000:700,20000:1000},based_on_actual_invoiced_requirement:true,returned_when_leaving:true,source:assignedPublicSources.PowerHub[1]},export_fee_terms:exportTerms,monthly_charge_terms:monthly,fee_schedule_complete_statement:answers['Are there charges that are not on the fee schedule?']??''};
+ return {...captured,fee_schedule_current_at:effectiveDate.toISOString().slice(0,10),fee_schedule_current_at_display:currentAt[1],billing_source:assignedPublicSources.PowerHub[2],billing_component_terms:'Meter charge is MEP-set at cost. Vector transmission is a separate pass-through; public amount depends on invoice.',prudential:{status:'Refundable security, not a fee',estimated_nzd_per_expected_annual_kwh:0.05,examples_nzd:{10000:500,14000:700,20000:1000},based_on_actual_invoiced_requirement:true,returned_when_leaving:true,source:assignedPublicSources.PowerHub[1]},export_fee_terms:exportTerms,monthly_charge_terms:monthly,fee_schedule_complete_statement:answers['Are there charges that are not on the fee schedule?']??''};
+}
+
+export function extractPowerHubFaqAnswers(body,questions){
+ const text=String(body??'').replace(/\u200b/g,'').replace(/\r/g,'');
+ if(!Array.isArray(questions)||questions.length===0)throw Error('PowerHub FAQ question list missing');
+ const positions=questions.map(q=>({question:q,index:text.indexOf(q)}));
+ if(positions.some(x=>x.index<0))throw Error('PowerHub live FAQ question missing');
+ const answers={};
+ for(let i=0;i<positions.length;i++){
+  const current=positions[i],next=positions.slice(i+1).map(x=>x.index).filter(x=>x>current.index).sort((a,b)=>a-b)[0]??text.length;
+  const answer=text.slice(current.index+current.question.length,next).trim();
+  if(!answer)throw Error('PowerHub live FAQ answer missing: '+current.question);
+  answers[current.question]=answer;
+ }
+ return answers;
 }
 
 export function captureStack(home,quote){
@@ -397,5 +416,5 @@ export function adonisLiveValidation(captured){
 export function powerHubLiveValidation(captured){
  const service=captured.fees.find(x=>x.Label==='Consumption service')?.Amount;
  const levy=captured.fees.find(x=>x.Label==='Levy')?.Amount;
- return `Live public schedule: ${(service*100).toFixed(1)}c/kWh consumption service; $${captured.fees.find(x=>x.Label==='Billing')?.Amount.toFixed(2)}/month billing; ${(levy*100).toFixed(4)}c/kWh Authority levy; Cat 1 memberships $${captured.membership.join(', $')}; metering and Vector transmission are passed through, with household allocation inputs unresolved.`;
+ return `Live public schedule (current at ${captured.fee_schedule_current_at_display}): ${(service*100).toFixed(1)}c/kWh consumption service; $${captured.fees.find(x=>x.Label==='Billing')?.Amount.toFixed(2)}/month billing; ${(levy*100).toFixed(4)}c/kWh Authority levy; Cat 1 memberships $${captured.membership.join(', $')}; metering and Vector transmission are passed through, with household allocation inputs unresolved.`;
 }

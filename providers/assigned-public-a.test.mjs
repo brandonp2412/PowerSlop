@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
 
 test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
  const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
@@ -109,6 +109,23 @@ test('Telnet first-party Auckland rate cards capture every user class, daily cha
  const captured=captureTelnetPublicPricing(before,withGst,info,'We will charge you for energy supply and any other services we provide to you at the rates set out in our pricing plans. Additional surcharges apply for payments made by credit card.','We do not charge early termination fees or conditional discounts on residential plans.');
  assert.equal(captured.Status,'scraped');assert.equal(captured.rates.length,4);assert.equal(captured.rates[1].time_bands.night,'Every day 21:00–07:00');assert.match(captured.pricing_gaps[0],/Auckland\/Vector examples/);assert.ok(assignedPublicSources['Telnet Energy'].includes('https://energy.telnetnz.co.nz/'));
  assert.throws(()=>parseTelnetPublicPricing(before,withGst,info.replace('Vector network','Powerco network')));
+});
+
+test('PowerHub captures answer text from its current public FAQ renderer',()=>{
+ const questions=['What do I actually pay each month?','Are there charges that are not on the fee schedule?','What is the membership fee?'];
+ const body='Frequently asked questions\n'+questions[0]+'\nThe wholesale spot price and 2.3 cents per kWh; $5.75 a month for billing.\n'+questions[1]+'\nNo charges from PowerHub; payment provider fees are separate.\n'+questions[2]+'\nCat 1 is $368 for three years.';
+ const answers=extractPowerHubFaqAnswers(body,questions);
+ assert.match(answers[questions[0]],/wholesale spot price/);assert.match(answers[questions[1]],/payment provider fees/);assert.match(answers[questions[2]],/Cat 1 is \$368/);
+ assert.throws(()=>extractPowerHubFaqAnswers(body,questions.concat('Missing FAQ')));
+});
+
+test('PowerHub retains the public fee schedule current-at date and mandatory fee amounts',()=>{
+ const baseFees={3:368,6:661.25,12:1213.25};const tiers=[3,6,12].map(y=>`${y} year term - `+[1,2,3,4,5].map(c=>`Cat ${c} $${(baseFees[y]*c).toFixed(2)}`).join(' | ')).join('\n');
+ const plans=`All prices on this page include GST. Current at 30 September 2026. Metering (MEP) charges - pass-through Network charges - pass-through half-hourly wholesale market price\n${tiers}\nSwitch-in - $5.75 Credit check, residential - $6.90 Billing - $5.75 per month Direct debit from a bank account - $0.90 Visa or Mastercard - 1.95% of the payment, minimum $0.90 PowerHub service fee, consumption - 2.3 cents per kWh Electricity Authority levy - pass-through, 0.3335 cents per kWh Failed payment - $9.90 service fee, feed-in - 10% Battery subscription, optional - $171.35 per month Ground-mounted solar, optional - $6,325 $171.35 a month on your normal PowerHub bill`;
+ const bill='Vector is the exception and raises it as a distinct charge. Your meter\'s daily operating and reading charge is passed through at cost.';
+ const faq={'What is the Refundable Prudential, and how much is it?':'About 5 cents per kWh of your expected annual use. It is not a fee and returned to you when you leave.','What is the 10%, and when does it apply?':'Only to what you export. It never applies to the power you consume.','What do I actually pay each month?':'The wholesale spot price, 2.3 cents per kWh, and $5.75 a month for billing. The PowerHub charges above include GST.','Are there charges that are not on the fee schedule?':'No charges from PowerHub.','Do you add a markup to the wholesale price?':'No markup.'};
+ const r=capturePowerHub(plans,bill,faq);assert.equal(r.fee_schedule_current_at,'2026-09-30');assert.ok(Math.abs(r.fees.find(x=>x.Label==='Levy').Amount-.003335)<1e-12);assert.equal(r.fees.find(x=>x.Label==='Billing').Amount,5.75);assert.equal(r.membership[0],368);
+ assert.throws(()=>capturePowerHub(plans.replace('Current at 30 September 2026.',''),bill,faq));
 });
 
 test('Power Edge captures the new GST-inclusive service fee card without treating event charges as recurring rates',()=>{
