@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseElectricityChangeNotice,parsePulseSelectraReference,parsePulseKiwiSwitchReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub,parsePowerHubMembershipGuidance} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseElectricityChangeNotice,parsePulseSeptemberRateNotice,parsePulseSelectraReference,parsePulseKiwiSwitchReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,parsePowerEdgeSolarOffer,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub,parsePowerHubMembershipGuidance} from './assigned-public-a.mjs';
 
 const powerEdgeFeeText=`The following service fees will apply to the below additional services:
 Bond (minimum charge where applicable)
@@ -128,6 +128,13 @@ test('Pulse April 2026 electricity price-change notice is recorded without fabri
  const captured=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','','','','','','',null,'','','','','',notice,'Power Compare secondary reference did not render in the anonymous refresh tab.');
  assert.equal(captured.partial_components.electricity_price_change_notice.numeric_tariff_published,false);assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes(parsed.source));
  assert.equal(captured.partial_components.power_compare_reference_status.status,'temporarily_unavailable');assert.equal(captured.partial_components.power_compare_reference,undefined);
+});
+
+test('Pulse September rate notice preserves the account-number route without inventing tariff values',()=>{
+ const text="From 1 September 2026, you'll be able to view your new rates by visiting pulseenergy.co.nz/price-info and entering your Account Number.";
+ const r=parsePulseSeptemberRateNotice(text);
+ assert.equal(r.rates_viewable_from,'2026-09-01');assert.equal(r.requires_existing_account_number,true);assert.equal(r.numeric_rates_in_notice,false);assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://help.pulseenergy.co.nz/hc/en-us/articles/60825756711833-How-much-will-my-rates-increase-by'));
+ assert.throws(()=>parsePulseSeptemberRateNotice(text+' The new daily price is $3.20.'));
 });
 
 test('Pulse Power Shift product schedule normalizes included delivery charges and fair-use rules without inventing rates',()=>{

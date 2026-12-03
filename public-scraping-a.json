@@ -22,14 +22,21 @@
       "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
       "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
       "https://help.pulseenergy.co.nz/hc/en-us/articles/54607622761113-1-April-2026-Price-Change",
-      "https://kiwiswitch.co.nz/power-companies/"
+      "https://kiwiswitch.co.nz/power-companies/",
+      "https://help.pulseenergy.co.nz/hc/en-us/articles/60825756711833-How-much-will-my-rates-increase-by"
     ],
-    "live_validation": "Official Power Shift and Price Promise schedules publish components, discount duration and eligibility, but no numeric daily or usage rates. KiwiSwitch's live Auckland reference cites Billy for an 18 October 2026 GST-inclusive Vector address and is captured as a modeled numeric comparison, not a Pulse quote. Its published rates are $3.243/day, 44.59c peak, 34.50c off-peak and 28.05c night; weekend rates are half. The official fee schedule captures 21 GST-inclusive conditional/event entries across electricity, metering and payment categories, including two rows priced “As quoted”.",
+    "live_validation": "Official Power Shift and Price Promise schedules publish components, discount duration and eligibility, but no numeric daily or usage rates. September 2026 help notice says rates can be viewed from 1 September 2026 after entering the account number; the notice has no amounts. KiwiSwitch's live Auckland reference cites Billy for an 18 October 2026 GST-inclusive Vector address and is captured as a modeled numeric comparison, not a Pulse quote. Its published rates are $3.243/day, 44.59c peak, 34.50c off-peak and 28.05c night; weekend rates are half. The official fee schedule captures 21 GST-inclusive conditional/event entries across electricity, metering and payment categories, including two rows priced “As quoted”.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
       "signup_credit_nzd": 180,
       "signup_credit_condition": "New residential electricity customers; promo code 180OFF; offer terms apply",
+      "september_2026_rate_notice": {
+        "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/60825756711833-How-much-will-my-rates-increase-by",
+        "rates_viewable_from": "2026-09-01",
+        "requires_existing_account_number": true,
+        "numeric_rates_in_notice": false
+      },
       "power_shift_daily_off_peak": true,
       "power_shift_peak_hours": "07:00–11:00 and 17:00–21:00",
       "power_shift_off_peak_hours": "11:00–17:00 and 21:00–23:00",
@@ -136,7 +143,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T08:11:39.413Z",
+        "captured_at": "2026-12-03T08:21:27.505Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -155,7 +162,7 @@
         "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
         "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T08:11:39.415Z",
+        "captured_at": "2026-12-03T08:21:27.506Z",
         "billy_checked_date": "18 Oct 2026",
         "typical_annual_usage_kwh": 8000
       }
@@ -171,7 +178,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T08:11:39.413Z",
+      "captured_at": "2026-12-03T08:21:27.505Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -190,7 +197,7 @@
       "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
       "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T08:11:39.415Z",
+      "captured_at": "2026-12-03T08:21:27.506Z",
       "billy_checked_date": "18 Oct 2026",
       "typical_annual_usage_kwh": 8000
     },
