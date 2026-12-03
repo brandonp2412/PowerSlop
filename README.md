@@ -2,6 +2,16 @@
 
 Find the cheapest electricity plan for your ICP using independently retrieved retailer tariffs and actual household consumption.
 
+## JavaScript development
+
+With Node.js 24, run `npm ci` to install the JavaScript tooling.
+`npm run format` formats the `.mjs` files and adds blank lines between
+top-level statements. Consecutive imports can stay together. In the outermost
+blocks, it also separates loops, `try` blocks, and other large constructs
+from adjacent statements. `npm run lint`
+checks lint and top-level spacing. `npm run check` also checks formatting
+and runs the Node.js tests. GitHub Actions runs it on pushes and pull requests.
+
 ## Auckland retailer pricing
 
 Powerslop extracts public tariffs for 21 of 31 retailers, including regional examples and plans outside Auckland. A checkmark indicates tariff extraction. The other ten retailers have [recorded adapters and pricing outcomes](OPERATIONS.md#public-pricing-check-for-the-remaining-retailers).
