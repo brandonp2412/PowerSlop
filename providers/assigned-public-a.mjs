@@ -123,13 +123,7 @@ export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome='
  const captured=captureAssignedPublic('Power Edge',home+'\n'+join);
   const meter=home.match(/upgrade your meter[\s\S]{0,450}?FREE of charge[\s\S]{0,120}?minimum of 12 months[\s\S]{0,80}?exemption of The Line Company network/i);
  if(!meter)throw Error('Power Edge free meter upgrade terms changed');
- const serviceFees=[];
- if(feeText){
-  if(!/All fees include GST/i.test(feeText)||!/Bond[\s\S]{0,100}Residential[\s\S]{0,40}\$150/i.test(feeText)||!/Late Payment Interest[\s\S]{0,40}2% per month/i.test(feeText))throw Error('Power Edge public fee schedule changed');
-  for(const [label,pattern] of [['Residential bond',/Bond[\s\S]{0,100}Residential\s*\$150/i],['New connection per ICP',/Each new installation control point[\s\S]{0,50}up to \$250/i],['Special meter read',/Including check or final read\s*\$35/i],['Smart meter remote connect/disconnect',/Smart meter remote connection\/disconnection\s*\$50/i],['Paper bill or non-direct-debit customer',/Paper bill \/ Non Direct Debit customer\s*\$10/i],['Late payment interest',/Late Payment Interest\s*2% per month/i],['Cancellation fee',/Cancellation fee[\s\S]{0,100}\$40/i],['Contract breaking fee',/Contract breaking fees \(applicable for 24 months only\)\s*\$150/i]]){
-   const match=feeText.match(pattern);if(match)serviceFees.push({label,displayed:match[0].replace(/\s+/g,' ').trim(),gstInclusive:true,conditional_or_event_based:true});
-  }
- }
+ const serviceFees=feeText?parsePowerEdgeFeeSchedule(feeText):[];
  const timeSchedule={};
  let eaLevyReference=null;
  if(faqText){if(!/In general, Night rate is 11PM to 7AM 7 days a week/i.test(faqText)||!/For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week/i.test(faqText))throw Error('Power Edge public night-rate schedule changed');timeSchedule.general_night_hours='23:00–07:00 daily';timeSchedule.orion_and_wellington_night_hours='21:00–07:00 daily';timeSchedule.import_rate_values_published_in_faq=false;
@@ -139,6 +133,56 @@ export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome='
  }
  if(alternateHome){if(!/Peak and Off Peak import rates are available/i.test(alternateHome))throw Error('Power Edge public homepage import plan statement changed');timeSchedule.peak_and_off_peak_import_offers_available=true;timeSchedule.numeric_import_prices_published=false;timeSchedule.import_rate_statement_source=assignedPublicSources['Power Edge'][5];}
  return {...captured,export_rate_effective_date:null,free_meter_upgrade:{price:0,minimum_stay_months:12,exclusion:'The Line Company network'},service_fees:serviceFees,time_schedule:timeSchedule,...(eaLevyReference?{ea_levy_reference:eaLevyReference}:{})};
+}
+
+export function parsePowerEdgeFeeSchedule(sourceText){
+ const text=String(sourceText??'').replace(/\s+/g,' ').trim();
+ for(const phrase of ['The following service fees will apply','Metering fees','Dishonoured payment','Late Payment Interest','Paper bill / Non Direct Debit customer','Upgrade to Import-Export Meter','All fees include GST'])if(!text.toLowerCase().includes(phrase.toLowerCase()))throw Error('Power Edge service fee schedule changed: '+phrase);
+ const specs=[
+  ['Residential bond',/Bond \(minimum charge where applicable\) Residential\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Where applicable; minimum charge'],
+  ['Business bond',/Residential\s*\$\d+(?:\.\d{1,2})? Business\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Where applicable; minimum charge'],
+  ['New connection per ICP',/Each new installation control point \(where applicable\) up to \$(\d+(?:\.\d{1,2})?)/,'NZD/event','Up to the published maximum; where applicable'],
+  ['Temporary builder supply',/Temporary builder.s supply\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','When temporary builder supply is requested'],
+  ['Special meter read',/Including check or final read\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','For a check or final read'],
+  ['On-site investigation',/On-site investigation\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','For an on-site investigation'],
+  ['Fault visit same-day',/Same business day services, call received by 4pm\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Fault visit where fault is not a supply or metering problem; call by 4pm'],
+  ['Fault visit after-hours',/Weekends, public holidays and after hours \(4pm – 7am\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Fault visit where fault is not a supply or metering problem'],
+  ['Fault visit non-urgent',/Non-urgent service\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Fault visit where fault is not a supply or metering problem'],
+  ['Smart meter remote connection/disconnection',/Smart meter remote connection\/disconnection\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Per remote connection or disconnection'],
+  ['Connection same-day',/Same business day service, call received by 4pm\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Reconnection or disconnection; call by 4pm'],
+  ['Connection next business day',/Next business day service, call received by 4pm prior business day\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Reconnection or disconnection; call by 4pm prior business day'],
+  ['Connection after-hours',/Weekends, public holidays and after hours \(4pm to 7am\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Reconnection or disconnection'],
+  ['Special disconnection access fee',/Special disconnection fee \(access problems\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Where access problems prevent disconnection'],
+  ['Safety disconnection',/Temporary disconnection for safety \(business day\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Business-day safety disconnection'],
+  ['Disconnection for non-payment',/Disconnection for non-payment\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','For disconnection due to non-payment'],
+  ['Metering change visit',/Metering change \(where site visit needed, such as a meter change\) Electricity\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Metering change requiring a site visit; electrician work excluded'],
+  ['Import-export meter upgrade',/Upgrade to Import-Export Meter \(\$(\d+(?:\.\d{1,2})?) in case of switching out within less than 6 months\)\s*FREE/i,'NZD/event','Free upgrade; $150 charge if switching out in under 6 months'],
+  ['Total disconnection and meter removal',/Total disconnection \(including meter removal\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Includes meter removal'],
+  ['Meter relocation',/Meter relocation\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','For meter relocation'],
+  ['Accurate meter test',/Per meter tested, applies if meter proves to be accurate\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Applies if tested meter proves accurate'],
+  ['PrePower meter install/removal',/Install or remove PrePower meter\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Subject to availability'],
+  ['PrePower balance clear',/Clear balance\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','PrePower service'],
+  ['PrePower keypad install/removal',/Install or remove keypad\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','PrePower service'],
+  ['PrePower conversion',/PrePower to post pay \(or reverse\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','For conversion between PrePower and post-pay'],
+  ['Smart meter installation',/Electricity Smart meter installation Install\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Electricity smart meter installation'],
+  ['Dishonoured payment',/Dishonoured payment\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Per dishonoured payment'],
+  ['Late payment interest',/Late Payment Interest\s*(\d+(?:\.\d+)?)% per month/,'%/month','Late payment; calculated at 2% per month'],
+  ['Paper bill or non-direct-debit customer',/Paper bill \/ Non Direct Debit customer\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/bill','Paper bill or non-direct-debit payment'],
+  ['Debt management',/Debt management fee\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Debt management'],
+  ['Debt site visit',/Debt site visit\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Debt-related site visit'],
+  ['Work cancellation',/Cancellation fee \(when a request for work is cancelled before it is performed or you cannot be contacted as requested\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Work cancelled before performance or customer cannot be contacted as requested'],
+  ['Incomplete service appointment',/Incomplete service fee \(If you fail to meet an arranged appointment or provide access\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Missed appointment or access not provided'],
+  ['Contract breaking',/Contract breaking fees \(applicable for 24 months only\)\s*\$(\d+(?:\.\d{1,2})?)/,'NZD/event','Applies only within the first 24 months']
+ ];
+ const rows=specs.map(([label,pattern,unit,condition])=>{const match=text.match(pattern);if(!match)throw Error('Power Edge published fee missing: '+label);return {label,amount:unit==='%/month'?Number(match[1]):Number(match[1]),unit,gstInclusive:true,conditional_or_event_based:true,condition,source:assignedPublicSources['Power Edge'][3]}});
+ rows.find(x=>x.label==='Import-export meter upgrade').amount=0;
+ rows.find(x=>x.label==='Import-export meter upgrade').conditional_charge_nzd=150;
+ const thirdParty=text.match(/We may pass on fees or charges from regulatory agencies, the network operator[\s\S]{0,220}?that relate to the supply of energy or other services to you/i);
+ if(!thirdParty||!/Special fees may apply for other services/i.test(text)||!(/Debt collection costs\s*All costs/i.test(text)))throw Error('Power Edge additional pass-through fee disclosure changed');
+ rows.push({label:'Third-party network, metering and regulatory charges',amount:null,unit:'at-cost pass-through',gstInclusive:null,conditional_or_event_based:true,condition:thirdParty[0].replace(/\s+/g,' ').trim(),source:assignedPublicSources['Power Edge'][3]});
+ rows.push({label:'Debt collection costs',amount:null,unit:'actual costs',gstInclusive:null,conditional_or_event_based:true,condition:'All costs',source:assignedPublicSources['Power Edge'][3]});
+ if(!/All fees include GST/i.test(text))throw Error('Power Edge fee GST disclosure missing');
+ return rows;
 }
 
 export function parsePulseSelectraReference(sourceText,pageLastUpdated=null,capturedAt=new Date().toISOString()){

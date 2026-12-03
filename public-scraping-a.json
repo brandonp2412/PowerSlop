@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:20:58.453Z"
+        "captured_at": "2026-12-03T06:27:58.024Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T06:20:58.452Z",
+        "captured_at": "2026-12-03T06:27:58.023Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T06:20:58.452Z",
+      "captured_at": "2026-12-03T06:27:58.023Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T06:20:58.453Z"
+      "captured_at": "2026-12-03T06:27:58.024Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -418,7 +418,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:20:58.453Z"
+        "captured_at": "2026-12-03T06:27:58.024Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -1631,7 +1631,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:21:35.933Z",
+    "captured_at": "2026-12-03T06:28:40.777Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1674,9 +1674,9 @@
       "https://poweredge.nz/faq/",
       "https://poweredge.co.nz/"
     ],
-    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; current service fees are GST-inclusive. FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
+    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:21:45.640Z",
+    "captured_at": "2026-12-03T06:28:50.614Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -1684,45 +1684,328 @@
     "service_fees": [
       {
         "label": "Residential bond",
-        "displayed": "Bond (minimum charge where applicable) Residential $150",
+        "amount": 150,
+        "unit": "NZD/event",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "Where applicable; minimum charge",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Business bond",
+        "amount": 500,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Where applicable; minimum charge",
+        "source": "https://poweredge.nz/fees/"
       },
       {
         "label": "New connection per ICP",
-        "displayed": "Each new installation control point (where applicable) up to $250",
+        "amount": 250,
+        "unit": "NZD/event",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "Up to the published maximum; where applicable",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Temporary builder supply",
+        "amount": 75,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "When temporary builder supply is requested",
+        "source": "https://poweredge.nz/fees/"
       },
       {
         "label": "Special meter read",
-        "displayed": "Including check or final read $35",
+        "amount": 35,
+        "unit": "NZD/event",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "For a check or final read",
+        "source": "https://poweredge.nz/fees/"
       },
       {
-        "label": "Smart meter remote connect/disconnect",
-        "displayed": "Smart meter remote connection/disconnection $50",
+        "label": "On-site investigation",
+        "amount": 150,
+        "unit": "NZD/event",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "For an on-site investigation",
+        "source": "https://poweredge.nz/fees/"
       },
       {
-        "label": "Paper bill or non-direct-debit customer",
-        "displayed": "Paper bill / Non Direct Debit customer $10",
+        "label": "Fault visit same-day",
+        "amount": 150,
+        "unit": "NZD/event",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "Fault visit where fault is not a supply or metering problem; call by 4pm",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Fault visit after-hours",
+        "amount": 200,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Fault visit where fault is not a supply or metering problem",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Fault visit non-urgent",
+        "amount": 100,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Fault visit where fault is not a supply or metering problem",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Smart meter remote connection/disconnection",
+        "amount": 50,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Per remote connection or disconnection",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Connection same-day",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Reconnection or disconnection; call by 4pm",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Connection next business day",
+        "amount": 100,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Reconnection or disconnection; call by 4pm prior business day",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Connection after-hours",
+        "amount": 200,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Reconnection or disconnection",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Special disconnection access fee",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Where access problems prevent disconnection",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Safety disconnection",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Business-day safety disconnection",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Disconnection for non-payment",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "For disconnection due to non-payment",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Metering change visit",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Metering change requiring a site visit; electrician work excluded",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Import-export meter upgrade",
+        "amount": 0,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Free upgrade; $150 charge if switching out in under 6 months",
+        "source": "https://poweredge.nz/fees/",
+        "conditional_charge_nzd": 150
+      },
+      {
+        "label": "Total disconnection and meter removal",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Includes meter removal",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Meter relocation",
+        "amount": 190,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "For meter relocation",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Accurate meter test",
+        "amount": 200,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Applies if tested meter proves accurate",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "PrePower meter install/removal",
+        "amount": 140,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Subject to availability",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "PrePower balance clear",
+        "amount": 120,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "PrePower service",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "PrePower keypad install/removal",
+        "amount": 130,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "PrePower service",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "PrePower conversion",
+        "amount": 120,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "For conversion between PrePower and post-pay",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Smart meter installation",
+        "amount": 190,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Electricity smart meter installation",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Dishonoured payment",
+        "amount": 25,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Per dishonoured payment",
+        "source": "https://poweredge.nz/fees/"
       },
       {
         "label": "Late payment interest",
-        "displayed": "Late Payment Interest 2% per month",
+        "amount": 2,
+        "unit": "%/month",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "Late payment; calculated at 2% per month",
+        "source": "https://poweredge.nz/fees/"
       },
       {
-        "label": "Contract breaking fee",
-        "displayed": "Contract breaking fees (applicable for 24 months only) $150",
+        "label": "Paper bill or non-direct-debit customer",
+        "amount": 10,
+        "unit": "NZD/bill",
         "gstInclusive": true,
-        "conditional_or_event_based": true
+        "conditional_or_event_based": true,
+        "condition": "Paper bill or non-direct-debit payment",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Debt management",
+        "amount": 25,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Debt management",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Debt site visit",
+        "amount": 90,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Debt-related site visit",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Work cancellation",
+        "amount": 40,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Work cancelled before performance or customer cannot be contacted as requested",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Incomplete service appointment",
+        "amount": 65,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Missed appointment or access not provided",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Contract breaking",
+        "amount": 150,
+        "unit": "NZD/event",
+        "gstInclusive": true,
+        "conditional_or_event_based": true,
+        "condition": "Applies only within the first 24 months",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Third-party network, metering and regulatory charges",
+        "amount": null,
+        "unit": "at-cost pass-through",
+        "gstInclusive": null,
+        "conditional_or_event_based": true,
+        "condition": "We may pass on fees or charges from regulatory agencies, the network operator (as defined in the general terms and conditions), the meter owner, or other third party, that relate to the supply of energy or other services to you",
+        "source": "https://poweredge.nz/fees/"
+      },
+      {
+        "label": "Debt collection costs",
+        "amount": null,
+        "unit": "actual costs",
+        "gstInclusive": null,
+        "conditional_or_event_based": true,
+        "condition": "All costs",
+        "source": "https://poweredge.nz/fees/"
       }
     ],
     "time_schedule": {
@@ -1748,8 +2031,13 @@
     "eligibility": "Power packages exclusively for solar-system owners. No configured ICP eligibility determination.",
     "terms_evidence": "Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.",
     "pricing_gaps": [
-      "Power Edge publishes an approximate typical $1/month EA levy but no formula or exact ICP amount. Peak/off-peak imports are advertised without numeric rates; the ordinary quote route requests contact details and ICP before showing a price. No quote was submitted."
-    ]
+      "Power Edge publishes an approximate typical $1/month EA levy but no formula or exact ICP amount. Peak/off-peak imports are advertised without numeric import rates; its ordinary quote route requests contact details and ICP before showing a price. No quote was submitted."
+    ],
+    "research_fallback": {
+      "browser": "Patchright",
+      "jev_attempt": "OpenJev opened the official fees page, but its snapshot omitted the lower service-fee rows and its scoped extraction goal returned unverified with no fee data.",
+      "reason": "Patchright captured the complete rendered public fee-page text in a hidden background tab. The official page returned normally and required no authentication; no application or switch route was used."
+    }
   },
   "Telnet Energy": {
     "status": "scraped",
@@ -1769,7 +2057,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:21:48.299Z",
+    "captured_at": "2026-12-03T06:28:53.326Z",
     "network": "Vector",
     "rates": [
       {

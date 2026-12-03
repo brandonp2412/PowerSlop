@@ -1,7 +1,58 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
+
+const powerEdgeFeeText=`The following service fees will apply to the below additional services:
+Bond (minimum charge where applicable)
+Residential $150
+Business $500
+New connection
+Each new installation control point (where applicable) up to $250
+Temporary builder’s supply $75
+Special meter read
+Including check or final read $35
+On-site investigation $150
+Fault visit (if a fault proves NOT to be a supply or metering problem)
+Same business day services, call received by 4pm $150
+Weekends, public holidays and after hours (4pm – 7am) $200
+Non-urgent service $100
+Reconnection or disconnection (per visit)
+Smart meter remote connection/disconnection $50
+Same business day service, call received by 4pm $150
+Next business day service, call received by 4pm prior business day $100
+Weekends, public holidays and after hours (4pm to 7am) $200
+Special disconnection fee (access problems) $150
+Temporary disconnection for safety (business day) $150
+Disconnection for non-payment $150
+Metering fees
+(fees do not include the cost of related work by an electrician)
+Metering change (where site visit needed, such as a meter change) Electricity $150
+Upgrade to Import-Export Meter ($150 in case of switching out within less than 6 months) FREE
+Total disconnection (including meter removal) $150
+Meter relocation $190
+Meter test
+Per meter tested, applies if meter proves to be accurate $200
+Electricity PrePower meter (subject to availability)
+Install or remove PrePower meter $140
+Clear balance $120
+Install or remove keypad $130
+PrePower to post pay (or reverse) $120
+Electricity Smart meter installation
+Install $190
+Administration
+Dishonoured payment $25
+Late Payment Interest 2% per month
+Paper bill / Non Direct Debit customer $10
+Debt management fee $25
+Debt site visit $90
+Debt collection costs All costs
+Cancellation fee (when a request for work is cancelled before it is performed or you cannot be contacted as requested) $40
+Incomplete service fee (If you fail to meet an arranged appointment or provide access) $65
+Contract breaking fees (applicable for 24 months only) $150
+We may pass on fees or charges from regulatory agencies, the network operator (as defined in the general terms and conditions), the meter owner, or other third party, that relate to the supply of energy or other services to you.
+Special fees may apply for other services.
+All fees include GST.`;
 
 test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
  const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
@@ -130,9 +181,13 @@ test('PowerHub retains the public fee schedule current-at date and mandatory fee
 
 test('Power Edge captures the new GST-inclusive service fee card without treating event charges as recurring rates',()=>{
  const home='We exclusively serve owners of solar systems in New Zealand. Residential: Winter Peak of 27c and 17c Year round export rates. We upgrade your meter and this will be FREE of charge, with minimum of 12 months, with exemption of The Line Company network.';
- const fees='Bond (minimum charge where applicable) Residential $150. Each new installation control point up to $250. Including check or final read $35. Smart meter remote connection/disconnection $50. Paper bill / Non Direct Debit customer $10. Late Payment Interest 2% per month. Contract breaking fees (applicable for 24 months only) $150. All fees include GST.';
+ const fees=powerEdgeFeeText;
  const faq='In general, Night rate is 11PM to 7AM 7 days a week. For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week. The Electricity Authority levy is passed on to customers and is typically around $1 per month for an average household. The levy applies to electricity you use from the grid, but not to electricity you export.';
- const r=capturePowerEdge(home,'',fees,faq,'Residential: Winter Peak of 27c and 17c Year round export rates. Peak and Off Peak import rates are available');assert.equal(r.service_fees.length,7);assert.ok(r.service_fees.every(x=>x.gstInclusive&&x.conditional_or_event_based));assert.equal(r.export_rates.year_round_nzd_per_kwh,.17);assert.equal(r.time_schedule.general_night_hours,'23:00–07:00 daily');assert.equal(r.time_schedule.orion_and_wellington_night_hours,'21:00–07:00 daily');assert.equal(r.time_schedule.peak_and_off_peak_import_offers_available,true);assert.equal(r.time_schedule.numeric_import_prices_published,false);assert.ok(assignedPublicSources['Power Edge'].includes('https://poweredge.co.nz/'));assert.throws(()=>capturePowerEdge(home,'',fees.replace('All fees include GST','GST basis unclear')));assert.throws(()=>capturePowerEdge(home,'',fees,faq,'homepage no longer mentions import times'));
+ const r=capturePowerEdge(home,'',fees,faq,'Residential: Winter Peak of 27c and 17c Year round export rates. Peak and Off Peak import rates are available');assert.equal(r.service_fees.length,36);assert.ok(r.service_fees.filter(x=>x.gstInclusive===true).length>=34);assert.ok(r.service_fees.every(x=>x.conditional_or_event_based));assert.equal(r.service_fees.find(x=>x.label==='Import-export meter upgrade').amount,0);assert.equal(r.service_fees.find(x=>x.label==='Import-export meter upgrade').conditional_charge_nzd,150);assert.equal(r.service_fees.find(x=>x.label==='Third-party network, metering and regulatory charges').amount,null);assert.equal(r.service_fees.find(x=>x.label==='Paper bill or non-direct-debit customer').amount,10);assert.equal(r.export_rates.year_round_nzd_per_kwh,.17);assert.equal(r.time_schedule.general_night_hours,'23:00–07:00 daily');assert.equal(r.time_schedule.orion_and_wellington_night_hours,'21:00–07:00 daily');assert.equal(r.time_schedule.peak_and_off_peak_import_offers_available,true);assert.equal(r.time_schedule.numeric_import_prices_published,false);assert.ok(assignedPublicSources['Power Edge'].includes('https://poweredge.nz/'));assert.throws(()=>capturePowerEdge(home,'',fees.replace('All fees include GST','GST basis unclear')));assert.throws(()=>capturePowerEdge(home,'',fees,faq,'homepage no longer mentions import times'));
+});
+
+test('Power Edge fee parser preserves only public rows and fails closed on missing new fee sections',()=>{
+ const rows=parsePowerEdgeFeeSchedule(powerEdgeFeeText);assert.equal(rows.length,36);assert.equal(rows.find(x=>x.label==='Meter relocation').amount,190);assert.equal(rows.find(x=>x.label==='Debt collection costs').condition,'All costs');assert.equal(rows.find(x=>x.label==='Late payment interest').amount,2);assert.throws(()=>parsePowerEdgeFeeSchedule(powerEdgeFeeText.replace('Meter relocation $190','')));
 });
 
 test('Power Edge captures its approximate grid-import EA levy separately from the undisclosed tariff',()=>{
