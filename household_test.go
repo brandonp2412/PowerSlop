@@ -57,6 +57,7 @@ func TestPrivateMeterEvidenceInReport(t *testing.T) {
 		}
 	}
 }
+
 func TestInvoiceBaseline(t *testing.T) {
 	a, _ := day("2026-01-01")
 	z, _ := day("2027-01-01")

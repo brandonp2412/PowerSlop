@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { writeFile, rename } from "node:fs/promises";
-import { sources, parseTerms } from "./providers/major-terms.mjs";
+import { sources, parseTerms } from "../providers/major-terms.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -108,8 +108,8 @@ try {
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
-  const file = new URL("./data/major-offer-terms.json", import.meta.url);
-  const tmp = new URL("./data/major-offer-terms.json.tmp", import.meta.url);
+  const file = new URL("../data/major-offer-terms.json", import.meta.url);
+  const tmp = new URL("../data/major-offer-terms.json.tmp", import.meta.url);
   await writeFile(
     tmp,
     JSON.stringify({ verifiedOn, offers, failures }, null, 2) + "\n",

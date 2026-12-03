@@ -31,6 +31,7 @@ func TestDefaultAutomationPolicy(t *testing.T) {
 		t.Fatal("accepted malformed consent")
 	}
 }
+
 func TestRecommendationMessageNoSensitiveData(t *testing.T) {
 	cfg := recommendationEmailConfig{"sender@example.invalid", "customer@example.invalid", "demo"}
 	s := notificationSnapshot{Best: notificationOffer{"New — Standard", 1000, 900}, Current: notificationOffer{"Old — Standard", 1200, 1200}}

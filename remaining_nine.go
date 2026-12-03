@@ -16,22 +16,26 @@ type remainingPauaComponents struct {
 	}
 	ElectricityAuthorityLevyPerKWh float64
 }
+
 type remainingPauaRegionalPricing struct {
 	Plan, WholesaleBasis, Region, GSTBasis, EffectiveFrom, Source, Classification string
 	VariableAdderMinNZDcPerKWh, VariableAdderMaxNZDcPerKWh                        float64
 	MonthlyAdderMinNZD, MonthlyAdderMaxNZD                                        float64
 	RegionRestricted                                                              bool
 }
+
 type remainingLodestoneExample struct {
 	AnnualAllocationKWh, DailyAllocationKWh, FixedDailyChargeNZD float64
 	Source, Classification                                       string
 }
+
 type remainingCatalogue struct {
 	Retailer, Source, Status, Note, Eligibility, CostFormulaSource string
 	PublishedComponents                                            *remainingPauaComponents
 	PublicRegionalPricing                                          *remainingPauaRegionalPricing
 	PublicPricingExample                                           *remainingLodestoneExample
 }
+
 type remainingMarket struct {
 	VerifiedOn, Region, ICP string
 	Catalogues              []remainingCatalogue

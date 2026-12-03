@@ -2,11 +2,12 @@
   "name": "powerslop",
   "private": true,
   "scripts": {
-    "check": "biome check --error-on-warnings && npm run spacing && npm test",
-    "format": "biome format --write && npm run spacing -- --write",
-    "lint": "biome lint --error-on-warnings && npm run spacing",
+    "check": "biome check --error-on-warnings && npm run spacing && npm run spacing:go && npm test",
+    "format": "biome format --write && npm run spacing -- --write && npm run spacing:go -- --write",
+    "lint": "biome lint --error-on-warnings && npm run spacing && npm run spacing:go",
     "test": "node --test 'providers/**/*.test.mjs'",
-    "spacing": "node check-spacing.mjs"
+    "spacing": "node scripts/check-spacing.mjs",
+    "spacing:go": "go run ./scripts/check-go-spacing.go"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

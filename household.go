@@ -71,6 +71,7 @@ func billBaseline(bills []Bill, start, end time.Time) (BillBaseline, error) {
 	}
 	return s, nil
 }
+
 func writeBillBaseline(w io.Writer, bills []Bill, start, end time.Time) error {
 	b, e := billBaseline(bills, start, end)
 	if e != nil {

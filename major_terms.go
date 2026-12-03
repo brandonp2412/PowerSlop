@@ -12,21 +12,25 @@ type publicOfferWindow struct {
 	Start, End int
 	Multiplier float64
 }
+
 type publicOfferRule struct {
 	Label   string
 	Windows []publicOfferWindow
 }
+
 type publicOfferCredit struct {
 	Label, Condition string
 	Monthly          float64
 	Months           int
 }
+
 type publicOffer struct {
 	Name, Source, Status string
 	Rules                []publicOfferRule
 	Credits              []publicOfferCredit
 	Notes                []string
 }
+
 type publicOfferSnapshot struct {
 	VerifiedOn string
 	Offers     []publicOffer

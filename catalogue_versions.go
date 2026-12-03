@@ -105,6 +105,7 @@ func namespaceRetailer(rt *RawRetailer, p *RawPlan, prefix string) (*RawRetailer
 	out.Plans = []*RawPlan{&plan}
 	return out, &plan
 }
+
 func mergePartial(old activeCataloguePlan, v catalogueRevision, rt *RawRetailer, p *RawPlan) (activeCataloguePlan, error) {
 	if old.Issue != "" {
 		return old, errors.New("prior catalogue unresolved")

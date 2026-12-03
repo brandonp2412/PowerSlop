@@ -2,15 +2,25 @@
 
 Find the cheapest electricity plan for your ICP using independently retrieved retailer tariffs and actual household consumption.
 
-## JavaScript development
+## Project layout
 
-With Node.js 24, run `npm ci` to install the JavaScript tooling.
-`npm run format` formats the `.mjs` files and adds blank lines between
-top-level statements. Consecutive imports can stay together. In the outermost
+- The root contains the Go CLI and operational entry points such as `report.sh`.
+- `providers/` contains retailer integrations, shared JavaScript modules, and their tests and fixtures.
+- `scripts/` contains retailer refreshes, browser discovery utilities, and the JavaScript spacing checker.
+- `examples/` contains configuration templates and example systemd units.
+
+## Formatting and tests
+
+Run `go build -o bin/powerslop .` before the JavaScript tests. With Node.js 24, run `npm ci` to install the JavaScript tooling.
+`npm run format` formats `.mjs` and `.cjs` files and adds blank lines between
+top-level statements. Consecutive imports and `require` declarations can stay together. In the outermost
 blocks, it also separates loops, `try` blocks, and other large constructs
 from adjacent statements. `npm run lint`
 checks lint and top-level spacing. `npm run check` also checks formatting
 and runs the Node.js tests. GitHub Actions runs it on pushes and pull requests.
+`npm run spacing:go` checks `gofmt` and requires a blank line between Go
+declarations. Consecutive imports and declarations within the same group can
+stay together. `npm run format` also applies the Go formatting rules.
 
 ## Auckland retailer pricing
 
@@ -52,9 +62,11 @@ Powerslop extracts public tariffs for 21 of 31 retailers, including regional exa
 
 ## Run
 
-By default, Powerslop only emails recommendations. Switching providers, setting up direct debits, consenting to credit checks and making purchases require separate approval. Configure the private recommendation email recipient and SMTP account from the example. See [onboarding and opt-in automation](ONBOARDING.md) and [password manager and SMTP settings](CREDENTIALS.md).
+By default, Powerslop only emails recommendations. Switching providers, setting up direct debits, consenting to credit checks and making purchases require separate approval. Configure the private recommendation email recipient and SMTP account from [the example](examples/recommendation-email.example.json). See [onboarding and opt-in automation](ONBOARDING.md) and [password manager and SMTP settings](CREDENTIALS.md).
 
-Configure `data/household.json` from [household.example.json](household.example.json), then:
+Install Poppler's `pdftotext` for PDF imports and `notmuch` for mailbox workflows. The Go CLI handles bill imports (`bills`), tariff attachment archiving (`incoming`), and tariff request drafts (`tariff-requests`). The opt-in mail commands are `onboarding-mail --poll` and `credit-consent --automatic`.
+
+Configure `data/household.json` from [household.example.json](examples/household.example.json), then:
 
 ```sh
 go build -o bin/powerslop .

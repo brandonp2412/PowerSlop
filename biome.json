@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**/*.mjs", "!!**/node_modules"]
+    "includes": ["**/*.mjs", "**/*.cjs", "!!**/node_modules"]
   },
   "formatter": {
     "indentStyle": "space"

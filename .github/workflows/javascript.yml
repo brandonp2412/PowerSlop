@@ -1,4 +1,4 @@
-name: JavaScript quality
+name: Code quality
 
 on: [push, pull_request]
 
@@ -14,5 +14,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go build -o bin/powerslop .
       - run: npm ci
       - run: npm run check

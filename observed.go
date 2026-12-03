@@ -68,9 +68,11 @@ func observedMonths(rows []Interval, a, z time.Time) []observedMonth {
 	}
 	return out
 }
+
 func (m observedMonth) full() bool {
 	return m.Start.Day() == 1 && m.Start.AddDate(0, 1, 0).Equal(m.End)
 }
+
 func (m observedMonth) days() int {
 	n := 0
 	for d := m.Start; d.Before(m.End); d = d.AddDate(0, 0, 1) {
@@ -78,6 +80,7 @@ func (m observedMonth) days() int {
 	}
 	return n
 }
+
 func (m observedMonth) kwh() float64 {
 	n := 0.0
 	for _, r := range m.Readings {
@@ -135,6 +138,7 @@ func conditionalObservedCost(r ConditionalRate, m observedMonth) (float64, error
 		return rate, nil
 	})
 }
+
 func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []Bill, today, start, end time.Time) error {
 	rs, e := db.Query("SELECT ts,kwh FROM intervals WHERE icp=? AND ts>=? AND ts<? ORDER BY ts", icp, start.Unix(), end.Unix())
 	if e != nil {
@@ -299,6 +303,7 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 	writePublishedRanking(w, d, months, totalKWh, extra...)
 	return writeWholesaleReplay(w, root, icp, rows, a, z)
 }
+
 func absDiff(a, b float64) float64 {
 	if a > b {
 		return a - b

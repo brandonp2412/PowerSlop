@@ -11,6 +11,7 @@ type notificationOffer struct {
 	Plan               string
 	Ongoing, FirstYear float64
 }
+
 type notificationSnapshot struct {
 	Best, Current notificationOffer
 	Window        string
@@ -85,6 +86,7 @@ func parseNotificationSnapshot(report, currentRetailer string) (notificationSnap
 	s.Current = current[0]
 	return s, nil
 }
+
 func notificationReason(s, old notificationSnapshot) string {
 	savings := s.Best.Plan != s.Current.Plan && s.Current.Ongoing-s.Best.Ongoing >= materialAnnualChange && s.Current.FirstYear-s.Best.FirstYear >= materialAnnualChange
 	if old.Current.Plan == "" {
@@ -109,4 +111,5 @@ func notificationReason(s, old notificationSnapshot) string {
 	}
 	return ""
 }
+
 func shouldNotify(s, old notificationSnapshot) bool { return notificationReason(s, old) != "" }

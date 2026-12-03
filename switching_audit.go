@@ -11,6 +11,7 @@ type switchingTrader struct {
 	Code, Retailer string
 	Gains, Losses  int
 }
+
 type switchingAudit struct {
 	Start, End, Source, Region, VerifiedOn string
 	Traders                                []switchingTrader

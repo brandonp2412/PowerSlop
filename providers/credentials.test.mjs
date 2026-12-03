@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm, copyFile } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { resolveCredentials, credentialRoot } from "./credentials.mjs";
+import { resolveCredentials } from "./credentials.mjs";
 
 test("existing literal configuration remains unchanged", () => {
   const config = {
@@ -18,10 +18,6 @@ test("cross-runtime resolver resolves named credentials privately and rejects un
   const old = process.env.POWERSLOP_SYNTHETIC_SECRET;
   try {
     await mkdir(join(root, "data"), { mode: 0o700 });
-    await copyFile(
-      join(credentialRoot, "credentials.py"),
-      join(root, "credentials.py"),
-    );
     await writeFile(
       join(root, "data", "credentials.json"),
       JSON.stringify({

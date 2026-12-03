@@ -20,15 +20,22 @@ type Candidate struct {
 	Issues       []string
 	SourceHashes []string
 }
+
 type TariffType struct{ Kind, Unit, Flow, Register, Schedules, Attr string }
+
 type TariffRegion struct{ Networks [][]string }
+
 type RawSchedule struct{ DST, Start, End, Days, Months string }
+
 type RawAttribute struct{ Code, Date, Number, Text, Description string }
+
 type RawTariff struct{ Region, Type, Rate, Attr, ID string }
+
 type RawPlan struct {
 	ID, Name, Start, End, Close, Low, Attr, Customer, CustomerAttr string
 	Rates                                                          []RawTariff
 }
+
 type RawRetailer struct {
 	Name       string
 	Types      map[string]TariffType
@@ -37,6 +44,7 @@ type RawRetailer struct {
 	Attributes map[string]RawAttribute
 	Plans      []*RawPlan
 }
+
 type Review struct {
 	Hash, Retailer, PlanID, ICP, Network, NetworkCode, PriceCategory, NSP, LossCategory, Register, VerifiedOn, ValidFrom string
 	GSTInclusive, GSTExclusive, EligibilityConfirmed, TermsReviewed                                                      bool
@@ -45,6 +53,7 @@ type Review struct {
 func newRetailer(name string) *RawRetailer {
 	return &RawRetailer{Name: name, Types: map[string]TariffType{}, Regions: map[string]*TariffRegion{}, Schedules: map[string]RawSchedule{}, Attributes: map[string]RawAttribute{}}
 }
+
 func readTariffs(data []byte) ([]*RawRetailer, error) {
 	if len(eiep.Check(data).Findings) > 0 {
 		return nil, errors.New("invalid EIEP file")
@@ -106,6 +115,7 @@ func readTariffs(data []byte) ([]*RawRetailer, error) {
 	}
 	return out, nil
 }
+
 func jsText(v any) string {
 	switch x := v.(type) {
 	case string:
@@ -121,15 +131,20 @@ func jsText(v any) string {
 	}
 	return ""
 }
-func jsObj(v any) map[string]any              { x, _ := v.(map[string]any); return x }
-func jsArray(v any) []any                     { x, _ := v.([]any); return x }
+
+func jsObj(v any) map[string]any { x, _ := v.(map[string]any); return x }
+
+func jsArray(v any) []any { x, _ := v.([]any); return x }
+
 func field(m map[string]any, k string) string { return jsText(m[k]) }
+
 func alias(m map[string]any, a, b string) string {
 	if s := field(m, a); s != "" {
 		return s
 	}
 	return field(m, b)
 }
+
 func readJSONTariffs(data []byte) ([]*RawRetailer, error) {
 	d := json.NewDecoder(strings.NewReader(string(data)))
 	d.UseNumber()
@@ -193,6 +208,7 @@ func readJSONTariffs(data []byte) ([]*RawRetailer, error) {
 	}
 	return out, nil
 }
+
 func tokenHas(s, v string) bool {
 	for _, a := range strings.Fields(s) {
 		if a == v {
@@ -201,6 +217,7 @@ func tokenHas(s, v string) bool {
 	}
 	return false
 }
+
 func clock(s string, def int) (int, error) {
 	if s == "" {
 		return def, nil
@@ -219,6 +236,7 @@ func clock(s string, def int) (int, error) {
 	}
 	return h*60 + m, nil
 }
+
 func mapSet(s string, names []string, offset int) ([]int, error) {
 	if s == "" || s == "ANY" {
 		return nil, nil
@@ -236,6 +254,7 @@ func mapSet(s string, names []string, offset int) ([]int, error) {
 	}
 	return a, nil
 }
+
 func candidate(rt *RawRetailer, p *RawPlan, r Review, asOf string) Candidate {
 	q := Plan{ID: p.ID, Retailer: rt.Name, Name: p.Name, Network: r.Network, ICP: r.ICP, Source: "EIEP14A SHA256 " + r.Hash, VerifiedOn: r.VerifiedOn, ValidFrom: p.Start, ValidUntil: p.End, GSTInclusive: true, EligibilityConfirmed: true}
 	var issues []string
@@ -503,6 +522,7 @@ done:
 	}
 	return Candidate{Plan: q, Issues: issues}
 }
+
 func convertCatalogue(db *sql.DB, root, icp, network string) error {
 	reviewPath := filepath.Join(root, "data", "tariff-reviews.json")
 	var reviews []Review

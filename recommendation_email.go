@@ -11,7 +11,6 @@ import (
 	"net/mail"
 	"net/url"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -54,6 +53,7 @@ func privateConfig(path string, dst any) error {
 	}
 	return nil
 }
+
 func loadAutomationPolicy(root string) (automationPolicy, error) {
 	p := automationPolicy{NotificationChannel: "email"}
 	err := privateConfig(filepath.Join(root, "data", "automation.json"), &p)
@@ -84,6 +84,7 @@ func validMailbox(s string) bool {
 	a, err := mail.ParseAddress(s)
 	return err == nil && a.Address == s && a.Name == ""
 }
+
 func recommendationMessage(c recommendationEmailConfig, s, old notificationSnapshot, reason string) (string, error) {
 	if !validMailbox(c.From) || !validMailbox(c.To) || c.SMTPAccount == "" || strings.ContainsAny(c.SMTPAccount, "\r\n") {
 		return "", errors.New("configure valid sender, recipient and SMTP account")
@@ -96,6 +97,7 @@ func recommendationMessage(c recommendationEmailConfig, s, old notificationSnaps
 	}
 	return fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n%s", c.From, c.To, subject, time.Now().Format(time.RFC1123Z), strings.ReplaceAll(body, "\n", "\r\n")), nil
 }
+
 func notify(root string) error {
 	policy, err := loadAutomationPolicy(root)
 	if err != nil {
@@ -111,6 +113,7 @@ func notify(root string) error {
 	}
 	return errors.New("unknown notification channel")
 }
+
 func notifyEmail(root string) error {
 	var c recommendationEmailConfig
 	err := privateConfig(filepath.Join(root, "data", "recommendation-email.json"), &c)
@@ -165,12 +168,11 @@ func notifyEmail(root string) error {
 	}
 	return deliverRecommendation(root, c, message, save)
 }
+
 func deliverRecommendation(root string, c recommendationEmailConfig, message string, save func() error) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "python3", filepath.Join(root, "credentials.py"), "send", "--root", root, "--account", c.SMTPAccount, "--recipient", c.To)
-	cmd.Stdin = strings.NewReader(message)
-	if err := cmd.Run(); err != nil {
+	if err := mailTransport(ctx, root, c.SMTPAccount, c.To, []byte(message), false); err != nil {
 		return errors.New("recommendation email delivery failed")
 	}
 	return save()
@@ -201,6 +203,7 @@ func parsePublishedEmailOffer(report string) (publishedEmailOffer, error) {
 	}
 	return publishedEmailOffer{m[1], m[2], m[3], monthly}, nil
 }
+
 func notifyPublishedEmail(root string, c recommendationEmailConfig, report, current string) error {
 	offer, e := parsePublishedEmailOffer(report)
 	if e != nil {

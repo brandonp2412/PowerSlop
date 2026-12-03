@@ -12,6 +12,7 @@ type powershopCardPlan struct {
 	Daily float64
 	Rates map[string][]float64
 }
+
 type powershopRatecard struct {
 	Source, VerifiedOn, Effective, ICPHash, Region, SHA256, AccountVerifiedAt string
 	GSTInclusive, LeviesIncluded                                              bool

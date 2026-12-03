@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { tradingPeriods, parseVector } from "./wholesale-six.mjs";
 import { spawnSync } from "node:child_process";
 
@@ -481,17 +482,8 @@ export async function liveVectorDistributionForICP(page, icp, asOf) {
       throw Error("Vector schedule HTTP " + response.status());
     }
     const pdf = spawnSync(
-      "uv",
-      [
-        "run",
-        "--offline",
-        "--no-project",
-        "--with",
-        "pypdf",
-        "python",
-        "-c",
-        "import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))",
-      ],
+      fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+      ["pdf-text", "pages"],
       {
         input: await response.body(),
         encoding: "utf8",
@@ -1287,17 +1279,8 @@ export async function captureProvider(page, name, registry, household) {
         throw Error("EA guidance PDF HTTP " + response.status());
       }
       const extracted = spawnSync(
-        "uv",
-        [
-          "run",
-          "--offline",
-          "--no-project",
-          "--with",
-          "pypdf",
-          "python",
-          "-c",
-          'import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() or "" for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))',
-        ],
+        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        ["pdf-text", "pages"],
         {
           input: await response.body(),
           encoding: "utf8",
@@ -1498,17 +1481,8 @@ export async function captureProvider(page, name, registry, household) {
         throw Error("Paua customer-care policy PDF is not publicly served");
       }
       const extracted = spawnSync(
-        "uv",
-        [
-          "run",
-          "--offline",
-          "--no-project",
-          "--with",
-          "pypdf",
-          "python",
-          "-c",
-          'import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() or "" for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))',
-        ],
+        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        ["pdf-text", "pages"],
         {
           input: await careResponse.body(),
           encoding: "utf8",

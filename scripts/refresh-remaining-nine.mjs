@@ -6,10 +6,10 @@ import {
   sources,
   captureProvider,
   retainRecentConfirmedExclusions,
-} from "./providers/remaining-nine.mjs";
-import { captureSwitching } from "./providers/switching-audit.mjs";
+} from "../providers/remaining-nine.mjs";
+import { captureSwitching } from "../providers/switching-audit.mjs";
 
-const root = new URL("./data/", import.meta.url);
+const root = new URL("../data/", import.meta.url);
 
 const registry = JSON.parse(
   await readFile(new URL("retailer-coverage.json", root), "utf8"),

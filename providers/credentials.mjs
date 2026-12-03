@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 
 export const credentialRoot = fileURLToPath(new URL("../", import.meta.url));
 
+export const powerslopBinary =
+  process.env.POWERSLOP_BINARY ?? join(credentialRoot, "bin", "powerslop");
+
 export function resolveCredentials(value, root = credentialRoot) {
   // Avoid launching a process for unchanged legacy configuration.
   function hasRef(x) {
@@ -21,8 +24,8 @@ export function resolveCredentials(value, root = credentialRoot) {
   try {
     return JSON.parse(
       execFileSync(
-        "python3",
-        [join(root, "credentials.py"), "resolve", "--root", root],
+        powerslopBinary,
+        ["credentials", "resolve", "--root", root],
         {
           input: JSON.stringify(value),
           encoding: "utf8",

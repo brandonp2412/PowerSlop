@@ -1,5 +1,5 @@
 // Deterministic source record for the seven assigned public-pricing investigations.
-// Patchright checks the public pages in refresh-public-scraping-a.mjs.
+// Patchright checks the public pages in scripts/refresh-public-scraping-a.mjs.
 import { parseHub, parseAotea } from "./wholesale-six.mjs";
 
 export const assignedPublicSources = {

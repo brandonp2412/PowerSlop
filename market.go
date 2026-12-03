@@ -19,10 +19,12 @@ type MarketPlan struct {
 	Daily, Flat                   *float64
 	Excluded                      bool
 }
+
 type MarketPublicRate struct {
 	Retailer, Source, Note string
 	Daily, Flat            float64
 }
+
 type MarketComparison struct {
 	Source, VerifiedOn, ICP, BillStart, BillEnd, CurrentRetailer, CurrentPlan string
 	BillKWh, BillPaid, ForecastKWh                                            float64
@@ -32,6 +34,7 @@ type MarketComparison struct {
 }
 
 func validMarketAmount(n float64) bool { return finite(n) && n >= 0 }
+
 func validateMarket(m MarketComparison, c Household, bills []Bill, asOf time.Time) error {
 	if m.ICP != c.ICP || m.CurrentRetailer != c.CurrentRetailer || m.CurrentPlan == "" || !strings.HasPrefix(m.Source, "https://") || !finite(m.ForecastKWh) || m.ForecastKWh <= 0 {
 		return errors.New("comparison does not match household or source")
@@ -73,9 +76,11 @@ func validateMarket(m MarketComparison, c Household, bills []Bill, asOf time.Tim
 	}
 	return nil
 }
+
 func flatInvoiceCost(b BillBaseline, daily, flat float64) float64 {
 	return float64(b.Days)*daily + b.KWh*flat
 }
+
 func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, start, end time.Time) error {
 	asOf, _ := day(time.Now().In(nz).Format("2006-01-02"))
 	b, e := billBaseline(bills, start, end)

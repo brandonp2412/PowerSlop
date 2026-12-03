@@ -15,6 +15,7 @@ type ledgerMoney struct {
 	Amount   string
 	Currency string
 }
+
 type ledgerTransaction struct {
 	ID, Title, ReasonCode, PostedDate string
 	Amounts                           struct {
@@ -25,6 +26,7 @@ type ledgerTransaction struct {
 		UsageCost, SupplyCharge            int64
 	}
 }
+
 type accountHistory struct {
 	PropertyMatchedByICP bool
 	RefreshedAt          string
@@ -57,6 +59,7 @@ type accountHistory struct {
 		}
 	}
 }
+
 type ledgerTotals struct {
 	Documents, Transactions, Segments, Payments                                                                                                                                                                int
 	Consumption, ImportedCharges, PackCash, UnusedPackPaid, PackFace, UnusedPackFace, RealizedPackSavings, RefundedPackFace, SettledCash, OtherPaymentRecords, AccountBalance, WelcomeCredits, GoodwillCredits int64
@@ -72,6 +75,7 @@ func moneyCents(m ledgerMoney) (int64, error) {
 	}
 	return strconv.ParseInt(strings.Join(s, ""), 10, 64)
 }
+
 func summarizeLedger(h accountHistory) (ledgerTotals, error) {
 	t := ledgerTotals{Documents: len(h.Bills), AccountBalance: h.Balance.Balance}
 	if !h.PropertyMatchedByICP {
@@ -168,6 +172,7 @@ func summarizeLedger(h accountHistory) (ledgerTotals, error) {
 	}
 	return t, nil
 }
+
 func writeAccountLedger(w io.Writer) error {
 	path := filepath.Join(filepath.Dir(meterManifestPath()), "powershop-account-history.json")
 	raw, e := os.ReadFile(path)

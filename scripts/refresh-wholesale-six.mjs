@@ -1,9 +1,10 @@
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import {
   historyURL,
   historyStart,
   parseHistory,
-} from "./providers/wholesale-history.mjs";
+} from "../providers/wholesale-history.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
@@ -21,9 +22,9 @@ import {
   parseAoteaPolicy,
   parseAoteaDistribution,
   parseHubBilling,
-} from "./providers/wholesale-six.mjs";
+} from "../providers/wholesale-six.mjs";
 
-const root = new URL("./data/", import.meta.url),
+const root = new URL("../data/", import.meta.url),
   h = JSON.parse(await readFile(new URL("household.json", root), "utf8"));
 
 h.ICP = process.env.POWERSLOP_ICP ?? h.ICP;
@@ -204,17 +205,8 @@ async function visit(name) {
               throw Error("Pricing policy HTTP " + response.status());
             }
             const pdf = spawnSync(
-              "uv",
-              [
-                "run",
-                "--offline",
-                "--no-project",
-                "--with",
-                "pypdf",
-                "python",
-                "-c",
-                'import sys,io; from pypdf import PdfReader; print(" ".join(p.extract_text() for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages))',
-              ],
+              fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+              ["pdf-text", "flat"],
               {
                 input: await response.body(),
                 encoding: "utf8",
@@ -367,17 +359,8 @@ try {
         throw Error("Distributor HTTP " + response.status());
       }
       const pdf = spawnSync(
-        "uv",
-        [
-          "run",
-          "--offline",
-          "--no-project",
-          "--with",
-          "pypdf",
-          "python",
-          "-c",
-          "import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))",
-        ],
+        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        ["pdf-text", "pages"],
         {
           input: await response.body(),
           encoding: "utf8",
@@ -419,17 +402,8 @@ try {
           continue;
         }
         const pdf = spawnSync(
-          "uv",
-          [
-            "run",
-            "--offline",
-            "--no-project",
-            "--with",
-            "pypdf",
-            "python",
-            "-c",
-            "import sys,io; from pypdf import PdfReader; print(chr(10).join(p.extract_text() for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages))",
-          ],
+          fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+          ["pdf-text", "text"],
           {
             input: await response.body(),
             encoding: "utf8",

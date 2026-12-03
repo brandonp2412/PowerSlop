@@ -24,6 +24,7 @@ func TestObservedWindowDSTAndGap(t *testing.T) {
 		t.Fatal("internal gap accepted")
 	}
 }
+
 func TestObservedConditionalTOU(t *testing.T) {
 	a, _ := day("2026-07-01")
 	z := a.AddDate(0, 0, 1)

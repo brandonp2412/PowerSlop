@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -10,14 +11,14 @@ import {
   parseVectorTransmissionSchedule,
   parseRateGateAucklandBillBenchmarks,
   parseAoteaHardwareOptions,
-} from "./providers/assigned-public-a.mjs";
-import { adonisFeeDocument } from "./providers/seven-terms.mjs";
+} from "../providers/assigned-public-a.mjs";
+import { adonisFeeDocument } from "../providers/seven-terms.mjs";
 import {
   parseAoteaPolicy,
   parseICP,
   parseVector,
-} from "./providers/wholesale-six.mjs";
-import { livePulsePreview } from "./providers/pulse.mjs";
+} from "../providers/wholesale-six.mjs";
+import { livePulsePreview } from "../providers/pulse.mjs";
 import {
   capturePowerEdge,
   capturePulse,
@@ -31,7 +32,7 @@ import {
   parseIntellihubMeteringSupport,
   extractPowerHubFaqAnswers,
   assignedPublicNames,
-} from "./providers/assigned-public-a.mjs";
+} from "../providers/assigned-public-a.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -126,17 +127,8 @@ const pageLinks = async (page) =>
 
 const extractPdf = async (bytes) => {
   const p = spawnSync(
-    "uv",
-    [
-      "run",
-      "--offline",
-      "--no-project",
-      "--with",
-      "pypdf",
-      "python",
-      "-c",
-      'import sys,io; from pypdf import PdfReader; print("\\n".join(x.extract_text() or "" for x in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages))',
-    ],
+    fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+    ["pdf-text", "text"],
     { input: bytes, encoding: "utf8", timeout: 30000, maxBuffer: 5000000 },
   );
   if (p.status !== 0) {
@@ -359,7 +351,7 @@ try {
     const preview = await owned(async (page) => {
       const household = JSON.parse(
         await readFile(
-          new URL("./data/household.json", import.meta.url),
+          new URL("../data/household.json", import.meta.url),
           "utf8",
         ),
       );
@@ -601,7 +593,7 @@ try {
         );
       const household = JSON.parse(
         await readFile(
-          new URL("./data/household.json", import.meta.url),
+          new URL("../data/household.json", import.meta.url),
           "utf8",
         ),
       );
@@ -984,7 +976,7 @@ try {
       const client = parseCnergyPublicClient(scriptTexts);
       const household = JSON.parse(
         await readFile(
-          new URL("./data/household.json", import.meta.url),
+          new URL("../data/household.json", import.meta.url),
           "utf8",
         ),
       );
@@ -1252,8 +1244,8 @@ try {
   if (missing.length) {
     throw Error("Assigned live scraping incomplete: " + missing.join(", "));
   }
-  const tmp = new URL("./public-scraping-a.json.tmp", import.meta.url),
-    out = new URL("./public-scraping-a.json", import.meta.url);
+  const tmp = new URL("../public-scraping-a.json.tmp", import.meta.url),
+    out = new URL("../public-scraping-a.json", import.meta.url);
   await writeFile(tmp, JSON.stringify(result, null, 2) + "\n", { mode: 0o644 });
   await rename(tmp, out);
   console.log(

@@ -44,7 +44,7 @@ if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
   fi
 fi
 ./bin/powerslop bills
-if ! python incoming.py > reports/incoming-files.txt; then
+if ! ./bin/powerslop incoming > reports/incoming-files.txt; then
   echo 'Mailbox scan failed; processing previously archived attachments' >&2
 fi
 shopt -s nullglob
@@ -63,24 +63,18 @@ shopt -u nullglob
 ./bin/powerslop convert-tariffs
 # Refresh the user's existing Billy results and public retail price pages.
 # Use a new comparison profile when the invoice or supplier changes.
-POWERSLOP_CDP="$public_cdp" timeout 210 node refresh-market.mjs || echo 'Market refresh failed. Keeping the previous evidence with its original source dates.' >&2
+POWERSLOP_CDP="$public_cdp" timeout 210 node scripts/refresh-market.mjs || echo 'Market refresh failed. Keeping the previous evidence with its original source dates.' >&2
 # Refresh provider evidence independently without initiating a switch.
-POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
 # The daily timer uses an existing authenticated session for API refreshes
 # and never starts an email login.
 if [[ -f data/enable-meter-api ]]; then
   if timeout 180 node meter.mjs --full; then
     meter_csv="${POWERSLOP_PRIVATE_DATA_DIR:-$HOME/slop/powerslop/meter-data}/powershop-half-hour.csv"
-    if [[ -f "$meter_csv" ]] && python -c '
-import json, pathlib, sys
-manifest = pathlib.Path(sys.argv[1]).with_name("powershop-meter-manifest.json")
-with manifest.open() as source:
-    data = json.load(source)
-raise SystemExit(data.get("frequency") != "THIRTY_MIN_INTERVAL" or data.get("quality") != "ACTUAL only")
-' "$meter_csv"; then
+    if [[ -f "$meter_csv" ]] && ./bin/powerslop check-meter-manifest "${meter_csv%/*}/powershop-meter-manifest.json"; then
       ./bin/powerslop import-meter "$meter_csv" || echo 'Meter import needs review' >&2
     else
       echo 'Fresh actual half-hour export unavailable; no import performed' >&2
@@ -89,7 +83,7 @@ raise SystemExit(data.get("frequency") != "THIRTY_MIN_INTERVAL" or data.get("qua
     echo 'Portal data unavailable; existing meter history retained' >&2
   fi
 fi
-POWERSLOP_CDP="$public_cdp" timeout 120 node refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 120 node scripts/refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
 out=$(mktemp reports/.report.XXXXXX)
 ./bin/powerslop report > "$out"
 mv "$out" reports/latest.md

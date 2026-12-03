@@ -1,19 +1,19 @@
 import { createRequire } from "node:module";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdtemp, writeFile, rename, rm } from "node:fs/promises";
+import { rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = fileURLToPath(new URL("..", import.meta.url));
 
 const output = join(root, "data", "powershop-ratecard.json");
 
 const source = "https://www.powershop.co.nz/our-rates/";
 
-let browser, session, dir;
+let browser, session;
 
 try {
   let chromium;
@@ -67,32 +67,16 @@ try {
   if (bytes.length > 5_000_000 || bytes.subarray(0, 5).toString() !== "%PDF-") {
     throw Error("Invalid ratecard PDF");
   }
-  dir = await mkdtemp(join(tmpdir(), "powerslop-ratecard-"));
-  const file = join(dir, "ratecard.pdf");
-  await writeFile(file, bytes, { mode: 0o600 });
-  const raw = execFileSync(
-    "uv",
-    [
-      "run",
-      "--no-project",
-      "--with",
-      "pypdf==6.1.3",
-      "python",
-      join(root, "providers/powershop_ratecard.py"),
-      file,
-      url,
-    ],
-    { cwd: root, encoding: "utf8", timeout: 45000, maxBuffer: 1000000 },
-  );
-  const data = JSON.parse(raw);
-  await writeFile(output + ".tmp", JSON.stringify(data, null, 2) + "\n", {
-    mode: 0o600,
-  });
-  await rename(output + ".tmp", output);
-  console.log(
-    "Powershop ratecard: " +
-      data.audit.invoiceMatched +
-      " invoice segments matched",
+  execFileSync(
+    join(root, "bin", "powerslop"),
+    ["refresh-powershop-card", url],
+    {
+      cwd: root,
+      env: { ...process.env, POWERSLOP_HOME: root },
+      input: bytes,
+      stdio: ["pipe", "inherit", "inherit"],
+      timeout: 45000,
+    },
   );
 } catch (e) {
   // Never silently retain a model after a failed or changed source.
@@ -102,9 +86,6 @@ try {
   );
   process.exitCode = 1;
 } finally {
-  if (dir) {
-    await rm(dir, { recursive: true, force: true });
-  }
   if (session) {
     await session.detach().catch(() => {});
   }

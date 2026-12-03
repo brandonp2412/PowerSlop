@@ -20,6 +20,7 @@ type RetailerCoverage struct {
 		Connections int
 	}
 }
+
 type DirectRate struct {
 	Retailer, Name, Region, Source, Note string
 	Daily, Flat                          float64
@@ -27,6 +28,7 @@ type DirectRate struct {
 	PublishedComplete                    bool
 	Restriction                          string
 }
+
 type ConditionalRate struct {
 	ID                        string
 	Bands                     []Band
@@ -54,6 +56,7 @@ type ConditionalRate struct {
 	StandardInstallFree       bool
 	WeeklyInvoiceGSTInclusive bool
 }
+
 type DirectCatalogue struct {
 	Retailer, Source, Status string
 	Plans                    []struct{ Name, ID string }
@@ -61,22 +64,26 @@ type DirectCatalogue struct {
 	RegionalTariffs          []RegionalTariff
 	Components               []DirectComponent
 }
+
 type DirectComponent struct {
 	Label, Unit, Currency, TaxBasis, Source string
 	EffectiveFrom                           string `json:",omitempty"`
 	Amount                                  float64
 }
+
 type RegionalTariff struct {
 	Area, Network, DayNightSchedule, NightBoostEligibility, SolarBuybackNote string
 	GSTInclusive                                                             bool
 	Plans                                                                    []RegionalPricePlan
 }
+
 type RegionalPricePlan struct {
 	Name, Restriction                          string
 	AnnualThresholdKWh                         float64
 	Daily, Uncontrolled, Controlled, Composite float64
 	Day, Night, NightBoost, SolarBuyback       float64
 }
+
 type DirectMarket struct {
 	VerifiedOn, Region, ICPHash string
 	Rates                       []DirectRate
@@ -107,6 +114,7 @@ func canonicalRetailer(s string) string {
 		return strings.ToLower(strings.TrimSpace(s))
 	}
 }
+
 func readOptionalJSON(root, name string, d any) (bool, error) {
 	raw, e := os.ReadFile(filepath.Join(root, "data", name))
 	if os.IsNotExist(e) {
@@ -117,6 +125,7 @@ func readOptionalJSON(root, name string, d any) (bool, error) {
 	}
 	return true, json.Unmarshal(raw, d)
 }
+
 func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline, asOf time.Time) error {
 	var c RetailerCoverage
 	ok, e := readOptionalJSON(root, "retailer-coverage.json", &c)

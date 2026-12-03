@@ -15,6 +15,7 @@ const files = execFileSync(
     "--exclude-standard",
     "--",
     "*.mjs",
+    "*.cjs",
   ],
   { encoding: "utf8" },
 )
@@ -34,12 +35,32 @@ const sectionTypes = new Set([
   "WhileStatement",
 ]);
 
+function isImport(statement) {
+  return (
+    statement.type === "ImportDeclaration" ||
+    (statement.type === "VariableDeclaration" &&
+      statement.declarations.every(
+        ({ init }) =>
+          init?.type === "CallExpression" &&
+          init.callee.type === "Identifier" &&
+          init.callee.name === "require",
+      ))
+  );
+}
+
 function directBlocks(statement) {
   if (
     statement.type === "ExportNamedDeclaration" ||
     statement.type === "ExportDefaultDeclaration"
   ) {
     return statement.declaration ? directBlocks(statement.declaration) : [];
+  }
+
+  if (
+    statement.type === "ExpressionStatement" &&
+    statement.expression.type === "AssignmentExpression"
+  ) {
+    return directBlocks(statement.expression.right);
   }
 
   if (statement.type === "VariableDeclaration") {
@@ -120,7 +141,7 @@ for (const file of files) {
   const comments = [];
   const { body } = parse(source, {
     ecmaVersion: "latest",
-    sourceType: "module",
+    sourceType: file.endsWith(".cjs") ? "commonjs" : "module",
     locations: true,
     onComment: comments,
   });
@@ -128,9 +149,7 @@ for (const file of files) {
   const edits = spacingEdits(
     body,
     comments,
-    (previous, next) =>
-      previous.type !== "ImportDeclaration" ||
-      next.type !== "ImportDeclaration",
+    (previous, next) => !isImport(previous) || !isImport(next),
     "between top-level statements",
   );
 

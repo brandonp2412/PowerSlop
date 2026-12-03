@@ -6,11 +6,11 @@ import (
 	"encoding/csv"
 	"encoding/json"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"math"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -39,10 +39,12 @@ type Bill struct {
 	Gross float64
 	Paid  float64
 }
+
 type Interval struct {
 	At  time.Time
 	KWh float64
 }
+
 type Band struct {
 	Days   []int
 	Months []int
@@ -50,6 +52,7 @@ type Band struct {
 	End    int
 	Rate   float64
 }
+
 type Plan struct {
 	ID                   string
 	Retailer             string
@@ -72,6 +75,7 @@ type Plan struct {
 	Excluded             bool // Explicit published ineligibility or incomplete tariff.
 	GSTInclusive         bool
 }
+
 type Quote struct {
 	Plan      string
 	Cost      float64
@@ -84,14 +88,18 @@ func must(e error) {
 		os.Exit(1)
 	}
 }
+
 func check(ok bool, msg string) error {
 	if !ok {
 		return errors.New(msg)
 	}
 	return nil
 }
+
 func day(s string) (time.Time, error) { return time.ParseInLocation("2006-01-02", s, nz) }
-func finite(x float64) bool           { return !math.IsNaN(x) && !math.IsInf(x, 0) }
+
+func finite(x float64) bool { return !math.IsNaN(x) && !math.IsInf(x, 0) }
+
 func contains(xs []int, n int) bool {
 	if len(xs) == 0 {
 		return true
@@ -103,6 +111,7 @@ func contains(xs []int, n int) bool {
 	}
 	return false
 }
+
 func price(p Plan, t time.Time) (float64, error) {
 	if p.Flat != nil {
 		return *p.Flat, nil
@@ -122,6 +131,7 @@ func price(p Plan, t time.Time) (float64, error) {
 	}
 	return rate, nil
 }
+
 func validatePlan(p Plan, asOf time.Time, icp, network string) error {
 	if p.Excluded {
 		return errors.New("explicit tariff exclusion")
@@ -174,6 +184,7 @@ func validatePlan(p Plan, asOf time.Time, icp, network string) error {
 	}
 	return nil
 }
+
 func replay(p Plan, readings []Interval, start, end time.Time) (Quote, error) {
 	cost, err := replayElectricity(readings, start, end, p.Daily, func(t time.Time) (float64, error) { return price(p, t) })
 	if err != nil {
@@ -185,6 +196,7 @@ func replay(p Plan, readings []Interval, start, end time.Time) (Quote, error) {
 	annual := cost - p.AnnualCredit
 	return Quote{p.Retailer + " — " + p.Name, annual, annual - p.FirstYearCredit + p.SetupFee}, nil
 }
+
 func dbOpen(root string) (*sql.DB, error) {
 	dir := filepath.Join(root, "data")
 	if e := os.MkdirAll(dir, 0700); e != nil {
@@ -202,15 +214,10 @@ func dbOpen(root string) (*sql.DB, error) {
 	}
 	return db, e
 }
-func importBills(db *sql.DB, root string) error {
-	c := exec.Command("uv", "run", "--offline", "--no-project", "--with", "pypdf==7.2.0", "python", filepath.Join(root, "import_bills.py"))
-	c.Stderr = os.Stderr
-	b, e := c.Output()
+
+func importBills(db *sql.DB) error {
+	bills, e := billsFromMail()
 	if e != nil {
-		return e
-	}
-	var bills []Bill
-	if e = json.Unmarshal(b, &bills); e != nil {
 		return e
 	}
 	tx, e := db.Begin()
@@ -241,6 +248,7 @@ func importBills(db *sql.DB, root string) error {
 	}
 	return tx.Commit()
 }
+
 func insertReadings(db *sql.DB, icp string, rows []Interval) error {
 	if len(rows) == 0 || icp == "" {
 		return errors.New("no consumption")
@@ -271,16 +279,25 @@ func insertReadings(db *sql.DB, icp string, rows []Interval) error {
 	}
 	return tx.Commit()
 }
+
 func importCSV(db *sql.DB, icp, path string) error {
+	rows, err := readMeterCSV(path)
+	if err != nil {
+		return err
+	}
+	return insertReadings(db, icp, rows)
+}
+
+func readMeterCSV(path string) ([]Interval, error) {
 	f, e := os.Open(path)
 	if e != nil {
-		return e
+		return nil, e
 	}
 	defer f.Close()
 	r := csv.NewReader(f)
 	h, e := r.Read()
 	if e != nil || len(h) != 2 || h[0] != "timestamp" || h[1] != "kwh" {
-		return errors.New("expected timestamp,kwh CSV with RFC3339 timestamps")
+		return nil, errors.New("expected timestamp,kwh CSV with RFC3339 timestamps")
 	}
 	var rows []Interval
 	for {
@@ -289,20 +306,21 @@ func importCSV(db *sql.DB, icp, path string) error {
 			break
 		}
 		if e != nil {
-			return e
+			return nil, e
 		}
 		t, e := time.Parse(time.RFC3339, v[0])
 		if e != nil {
-			return e
+			return nil, e
 		}
 		k, e := strconv.ParseFloat(v[1], 64)
 		if e != nil {
-			return e
+			return nil, e
 		}
 		rows = append(rows, Interval{t, k})
 	}
-	return insertReadings(db, icp, rows)
+	return rows, nil
 }
+
 func importEIEP(db *sql.DB, icp, path string) error {
 	data, e := os.ReadFile(path)
 	if e != nil {
@@ -335,6 +353,7 @@ func importEIEP(db *sql.DB, icp, path string) error {
 	fmt.Printf("Validated and archived %s; %d plans, %d warnings. Convert applicable rates to catalogue before ranking.\n", r.Format, len(r.Plans()), len(r.Warnings))
 	return nil
 }
+
 func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	asOf, _ := day(time.Now().In(nz).Format("2006-01-02"))
 	start, end := comparisonWindow(asOf)
@@ -474,12 +493,53 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	fmt.Fprintln(w, "\nRanking covers only verified imported plans; excludes unsupported conditional charges, switching costs and future rate changes.")
 	return nil
 }
+
 func main() {
 	root := os.Getenv("POWERSLOP_HOME")
 	if root == "" {
 		h, e := os.UserHomeDir()
 		must(e)
 		root = filepath.Join(h, "powerslop")
+	}
+	if len(os.Args) > 1 && os.Args[1] == "credentials" {
+		must(runCredentials(root, os.Args[2:]))
+		return
+	}
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "onboarding-mail":
+			must(check(len(os.Args) == 3 && os.Args[2] == "--poll", "provide --poll"))
+			must(pollOnboardingMail(root))
+			return
+		case "credit-consent":
+			f := flag.NewFlagSet("credit-consent", flag.ContinueOnError)
+			manual := f.Bool("manual", false, "match the exact message ID")
+			automatic := f.Bool("automatic", false, "use the opted-in automatic policy")
+			dryRun := f.Bool("dry-run", false, "preview the reply")
+			must(f.Parse(os.Args[2:]))
+			must(check(*manual != *automatic && f.NArg() == 0, "provide exactly one of --manual or --automatic"))
+			must(runCreditConsent(root, *automatic, *dryRun))
+			return
+		case "tariff-requests":
+			must(tariffRequests(root, os.Args[2:]))
+			return
+		case "incoming":
+			must(archiveIncoming(root))
+			return
+		case "refresh-powershop-card":
+			must(check(len(os.Args) == 3, "provide the ratecard source URL"))
+			must(refreshPowershopCard(root, os.Args[2]))
+			return
+		case "pdf-text":
+			must(runPDFText(os.Args[2:]))
+			return
+		case "check-meter-manifest":
+			must(check(len(os.Args) == 3, "provide meter manifest path"))
+			var manifest struct{ Frequency, Quality string }
+			must(readJSONFile(os.Args[2], &manifest))
+			must(check(manifest.Frequency == "THIRTY_MIN_INTERVAL" && manifest.Quality == "ACTUAL only", "fresh actual half-hour export unavailable"))
+			return
+		}
 	}
 	if len(os.Args) == 2 && os.Args[1] == "render-html" {
 		must(renderReportHTML(root))
@@ -496,7 +556,7 @@ func main() {
 	defer db.Close()
 	switch os.Args[1] {
 	case "bills":
-		must(importBills(db, root))
+		must(importBills(db))
 	case "import-meter":
 		if len(os.Args) != 3 {
 			must(errors.New("provide CSV path"))

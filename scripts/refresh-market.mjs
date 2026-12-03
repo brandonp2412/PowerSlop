@@ -1,19 +1,19 @@
 import { createHash } from "node:crypto";
-import { refreshAssigned } from "./providers/assigned-auckland.mjs";
-import { liveGenesis, genesisSource } from "./providers/genesis-exact.mjs";
-import { liveOctopus, octopusSource } from "./providers/octopus.mjs";
-import { liveContact, contactSource } from "./providers/contact.mjs";
+import { refreshAssigned } from "../providers/assigned-auckland.mjs";
+import { liveGenesis, genesisSource } from "../providers/genesis-exact.mjs";
+import { liveOctopus, octopusSource } from "../providers/octopus.mjs";
+import { liveContact, contactSource } from "../providers/contact.mjs";
 import {
   liveToastRates,
   liveToastRegionalTariffs,
   toastRatesSource,
-} from "./providers/toast-rates.mjs";
-import { liveMeridian, meridianSource } from "./providers/meridian.mjs";
-import { liveEcotricity, ecotricitySource } from "./providers/ecotricity.mjs";
-import { liveMercury, mercurySource } from "./providers/mercury.mjs";
-import { liveElectricKiwi, kiwiSource } from "./providers/electric-kiwi.mjs";
-import { liveNova, novaSource } from "./providers/nova.mjs";
-import { livePulsePreview, pulseSource } from "./providers/pulse.mjs";
+} from "../providers/toast-rates.mjs";
+import { liveMeridian, meridianSource } from "../providers/meridian.mjs";
+import { liveEcotricity, ecotricitySource } from "../providers/ecotricity.mjs";
+import { liveMercury, mercurySource } from "../providers/mercury.mjs";
+import { liveElectricKiwi, kiwiSource } from "../providers/electric-kiwi.mjs";
+import { liveNova, novaSource } from "../providers/nova.mjs";
+import { livePulsePreview, pulseSource } from "../providers/pulse.mjs";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -22,8 +22,8 @@ import {
   captureCards,
   captureDetails,
   importBilly,
-} from "./providers/billy-browser.mjs";
-import { captureEMI } from "./providers/emi-browser.mjs";
+} from "../providers/billy-browser.mjs";
+import { captureEMI } from "../providers/emi-browser.mjs";
 import {
   globugURL,
   globugJoinURL,
@@ -35,9 +35,9 @@ import {
   captureGlobug,
   captureLocal,
   captureWise,
-} from "./providers/direct-browser.mjs";
+} from "../providers/direct-browser.mjs";
 
-const root = new URL("./data/", import.meta.url),
+const root = new URL("../data/", import.meta.url),
   read = async (n) => JSON.parse(await readFile(new URL(n, root), "utf8"));
 
 const atomic = async (n, obj) => {

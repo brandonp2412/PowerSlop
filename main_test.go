@@ -26,6 +26,7 @@ func TestReplayDST(t *testing.T) {
 		t.Fatal("accepted incomplete data")
 	}
 }
+
 func TestBands(t *testing.T) {
 	a, _ := day("2026-12-01")
 	p := Plan{Bands: []Band{{Start: 0, End: 420, Rate: 0}, {Start: 420, End: 1440, Rate: .3}}}
@@ -40,6 +41,7 @@ func TestBands(t *testing.T) {
 		t.Fatal("overlapping bands accepted")
 	}
 }
+
 func TestStale(t *testing.T) {
 	a, _ := day("2026-12-01")
 	v := .2

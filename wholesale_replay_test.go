@@ -141,6 +141,7 @@ func TestPowerHubEstimateUsesSuccessfulIndependentCatalogueFallback(t *testing.T
 		t.Fatalf("catalogue=%+v ok=%t err=%v", catalogue, ok, err)
 	}
 }
+
 func TestWholesaleDST(t *testing.T) {
 	for _, date := range []string{"2026-04-05", "2026-09-27"} {
 		a, _ := day(date)

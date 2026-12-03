@@ -24,9 +24,11 @@ func fixtureTariff() []byte {
 	lines[0] = fmt.Sprintf(lines[0], len(lines))
 	return []byte(strings.Join(lines, "\n") + "\n")
 }
+
 func approvedReview() Review {
 	return Review{Hash: "fixture", Retailer: "Fixture retailer", PlanID: "PLAN_A", ICP: "test", Network: "Vector", NetworkCode: "VECT", PriceCategory: "RSU", Register: "UN-24", VerifiedOn: "2026-12-01", GSTExclusive: true, EligibilityConfirmed: true, TermsReviewed: true}
 }
+
 func TestTariffConversion(t *testing.T) {
 	rs, e := readTariffs(fixtureTariff())
 	if e != nil {
@@ -55,6 +57,7 @@ func TestTariffConversion(t *testing.T) {
 		t.Fatal("ambiguous GST passed")
 	}
 }
+
 func TestTariffScheduleCoverage(t *testing.T) {
 	rs, e := readTariffs(fixtureTariff())
 	if e != nil {
@@ -75,6 +78,7 @@ func TestTariffScheduleCoverage(t *testing.T) {
 		t.Fatal("gap accepted")
 	}
 }
+
 func TestJSONTariffDecode(t *testing.T) {
 	doc := map[string]any{"FileType": "PRCSCHD", "Retailers": []any{map[string]any{"RetailerBrandName": "Fixture retailer", "TariffTypes": []any{map[string]any{"TariffTypeId": "TT_any", "FixedVariable": "V", "Unit": "kWh", "FlowDirection": "X", "RCC-POA": []any{[]any{"UN", 24}}}}, "CustomerGroups": []any{map[string]any{"CustomerGroup": "domestic", "Plans": []any{map[string]any{"Plan": "PLAN_A", "Description": "Standard", "Tariffs": []any{map[string]any{"TariffType": "TT_any", "Rate": 0.2}}}}}}}}}
 	b, _ := json.Marshal(doc)
@@ -111,6 +115,7 @@ func TestNetworkQualificationAndPaddedRows(t *testing.T) {
 		t.Fatal("wrong loss category accepted")
 	}
 }
+
 func TestConflictingDateAndDailyRatesWithheld(t *testing.T) {
 	rs, err := readTariffs(fixtureTariff())
 	if err != nil {

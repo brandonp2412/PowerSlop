@@ -12,11 +12,13 @@ type wholesaleFee struct {
 	Label, Unit string
 	Amount      float64
 }
+
 type wholesaleCatalogue struct {
 	Retailer, Source, Status, Note, BillingSource string
 	Fees                                          []wholesaleFee
 	Schedules                                     []string
 }
+
 type wholesaleMarket struct {
 	VerifiedOn, Region, ICPHash string
 	Catalogues                  []wholesaleCatalogue

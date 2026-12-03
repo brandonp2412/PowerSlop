@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -10,7 +9,6 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -36,12 +34,13 @@ func notifyMatrix(root string) error {
 	if c.TokenRef != "" {
 		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 		defer cancel()
-		cmd := exec.CommandContext(ctx, "python3", filepath.Join(root, "credentials.py"), "resolve", "--root", root)
-		input, _ := json.Marshal(map[string]string{"secretRef": c.TokenRef})
-		cmd.Stdin = bytes.NewReader(input)
-		result, err := cmd.Output()
-		if err != nil || json.Unmarshal(result, &token) != nil {
-			return errors.New("Matrix credential resolution failed")
+		settings, err := loadCredentials(root)
+		if err != nil {
+			return err
+		}
+		token, err = resolveSecret(ctx, settings.Secrets[c.TokenRef])
+		if err != nil {
+			return err
 		}
 	}
 	if !strings.HasPrefix(c.Homeserver, "https://") || c.UserID == "" || !strings.HasPrefix(c.RoomID, "!") || token == "" {

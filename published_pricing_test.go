@@ -184,6 +184,7 @@ func TestAdonisAdvertisedRegionalRatesEnterComparison(t *testing.T) {
 		t.Fatalf("Adonis public rate omitted: %+v", costs)
 	}
 }
+
 func TestValidatePlanDoesNotRequireAcceptance(t *testing.T) {
 	a, _ := day("2026-12-02")
 	rate := .2

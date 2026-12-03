@@ -20,6 +20,7 @@ type WholesaleReplayRates struct {
 	RetailDaily, RetailPerKWh, TransmissionPerKWh, MeterDaily, LevyPerKWh float64
 	Monthly, PaymentPerMonth, Upfront                                     float64
 }
+
 type WholesaleReplayTotal struct {
 	Energy, Network, Transmission, Meter, Levy, Retail, Recurring, Upfront float64
 }
@@ -27,16 +28,19 @@ type WholesaleReplayTotal struct {
 func (t WholesaleReplayTotal) Ongoing() float64 {
 	return t.Energy + t.Network + t.Transmission + t.Meter + t.Levy + t.Retail + t.Recurring
 }
+
 func (t WholesaleReplayTotal) FirstYear() float64 { return t.Ongoing() + t.Upfront }
 
 type WholesalePrice struct {
 	TradingPeriod          int
 	DollarsPerMegawattHour float64
 }
+
 type WholesaleDay struct {
 	Date   string
 	Prices []WholesalePrice
 }
+
 type WholesaleHistory struct {
 	POC, Start, End, Source string
 	Days                    []WholesaleDay
@@ -47,6 +51,7 @@ func vectorPeak(t time.Time) bool {
 	m, h := t.Month(), t.Hour()
 	return (m >= time.June && m <= time.August && h >= 7 && h < 11) || (m >= time.May && m <= time.September && h >= 17 && h < 22)
 }
+
 func wholesaleReplay(r *WholesaleReplayRates, readings []Interval, history WholesaleHistory, poc string, start, end time.Time) (WholesaleReplayTotal, error) {
 	var t WholesaleReplayTotal
 	if r == nil || poc == "" || history.POC != poc || !start.Before(end) || start.In(nz).Hour() != 0 || start.In(nz).Minute() != 0 || end.In(nz).Hour() != 0 || end.In(nz).Minute() != 0 {
@@ -759,6 +764,7 @@ func proxyMeterSensitivity(months []observedMonth) (float64, error) {
 	}
 	return float64(days) / float64(count) * .10, nil
 }
+
 func perCentSensitivity(months []observedMonth) (float64, error) {
 	kwh, count := 0.0, 0
 	for _, m := range months {
@@ -772,12 +778,14 @@ func perCentSensitivity(months []observedMonth) (float64, error) {
 	}
 	return kwh / float64(count) * .01, nil
 }
+
 func sensitivityCostOnRate(r *WholesaleReplayRates, h *WholesaleHistory, m *wholesaleMarket, months []observedMonth, extraRate float64) (float64, error) {
 	x := cloneReplayRates(r)
 	x.RetailPerKWh += extraRate
 	v, _, e := replayMonthlyAverage(x, h, m.Connection.POC, months)
 	return v, e
 }
+
 func sensitivityCost(r *WholesaleReplayRates, h *WholesaleHistory, m *wholesaleMarket, months []observedMonth) (float64, error) {
 	v, _, e := replayMonthlyAverage(r, h, m.Connection.POC, months)
 	return v, e
