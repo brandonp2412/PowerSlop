@@ -7,7 +7,7 @@ export const assignedPublicSources = {
  'PowerHub':['https://www.powerhubgroup.com/powerhub-plans','https://www.powerhubgroup.com/faqs','https://www.powerhubgroup.com/billexplainer','https://www.vector.co.nz/our-services/electricity/electricity-pricing','https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf','https://www.intellihub.com.au/help-centre/nz-customers/','https://www.ea.govt.nz/documents/5193/Intellihub_Limited_-_6_May_Audit_report.pdf','https://poweredge.nz/wp-admin/admin-ajax.php'],
  'Aotea Energy':['https://www.aoteaenergy.com/power-plan','https://offload-assets.framercoder.com/','https://www.ea.govt.nz/news/general-news/annual-levy-rates-calculated-for-202627/','https://gazette.govt.nz/notice/id/2026-au3672/','https://www.aoteaenergy.com/faq','https://app.aoteaenergy.com/docs/api'],
  'Stack Energy':['https://cnergy.co.nz/','https://cnergy.co.nz/support.html#terms','https://app.cnergy.co.nz/quote','https://app.cnergy.co.nz/apply','https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates'],
- 'Power Edge':['https://poweredge.nz/','https://poweredge.nz/joinnow/','https://poweredge.nz/tc/','https://poweredge.nz/fees/','https://poweredge.nz/faq/','https://poweredge.co.nz/'],
+ 'Power Edge':['https://poweredge.nz/','https://poweredge.nz/joinnow/','https://poweredge.nz/tc/','https://poweredge.nz/fees/','https://poweredge.nz/faq/','https://poweredge.co.nz/','https://poweredge.nz/wp-content/uploads/2025/05/Power-Edge-Terms-and-Conditions-May-2025.pdf'],
  'Telnet Energy':['https://energy.telnetnz.co.nz/','https://energy.telnetnz.co.nz/join','https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf','https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf','https://www.telnetnz.co.nz/en/energy/','https://www.telnetnz.co.nz/en/energy-2/','https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf','https://www.telnetnz.co.nz/sitemap.xml','https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml','https://www.telnetnz.co.nz/en/service-fees/','https://www.telnetnz.co.nz/en/energy-service-fees/','https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100']
 };
 const evidence=(Retailer,Status,Note,Source)=>({Retailer,Status,Note,Source});
@@ -119,11 +119,12 @@ export function publicScrapingEntry(name,capture,liveValidation,sources=[],detai
  return {status:'scraped',sources:urls,live_validation:liveValidation,adapter:assignedPublicAdapter,...detail};
 }
 
-export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome=''){
+export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome='',termsPdfText=''){
  const captured=captureAssignedPublic('Power Edge',home+'\n'+join);
   const meter=home.match(/upgrade your meter[\s\S]{0,450}?FREE of charge[\s\S]{0,120}?minimum of 12 months[\s\S]{0,80}?exemption of The Line Company network/i);
  if(!meter)throw Error('Power Edge free meter upgrade terms changed');
  const serviceFees=feeText?parsePowerEdgeFeeSchedule(feeText):[];
+ const contractTerms=termsPdfText?parsePowerEdgePublicContract(termsPdfText):null;
  const timeSchedule={};
  let eaLevyReference=null;
  if(faqText){if(!/In general, Night rate is 11PM to 7AM 7 days a week/i.test(faqText)||!/For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week/i.test(faqText))throw Error('Power Edge public night-rate schedule changed');timeSchedule.general_night_hours='23:00–07:00 daily';timeSchedule.orion_and_wellington_night_hours='21:00–07:00 daily';timeSchedule.import_rate_values_published_in_faq=false;
@@ -132,7 +133,16 @@ export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome='
   eaLevyReference={typical_monthly_nzd:Number(levy[1]),data_basis:'Power Edge FAQ describes this as typically around $1/month for an average household; approximate typical amount, not an exact ICP tariff.',applies_to:'Grid imports; FAQ says the levy does not apply to exported electricity.',tax_basis:'Not stated; amount retained as displayed.',source:assignedPublicSources['Power Edge'][4]};
  }
  if(alternateHome){if(!/Peak and Off Peak import rates are available/i.test(alternateHome))throw Error('Power Edge public homepage import plan statement changed');timeSchedule.peak_and_off_peak_import_offers_available=true;timeSchedule.numeric_import_prices_published=false;timeSchedule.import_rate_statement_source=assignedPublicSources['Power Edge'][5];}
- return {...captured,export_rate_effective_date:null,free_meter_upgrade:{price:0,minimum_stay_months:12,exclusion:'The Line Company network'},service_fees:serviceFees,time_schedule:timeSchedule,...(eaLevyReference?{ea_levy_reference:eaLevyReference}:{})};
+ const homepageNoExitFee=/NO\s+exit\s+fee/i.test(alternateHome||home),contractBreakFee=serviceFees.find(x=>x.label==='Contract breaking');
+ const exitFeeDisclosure=homepageNoExitFee&&contractBreakFee?{homepage_claim:'NO exit fee',homepage_source:assignedPublicSources['Power Edge'][5],fee_schedule_claim:'Contract breaking fee of $150, applicable for 24 months only.',fee_schedule_source:assignedPublicSources['Power Edge'][3],resolved:false}:null;
+ return {...captured,export_rate_effective_date:null,export_rate_tax_basis:contractTerms?.quoted_price_tax_basis??'Not stated in captured terms',free_meter_upgrade:{price:0,minimum_stay_months:12,exclusion:'The Line Company network'},service_fees:serviceFees,time_schedule:timeSchedule,...(eaLevyReference?{ea_levy_reference:eaLevyReference}:{}),...(contractTerms?{public_contract_pricing:contractTerms}:{}),...(exitFeeDisclosure?{exit_fee_disclosure_conflict:exitFeeDisclosure}:{})};
+}
+
+export function parsePowerEdgePublicContract(sourceText){
+ const text=String(sourceText??'').replace(/\s+/g,' ').trim();
+ const priceClause=text.match(/When you join Power Edge our prices to you will be based on network charges, wholesale supply and metering at a price that we will fix with you in our contract terms\./i);
+ if(!priceClause||!/at least 30 days’ notice of any amendment/i.test(text)||!/Prices quoted are exclusive of GST unless otherwise stated/i.test(text))throw Error('Power Edge versioned public contract pricing terms changed');
+ return {source:assignedPublicSources['Power Edge'][6],document_version:'May 2025',import_price_basis:'Network charges, wholesale supply and metering; fixed with the customer in contract terms.',numeric_import_tariff_published:false,rate_change_notice_days:30,quoted_price_tax_basis:'Exclusive of GST unless otherwise stated'};
 }
 
 export function parsePowerEdgeFeeSchedule(sourceText){

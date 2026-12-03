@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,parsePulsePowerCompareReference,parsePulsePricePromiseSchedule,capturePowerEdge,parsePowerEdgeFeeSchedule,parsePowerEdgePublicContract,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ,parseAoteaApiAccessDocs,captureTelnetPublicPricing,parseTelnetPublicPricing,extractPowerHubFaqAnswers,capturePowerHub} from './assigned-public-a.mjs';
 
 const powerEdgeFeeText=`The following service fees will apply to the below additional services:
 Bond (minimum charge where applicable)
@@ -194,6 +194,13 @@ test('Power Edge captures the new GST-inclusive service fee card without treatin
 
 test('Power Edge fee parser preserves only public rows and fails closed on missing new fee sections',()=>{
  const rows=parsePowerEdgeFeeSchedule(powerEdgeFeeText);assert.equal(rows.length,36);assert.equal(rows.find(x=>x.label==='Meter relocation').amount,190);assert.equal(rows.find(x=>x.label==='Debt collection costs').condition,'All costs');assert.equal(rows.find(x=>x.label==='Late payment interest').amount,2);assert.throws(()=>parsePowerEdgeFeeSchedule(powerEdgeFeeText.replace('Meter relocation $190','')));
+});
+
+test('Power Edge versioned contract records ex-GST pricing default and homepage/contract-break fee conflict',()=>{
+ const terms='6.2. Our prices for electricity supply to your premises. When you join Power Edge our prices to you will be based on network charges, wholesale supply and metering at a price that we will fix with you in our contract terms. We may amend this rate from time to time but will give at least 30 days’ notice of any amendment. Prices quoted are exclusive of GST unless otherwise stated.';
+ const pricing=parsePowerEdgePublicContract(terms);assert.equal(pricing.source,assignedPublicSources['Power Edge'][6]);assert.equal(pricing.numeric_import_tariff_published,false);assert.equal(pricing.rate_change_notice_days,30);assert.equal(pricing.quoted_price_tax_basis,'Exclusive of GST unless otherwise stated');assert.throws(()=>parsePowerEdgePublicContract(terms.replace('exclusive of GST','inclusive of GST')));
+ const home='We exclusively serve owners of solar systems in New Zealand. Residential: Winter Peak of 27c and 17c Year round export rates. We upgrade your meter and this will be FREE of charge, with minimum of 12 months, with exemption of The Line Company network.';
+ const r=capturePowerEdge(home,'',powerEdgeFeeText,'','Power packages. NO exit fee. Peak and Off Peak import rates are available',terms);assert.equal(r.export_rate_tax_basis,'Exclusive of GST unless otherwise stated');assert.equal(r.exit_fee_disclosure_conflict.resolved,false);assert.equal(r.exit_fee_disclosure_conflict.homepage_claim,'NO exit fee');
 });
 
 test('Power Edge captures its approximate grid-import EA levy separately from the undisclosed tariff',()=>{

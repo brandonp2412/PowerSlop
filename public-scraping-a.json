@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:45:47.673Z"
+        "captured_at": "2026-12-03T06:52:37.021Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T06:45:47.671Z",
+        "captured_at": "2026-12-03T06:52:37.020Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T06:45:47.671Z",
+      "captured_at": "2026-12-03T06:52:37.020Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T06:45:47.673Z"
+      "captured_at": "2026-12-03T06:52:37.021Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -450,7 +450,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:45:47.673Z"
+        "captured_at": "2026-12-03T06:52:37.021Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -1676,7 +1676,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:46:27.466Z",
+    "captured_at": "2026-12-03T06:53:17.671Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1717,14 +1717,31 @@
       "https://poweredge.nz/tc/",
       "https://poweredge.nz/fees/",
       "https://poweredge.nz/faq/",
-      "https://poweredge.co.nz/"
+      "https://poweredge.co.nz/",
+      "https://poweredge.nz/wp-content/uploads/2025/05/Power-Edge-Terms-and-Conditions-May-2025.pdf"
     ],
-    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
+    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; The versioned contract states quoted prices are GST-exclusive unless otherwise stated; exact ICP levy amount is unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The homepage says “NO exit fee”, while the fee schedule lists a $150 contract-breaking fee applicable for 24 months; public pages do not reconcile them. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:46:37.249Z",
+    "captured_at": "2026-12-03T06:53:28.353Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
+    },
+    "export_rate_tax_basis": "Exclusive of GST unless otherwise stated",
+    "public_contract_pricing": {
+      "source": "https://poweredge.nz/wp-content/uploads/2025/05/Power-Edge-Terms-and-Conditions-May-2025.pdf",
+      "document_version": "May 2025",
+      "import_price_basis": "Network charges, wholesale supply and metering; fixed with the customer in contract terms.",
+      "numeric_import_tariff_published": false,
+      "rate_change_notice_days": 30,
+      "quoted_price_tax_basis": "Exclusive of GST unless otherwise stated"
+    },
+    "exit_fee_disclosure_conflict": {
+      "homepage_claim": "NO exit fee",
+      "homepage_source": "https://poweredge.co.nz/",
+      "fee_schedule_claim": "Contract breaking fee of $150, applicable for 24 months only.",
+      "fee_schedule_source": "https://poweredge.nz/fees/",
+      "resolved": false
     },
     "service_fees": [
       {
@@ -2074,14 +2091,21 @@
       "exclusion": "The Line Company network"
     },
     "eligibility": "Power packages exclusively for solar-system owners. No configured ICP eligibility determination.",
-    "terms_evidence": "Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.",
+    "terms_evidence": {
+      "source": "https://poweredge.nz/wp-content/uploads/2025/05/Power-Edge-Terms-and-Conditions-May-2025.pdf",
+      "document_version": "May 2025",
+      "import_price_basis": "Network charges, wholesale supply and metering; fixed with the customer in contract terms.",
+      "numeric_import_tariff_published": false,
+      "rate_change_notice_days": 30,
+      "quoted_price_tax_basis": "Exclusive of GST unless otherwise stated"
+    },
     "pricing_gaps": [
-      "Power Edge publishes an approximate typical $1/month EA levy but no formula or exact ICP amount. Peak/off-peak imports are advertised without numeric import rates; its ordinary quote route requests contact details and ICP before showing a price. No quote was submitted."
+      "Power Edge publishes an approximate typical $1/month EA levy but no formula or exact ICP amount. Peak/off-peak import rates are advertised without numeric values; versioned terms say prices are fixed in the customer contract. The “NO exit fee” homepage claim and 24-month $150 contract-breaking fee are unreconciled."
     ],
     "research_fallback": {
       "browser": "Patchright",
-      "jev_attempt": "OpenJev opened the official fees page, but its snapshot omitted the lower service-fee rows and its scoped extraction goal returned unverified with no fee data.",
-      "reason": "Patchright captured the complete rendered public fee-page text in a hidden background tab. The official page returned normally and required no authentication; no application or switch route was used."
+      "jev_attempt": "OpenJev opened the versioned public PDF URL but returned no document text; it could not inspect pricing or tax clauses.",
+      "reason": "A hidden Patchright tab fetched the public PDF (application/pdf), extracted its pricing terms, and read the public homepage claim. No authentication, quote submission, or switch was involved."
     }
   },
   "Telnet Energy": {
@@ -2102,7 +2126,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:46:39.949Z",
+    "captured_at": "2026-12-03T06:53:31.129Z",
     "network": "Vector",
     "rates": [
       {
