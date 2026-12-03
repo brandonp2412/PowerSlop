@@ -1501,9 +1501,10 @@
       "https://poweredge.nz/joinnow/",
       "https://poweredge.nz/tc/",
       "https://poweredge.nz/fees/",
-      "https://poweredge.nz/faq/"
+      "https://poweredge.nz/faq/",
+      "https://poweredge.co.nz/"
     ],
-    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; current service fees are GST-inclusive. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. It publishes no import rate values; terms place those in the customer summary.",
+    "live_validation": "Live residential export offer remains 17c/kWh year-round and 27c/kWh winter peak. The alternate public homepage advertises peak/off-peak import options but no amounts. Its ordinary quote link leads to a public form asking for contact details, address/ICP and solar/usage information; no quote was submitted. The existing FAQ gives night hours and service fees, but no import price.",
     "adapter": "providers/assigned-public-a.mjs",
     "captured_at": "2026-12-03T04:40:29.174Z",
     "export_rates": {
@@ -1557,7 +1558,10 @@
     "time_schedule": {
       "general_night_hours": "23:00–07:00 daily",
       "orion_and_wellington_night_hours": "21:00–07:00 daily",
-      "import_rate_values_published_in_faq": false
+      "import_rate_values_published_in_faq": false,
+      "peak_and_off_peak_import_offers_available": true,
+      "numeric_import_prices_published": false,
+      "import_rate_statement_source": "https://poweredge.co.nz/"
     },
     "free_meter_upgrade": {
       "price": 0,
@@ -1567,8 +1571,30 @@
     "eligibility": "Power packages exclusively for solar-system owners. No configured ICP eligibility determination.",
     "terms_evidence": "Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.",
     "pricing_gaps": [
-      "No import usage rates or daily charge are published in the checked public pages or terms. Solar export rates and conditional/event service fees are partial components only."
-    ]
+      "Peak/off-peak imports are advertised, but exact rates are not displayed; the ordinary quote route requires contact details and ICP before pricing. No quote was submitted."
+    ],
+    "alternate_home_import_statement": {
+      "source": "https://poweredge.co.nz/",
+      "statement": "Peak and Off Peak import rates are available.",
+      "numeric_prices_published": false
+    },
+    "quote_route_observation": {
+      "source": "https://poweredge.nz/joinnow/",
+      "http_status": 200,
+      "rate_values_before_submission": false,
+      "fields_observed": [
+        "Name",
+        "Email",
+        "Phone",
+        "Address",
+        "ICP Number",
+        "solar/export offer",
+        "user class",
+        "solar installer",
+        "storage/EV/night usage"
+      ],
+      "submitted": false
+    }
   },
   "Telnet Energy": {
     "status": "scraped",
