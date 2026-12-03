@@ -22,7 +22,7 @@ func TestRemainingCoverageEvidence(t *testing.T) {
 	if e := remainingCoverage(&w, root, d, status, "test-icp"); e != nil {
 		t.Fatal(e)
 	}
-	if status["ecosmart"] != "Quote required" || !strings.Contains(w.String(), "Partial components only") || !strings.Contains(w.String(), "Published components are shown as known subtotals") {
+	if status["ecosmart"] != "Quote required" || !strings.Contains(w.String(), "Partial components only") || !strings.Contains(w.String(), "Subtotals use published charges.") {
 		t.Fatal(w.String(), status)
 	}
 	stale, _ := day("2027-02-01")
@@ -35,6 +35,33 @@ func TestRemainingCoverageEvidence(t *testing.T) {
 	}
 	if e := remainingCoverage(&w, root, d, status, "test-icp"); e == nil {
 		t.Fatal("accepted malformed evidence")
+	}
+}
+
+func TestPauaWellingtonFormulaRemainsRegionalEvidence(t *testing.T) {
+	root := t.TempDir()
+	if err := os.Mkdir(filepath.Join(root, "data"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	content := `{"VerifiedOn":"2026-12-03","Region":"Auckland","ICP":"test-icp","Catalogues":[{"Retailer":"Paua to the People","Source":"https://pauatothepeople.co.nz/electricity/","Status":"Wholesale components published; full cost unverified","Note":"Third-party Wellington-only formula: spot + 2.86–15.00c/kWh + $9.90–$51.75/month; no GST basis or Auckland offer.","PublicRegionalPricing":{"Plan":"Paua to the People - Cheap As Tariff","WholesaleBasis":"New Zealand Half Hourly Wholesale Price","Region":"Wellington","RegionRestricted":true,"VariableAdderMinNZDcPerKWh":2.86,"VariableAdderMaxNZDcPerKWh":15,"MonthlyAdderMinNZD":9.9,"MonthlyAdderMaxNZD":51.75,"Source":"https://priicer.com/plans/99779892-cc2a-4e36-9e1f-3e0a8fbddd0d","Classification":"Third-party regional formula; not an official rate card or Auckland offer"}}]}`
+	if err := os.WriteFile(filepath.Join(root, "data", "remaining-nine-market.json"), []byte(content), 0600); err != nil {
+		t.Fatal(err)
+	}
+	d, _ := day("2026-12-03")
+	status := map[string]string{}
+	var out bytes.Buffer
+	if err := remainingCoverage(&out, root, d, status, "test-icp"); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "Third-party Wellington-only formula") || status["paua to the people"] == "" {
+		t.Fatal(out.String(), status)
+	}
+	bad := strings.Replace(content, `"Region":"Wellington"`, `"Region":"Auckland"`, 1)
+	if err := os.WriteFile(filepath.Join(root, "data", "remaining-nine-market.json"), []byte(bad), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := remainingCoverage(&out, root, d, map[string]string{}, "test-icp"); err == nil {
+		t.Fatal("accepted an unverified Auckland classification")
 	}
 }
 
@@ -53,7 +80,7 @@ func TestLodestoneIllustrativeDailyPriceIsShownAsPartialEvidence(t *testing.T) {
 	if err := remainingCoverage(&out, root, d, status, "test-icp"); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"$9.00/day", "$270.00 per 30 days", "not a customer quote or applicable ICP tariff", "carry-over rates remain unavailable"} {
+	for _, want := range []string{"$9.00/day", "$270.00 per 30 days", "neither a customer quote nor an applicable ICP tariff", "carry-over rates remain unavailable"} {
 		if !strings.Contains(out.String(), want) {
 			t.Fatalf("report missing %q: %s", want, out.String())
 		}
@@ -69,6 +96,7 @@ func TestLodestoneIllustrativeDailyPriceIsShownAsPartialEvidence(t *testing.T) {
 		t.Fatal("accepted illustrative price from an unexpected source")
 	}
 }
+
 func TestRemainingExclusionBoundToICP(t *testing.T) {
 	root := t.TempDir()
 	os.Mkdir(filepath.Join(root, "data"), 0700)

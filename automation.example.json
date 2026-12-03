@@ -1,0 +1,7 @@
+{
+  "notificationChannel": "email",
+  "allowSwitch": false,
+  "allowCreditCheck": false,
+  "allowDirectDebit": false,
+  "allowPurchases": false
+}

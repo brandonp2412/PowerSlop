@@ -103,7 +103,7 @@ const atomicPrivateWrite = async (name, contents) => {
 };
 
 async function runMeter() {
-  check(!args.includes('--login'), 'Automatic email sign-in is disabled; use an already authenticated Brave session.');
+  check(!args.includes('--login'), 'Automatic email sign-in is disabled. Use a Brave session where you are already signed in.');
   const icp = process.env.POWERSLOP_ICP ?? household.ICP;
   check(typeof icp === 'string' && icp.length > 0, 'Configure the household ICP before reading Powershop data.');
   const full = args.includes('--full');
@@ -123,7 +123,7 @@ async function runMeter() {
       const user = key && JSON.parse(localStorage.getItem(key));
       return (user?.stsTokenManager?.expirationTime ?? 0) > Date.now();
     });
-    check(tokenFresh, 'Existing Powershop browser session is expired; reopen the signed-in dashboard and retry.');
+    check(tokenFresh, 'The Powershop browser session has expired. Reopen the signed-in dashboard and retry.');
     const transport = async (query, variables = {}) => {
       const result = await page.evaluate(async ({ endpoint, query, variables }) => {
         const key = Object.keys(localStorage).find(name => name.startsWith('firebase:authUser:'));
@@ -154,7 +154,7 @@ async function runMeter() {
       const available = await provider.getFrequencies();
       if (available.includes('THIRTY_MIN_INTERVAL')) { frequency = 'THIRTY_MIN_INTERVAL'; minutes = 30; }
     } catch { /* The hourly fallback stays supplemental and is never split into half-hours. */ }
-    if (frequency !== 'THIRTY_MIN_INTERVAL') console.log('No live half-hour frequency; storing hourly readings as supplemental only.');
+    if (frequency !== 'THIRTY_MIN_INTERVAL') console.log('Half-hour readings are unavailable. Hourly readings will be stored as supplemental data only.');
 
     const anchor = new Date(isoDate(new Date()) + 'T12:00:00Z');
     anchor.setUTCDate(anchor.getUTCDate() - 2);
@@ -208,7 +208,7 @@ async function runMeter() {
     const readingsName = frequency === 'THIRTY_MIN_INTERVAL' ? 'powershop-half-hour.csv' : 'powershop-hourly.csv';
     const observedKWh = Math.round(rows.reduce((sum, row) => sum + row.kwh, 0) * 1e6) / 1e6;
 
-    // These account reads are kept private and are refreshed alongside the interval series.
+    // Refresh the private account data alongside the interval readings.
     const [agreements, billingPeriods, bills, vouchers, balance] = await Promise.all([
       provider.getAgreements(selected),
       provider.getBillingPeriods(selected),

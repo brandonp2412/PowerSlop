@@ -63,6 +63,7 @@ type DirectCatalogue struct {
 }
 type DirectComponent struct {
 	Label, Unit, Currency, TaxBasis, Source string
+	EffectiveFrom                           string `json:",omitempty"`
 	Amount                                  float64
 }
 type RegionalTariff struct {
@@ -149,7 +150,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 			priced[k] = "Direct regional rate"
 		}
 	}
-	// A matched current plan is independent evidence, not a new-customer offer.
+	// Use the matched plan as independent evidence of the current customer’s tariff only.
 	card, err := loadPowershopRatecard(root, m.ICP, asOf.AddDate(0, 0, 1).Add(-time.Nanosecond))
 	if err != nil {
 		return err
@@ -180,7 +181,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 				return fmt.Errorf("invalid conditional tariff")
 			}
 			if conditionalCount == 0 {
-				fmt.Fprintln(w, "\n## Published conditional tariff evidence\n\nPublished conditional rates and partial components are listed here with restrictions. Supported official schedules are also replayed against actual meter use; missing wholesale components are modeled separately with named proxies and sensitivities. Broadband charges are shown separately.\n\n| Retailer / plan | Daily | Peak | Off-peak | Published annual fee | First-year broadband | Conditions |\n|---|---:|---:|---:|---:|---:|---|")
+				fmt.Fprintln(w, "\n## Published conditional tariff evidence\n\nThe table lists published conditional rates, partial charges and restrictions. The comparison applies supported official schedules to actual meter readings and models missing wholesale charges separately using named proxies and sensitivity estimates. Broadband charges are listed separately.\n\n| Retailer / plan | Daily | Peak | Off-peak | Published annual fee | First-year broadband | Conditions |\n|---|---:|---:|---:|---:|---:|---|")
 			}
 			conditionalCount++
 			if r.PublishedComplete && r.Restriction == "" {
@@ -209,7 +210,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 			}
 			fmt.Fprintf(w, "| [%s](%s) — %s | $%.4f | %.2f¢ | %s |\n", r.Retailer, r.Source, r.Name+" — "+r.Note, r.Daily, r.Flat*100, replay)
 		}
-		fmt.Fprintln(w, "\nApplicable regional advertisements are valid price evidence; disclosed restrictions and charges are shown. No Billy usage assumptions are applied.")
+		fmt.Fprintln(w, "\nThe comparison uses applicable advertised regional prices without Billy’s usage assumptions. The table includes disclosed restrictions and charges.")
 		writeLocalRateDiscrepancy(w, direct, m, b)
 	}
 	sort.Slice(c.Traders, func(i, j int) bool { return c.Traders[i].Connections > c.Traders[j].Connections })
@@ -218,7 +219,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 	connections := 0
 	seen := map[string]bool{}
 	exact := map[string]bool{}
-	// Direct evidence must be property-bound before a rate is described as exact.
+	// A rate is exact only if the direct evidence matches the property.
 	if m.ICP != "" && direct.ICPHash == fmt.Sprintf("%x", sha256.Sum256([]byte(m.ICP))) {
 		for _, c := range direct.Catalogues {
 			for _, r := range c.ConditionalRates {
@@ -235,7 +236,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 	}
 	if stackRate != nil {
 		exact["stack energy"] = true
-		status["stack energy"] = "Public configured-ICP rates $" + fmt.Sprintf("%.2f/day + $%.2f/kWh", stackRate.Daily, stackRate.Volume) + "; effective date and separate levy are not itemized ([rate API](https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates))"
+		status["stack energy"] = "Public configured-ICP rates $" + fmt.Sprintf("%.2f/day + $%.2f/kWh", stackRate.Daily, stackRate.Volume) + "; effective date and separate levy are not itemised ([rate API](https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates))"
 	}
 	var ws wholesaleMarket
 	if ok, err := readOptionalJSON(root, "wholesale-six-market.json", &ws); err != nil {
@@ -285,7 +286,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 		return err
 	}
 	if switches != nil {
-		fmt.Fprintf(w, "[EA residential switching activity](%s): preceding 12 months ending %s, initiated switches excluding withdrawn and bulk transfers. Gains indicate historical acquisition, not present eligibility; a dash means no published row.\n\n", switchSource, c.Period)
+		fmt.Fprintf(w, "[EA residential switching activity](%s): preceding 12 months ending %s, initiated switches excluding withdrawn and bulk transfers. Gains count customers acquired during that period. Eligibility is assessed separately. A dash means the source published no row.\n\n", switchSource, c.Period)
 		fmt.Fprintln(w, "| Trader | Residential connections | Gains / losses | Coverage |\n|---|---:|---:|---|")
 	} else {
 		fmt.Fprintln(w, "| Trader | Residential connections | Coverage |\n|---|---:|---|")

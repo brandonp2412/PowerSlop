@@ -1,5 +1,5 @@
 // Compare historical gross invoice charge components with the matching agreement.
-// This is a diagnostic, not a forecast or a reconstructed seasonal tariff.
+// This check neither forecasts prices nor reconstructs seasonal tariffs.
 const rate=s=>{
  if(typeof s!=='string'||!/^\$\d+(?:\.\d+)?$/.test(s))throw Error('Invalid agreement rate');
  return Number(s.slice(1));

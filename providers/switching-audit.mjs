@@ -1,4 +1,4 @@
-// Regulator switching evidence: initiated, non-withdrawn switches, not open offers.
+// The regulator counts switches that were initiated and have not been withdrawn. The report does not list open offers.
 const base='https://www.emi.ea.govt.nz/Retail/Reports/1D1AHX';
 export function switchingPeriod(end){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(end))throw Error('Invalid market period');

@@ -4,19 +4,22 @@ import datetime as dt
 import email
 import email.policy
 import email.utils
-from email.message import EmailMessage
 import fcntl
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
+from email.message import EmailMessage
+from pathlib import Path
 
-UTC = dt.timezone.utc
+from automation_policy import load_policy
+from credentials import mail_transport
+
+UTC = dt.UTC
 ROOT = Path(os.environ.get("POWERSLOP_HOME", Path.home() / "powerslop"))
 
 def instant(s):
-    value = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    value = dt.datetime.fromisoformat(s)
     if value.tzinfo is None:
         raise ValueError("Timestamp must include timezone")
     return value.astimezone(UTC)
@@ -50,8 +53,8 @@ def match(m, cfg, now):
         return False
     if not start <= received <= now:
         return False
-    # Trust ONLY the first Authentication-Results added by the configured
-    # receiving MTA. It must strip forged headers for its own authserv-id.
+    # Trust only the first Authentication-Results header added by the
+    # configured receiving MTA. It must strip forged headers for its own authserv-id.
     auth = m.get_all("Authentication-Results", [])
     if not auth:
         return False
@@ -60,7 +63,7 @@ def match(m, cfg, now):
         return False
     a = re.sub(r"\([^()]*\)", "", a)
     signer = re.escape(cfg["dkimDomain"])
-    if not re.search(r"(?:^|[;\s])dkim=pass\b[^;]*\bheader\.d="+signer+r"(?=\s|;|$)", a, re.I):
+    if not re.search(r"(?:^|[;\s])dkim=pass\b[^;]*\bheader\.d="+signer+r"(?=\s|;|$)", a, re.IGNORECASE):
         return False
     body = m.get_body(preferencelist=("plain",))
     if body is None:
@@ -103,6 +106,8 @@ def main():
     mode.add_argument("--automatic", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if not load_policy(ROOT)["allowCreditCheck"]:
+        print("Credit-check automation disabled by policy"); return
     cfg = json.loads((ROOT/"data/credit-consent.json").read_text())
     if not cfg.get("consentEnabled"):
         print("Consent disabled"); return
@@ -126,7 +131,7 @@ def main():
         print(f"To: {reply['To']}\nSubject: {reply['Subject']}\nBody: YES")
         if args.dry_run:
             print("DRY RUN: no email sent"); return
-        # Persist before SMTP. A failed/uncertain send requires manual reconciliation.
+        # Write the journal before sending. If the send fails or its outcome is unclear, check it manually.
         def persist():
             temp = journal.with_suffix(".tmp")
             with temp.open("w") as f:
@@ -135,9 +140,10 @@ def main():
             fd=os.open(journal.parent,os.O_DIRECTORY)
             try: os.fsync(fd)
             finally: os.close(fd)
+        mail_transport(ROOT, cfg["smtpAccount"], check=True)
         records[key] = {"state":"attempting","requestId":str(messages[0]["Message-ID"]),"replyId":str(reply["Message-ID"])}
         persist()
-        subprocess.run(["msmtp","--account="+cfg["smtpAccount"],"--",cfg["sender"]],input=reply.as_bytes(policy=email.policy.SMTP),check=True)
+        mail_transport(ROOT, cfg["smtpAccount"], cfg["sender"], reply.as_bytes(policy=email.policy.SMTP))
         records[key]["state"]="smtp-accepted"
         persist()
         print("SMTP accepted the single reply")

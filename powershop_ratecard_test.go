@@ -41,7 +41,7 @@ func TestPowershopRatecardReport(t *testing.T) {
 	if err := writePowershopRatecard(&w, root, "test", now); err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range []string{"authenticated current plan", "$100.00", "$80.00", "not guaranteed", "December"} {
+	for _, s := range []string{"authenticated current plan", "$100.00", "$80.00", "Those prices are conditional.", "December"} {
 		if !strings.Contains(w.String(), s) {
 			t.Fatal("missing ", s)
 		}

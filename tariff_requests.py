@@ -1,9 +1,9 @@
-"""Generate property-specific tariff request drafts; never sends mail."""
+"""Draft property-specific tariff requests without sending mail."""
 import argparse
 import json
 import os
-from pathlib import Path
 import re
+from pathlib import Path
 
 ROOT=Path(os.environ.get("POWERSLOP_HOME",Path.home()/"powerslop"))
 def household(root=ROOT):
@@ -13,7 +13,7 @@ def household(root=ROOT):
         raise ValueError("Configure a valid 15-character ICP")
     return icp
 def add_icp(body,icp):
-    if re.search(r"\b"+re.escape(icp)+r"\b",body,re.I):
+    if re.search(r"\b"+re.escape(icp)+r"\b",body,re.IGNORECASE):
         return body
     return f"Supply ICP: {icp}.\n\n"+body
 def main():
@@ -26,7 +26,7 @@ def main():
     if args.to:
         if not args.retailer or not re.fullmatch(r"[^\s@]+@[^\s@]+",args.to):
             parser.error("--to needs a retailer and verified email address")
-        drafts=[{"retailer":args.retailer,"to":args.to,"subject":"EIEP14A residential tariff information request","body":"Kia ora,\n\nPlease provide current generally available residential electricity tariffs applicable to the configured ICP, in EIEP14A CSV or JSON format, including product codes, daily and unit rates, time bands, GST, fees, discounts and eligibility. This is an information request only, not a switch request.\n\nThanks"}]
+        drafts=[{"retailer":args.retailer,"to":args.to,"subject":"EIEP14A residential tariff information request","body":"Kia ora,\n\nPlease send the current generally available residential electricity tariffs for the ICP above in EIEP14A CSV or JSON format. Please include product codes, daily and unit rates, time bands, GST, fees, discounts and eligibility. I’m requesting tariff information only.\n\nThanks"}]
     for d in drafts:
         if args.retailer and d["retailer"].casefold()!=args.retailer.casefold():continue
         print(json.dumps({**d,"body":add_icp(d["body"],icp)},ensure_ascii=False))

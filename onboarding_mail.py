@@ -1,4 +1,4 @@
-"""Poll authenticated Local Energy onboarding messages; store private state only."""
+"""Poll for authenticated Local Energy onboarding messages and store state privately."""
 import argparse
 import datetime as dt
 import email
@@ -6,11 +6,15 @@ import email.policy
 import email.utils
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import unicodedata
-from credit_consent import instant, address
+from pathlib import Path
+
+from automation_policy import load_policy
+from credentials import resolve, settings
+from credit_consent import address, instant
+
 
 def normal(value):
     return ' '.join(re.findall(r'\w+', unicodedata.normalize('NFKC', value).casefold()))
@@ -28,7 +32,7 @@ def trusted(message, cfg):
     if not signer:
         return False
     domain = re.escape(signer)
-    return bool(re.search(r'(?:^|[;\s])dkim=pass\b[^;]*\bheader\.d='+domain+r'(?=\s|;|$)', a, re.I))
+    return bool(re.search(r'(?:^|[;\s])dkim=pass\b[^;]*\bheader\.d='+domain+r'(?=\s|;|$)', a, re.IGNORECASE))
 
 def classify(message, cfg, now):
     if not trusted(message, cfg):
@@ -37,7 +41,7 @@ def classify(message, cfg, now):
     if cfg['account'].lower() not in recipients:
         return None
     try:
-        date = email.utils.parsedate_to_datetime(message['Date']).astimezone(dt.timezone.utc)
+        date = email.utils.parsedate_to_datetime(message['Date']).astimezone(dt.UTC)
     except (ValueError, TypeError, AttributeError):
         return None
     if not instant(cfg['applicationSubmittedAt']) <= date <= now:
@@ -52,19 +56,25 @@ def classify(message, cfg, now):
     body = part.get_content()
     if cfg.get('fullName') and normal(cfg['fullName']) not in normal(body):
         return None
-    if sender == 'admin1@local.energy' and subject == 'Credit Check Consent – Local Energy Application':
-        if all(x in body.casefold() for x in ('credit check', 'centrix', 'yes', 'no', 'consent')):
-            return {'state':'credit-consent-requested'}
-    if sender == 'hello@local.energy' and subject == 'Welcome to Local Energy':
-        if 'received your application' in body.casefold():
-            return {'state':'application-received'}
+    if (
+        sender == 'admin1@local.energy'
+        and subject == 'Credit Check Consent – Local Energy Application'
+        and all(x in body.casefold() for x in ('credit check', 'centrix', 'yes', 'no', 'consent'))
+    ):
+        return {'state':'credit-consent-requested'}
+    if (
+        sender == 'hello@local.energy'
+        and subject == 'Welcome to Local Energy'
+        and 'received your application' in body.casefold()
+    ):
+        return {'state':'application-received'}
     if sender == 'admin@local.energy' and subject == 'Welcome to Local Energy – Your Electricity Supply Has Been Switched':
         if 'successfully switched' not in body.casefold():
             return None
-        account = re.search(r'Account number:\s*\*?/?\s*([A-Z0-9-]+)', body, re.I)
-        date_match = re.search(r'Switch date:\s*\*?/?\s*(\d{4}-\d{2}-\d{2})', body, re.I)
-        install = re.search(r'Install address:\s*\*?/?\s*([^\n]+)', body, re.I)
-        plan = re.search(r'Local Energy plan:\s*\*?/?\s*([^\n]+)', body, re.I)
+        account = re.search(r'Account number:\s*\*?/?\s*([A-Z0-9-]+)', body, re.IGNORECASE)
+        date_match = re.search(r'Switch date:\s*\*?/?\s*(\d{4}-\d{2}-\d{2})', body, re.IGNORECASE)
+        install = re.search(r'Install address:\s*\*?/?\s*([^\n]+)', body, re.IGNORECASE)
+        plan = re.search(r'Local Energy plan:\s*\*?/?\s*([^\n]+)', body, re.IGNORECASE)
         if not all((account,date_match,install,plan)):
             return None
         if normal(cfg['installAddress']) != normal(install[1].rstrip(' */')):
@@ -79,7 +89,7 @@ def classify(message, cfg, now):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--poll', action='store_true', required=True)
-    args = parser.parse_args()
+    parser.parse_args()
     root = Path(os.environ.get('POWERSLOP_HOME', Path(__file__).resolve().parent))
     config = root/'data/onboarding-mail.json'
     if config.stat().st_mode & 0o077:
@@ -96,6 +106,7 @@ def main():
     if application.stat().st_mode & 0o077:
         raise SystemExit('Private application configuration must have mode 0600')
     approved = json.loads(application.read_text())
+    approved['customer'] = resolve(approved['customer'], settings(root))
     auth = approved['authorization']
     if auth.get('applicationId') != cfg['applicationId'] or approved['providerId'] != 'local-energy' or approved['customer']['email'].lower() != cfg['account'].lower():
         raise SystemExit('Application and mailbox configuration mismatch')
@@ -109,7 +120,7 @@ def main():
         if not path.is_relative_to(maildir) or path.stat().st_size > 2_000_000:
             continue
         msg = email.message_from_bytes(path.read_bytes(),policy=email.policy.default)
-        result = classify(msg,cfg,dt.datetime.now(dt.timezone.utc))
+        result = classify(msg,cfg,dt.datetime.now(dt.UTC))
         if result:
             candidates.append(result)
     rank = {'application-received':1,'credit-consent-requested':2,'supply-switched':3}
@@ -123,11 +134,14 @@ def main():
         temp.write_text(json.dumps(result))
         os.replace(temp,dest)
         print(result['state'])
-        if result['state'] == 'credit-consent-requested' and cfg.get('autoReplyCreditConsent') is True:
+        if result['state'] == 'supply-switched' and load_policy(root)['allowDirectDebit'] and (root/'data/direct-debit-delegation.json').exists():
+            subprocess.run(['node', str(root/'direct-debit.mjs')], cwd=root, check=True)
+
+        if result['state'] == 'credit-consent-requested' and cfg.get('autoReplyCreditConsent') is True and load_policy(root)['allowCreditCheck']:
             # The separate helper checks the exact authorised application,
             # receiving MTA, signer, time window and one-shot SMTP journal.
             if auth.get('creditCheckApproved') is not True:
-                raise SystemExit('Credit-check consent not pre-authorized')
+                raise SystemExit('Credit-check consent has not been authorised in advance')
             consent = root/'data/credit-consent.json'
             expiry = instant(cfg['applicationSubmittedAt']) + dt.timedelta(days=30)
             expected = {

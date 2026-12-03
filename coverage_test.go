@@ -75,7 +75,7 @@ func TestConditionalCoverageNotRanked(t *testing.T) {
 	if err := writeCoverage(&w, root, MarketComparison{ForecastKWh: 10000}, BillBaseline{}, asOf); err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"0 of 2 active residential traders", "| Regional or partial pricing | 1 |", "$24.00", "$630.00", "missing wholesale components are modeled separately"} {
+	for _, expected := range []string{"0 of 2 active residential traders", "| Regional or partial pricing | 1 |", "$24.00", "$630.00", "models missing wholesale charges separately"} {
 		if !strings.Contains(w.String(), expected) {
 			t.Fatal("missing "+expected, w.String())
 		}

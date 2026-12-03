@@ -39,7 +39,7 @@ export function switchBroadband(data,offers){
  need(offer?.length===1&&valid(monthly)&&valid(discount)&&discount<=monthly,'Missing broadband discount');
  return {monthly,discount,annual:round(12*(monthly-discount))};
 }
-// A verified alternate registry suburb, returned for this exact ICP, may differ
+// The verified registry suburb for this ICP may differ
 // from the postal suburb. Never use another ICP's address.
 export async function registrySuburb(page,icp){
  const d=await get(page,base+'energy/products',{icp,salesChannel:'OnlineSignup',businessGroup:'2degrees'});
@@ -103,7 +103,7 @@ export function nauRates(data,icp,fee,terms,feeExGST=false){
  const published=terms.match(/weekly invoice fee of \$([\d.]+)/i);
  need(valid(fee)&&/weekly basis/i.test(terms)&&published&&Number(published[1])===fee,'Invoice fee mismatch or missing terms');
  const daily=round(p.priceFixedDailyCharge*1.15),flat=round(p.priceUncontrolled*1.15);
- return [{PublishedComplete:true,Name:'Nau Mai Rā Standard',Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime',WeeklyInvoiceFee:feeExGST?round(fee*1.15):fee,WeeklyInvoiceGSTInclusive:feeExGST,ExactICP:true,ControlledRegisterAbsent:true,Note:'Exact ICP serviceable; electricity rates GST-inclusive. Estimator and published terms agree on $'+fee.toFixed(2)+' weekly invoice fee. '+(feeExGST?'Serviceable-price card explicitly labels rates and the invoice fee excluding GST; $'+round(fee*1.15).toFixed(2)+' incl. GST per weekly invoice.':'Fee uses the displayed consumer amount; GST label not established.')}];
+ return [{PublishedComplete:true,Name:'Nau Mai Rā Standard',Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime',WeeklyInvoiceFee:feeExGST?round(fee*1.15):fee,WeeklyInvoiceGSTInclusive:feeExGST,ExactICP:true,ControlledRegisterAbsent:true,Note:'Exact ICP serviceable; electricity rates GST-inclusive. Estimator and published terms agree on $'+fee.toFixed(2)+' weekly invoice fee. '+(feeExGST?'Serviceable-price card explicitly labels rates and the invoice fee excluding GST; $'+round(fee*1.15).toFixed(2)+' incl. GST per weekly invoice.':'The fee uses the amount shown to customers. We could not verify whether it includes GST.')}];
 }
 export async function liveNau(page,h){
  const origin='https://check.naumaira.nz';
@@ -152,7 +152,7 @@ export function wiseRates(text,icp){
  need(rows.length===2&&new Set(rows.map(x=>x[1])).size===2,'Missing complete GST-inclusive Wise tariffs');
  return rows.map(x=>{
  const flat=Number(x[2]),daily=Number(x[3]);need(valid(flat)&&valid(daily),'Invalid Wise charge');
- return {ExactICP:true,PublishedComplete:true,Restriction:x[1]==='Low User'?'Low-user usage and residence requirements':'',Name:'Wise '+x[1],Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime',Note:'Exact ICP and service check matched. Prepay; free internet banking top-ups, optional paid methods. '+(x[1]==='Low User'?'Low-user eligibility requires qualifying usage and residence.':'Open term.')};
+ return {ExactICP:true,PublishedComplete:true,Restriction:x[1]==='Low User'?'Low-user usage and residence requirements':'',Name:'Wise '+x[1],Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime',Note:'Exact ICP and service check matched. This is a prepaid plan. Internet banking top-ups are free, with paid options also available. '+(x[1]==='Low User'?'Low-user eligibility requires qualifying usage and residence.':'Open term.')};
  });
 }
 export async function liveWiseExact(page,h){

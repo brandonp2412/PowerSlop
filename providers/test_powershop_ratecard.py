@@ -1,8 +1,18 @@
 import datetime as dt
-from decimal import Decimal as D
 import unittest
-from providers.powershop_ratecard import (parse_card, complete_days, energy_cost,
-    active_matches, NZ, SCHEDULE, SECTIONS, BANDS)
+from decimal import Decimal as D
+
+from providers.powershop_ratecard import (
+    BANDS,
+    NZ,
+    SCHEDULE,
+    SECTIONS,
+    active_matches,
+    complete_days,
+    energy_cost,
+    parse_card,
+)
+
 
 def fixture():
     rows=["Auckland North And West 1 April 2026",
@@ -33,8 +43,8 @@ class TestRatecard(unittest.TestCase):
             with self.assertRaises(ValueError):parse_card(bad)
     def test_dst_complete_day(self):
         for date,hours in [(dt.date(2026,4,5),25),(dt.date(2026,9,27),23)]:
-            a=dt.datetime.combine(date,dt.time(),NZ).astimezone(dt.timezone.utc)
-            rows={a+dt.timedelta(minutes=30*i):D("1") for i in range(hours*2)}
+            a=dt.datetime.combine(date,dt.time(),NZ).astimezone(dt.UTC)
+            rows={a+dt.timedelta(minutes=30*i):D(1) for i in range(hours*2)}
             self.assertEqual(len(complete_days(rows)[date]),hours*2)
             rows.pop(a)
             self.assertNotIn(date,complete_days(rows))

@@ -1,0 +1,11 @@
+{
+  "agreementVersion": 1,
+  "accepted": false,
+  "acceptedAt": "",
+  "expiresAt": "",
+  "accountHolderAuthorized": false,
+  "scope": "confirmed-authorized-switches",
+  "allowedProviders": [],
+  "allowEmail": false,
+  "bankDetailsFile": "data/bank-details.json"
+}

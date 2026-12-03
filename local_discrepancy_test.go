@@ -12,7 +12,7 @@ func TestLocalRateDiscrepancy(t *testing.T) {
 	m := MarketComparison{Plans: []MarketPlan{{Retailer: "Local Energy", Name: "Local Residential Standard", Daily: &d, Flat: &f}}}
 	var out bytes.Buffer
 	writeLocalRateDiscrepancy(&out, direct, m, BillBaseline{Days: 30, KWh: 1000})
-	for _, s := range []string{"+0.4165 NZD", "+1.15¢/kWh", "$311.00", "$335.00", "official advertised rate is used for comparison"} {
+	for _, s := range []string{"+0.4165 NZD", "+1.15¢/kWh", "$311.00", "$335.00", "Pricing uses Local Energy's advertised Auckland rate."} {
 		if !strings.Contains(out.String(), s) {
 			t.Fatal("missing " + s + " in " + out.String())
 		}

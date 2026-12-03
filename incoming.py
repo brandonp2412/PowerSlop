@@ -1,5 +1,15 @@
 """Archive retailer EIEP attachments from the approved outreach threads. Never execute attachments."""
-import email, email.policy, hashlib, json, pathlib, re, subprocess, os, sys, zipfile, io
+import email
+import email.policy
+import hashlib
+import io
+import json
+import os
+import pathlib
+import re
+import subprocess
+import zipfile
+
 HOME=pathlib.Path.home()
 ROOT=pathlib.Path(os.environ.get("POWERSLOP_HOME",HOME/"powerslop"))
 OUT=ROOT/"data"/"incoming"
@@ -8,7 +18,7 @@ DOMAINS={"powershop.co.nz","contactenergy.co.nz","contact.co.nz","mercury.co.nz"
 # untrusted until the existing parser and per-ICP review approve them.
 DOMAINS.update({"2degrees.nz","wiseprepay.co.nz","forourgood.nz","hanergy.nz","simplyenergy.co.nz","communitypower.co.nz","gallagherandco.co.nz","adonisenergy.net","deepenergy.co.nz","cnergy.co.nz","powerhubgroup.com","poweredge.nz","aoteaenergy.com","ecosmart.co.nz","telnetnz.co.nz","lodestoneenergy.co.nz","lodestone.co.nz","pauatothepeople.co.nz","tensor.co.nz","toastelectric.nz","local.energy","globug.co.nz"})
 LIMIT=32*1024*1024
-# Some retailers issue fresh threads rather than replying to the request subject.
+# Some retailers start a new thread with a different subject.
 REPLY_SUBJECTS={"mercury.co.nz":{"your requested electricity pricing information"}}
 def approved_reply(domain,subject):
     domain=domain.lower()

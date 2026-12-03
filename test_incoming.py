@@ -1,5 +1,7 @@
 import unittest
+
 from incoming import approved_reply, expected
+
 
 class IncomingTests(unittest.TestCase):
     def test_mercury_new_thread(self):

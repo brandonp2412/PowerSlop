@@ -1,4 +1,4 @@
-// Public retail price/catalogue surfaces. Rates are regional, not ICP quotes.
+// Public retail pricing and catalogues. These rates apply by region and carry no ICP qualification.
 export const globugURL='https://www.globug.co.nz/pricing-plans/';
 export const globugJoinURL='https://www.globug.co.nz/join/';
 export const localURL='https://switch.local.energy/en_NZ';
@@ -31,7 +31,7 @@ export function captureGlobug({name:areaName,evidence:areaEvidence}){
  if(selected!==areaName)throw Error('GloBug area selection did not persist');
  const row=[...table.rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).find(c=>c[0]==='Standard user');
  if(row?.length!==3||!row.slice(1).every(x=>/^\d+(?:\.\d+)?$/.test(x)))throw Error('GloBug standard rate row missing');
- return {Retailer:'Glo-Bug',PublishedComplete:true,Restriction:'New enrolments paused',Name:'Standard user — '+areaName,Region:areaName,Daily:Number(row[1])/100,Flat:Number(row[2])/100,GSTInclusive:true,PropertyAreaEvidence:areaEvidence,Source:'https://www.globug.co.nz/pricing-plans/',Note:'Public regional prepaid tariff matched to configured North Shore area using [NZ Post postcode map]('+areaEvidence+') and Glo-Bug area description; published regional tariff. New joins are reported separately.'};
+ return {Retailer:'Glo-Bug',PublishedComplete:true,Restriction:'New enrolments paused',Name:'Standard user — '+areaName,Region:areaName,Daily:Number(row[1])/100,Flat:Number(row[2])/100,GSTInclusive:true,PropertyAreaEvidence:areaEvidence,Source:'https://www.globug.co.nz/pricing-plans/',Note:'Glo-Bug publishes this regional prepaid tariff. The [NZ Post postcode map]('+areaEvidence+') and the area description from Glo-Bug match it to the configured North Shore area.'};
 }
 export function globugJoinStatus(text){
  if(!/temporarily pausing GLOBUG joins and new applications/i.test(text))throw Error('GloBug new-join notice changed');

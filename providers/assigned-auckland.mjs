@@ -20,6 +20,8 @@ export const simplySpotPricing='https://simplyenergy.co.nz/help-and-support/spot
 export const simplyTransmissionPricing='https://simplyenergy.co.nz/price-change-notification-april-2026/';
 export const deepJoinURL='https://www.deepenergy.co.nz/join/';
 export const plusTerms='https://communitypower.co.nz/about-us/terms-and-conditions/';
+export const plusAccountEnquiries='https://communitypower.co.nz/account-enquiries/';
+export const plusQuoteHelp='https://communitypower.co.nz/request-a-quote-help/';
 const tidy=t=>t.replace(/\u00a0/g,' ').replace(/\r/g,'');
 const need=(t,re)=>{if(!re.test(t))throw Error('Expected source evidence missing: '+re.source)};
 const number=(t,re)=>{const m=t.match(re);if(!m)throw Error('Expected price missing: '+re.source);const n=Number(m[1].replaceAll(',',''));if(!Number.isFinite(n)||n<0)throw Error('Invalid price');return n};
@@ -36,7 +38,7 @@ export function parseDeep(text){
  const rates=[];
  for(const [id,name,description] of [
  ['DEEP-STD-ANY','Standard Anytime','Published residential standard tariff.'],
- ['DEEP-LFC-ANY','Low Fixed Charge Anytime (approval required)','Principal residence, under about 8,000 kWh/year, application required.']]){
+ ['DEEP-LFC-ANY','Low Fixed Charge Anytime (approval required)','Apply for this tariff for a principal residence using under about 8,000 kWh/year.']]){
   const pos=current.indexOf('Product ID: '+id);
   if(pos<0)throw Error('Current product missing');
   const section=current.slice(pos).split(/\n(?:Low Fixed Charge Anytime|Standard Anytime)\s*\n/)[0];
@@ -57,7 +59,7 @@ export function parseDeepJoin(text,form){
  if(form?.method?.toLowerCase()!=='post'||new URL(form.action).origin!=='https://www.deepenergy.co.nz'||new URL(form.action).pathname!=='/join/')throw Error('Deep Energy join form changed');
  const fields=new Set(form.fields??[]);
  for(const required of ['full_name','email','phone','supply_address','icp'])if(!fields.has(required))throw Error('Deep Energy request fields changed: '+required);
- return 'Published pricing is separate from the account application; no submission or address lookup was made.';
+ return 'Published pricing is separate from the account application. We did not submit an application or look up an address.';
 }
 export function parseHanergy(text){
  const t=tidy(text);need(t,/Vector Network Only/i);need(t,/12.month/i);need(t,/broadband/i);
@@ -150,6 +152,55 @@ export function parsePlusDonation(text){
  need(t,/your donation amount of 1 cent per kWh is included within your per kWh electricity charge/i);
  return {Label:'Residential donation component',Amount:0.01,Unit:'kWh',Currency:'NZD',TaxBasis:'included in underlying electricity tariff; tariff tax basis not separately specified',IncludedInPerKWhRate:true,AdditionalBillCharge:false,Source:plusTerms};
 }
+export function parsePlusMoveInPlan(text){
+ const t=tidy(text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '));
+ need(t,/moving into a new premise/i);
+ need(t,/bill from another Retailer (?:for us )?to price match/i);
+ need(t,/place you on a pricing plan which includes your donation component/i);
+ need(t,/You will never pay any additional amount/i);
+ if(/\$\s*\d|\b\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kWh|\b\d+(?:\.\d+)?\s*(?:NZD\s*)?(?:per|\/)\s*day/i.test(t))throw Error('New Plus move-in tariff amount detected; adapter review required');
+ return 'Current terms say a customer moving into a new premise without a bill for price matching is placed on a pricing plan that includes the donation, with no additional donation amount. Clause 8.2 publishes no daily or unit rate, so this route does not provide a numeric tariff.';
+}
+export function parsePlusMoveRestriction(text){
+ const t=tidy(text.replace(/\s+/g,' '));
+ need(t,/If you move but stay within the same Network Company area and the meter set up is the same.*?your rates will stay the same/i);
+ need(t,/different Network Company or the meter set up at your new premise is different then your rates may change/i);
+ need(t,/Contact us via email or phone.*?new address.*?confirm whether your rates will change/i);
+ if(/\$\s*\d|\b\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kWh|\b\d+(?:\.\d+)?\s*(?:NZD\s*)?(?:per|\/)\s*day/i.test(t))throw Error('New Plus move restriction contains tariff amounts; adapter review required');
+ return 'Community Power FAQ says rates stay the same after a move only when both the network area and meter setup remain the same; otherwise rates may change. It directs customers to provide the new address for confirmation. The FAQ supplies no numeric rate. Source: '+sources['Plus Energy'];
+}
+export function parsePlusQuoteRequest(data){
+ const text=tidy(data?.text??'');
+ const fields=data?.fields??[];
+ need(text,/Request a quote/i);
+ need(text,/complete the form below and attach a recent bill/i);
+ need(text,/pay no more than you do today/i);
+ for(const required of ['your-name','your-email','tel-phone-request'])if(!fields.some(x=>x.name===required))throw Error('Plus quote-request contact requirements changed');
+ if(!/Your Name \(required\)/i.test(text)||!/Your Email \(required\)/i.test(text)||!/Contact Phone Number \(required\)/i.test(text)||!fields.some(x=>x.name==='file-339'))throw Error('Plus quote-request bill attachment requirements changed');
+ if(/\$\s*\d|\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kWh|daily charge/i.test(text))throw Error('New Plus numeric residential price detected; adapter review required');
+ return 'The separate public quote form requires a name, email address and phone number and asks for a recent bill. It gives no price preview and conditionally promises to match or beat the current price. We did not submit the form.';
+}
+export function parsePlusQuoteHelp(data){
+ const text=tidy(data?.text??''),fields=data?.fields??[];
+ need(text,/Request a quote HELP Auckland/i);
+ need(text,/complete the form below and attach a recent bill/i);
+ need(text,/pay no more than you do today/i);
+ for(const required of ['your-name','your-email','tel-phone-request'])if(!fields.some(x=>x.name===required))throw Error('Plus quote-help contact requirements changed');
+ if(!fields.some(x=>x.name==='file-340'))throw Error('Plus quote-help bill attachment field changed');
+ if(/\$\s*\d|\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kWh|daily charge/i.test(text))throw Error('New Plus numeric residential price detected; adapter review required');
+ return 'The separate Auckland quote-help form requires a name, email address, phone number and recent bill. It gives no price preview and conditionally promises to match or beat the current price. We did not submit the form.';
+}
+export function parsePlusAccountEnquiries(data){
+ const t=tidy(data?.text??'');
+ need(t,/Account Enquiries/i);
+ need(t,/Customer Service and Account Enquiries/i);
+ need(t,/complete the form below/i);
+ need(t,/Your Network Company is responsible for the delivery of electricity/i);
+ const fields=(data?.fields??[]).map(x=>String(x).toLowerCase());
+ for(const field of ['your-name','your-email','your-message'])if(!fields.includes(field))throw Error('Plus account-enquiry form fields changed');
+ if(/(?:\$\s*\d[\d,.]*\s*(?:\/\s*(?:day|kwh|month)|per\s+(?:day|kwh|month))|\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kwh|daily\s+(?:fixed\s+)?charge.{0,32}\$|unit\s+rate.{0,32}\$)/i.test(t))throw Error('Numeric Plus rate appeared on account-enquiry page; review required');
+ return 'The public Account Enquiries page has a general support form and links to the terms, consumer-care and fee documents. It shows no recurring rates. We did not fill in or submit the form.';
+}
 export function parseStatus(name,text,extra={}){
  const t=tidy(text);
  switch(name){
@@ -171,6 +222,8 @@ export function parseStatus(name,text,extra={}){
   need(t,/Plus Energy Limited/i);need(t,/(?:JOIN NOW|REQUEST A QUOTE)/i);need(t,/pay no more than you pay today/i);
   const cat=catalogue(name,'Community Power price-match or bespoke quote based on existing bill; no standard unit/daily rate or property acceptance. Residential donation is 1c/kWh included in the electricity charge, not an additional bill charge.');
   if(extra.terms)cat.Components=[parsePlusDonation(extra.terms)];
+  if(extra.moveIn)cat.Status+=' '+parsePlusMoveInPlan(extra.moveIn)+' Source: '+plusTerms;
+  if(extra.moveRestriction)cat.Status+=' '+parsePlusMoveRestriction(extra.moveRestriction);
   return result(cat);
  }
  default:throw Error('Unknown evidence adapter');
@@ -225,9 +278,21 @@ export async function runAssigned(page,name){
      return captured;
     }
     if(name==='Plus Energy'){
+     const moveRestriction=await page.evaluate(()=>{const heading=[...document.querySelectorAll('dl.accordionJs dt')].find(x=>/What happens if I move, will my rates stay the same/i.test(x.innerText));return heading?.nextElementSibling?.textContent??''});
      await page.goto(plusTerms,{waitUntil:'domcontentloaded',timeout:12000});
-     const terms=await page.evaluate(()=>{const heading=[...document.querySelectorAll('dl.accordionJs dt')].find(x=>/5\. Donations And Donation Amounts/i.test(x.innerText));const section=heading?.nextElementSibling;return section?.tagName==='DD'?section.textContent??'':''});
-     return enhanceSeven(page,name,parseStatus(name,text,{terms}));
+     const terms=await page.evaluate(()=>{const section=(re)=>{const heading=[...document.querySelectorAll('dl.accordionJs dt')].find(x=>re.test(x.innerText));const body=heading?.nextElementSibling;return body?.tagName==='DD'?body.textContent??'':''};return {donation:section(/5\. Donations And Donation Amounts/i),charges:section(/8\. Our Charges/i)}});
+     const moveIn=terms.charges.match(/8\.2\.[\s\S]*?(?=8\.3\.|$)/i)?.[0]??terms.charges;
+     const captured=await enhanceSeven(page,name,parseStatus(name,text,{terms:terms.donation,moveIn,moveRestriction}));
+     await page.goto('https://communitypower.co.nz/account-enquiries/request-a-quote/',{waitUntil:'domcontentloaded',timeout:12000});
+     const quote=await page.evaluate(()=>({text:document.body.innerText,fields:[...document.querySelectorAll('input')].map(x=>({name:x.name,type:x.type}))}));
+     captured.Catalogues[0].Status+=' '+parsePlusQuoteRequest(quote);
+     await page.goto(plusQuoteHelp,{waitUntil:'domcontentloaded',timeout:12000});
+     const quoteHelp=await page.evaluate(()=>({text:document.body.innerText,fields:[...document.querySelectorAll('form input')].map(x=>({name:x.name,type:x.type}))}));
+     captured.Catalogues[0].Status+=' '+parsePlusQuoteHelp(quoteHelp);
+     await page.goto(plusAccountEnquiries,{waitUntil:'domcontentloaded',timeout:12000});
+     const enquiries=await page.evaluate(()=>({text:document.body.innerText,fields:[...document.querySelectorAll('form input,form textarea')].map(x=>x.name)}));
+     captured.Catalogues[0].Status+=' '+parsePlusAccountEnquiries(enquiries);
+     return captured;
     }
     return enhanceSeven(page,name,parseStatus(name,text));
    }catch(e){err=e;if(attempt<4)await new Promise(r=>setTimeout(r,750))}
@@ -242,7 +307,7 @@ export async function runAssigned(page,name){
 export async function refreshAssigned(page,direct){
  for(const name of [...Object.keys(sources).filter(x=>x!=='Stack Energy'),'Stack Energy']){
   const r=await runAssigned(page,name);
-  // Replace just this workstream's entries, preserving every other retailer.
+  // Replace the entries for the assigned retailers.
   direct.Catalogues=direct.Catalogues.filter(x=>x.Retailer!==name).concat(r.Catalogues);
   direct.Rates=direct.Rates.filter(x=>x.Retailer!==name).concat(r.Rates);
  }

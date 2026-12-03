@@ -93,8 +93,8 @@ func notificationReason(s, old notificationSnapshot) string {
 		}
 		return ""
 	}
-	// Compare identical consumption only. A new window establishes a new baseline,
-	// not evidence of a tariff change.
+	// Compare costs only for identical consumption. A new window resets the baseline
+	// and cannot establish a tariff change.
 	if old.Window != s.Window {
 		return ""
 	}

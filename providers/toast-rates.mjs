@@ -93,7 +93,7 @@ export function toastRates({text, tables}, icp, verifiedOn) {
       Name:'Uncontrolled — ' + kind, Daily:amount(rows[1], '/day'), Peak:rate, OffPeak:rate,
       PeakSchedule:'Anytime', ExactICP:true, PublishedComplete:true,
       Restriction:i === 0 ? 'Low-user usage and residence requirements' : '',
-      Note:'Exact ICP. GST-inclusive published daily and uncontrolled charges' +
+      Note:'Published daily and uncontrolled charges for the exact ICP, including GST' +
         (date ? ', effective ' + date.toISOString().slice(0, 10) : '') + '.',
     };
   });

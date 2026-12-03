@@ -8,7 +8,7 @@ import (
 )
 
 func writeProviderCosts(w io.Writer, d DirectMarket, months []observedMonth, totalKWh float64) {
-	fmt.Fprintln(w, "\n## Mandatory and conditional household charges\n\nGST-inclusive electricity is replayed only where a schedule is known. Official published prices are used without account acceptance. First-year subscription totals are not combined with incomplete annual consumption.\n\n| Plan | Ongoing full-month household subtotal | First-year subscription | Ongoing annual subscription | Outstanding charges / scenarios |\n|---|---:|---:|---:|---|")
+	fmt.Fprintln(w, "\n## Mandatory and conditional household charges\n\nThe comparison applies GST-inclusive electricity rates to measured usage only where the schedule is known. It uses official published prices without account acceptance and combines first-year subscriptions with electricity costs only when a full year of consumption is available.\n\n| Plan | Ongoing full-month household subtotal | First-year subscription | Ongoing annual subscription | Outstanding charges / scenarios |\n|---|---:|---:|---:|---|")
 	noControlled := false
 	for _, c := range d.Catalogues {
 		for _, r := range c.ConditionalRates {
@@ -78,7 +78,7 @@ func writeProviderCosts(w io.Writer, d DirectMarket, months []observedMonth, tot
 					lo += float64(m.days())*r.Daily + m.kwh()*min(r.Peak, *r.ControlledRate)
 					hi += float64(m.days())*r.Daily + m.kwh()*max(r.Peak, *r.ControlledRate)
 				}
-				note = fmt.Sprintf("Observed-period mathematical bounds $%.2f–$%.2f before unverified fees/discounts; actual controlled-register split required.", lo, hi)
+				note = fmt.Sprintf("The observed-period cost ranges from $%.2f to $%.2f before unverified fees and discounts. An exact total requires the actual split between registers.", lo, hi)
 				if noControlled && r.ExactICP {
 					base, monthly, count := 0.0, 0.0, 0
 					for _, m := range months {

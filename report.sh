@@ -62,15 +62,15 @@ done
 shopt -u nullglob
 ./bin/powerslop convert-tariffs
 # Refresh the user's existing Billy results and public retail price pages.
-# A new invoice or supplier requires a new comparison profile; old estimates are not silently reused.
-POWERSLOP_CDP="$public_cdp" timeout 210 node refresh-market.mjs || echo 'Market refresh failed; previous source-dated evidence retained' >&2
-# Independent provider evidence refresh; never initiates a switch.
+# Use a new comparison profile when the invoice or supplier changes.
+POWERSLOP_CDP="$public_cdp" timeout 210 node refresh-market.mjs || echo 'Market refresh failed. Keeping the previous evidence with its original source dates.' >&2
+# Refresh provider evidence independently without initiating a switch.
 POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
 POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
 POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
 POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
-# Only use an already authenticated session for unattended API refresh.
-# Never initiate an email login in the daily timer.
+# The daily timer uses an existing authenticated session for API refreshes
+# and never starts an email login.
 if [[ -f data/enable-meter-api ]]; then
   if timeout 180 node meter.mjs --full; then
     meter_csv="${POWERSLOP_PRIVATE_DATA_DIR:-$HOME/slop/powerslop/meter-data}/powershop-half-hour.csv"

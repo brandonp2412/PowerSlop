@@ -20,7 +20,7 @@ func writeIncomingEvidence(w io.Writer, root string) error {
 	if len(paths) == 0 {
 		return nil
 	}
-	fmt.Fprintln(w, "\n## Direct retailer EIEP attachments\n\nRetailer-supplied files are validated before any tariff enters the comparison. Invalid files are retained privately for review.\n\n| Sender domain | Source digest | Validation |\n|---|---|---|")
+	fmt.Fprintln(w, "\n## Direct retailer EIEP attachments\n\nPowerslop validates retailer files before using their tariffs in the comparison and keeps invalid files private for review.\n\n| Sender domain | Source digest | Validation |\n|---|---|---|")
 	for _, path := range paths {
 		var meta struct{ Sender, SHA256 string }
 		b, err := os.ReadFile(strings.TrimSuffix(path, ".eiep") + ".json")

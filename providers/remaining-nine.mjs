@@ -16,6 +16,10 @@ export const orangeRegistry='https://www.emi.ea.govt.nz/Retail/Reports/R_MSS_C';
 export const orangeSite='https://smartorange.co.nz/';
 export const orangeAbout='https://smartorange.co.nz/about.html';
 export const orangeContact='https://smartorange.co.nz/contact.html';
+export const orangePlanCatalogueGuidance='https://www.ea.govt.nz/documents/10251/Improving_electricity_billing_-_Retailer_guidance_version_3.0.pdf';
+export const pauaPriicerURL='https://priicer.com/plans/99779892-cc2a-4e36-9e1f-3e0a8fbddd0d';
+export const pauaCustomerCarePolicy='https://pauatothepeople.co.nz/__static/jdj5jdewjhp0bgx5uxlsstfvc2u1rnp6/Caring-for-our-customers.pdf';
+export const pauaPowerCompareProfile='https://mail.powercompare.co.nz/company/paua-to-the-people';
 export const participantRegister='https://register.ea.govt.nz/';
 export const lodestoneJoin='https://lodestone.co.nz/join-us/';
 export const lodestoneTermsPage='https://lodestone.co.nz/terms/';
@@ -38,7 +42,7 @@ export function retainRecentConfirmedExclusions(current,previous){
   if(!String(item.Status??'').startsWith('Refresh failed'))return item;
   const prior=old.get(item.Retailer);
   if(!prior)return item;
-  return {...prior,Note:prior.Note+' Latest refresh failed; the recent same-ICP exclusion remains in force until reverified.'};
+  return {...prior,Note:prior.Note+' The latest refresh failed. The recent exclusion still applies to this ICP until it can be checked again.'};
  })};
 }
 export function parseTensorHome(data){
@@ -84,6 +88,40 @@ export function parsePauaFees(text){
   components:{metering:{standardDaily:sm/100,lowDaily:lm/100,lowUserPerKWh:lv/100},administration:{standardDaily:sa/100,standardPerKWh:sv/100,lowUserPerKWh:la/100},electricityAuthorityLevyPerKWh:el},
   gstBasis:null,
  };
+}
+
+export function parsePauaCustomerCarePolicy(text){
+ const t=clean(text);
+ requireEvidence(t,/Paua to the People only offer wholesale price tariffs/i,/late payment fee of \$([\d.]+) per invoice/i,/typically only apply this if you are being disconnected or your debt is being transferred to our debt collection agency/i,/typically waive the late payment fees if we can agree on a payment plan/i);
+ const amount=Number(t.match(/late payment fee of \$([\d.]+) per invoice/i)?.[1]);
+ if(!Number.isFinite(amount)||amount<0)throw Error('Invalid Paua customer-care fee');
+ return {service:'Late payment fee',amountNZD:amount,unit:'invoice',gstBasis:'not stated',effectiveFrom:null,conditions:'Typically applied only when being disconnected or debt is transferred to debt collection; typically waived if a payment plan is agreed.',source:pauaCustomerCarePolicy,classification:'Conditional ancillary fee; excluded from recurring tariff comparison'};
+}
+
+// Priicer publishes a Wellington-only third-party description of Paua's
+// formula. Preserve its numeric range and region/GST uncertainty separately
+// from Paua's official Auckland components; it is not an Auckland tariff.
+export function parsePauaPriicer(text){
+ const t=clean(text);
+ requireEvidence(t,/Paua to the People - Cheap As Tariff/i,/Price:\s*New Zealand Half Hourly Wholesale Price\s*\+ from ([\d.]+) cents to ([\d.]+) cents per kWh\s*\+ from NZ\$([\d.]+) to NZ\$([\d.]+) per month/i,/Only serves the Wellington region/i);
+ const m=t.match(/Price:\s*New Zealand Half Hourly Wholesale Price\s*\+ from ([\d.]+) cents to ([\d.]+) cents per kWh\s*\+ from NZ\$([\d.]+) to NZ\$([\d.]+) per month/i);
+ const [variableMin,variableMax,monthlyMin,monthlyMax]=m.slice(1).map(Number);
+ if(![variableMin,variableMax,monthlyMin,monthlyMax].every(Number.isFinite)||variableMin<0||variableMax<variableMin||monthlyMin<0||monthlyMax<monthlyMin)throw Error('Invalid Priicer Paua range');
+ return {Plan:'Paua to the People - Cheap As Tariff',WholesaleBasis:'New Zealand Half Hourly Wholesale Price',VariableAdderMinNZDcPerKWh:variableMin,VariableAdderMaxNZDcPerKWh:variableMax,MonthlyAdderMinNZD:monthlyMin,MonthlyAdderMaxNZD:monthlyMax,Region:'Wellington',RegionRestricted:true,GSTBasis:null,EffectiveFrom:null,Source:pauaPriicerURL,Classification:'Third-party regional formula; not an official rate card or Auckland offer'};
+}
+
+// The public Power Compare profile fires this address-free GET. Keep it
+// separate from Paua's tariff: address matching is disabled and an empty
+// result cannot establish either supply eligibility or a retail price.
+export function parsePauaPowerCompareResults(payload,requestURL){
+ const body=typeof payload==='string'?JSON.parse(payload):payload;
+ const url=new URL(requestURL);
+ const providerID=url.searchParams.get('f[filters][provider_id]');
+ if(url.origin!=='https://mail.powercompare.co.nz'||url.pathname!=='/plan/search/index'||providerID!=='16')throw Error('Paua public comparison endpoint or provider ID changed');
+ if(url.searchParams.get('f[address]')!==''||url.searchParams.get('f[usage][days]')!=='30'||url.searchParams.getAll('f[usage][cons][]')[0]!=='800')throw Error('Paua public comparison query is no longer the address-free default');
+ const meta=body?.meta,plans=body?.data?.plans;
+ if(!Number.isSafeInteger(meta?.total_count)||meta.total_count<0||!Array.isArray(plans)||!Number.isSafeInteger(meta?.current_page)||!Number.isSafeInteger(meta?.per_page))throw Error('Paua public comparison response schema changed');
+ return {Source:pauaPowerCompareProfile,QueryURL:requestURL,ProviderID:16,AddressProvided:false,AddressMatching:'off',DefaultUsageKWh:800,PeriodDays:30,TotalCount:meta.total_count,CurrentPage:meta.current_page,PerPage:meta.per_page,Plans:plans,RequiresReview:plans.length>0,Classification:plans.length?'Third-party public comparison rows; not an official Paua tariff and require pricing-schema review':'Third-party address-free lookup returned no Paua plan rows; not an eligibility determination'};
 }
 
 export function parseEAICPConnection(text,icp){
@@ -174,6 +212,11 @@ export function orangeCurrentEvidence(text){
  if(!match||!/Electricity retailer/i.test(match[0]))throw Error('Orange participant record not verified');
  return true;
 }
+export function parseOrangePlanCatalogueGuidance(text){
+ const normalized=String(text).replace(/\s+/g,' ');
+ if(!/5\s+Retailer to publish plan catalogue/i.test(normalized)||!/Each retailer must publish and keep updated a plan catalogue/i.test(normalized)||!/structure of, and prices available under, every plan/i.test(normalized)||!/Prices published in the plan catalogue must include GST/i.test(normalized)||!/plans designed for consumers with electric vehicles, solar generation or particular load profiles/i.test(normalized)||!/plan will not satisfy this definition if the plan is personalised to a consumer/i.test(normalized))throw Error('EA v3 plan-catalogue guidance evidence changed');
+ return 'Current Electricity Authority v3.0 guidance for Code clause 11A.17 says retailers must publish and keep updated a free plan catalogue listing generally available plans, product codes, plan structures and prices including GST. This includes plans for customers with electric vehicles, solar generation or particular load profiles. Personalised offers are excluded. The guidance gives no Orange prices. Without access to the site, we cannot tell whether Orange has a generally available or personalised offer.';
+}
 export function toastQualification(text,matched){
  if(!matched)throw Error('Toast exact ICP was not verified');
  if(/unfortunately we don[’']t supply electricity to your address right now/i.test(text))return 'excluded';
@@ -243,9 +286,9 @@ export async function qualifyLodestone(browser,icp){
   if(!widget.parentFrame()||!lodestoneEmbed(widget.parentFrame().url()))throw Error('Unexpected Lodestone widget parent');
   await widget.waitForFunction(()=>Boolean(document.body?.innerText?.trim()),{},{timeout:12000});
   const initialWidgetError=lodestoneWidgetFailure(await widget.evaluate(()=>document.body?.innerText??''));
-  // The new public rate-check flow renders its controls behind a transient
-  // save-error banner. Continue through the read-only ICP/address check; the
-  // banner itself is not proof that the price preview is inaccessible.
+  // The new public rate checker can briefly show a save-error banner over
+  // its controls. Continue with the read-only ICP and address check to see
+  // whether the price preview is available.
   await widget.getByRole('button',{name:'Home',exact:true}).click({timeout:10000});
   await widget.getByRole('button',{name:'Click here to search by ICP',exact:true}).click({timeout:5000});
   const [response]=await Promise.all([page.waitForResponse(r=>{const u=new URL(r.url());return u.origin==='https://lodestone-7007417413.catalystserverless.com.au'&&u.pathname==='/server/icpConnectionDataV2/'},{timeout:15000}),widget.locator('#icp').fill(icp)]);
@@ -289,14 +332,20 @@ export function captureCatalogue(name,text,extra={}){
   if(extra.qualification==='excluded')return {...item(name,'ICP ineligible — supply unavailable','Exact ICP resolved by public Zoho/Sigma address checker. Lodestone explicitly states this area is outside its current supply area. EASY Plan prices therefore not applicable.',lodestoneJoin),Eligibility:'excluded',...(extra.publicPricingExample?{PublicPricingExample:extra.publicPricingExample}:{})};
   const terms=extra.termsSource?'Current EASY Plan terms linked at '+extra.termsSource+'; daily charge includes network, metering and EA levies, while customer-specific Daily Charge and Carry Over Rates are in Pricing Information provided when joining. ':'';
   const example=extra.publicPricingExample;
-  const exampleNote=example?` Official bill guide illustrative example only: ${example.annualAllocationKWh} kWh/year (${example.dailyAllocationKWh} kWh/day) with $${example.fixedDailyChargeNZD.toFixed(2)}/day fixed plan charge; not a customer quote, and carry-over rates remain unavailable. `:'';
+  const exampleNote=example?` The official bill guide gives an example: ${example.annualAllocationKWh} kWh/year (${example.dailyAllocationKWh} kWh/day) with $${example.fixedDailyChargeNZD.toFixed(2)}/day fixed plan charge; not a customer quote, and carry-over rates remain unavailable. `:'';
   return {...item(name,'Address-specific EASY Plan; eligibility unresolved','Daily allocation, evening 6–9pm and other-time use, annual carry-over settlement. '+terms+exampleNote+(extra.embedObserved?'Public Zoho Creator embed located; ':'')+(extra.qualificationError?extra.qualificationError+' ':'')+'No applicable Daily Charge or Carry Over Rates are publicly displayed; no complete tariff.'),...(example?{PublicPricingExample:example}:{})};
  case 'Paua to the People': {
   requireEvidence(t,/pass through all costs/i,/every 30 minutes/i,/contact us to switch/i);
   const fees=parsePauaFees(t);
+  const regionalPricing=extra.pauaPriicerPricing;
+  const publicComparison=extra.pauaPowerCompare;
+  const customerCareFee=extra.pauaCustomerCareFee;
   const network=extra.vectorDistribution;
   const networkNote=network?' Exact public EA ICP lookup confirms Vector category '+network.Category+' and loss factor '+network.LossFactor+'; Vector schedule effective '+network.Effective+' publishes $'+network.Daily.toFixed(4)+'/day, $'+network.Peak.toFixed(4)+'/kWh peak and $'+network.OffPeak.toFixed(4)+'/kWh off-peak (ex GST).':' Exact Vector network category and schedule were not verified on this refresh.';
-  return {...item(name,'Wholesale components published; full cost unverified','Standard published meter/admin/levy: $'+fees.standard.daily.toFixed(4)+'/day + $'+fees.standard.variable.toFixed(5)+'/kWh; low user: $'+fees.low.daily.toFixed(4)+'/day + $'+fees.low.variable.toFixed(5)+'/kWh. Vector’s methodology effective 1 April 2025 calculates retailer GXP share from historic retailer ICP-level EIEP1/EIEP3 volumes (year to September 2024), with ICP-to-retailer/GXP assignment from the EA registry at 31 December 2024. Its separate price schedule effective 1 April 2026 gives GXP charges per 1/1000% share unit, but publishes no Paua share; this is required for the retailer-specific transmission charge. Retailer fee GST basis, actual half-hour spot rates, loss-adjusted wholesale billing treatment and ICP acceptance remain unresolved. Not an all-in tariff.'+networkNote),PublishedComponents:fees.components,...(network?{VectorDistribution:network}:{}),TransmissionMethodology:vectorTransmissionMethodology,TransmissionSchedule:vectorTransmissionSchedule};
+  const regionalNote=regionalPricing?' New third-party Priicer formula is explicitly Wellington-only: wholesale spot + '+regionalPricing.VariableAdderMinNZDcPerKWh.toFixed(2)+'–'+regionalPricing.VariableAdderMaxNZDcPerKWh.toFixed(2)+'c/kWh + $'+regionalPricing.MonthlyAdderMinNZD.toFixed(2)+'–$'+regionalPricing.MonthlyAdderMaxNZD.toFixed(2)+'/month; GST basis and effective date are not stated. Kept separate from Auckland comparison.':'';
+  const comparisonNote=publicComparison?' Public Power Compare GET returns '+publicComparison.TotalCount+' plan rows for its address-free 800 kWh/30-day Auckland-default query; address matching is off, so this is not a Paua eligibility result.'+(publicComparison.RequiresReview?' Nonempty third-party rows require schema review and are not treated as Paua rates.':''):'';
+  const customerCareNote=customerCareFee?' Public customer-care policy lists a $'+customerCareFee.amountNZD.toFixed(2)+' late-payment fee per invoice, typically applied only if being disconnected or debt is transferred to collection, and typically waived if a payment plan is agreed. GST basis/effective date are not stated; conditional fee is excluded from recurring cost.':'';
+  return {...item(name,'Wholesale components published; full cost unverified','Standard published meter/admin/levy: $'+fees.standard.daily.toFixed(4)+'/day + $'+fees.standard.variable.toFixed(5)+'/kWh; low user: $'+fees.low.daily.toFixed(4)+'/day + $'+fees.low.variable.toFixed(5)+'/kWh. Vector’s methodology effective 1 April 2025 calculates retailer GXP share from historic retailer ICP-level EIEP1/EIEP3 volumes (year to September 2024), with ICP-to-retailer/GXP assignment from the EA registry at 31 December 2024. Its separate price schedule effective 1 April 2026 gives GXP charges per 1/1000% share unit, but publishes no Paua share; this is required for the retailer-specific transmission charge. Retailer fee GST basis, actual half-hour spot rates, loss-adjusted wholesale billing treatment and ICP acceptance remain unresolved. Not an all-in tariff.'+networkNote+regionalNote+comparisonNote+customerCareNote),PublishedComponents:fees.components,...(customerCareFee?{ConditionalFees:[customerCareFee]}:{}),...(network?{VectorDistribution:network}:{}),...(regionalPricing?{PublicRegionalPricing:regionalPricing}:{}),...(publicComparison?{PublicComparison:publicComparison}:{}),TransmissionMethodology:vectorTransmissionMethodology,TransmissionSchedule:vectorTransmissionSchedule};
  }
  case 'Tensor NZ':
   requireEvidence(t,/only smart meter customers/i,/check our prices now/i);
@@ -313,7 +362,7 @@ export function captureCatalogue(name,text,extra={}){
 export function orangeCatalogue(registry,currentVerified=false,growth=null,website={}){
  if(!registry?.traders?.some(x=>x.name==='Orange Services'&&x.connections>0))throw Error('Orange Services absent from Auckland registry');
  const site=website.error?'Current official website '+orangeSite+' failed ordinary HTTPS validation: '+website.error+'. Search-indexed home/about/contact pages describe residential renewable plans but disclose no numeric rates; full live-page inspection is blocked pending a valid certificate. ':'Current official website '+orangeSite+' was inspected; '+(website.priceEvidence?'numeric plan data was found and requires adapter review. ':'the inspected pages disclose no numeric residential tariff. ');
- return item('Orange Services','Current residential tariff could not be verified',site+(currentVerified?'Current EA participant record identifies ORSL as an electricity retailer; ':'')+(growth?'EA rolling annual national connections '+growth.initial+' → '+growth.current+' ('+growth.start+'–'+growth.end+'); net change '+growth.change+'. ': '')+'Auckland registry still lists existing connections. No application or contact was initiated.');
+ return item('Orange Services','Current residential tariff could not be verified',site+(website.planCatalogueGuidance?website.planCatalogueGuidance+' ':'')+(currentVerified?'Current EA participant record identifies ORSL as an electricity retailer; ':'')+(growth?'EA rolling annual national connections '+growth.initial+' → '+growth.current+' ('+growth.start+'–'+growth.end+'); net change '+growth.change+'. ': '')+'Auckland registry still lists existing connections. No application or contact was initiated.');
 }
 export async function captureProvider(page,name,registry,household){
  if(name==='Orange Services'){
@@ -324,6 +373,14 @@ export async function captureProvider(page,name,registry,household){
    website=await page.evaluate(()=>({text:document.body.innerText,links:[...document.querySelectorAll('a')].map(a=>({text:a.innerText.trim(),href:a.href}))}));
    website.priceEvidence=/\$\s*\d|\d+(?:\.\d+)?\s*(?:c|¢)\s*\/\s*kWh|daily charge/i.test(website.text);
   }catch(e){website={error:String(e.message).split('\n')[0]};await page.waitForTimeout(500);}
+  let planCatalogueGuidance='';
+  try{
+   const response=await page.request.get(orangePlanCatalogueGuidance,{timeout:18000});
+   if(!response.ok()||!/application\/pdf/i.test(response.headers()['content-type']??''))throw Error('EA guidance PDF HTTP '+response.status());
+   const extracted=spawnSync('uv',['run','--offline','--no-project','--with','pypdf','python','-c','import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() or "" for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))'],{input:await response.body(),encoding:'utf8',timeout:25000,maxBuffer:4000000});
+   if(extracted.status!==0)throw Error('EA guidance PDF text extraction failed');
+   planCatalogueGuidance=parseOrangePlanCatalogueGuidance(JSON.parse(extracted.stdout).join('\n'));
+  }catch(e){planCatalogueGuidance='Electricity Authority plan-catalogue guidance could not be refreshed: '+String(e.message).split('\n')[0]+'. No price or eligibility inferred.';}
   await page.goto(participantRegister,{waitUntil:'domcontentloaded',timeout:22000});
   await page.getByText('Orange Services Limited',{exact:false}).first().waitFor({timeout:15000});
   const t=await page.evaluate(()=>document.body.innerText);
@@ -331,8 +388,9 @@ export async function captureProvider(page,name,registry,household){
   await page.goto(orangeGrowth,{waitUntil:'domcontentloaded',timeout:22000});
   await page.locator('table').first().waitFor({state:'attached',timeout:15000});
   const rows=await page.evaluate(()=>[...document.querySelectorAll('table tbody tr')].map(r=>[...r.cells].map(c=>c.textContent.trim())));
-  const result=orangeCatalogue(registry,verified,parseOrangeGrowth(rows),website);
+  const result=orangeCatalogue(registry,verified,parseOrangeGrowth(rows),{...website,planCatalogueGuidance});
   result.GrowthSource=orangeGrowth;
+  result.PlanCatalogueGuidanceSource=orangePlanCatalogueGuidance;
   return result;
  }
  await page.goto(sources[name],{waitUntil:'domcontentloaded',timeout:22000});
@@ -382,8 +440,23 @@ export async function captureProvider(page,name,registry,household){
   data.costFormula=parseTensorCostComponents(await page.locator('body').innerText());
  }
  if(name==='Paua to the People'){
+  try{
+   const careResponse=await page.request.get(pauaCustomerCarePolicy,{timeout:18000});
+   if(!careResponse.ok()||!/^application\/pdf\b/i.test(careResponse.headers()['content-type']??''))throw Error('Paua customer-care policy PDF is not publicly served');
+   const extracted=spawnSync('uv',['run','--offline','--no-project','--with','pypdf','python','-c','import sys,io,json; from pypdf import PdfReader; print(json.dumps([p.extract_text() or "" for p in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages]))'],{input:await careResponse.body(),encoding:'utf8',timeout:25000,maxBuffer:4000000});
+   if(extracted.status!==0)throw Error('Paua customer-care policy PDF extraction failed');
+   data.pauaCustomerCareFee=parsePauaCustomerCarePolicy(JSON.parse(extracted.stdout).join('\n'));
+  }catch(e){data.pauaCustomerCareError=String(e.message).split('\n')[0]}
   const asOf=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   try{data.vectorDistribution=await liveVectorDistributionForICP(page,household.ICP,asOf)}catch(e){data.vectorDistributionError=String(e.message).split('\n')[0]}
+  try{await page.goto(pauaPriicerURL,{waitUntil:'domcontentloaded',timeout:18000});data.pauaPriicerPricing=parsePauaPriicer(await page.locator('body').innerText())}catch(e){data.pauaPriicerError=String(e.message).split('\n')[0]}
+  try{
+   const pending=page.waitForResponse(r=>{const u=new URL(r.url());return u.origin==='https://mail.powercompare.co.nz'&&u.pathname==='/plan/search/index'},{timeout:18000});
+   await page.goto(pauaPowerCompareProfile,{waitUntil:'domcontentloaded',timeout:18000});
+   const response=await pending;
+   if(!response.ok()||!/^application\/json\b/i.test(response.headers()['content-type']??''))throw Error('Paua public comparison response is not JSON');
+   data.pauaPowerCompare=parsePauaPowerCompareResults(await response.json(),response.url());
+  }catch(e){data.pauaPowerCompareError=String(e.message).split('\n')[0]}
  }
  if(name==='Toast Electric'&&household?.ICP)data.qualification=await qualifyToast(page.context().browser(),household.ICP);
  const result=captureCatalogue(name,data.text,data);

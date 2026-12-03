@@ -285,7 +285,7 @@ func candidate(rt *RawRetailer, p *RawPlan, r Review, asOf string) Candidate {
 				}
 			case "URL", "TERMS_AND_CONDITIONS", "ANZSIC":
 			case "DISCOUNT_PROMPT_PAYMENT", "DISCOUNT_PAYMENT_RETAILER_INITIATED", "DISCOUNT_GAS":
-				// Conditional discounts are not deducted without evidence of qualification.
+				// Deduct conditional discounts only when there is evidence of eligibility.
 			case "CREDIT_CHECK":
 				// A routine account check is not a price or a supply exclusion.
 			case "EXIT_FEE", "SIGNON_FEE", "SIGNON_BONUS", "FIXED_TERM_DATE":

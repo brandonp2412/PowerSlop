@@ -188,17 +188,17 @@ func writeAccountLedger(w io.Writer) error {
 		return nil
 	}
 	dollars := func(n int64) float64 { return float64(n) / 100 }
-	fmt.Fprintf(w, "\n%d billing documents, %d unique transactions, %d itemized consumption segments, %d payment records. Retrieved %s.\n\n", t.Documents, t.Transactions, t.Segments, t.Payments, h.RefreshedAt)
+	fmt.Fprintf(w, "\n%d billing documents, %d unique transactions, %d itemised consumption segments, %d payment records. Retrieved %s.\n\n", t.Documents, t.Transactions, t.Segments, t.Payments, h.RefreshedAt)
 	fmt.Fprintln(w, "| Ledger component | NZD |\n|---|---:|")
 	for _, v := range []struct {
 		name   string
 		amount int64
 	}{
-		{"Itemized electricity charges", t.Consumption}, {"Legacy imported charges (not assumed additional consumption)", t.ImportedCharges}, {"Cleared payment records", t.SettledCash}, {"Other payment statuses (not assumed cleared)", t.OtherPaymentRecords}, {"Powerpack purchase value paid (not additional cash expenditure)", t.PackCash}, {"Powerpack face value purchased", t.PackFace}, {"Unused pack face value", t.UnusedPackFace}, {"Fully redeemed pack savings", t.RealizedPackSavings}, {"Refunded pack face value (not cash refund)", t.RefundedPackFace}, {"Welcome credits recorded", t.WelcomeCredits}, {"Goodwill credits recorded", t.GoodwillCredits}, {"Reported account balance", t.AccountBalance},
+		{"Itemised electricity charges", t.Consumption}, {"Legacy imported charges (not assumed additional consumption)", t.ImportedCharges}, {"Cleared payment records", t.SettledCash}, {"Other payment statuses (not assumed cleared)", t.OtherPaymentRecords}, {"Powerpack purchase value paid (not additional cash expenditure)", t.PackCash}, {"Powerpack face value purchased", t.PackFace}, {"Unused pack face value", t.UnusedPackFace}, {"Fully redeemed pack savings", t.RealizedPackSavings}, {"Refunded pack face value (not cash refund)", t.RefundedPackFace}, {"Welcome credits recorded", t.WelcomeCredits}, {"Goodwill credits recorded", t.GoodwillCredits}, {"Reported account balance", t.AccountBalance},
 	} {
 		fmt.Fprintf(w, "| %s | $%.2f |\n", v.name, dollars(v.amount))
 	}
-	fmt.Fprintln(w, "\nItemized gross amounts reconcile with usage and supply components within one cent per line (rounding). These ledger categories are not additive.")
+	fmt.Fprintln(w, "\nThe itemised gross amounts match the usage and supply components to within one cent per line due to rounding. These ledger categories are not additive.")
 	a, err := reconcileAccount(h, t)
 	if err != nil {
 		fmt.Fprintln(w, "\nFull cash reconciliation withheld: "+err.Error())
@@ -222,6 +222,6 @@ func writeAccountLedger(w io.Writer) error {
 	} {
 		fmt.Fprintf(w, "| %s | $%.2f |\n", v.name, dollars(v.amount))
 	}
-	fmt.Fprintln(w, "\nNet consumed electricity plus unused pack cost equals net recorded payments, with a zero reported balance. This reconciles the retrieved retailer ledger; historic and third-party payment records are not independently bank-statement verified.")
+	fmt.Fprintln(w, "\nNet consumed electricity plus unused pack cost equals net recorded payments, with a zero reported balance. The reconciliation covers the retrieved retailer ledger. Historic and third-party payments still lack independent verification against bank statements.")
 	return nil
 }

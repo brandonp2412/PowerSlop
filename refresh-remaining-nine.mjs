@@ -23,7 +23,7 @@ async function visit(name){
   }
   if(!page)throw Error('Owned tab unavailable');
   return await captureProvider(page,name,registry,household);
- }catch(e){console.error(name+': '+String(e.message).split('\n')[0].replaceAll(household.ICP,'[ICP]'));return {Retailer:name,Source:sources[name],Status:'Refresh failed; pricing unavailable',Note:'Live source verification failed; no price or eligibility inferred.'}}
+ }catch(e){console.error(name+': '+String(e.message).split('\n')[0].replaceAll(household.ICP,'[ICP]'));return {Retailer:name,Source:sources[name],Status:'Refresh failed; pricing unavailable',Note:'The live source check failed, leaving price and eligibility unverified.'}}
  finally{if(page)await page.close().catch(()=>{});else if(target)await session.send('Target.closeTarget',{targetId:target}).catch(()=>{})}
 }
 try{

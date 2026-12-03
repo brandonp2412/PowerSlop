@@ -12,9 +12,9 @@ import (
 	"time"
 )
 
-// Current-price counterfactual for import-only consumption. All retail fees are
-// supplied GST-inclusive, network and market energy are excluding GST.
-// No forecast or synthetic half-hours: every interval must have an exact price.
+// Estimate the cost of past imports using current charges. Retail fees include
+// GST. Network and market energy charges exclude GST. Every half-hour needs an
+// exact price, so the replay uses no forecasts or synthetic intervals.
 type WholesaleReplayRates struct {
 	NetworkDaily, NetworkPeak, NetworkOffPeak, LossFactor                 float64
 	RetailDaily, RetailPerKWh, TransmissionPerKWh, MeterDaily, LevyPerKWh float64
@@ -96,7 +96,7 @@ func wholesaleReplay(r *WholesaleReplayRates, readings []Interval, history Whole
 		if !ok {
 			return WholesaleReplayTotal{}, fmt.Errorf("missing settled price for %s", expected.Format(time.RFC3339))
 		}
-		// Loss factor on wholesale energy only: Vector distribution is measured at customer meter.
+		// Apply the loss factor only to wholesale energy. Vector measures distribution at the customer meter.
 		t.Energy += v.KWh * p / 1000 * r.LossFactor * 1.15
 		networkRate := r.NetworkOffPeak
 		if vectorPeak(expected) {
@@ -192,8 +192,8 @@ func ecosystemReplayRates(m wholesaleMarket) (*WholesaleReplayRates, error) {
 	return nil, errors.New("current Ecosmart rates unavailable")
 }
 
-// Historical wholesale replay is shown in the same comparison as retail
-// tariffs, but must never be mistaken for a fixed forward price.
+// Compare the historical wholesale replay with retail tariffs. The replay
+// does not give a fixed forward price.
 type wholesaleEstimate struct {
 	Cost                                    publishedCost
 	KnownMonthly, EstimatedMonthly, Upfront float64
@@ -389,10 +389,33 @@ func cloneReplayRates(r *WholesaleReplayRates) *WholesaleReplayRates {
 	return &x
 }
 
+func simplyPublishedFees(c DirectCatalogue) (spot, transmission *DirectComponent, ok bool) {
+	if canonicalRetailer(c.Retailer) != "simply energy" {
+		return nil, nil, false
+	}
+	for i := range c.Components {
+		component := &c.Components[i]
+		if component.Unit != "kWh" || component.Amount <= 0 {
+			continue
+		}
+		switch component.Label {
+		case "Spot fee":
+			if strings.HasPrefix(component.Source, "https://") {
+				spot = component
+			}
+		case "Vector transmission pass-through":
+			if strings.HasPrefix(component.Source, "https://simplyenergy.co.nz/") && component.EffectiveFrom == "2026-04-01" {
+				transmission = component
+			}
+		}
+	}
+	return spot, transmission, spot != nil && transmission != nil
+}
+
 func makeWholesaleEstimate(retailer, name, source, basis, note string, known, estimate *WholesaleReplayRates, upfront, recurringAdd float64, sensitivity string, rankable bool, m *wholesaleMarket, history *WholesaleHistory, months []observedMonth) (wholesaleEstimate, error) {
 	var result wholesaleEstimate
 	if !strings.HasPrefix(source, "https://") || !validMarketAmount(upfront) || !validMarketAmount(recurringAdd) {
-		return result, errors.New("invalid modeled pricing source or charge")
+		return result, errors.New("invalid source or charge for the pricing model")
 	}
 	knownAvg, count, err := replayMonthlyAverage(known, history, m.Connection.POC, months)
 	if err != nil {
@@ -470,8 +493,8 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 		}
 	}
 
-	// Ecosmart is the directly published same-network fee schedule, derived
-	// against actual imports and the Authority's final GXP settlement history.
+	// Apply Ecosmart's published fees for the same network to actual imports
+	// and the Authority's final GXP settlement prices.
 	for _, c := range m.Catalogues {
 		if canonicalRetailer(c.Retailer) != "ecosmart" || c.Status != "Not ranked" {
 			continue
@@ -505,8 +528,8 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 		}
 		sensitivity := fmt.Sprintf("Proxy uses [Ecosmart same-network published charges](%s) for metering, transmission, retailer service and levy; Power Edge's actual fixed tariff and hedge/margin are unpublished. The estimate is a spot-cost reference, not a Power Edge bill. Each additional 1¢/kWh changes the observed-month average to $%.2f/month.", proxySource, plusCent)
 		appendScenario(makeWholesaleEstimate("Power Edge", "Solar-owner import cost reference — same-network fee proxy", source,
-			"Modeled from Power Edge's disclosed wholesale/network/metering basis, actual settled GXP and Vector charges, with Ecosmart's same-network recurring fees proxied",
-			"Conditional on Power Edge solar-owner eligibility; no actual Power Edge import rates or hedge cost are published. This is a comparable-proxy scenario, not an offer or guaranteed price.", known, estimate, 0, 0, sensitivity, false, m, history, months))
+			"Estimate based on Power Edge's published wholesale, network and metering cost components, using settled GXP prices, actual Vector charges and Ecosmart's recurring fees for the same network as proxies",
+			"Conditional on Power Edge solar-owner eligibility; no actual Power Edge import rates or hedge cost are published. The estimate uses proxy charges and carries no offer or price guarantee.", known, estimate, 0, 0, sensitivity, false, m, history, months))
 		if typicalEALevy > 0 {
 			levyEstimate := cloneReplayRates(estimate)
 			levyEstimate.LevyPerKWh = 0
@@ -517,8 +540,8 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 			}
 			levySensitivity := fmt.Sprintf("Power Edge's [FAQ](%s) says its EA levy is typically around $%.2f/month for an average household, on grid imports and not exports. This scenario replaces the Ecosmart per-kWh levy proxy with that disclosed approximate monthly amount; other Ecosmart same-network fees remain proxies. GST basis and exact ICP amount are unstated, so this is not a Power Edge quote. Each $0.25/month change in the levy shifts the estimate by $0.25; each additional 1¢/kWh retail margin would produce $%.2f/month.", "https://poweredge.nz/faq/", typicalEALevy, levyPlusCent)
 			appendScenario(makeWholesaleEstimate("Power Edge", "Solar-owner import reference — typical EA levy + fee proxies", "https://poweredge.nz/faq/",
-				"Modeled from actual settled GXP, Vector charges, Ecosmart same-network meter/transmission/retailer fee proxies and Power Edge's approximate typical monthly EA levy",
-				"Conditional on solar-owner eligibility. Power Edge publishes no numeric import tariff or hedge/margin; its FAQ describes the EA levy only as typically around $1/month for an average household. Comparable-proxy scenario, not an offer or guaranteed price.", known, levyEstimate, 0, 0, levySensitivity, false, m, history, months))
+				"Estimate based on settled GXP prices, Vector charges, Power Edge's approximate monthly EA levy and Ecosmart's metering, transmission and retailer fees for the same network as proxies",
+				"Conditional on solar-owner eligibility. Power Edge publishes no numeric import tariff or hedge/margin; its FAQ describes the EA levy only as typically around $1/month for an average household. This estimate uses proxy charges and carries no offer or price guarantee.", known, levyEstimate, 0, 0, levySensitivity, false, m, history, months))
 		}
 	}
 
@@ -554,10 +577,10 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 		if e != nil {
 			return estimates, e
 		}
-		sensitivity := fmt.Sprintf("Known fees: [PowerHub plan schedule](%s), [bill explainer](%s). Known-charge subtotal excludes actual PowerHub meter rent and separate Vector transmission. Sourced [Ecosmart same-network schedule](%s) proxies add $%.4f/day metering and $%.4f/kWh transmission (not PowerHub rates); each +$0.10/day meter changes the mean by $%.2f/month, each +1¢/kWh transmission by $%.2f/month. Cat 1 classification is a scenario assumption; membership is $%.2f upfront, amortized over its 36-month term for recurring comparison; $%.2f switch/credit fees are upfront.", c.Source, c.BillingSource, proxySource, proxyMeter, proxyTransmission, meterSensitivity, transmissionSensitivity, membership, joining)
+		sensitivity := fmt.Sprintf("Known fees: [PowerHub plan schedule](%s), [bill explainer](%s). Known-charge subtotal excludes actual PowerHub meter rent and separate Vector transmission. Sourced [Ecosmart same-network schedule](%s) proxies add $%.4f/day metering and $%.4f/kWh transmission (not PowerHub rates); each +$0.10/day meter changes the mean by $%.2f/month, each +1¢/kWh transmission by $%.2f/month. Cat 1 classification is a scenario assumption; membership is $%.2f upfront, spread over its 36-month term for recurring comparison; $%.2f switch/credit fees are upfront.", c.Source, c.BillingSource, proxySource, proxyMeter, proxyTransmission, meterSensitivity, transmissionSensitivity, membership, joining)
 		appendScenario(makeWholesaleEstimate("PowerHub", "Wholesale pass-through + sourced meter/transmission proxies", c.Source,
 			"Estimated: actual settled GXP + Vector network/loss, published PowerHub fees, and Ecosmart same-network proxies",
-			"One bank direct debit per month; GST-inclusive published PowerHub fees. The proxy values are explicit estimates, not PowerHub charges. Refundable prudential, exports, card fees and optional battery/solar excluded. The 36-month membership is amortized over its published term in the monthly estimate.", known, est, membership+joining, membership/36, sensitivity, false, m, history, months))
+			"One bank direct debit per month; GST-inclusive published PowerHub fees. The proxy values are explicit estimates, not PowerHub charges. Refundable prudential, exports, card fees and optional battery/solar excluded. The monthly estimate spreads the membership fee over its published 36-month term.", known, est, membership+joining, membership/36, sensitivity, false, m, history, months))
 	}
 
 	var remaining remainingMarket
@@ -595,7 +618,7 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 			sensitivity := fmt.Sprintf("Known subtotal excludes transmission; Ecosmart's [published %s row](%s) ($%.4f/kWh, GST-inclusive) is the same-network transmission proxy, not Paua's charge. Paua displays metering/admin/levy of $%.4f/day plus $%.5f/kWh; prices are used as shown. If those displayed Paua amounts were GST-exclusive, the same-proxy monthly estimate would rise to $%.2f. Low-user rates are not used because observed consumption exceeds 8,000 kWh.", m.Connection.Network, proxySource, proxyTransmission, known.MeterDaily+known.RetailDaily, known.RetailPerKWh+known.LevyPerKWh, gstSensitivity)
 			appendScenario(makeWholesaleEstimate("Paua to the People", "Wholesale pass-through + published fees, proxy transmission", c.Source,
 				"Estimated historical replay: actual settled GXP + Vector network/loss, Paua standard-user fees as displayed, Ecosmart transmission proxy",
-				"Weekly billing; import-only. Retailer fees' GST basis is not stated; displayed amounts used at face value. No fixed offer or future price implied.", known, est, 0, 0, sensitivity, false, m, history, months))
+				"Weekly billing; import-only. Retailer fees' GST basis is not stated; the estimate uses the amounts shown. No fixed offer or future price implied.", known, est, 0, 0, sensitivity, false, m, history, months))
 		}
 		if tensorSpotAvailable {
 			for _, c := range remaining.Catalogues {
@@ -620,7 +643,7 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 				sensitivity := fmt.Sprintf("Tensor's [official explainer](%s) describes actual wholesale, network, metering, levy/GST and residual margin components but publishes no current amounts. Estimate uses actual settled GXP, Vector's exact ICP network/loss rates and Ecosmart's same-network published meter, transmission, daily service and levy proxies (%s); the missing per-kWh retail spread is bounded by the published 0.7¢/kWh Simply spot fee (%s) and Ecosmart 2.3¢/kWh standard service fee (%s). Resulting historical proxy range: $%.2f–$%.2f/month. These are comparator assumptions, not Tensor rates or a Tensor spot-plan promise. Smart-meter daily telemetry and Tensor's property quote remain unverified.", c.CostFormulaSource, proxySource, tensorSpotSource, proxySource, lowMonthly, highMonthly)
 				appendScenario(makeWholesaleEstimate("Tensor NZ", "Cost-stack model + same-network fee proxies", c.CostFormulaSource,
 					"Estimated historical replay: actual settled GXP + exact Vector network/loss, with Ecosmart same-network meter/transmission/levy/daily-service proxies and a sourced 0.7–2.3¢/kWh retail service range",
-					"Modeled cost-stack scenario from Tensor's published component formula; no numeric Tensor residential rate is published. Historical actual-import comparison only; smart-meter eligibility and property quote remain unverified.", known, middle, 0, 0, sensitivity, false, m, history, months))
+					"Estimate based on Tensor's published cost formula; no numeric Tensor residential rate is published. Historical actual-import comparison only; smart-meter eligibility and property quote remain unverified.", known, middle, 0, 0, sensitivity, false, m, history, months))
 			}
 		}
 	}
@@ -635,19 +658,15 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 			if canonicalRetailer(c.Retailer) != "simply energy" {
 				continue
 			}
-			var spotFee *DirectComponent
-			for i := range c.Components {
-				if c.Components[i].Label == "Spot fee" && c.Components[i].Unit == "kWh" && c.Components[i].Amount > 0 {
-					spotFee = &c.Components[i]
-				}
-			}
-			if spotFee == nil || !strings.HasPrefix(spotFee.Source, "https://") {
+			spotFee, transmissionFee, ok := simplyPublishedFees(c)
+			if !ok {
 				continue
 			}
 			known := cloneReplayRates(base)
 			known.RetailPerKWh = spotFee.Amount
+			known.TransmissionPerKWh = transmissionFee.Amount
 			est := cloneReplayRates(known)
-			est.MeterDaily, est.TransmissionPerKWh = proxyMeter, proxyTransmission
+			est.MeterDaily = proxyMeter
 			est.RetailDaily, est.RetailPerKWh, est.LevyPerKWh = proxyRetailDaily, est.RetailPerKWh+proxyRetailPerKWh, proxyLevy
 			highProxy, e := sensitivityCost(est, history, m, months)
 			if e != nil {
@@ -715,7 +734,7 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 		if e != nil {
 			return estimates, e
 		}
-		sensitivity := fmt.Sprintf("Reference replay applies the pre-battery actual import profile; a dispatched AE-1 battery changes imports and is not simulated. Published minimum battery $%.2f plus advertised installation $%.2f are separate first-year hardware/setup outlay ($%.2f at displayed amounts). Power plan $%.2f/month, metering $%.2f/day and levy $%.4f/kWh are used as displayed; GST basis is unstated. Transmission is proxied by Ecosmart's [same-network $%.4f/kWh rate](%s), not Aotea's price. If displayed Aotea recurring amounts exclude GST, recurring replay rises to $%.2f/month; hardware sensitivity at +15%% is $%.2f upfront.", battery, install, upfront, monthly, meter, levy, proxyTransmission, proxySource, gstSensitivity, upfront*1.15)
+		sensitivity := fmt.Sprintf("The estimate uses actual imports before battery installation. It does not simulate how running an AE-1 battery would change imports. Published minimum battery $%.2f plus advertised installation $%.2f are separate first-year hardware/setup outlay ($%.2f at displayed amounts). Power plan $%.2f/month, metering $%.2f/day and levy $%.4f/kWh are used as displayed; Aotea does not state the GST basis. The transmission estimate uses Ecosmart's [same-network $%.4f/kWh rate](%s) as a proxy for Aotea's price. If displayed Aotea recurring amounts exclude GST, recurring replay rises to $%.2f/month; hardware sensitivity at +15%% is $%.2f upfront.", battery, install, upfront, monthly, meter, levy, proxyTransmission, proxySource, gstSensitivity, upfront*1.15)
 		appendScenario(makeWholesaleEstimate("Aotea Energy", "AE-1 required battery — pre-battery import-profile reference", c.Source,
 			"Estimated scenario: actual settled GXP + published Aotea/Vector network schedule and Aotea fees, Ecosmart transmission proxy",
 			"Mandatory hardware and altered battery dispatch are not included in recurring amount; first-year hardware/setup outlay shown separately. This reference is not a post-battery consumption forecast.", known, est, upfront, 0, sensitivity, false, m, history, months))
@@ -817,7 +836,7 @@ func writeWholesaleReplay(w io.Writer, root, icp string, readings []Interval, st
 	if !strings.HasPrefix(source, "https://") {
 		return errors.New("missing Ecosmart source")
 	}
-	fmt.Fprintf(w, "\n[Ecosmart published charges](%s) applied to historical import usage and settled prices: **$%.2f** including GST. This historical replay is also represented in the ranked comparison. Import only; export credits, bond and future tariff/spot prices are not modeled.\n", source, total.Ongoing())
+	fmt.Fprintf(w, "\n[Ecosmart published charges](%s) applied to historical import usage and settled prices: **$%.2f** including GST. The ranked comparison also includes this historical replay. The replay covers imports only and excludes export credits, the bond, and future tariff and spot prices.\n", source, total.Ongoing())
 	fmt.Fprintf(w, "\nEnergy $%.2f; distribution $%.2f; transmission $%.2f; metering $%.2f; levies $%.2f; retailer fees $%.2f.\n", total.Energy, total.Network, total.Transmission, total.Meter, total.Levy, total.Retail)
 	fmt.Fprintln(w, "\n| Calendar month | Days | Actual kWh | Cost (GST incl.) |\n|---|---:|---:|---:|")
 	var full, fullEnergyNetwork, fullKWh float64
@@ -841,7 +860,7 @@ func writeWholesaleReplay(w io.Writer, root, icp string, readings []Interval, st
 	if start.AddDate(1, 0, 0).Equal(end) {
 		fmt.Fprintf(w, "\nFull-year replay: $%.2f/year.\n", total.Ongoing())
 	} else {
-		fmt.Fprintln(w, "\nFull-year replay withheld: incomplete annual meter coverage.")
+		fmt.Fprintln(w, "\nA full-year calculation requires a complete year of meter readings.")
 	}
 	months := observedMonths(readings, start, end)
 	models, err := wholesaleEstimateScenarios(root, icp, months)
@@ -850,7 +869,7 @@ func writeWholesaleReplay(w io.Writer, root, icp string, readings []Interval, st
 	}
 	if len(models) > 0 {
 		fmt.Fprintln(w, "\n### Wholesale formula scenarios on the same complete observed months")
-		fmt.Fprintln(w, "\nKnown subtotal contains only observed settled energy, applicable Vector distribution/loss and retailer components explicitly published for that provider. Estimated total adds named comparable proxies; it is not an exact retailer invoice. First-year upfront charges are separate from monthly recurring rank values.")
+		fmt.Fprintln(w, "\nThe known subtotal includes settled energy, applicable Vector distribution and losses, and published retailer charges. The estimated total also includes the listed proxy charges. Actual invoices may differ. Monthly rankings exclude first-year upfront charges.")
 		fmt.Fprintln(w, "\n| Retailer / scenario | Known subtotal avg/month | Proxy estimate avg/month | Upfront one-off | Basis and sensitivity |\n|---|---:|---:|---:|---|")
 		for _, model := range models {
 			fmt.Fprintf(w, "| [%s](%s) — %s | $%.2f | $%.2f | $%.2f | %s |\n", model.Cost.Retailer, model.Cost.Source, model.Cost.Name, model.KnownMonthly, model.EstimatedMonthly, model.Upfront, model.Sensitivity)
@@ -859,8 +878,8 @@ func writeWholesaleReplay(w io.Writer, root, icp string, readings []Interval, st
 	return nil
 }
 
-// A separately typed subtotal cannot accidentally be consumed as an all-in
-// wholesale replay. Metering and transmission are deliberately not estimated.
+// Use a separate type so callers cannot treat this subtotal as a full
+// wholesale replay. The subtotal excludes metering and transmission.
 type hubKnownSubtotal struct{ Subtotal, Membership, Joining float64 }
 
 func powerHubKnownCharges(c wholesaleCatalogue, energyAndDistribution, kwh float64, months int) (hubKnownSubtotal, error) {

@@ -84,9 +84,9 @@ func wholesaleSixCoverage(w io.Writer, root string, asOf time.Time, status map[s
 			}
 		}
 	}
-	fmt.Fprintln(w, "\n## Six retailer public pricing components\n\nChecked "+m.VerifiedOn+". Public components remain distinct from a complete retailer offer. Where supported, historical wholesale formulas and clearly sourced proxies are modeled separately in the comparison; proxy estimates are not retailer-quoted totals.")
+	fmt.Fprintln(w, "\n## Six retailer public pricing components\n\nChecked "+m.VerifiedOn+". The public charges listed here cover only part of a retailer offer. Where the evidence supports it, the comparison separately models historical wholesale formulas and cites the sources for any proxies. Estimates from proxies do not establish a retailer quote.")
 	if m.Connection != nil {
-		fmt.Fprintf(w, "\nConnection lookup: %s / %s, grid exit point %s, meter provider %s. Registry metadata is not retailer acceptance.\n", m.Connection.Network, m.Connection.PriceCategory, m.Connection.POC, m.Connection.MEP)
+		fmt.Fprintf(w, "\nConnection lookup: %s / %s, grid exit point %s, meter provider %s. The connection lookup does not establish retailer acceptance.\n", m.Connection.Network, m.Connection.PriceCategory, m.Connection.POC, m.Connection.MEP)
 	}
 	if m.FinalPrice != nil {
 		fmt.Fprintf(w, "\n[Settled wholesale prices](%s): %s, %d half-hours retrieved. See actual-consumption replay for charges with sufficient evidence.\n", m.FinalPrice.Source, m.FinalPrice.Date, m.FinalPrice.Periods)

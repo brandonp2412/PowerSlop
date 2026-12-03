@@ -1,4 +1,4 @@
-// Read-only provider contract. Transport is injected by the caller.
+// The caller supplies the transport for this read-only provider.
 // Queries reconstructed from Powershop's publicly served web application,
 // observed 2026-12-01. No credentials, account IDs or session state in this module.
 export const endpoint = 'https://api.powershop.nz/v1/graphql/';

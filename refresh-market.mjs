@@ -26,7 +26,7 @@ try{
  const url=new URL(config.resultsURL);
  if(url.origin!=='https://billy.govt.nz'||!/^\/compare\/[^/]+\/plans\/[^/]+$/.test(url.pathname)||url.searchParams.get('interval')!=='annually')throw Error('Expected user-owned annual Billy result URL');
  billy={url,prior};
-}catch(e){console.error('Billy cross-validation unavailable; independent adapters continue: '+String(e.message).split('\n')[0])}
+}catch(e){console.error('Billy cross-validation is unavailable. Independent adapters will still run. Details: '+String(e.message).split('\n')[0])}
 const require=createRequire(import.meta.url);let chromium;try{({chromium}=require('patchright'))}catch{({chromium}=require(join(homedir(),'.config/npm-global/lib/node_modules/patchright-mcp/node_modules/patchright')))}
 const browser=await chromium.connectOverCDP(process.env.POWERSLOP_CDP??'http://127.0.0.1:9223');
 const context=browser.contexts()[0],session=await browser.newBrowserCDPSession();
@@ -46,7 +46,7 @@ try{
   await captureDetails(page,capture.plans);
   const next=importBilly(capture,billy.prior,household,now);
   await atomic('market-comparison.json',next);
-  console.log('Billy cross-validation: '+next.Plans.length+' plans, '+new Set(next.Plans.map(p=>p.Retailer)).size+' retailers; '+next.ForecastKWh+' modeled kWh');
+  console.log('Billy cross-validation: '+next.Plans.length+' plans, '+new Set(next.Plans.map(p=>p.Retailer)).size+' retailers; '+next.ForecastKWh+' modelled kWh');
  }catch(e){console.error('Billy cross-validation refresh failed; keeping the previous dated snapshot: '+String(e.message).split('\n')[0])}
  try{
  // Regulator publishes monthly counts with a lag. Use the report's default latest month.
@@ -61,7 +61,7 @@ try{
  console.log('EMI: '+coverage.traders.length+' active residential traders');
  }catch(e){console.error('Registry refresh unavailable; dated snapshot retained: '+String(e.message).split('\n')[0])}
  const direct={VerifiedOn:now,Region:'Auckland',ICPHash:createHash('sha256').update(household.ICP).digest('hex'),Rates:[],Catalogues:[]};
- // Each direct provider refresh is independent; failed fetches do not fabricate rates.
+ // Refresh each provider independently. A failed fetch contributes no rates.
  const jobs=[
   ['Glo-Bug',async()=>{const area=globugAreaForProperty(household.Property);await page.goto(globugURL,{waitUntil:'domcontentloaded',timeout:25000});await page.locator('select').first().waitFor({timeout:15000});await page.evaluate(selectGlobugArea,area.name);await page.waitForTimeout(350);const rate=await page.evaluate(captureGlobug,area);await page.goto(globugJoinURL,{waitUntil:'domcontentloaded',timeout:25000});const availability=globugJoinStatus(await page.locator('body').innerText());rate.Note+=' '+availability;direct.Rates.push(rate);direct.Catalogues.push({Retailer:'Glo-Bug',Source:globugJoinURL,Status:availability})}],
   ['Local Energy',async()=>{await page.goto(localURL,{waitUntil:'domcontentloaded',timeout:25000});await page.locator('main').waitFor({timeout:15000});direct.Rates.push(await page.evaluate(captureLocal))}],

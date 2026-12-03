@@ -151,9 +151,9 @@ func telnetPublicPlans(root, network string) ([]telnetPublicPlan, error) {
 	return entry.Rates, nil
 }
 
-// Telnet's first-party page gives GST-inclusive display amounts for Auckland/
-// Vector examples, not an ICP quote. Replay only the user class supported by
-// measured actual annual use and keep all rows marked as regional scenarios.
+// Telnet publishes GST-inclusive Auckland/Vector examples. Use measured
+// annual consumption to select the user class, and label the results as
+// regional scenarios because the rates are not ICP quotes.
 func telnetMonthlyCosts(root, network string, months []observedMonth, observedKWh float64, observedDays int) ([]publishedCost, error) {
 	plans, err := telnetPublicPlans(root, network)
 	if err != nil || len(plans) == 0 || len(months) == 0 || observedDays <= 0 {
@@ -201,11 +201,11 @@ func telnetMonthlyCosts(root, network string, months []observedMonth, observedKW
 			continue
 		}
 		name := p.Name + " (Auckland/Vector " + p.UserClass + " example)"
-		basis := "Published GST-inclusive Auckland/Vector example rates applied to actual half-hour consumption; user class selected from measured annualized usage"
+		basis := "Published GST-inclusive Auckland/Vector example rates applied to actual half-hour consumption; user class selected from measured usage converted to an annual figure"
 		note := "Telnet's public page says exact prices depend on address and labels these as Auckland/Vector examples, not an exact ICP quote; no tariff effective date is displayed. Terms allow regulatory, network and meter-owner pass-throughs and the public page does not quantify any additional amount, so none is assumed zero or added."
 		if p.Mode == "time_of_use" {
-			basis += "; every-day daytime 07:00–21:00 and night 21:00–07:00 rates replayed"
-			note += " The page claims cheaper weekend use but publishes no distinct weekend rate; the displayed day/night rates are labeled every day, so no extra weekend discount is inferred. This plan also requires a smart meter."
+			basis += "; day rates from 07:00 to 21:00 and night rates from 21:00 to 07:00 apply every day"
+			note += " The page claims cheaper weekend use but publishes no distinct weekend rate; the displayed day/night rates apply every day, so no extra weekend discount is inferred. This plan also requires a smart meter."
 		}
 		costs = append(costs, publishedCost{Retailer: "Telnet Energy", Name: name, Source: p.Source, Monthly: total / float64(count), Basis: basis, Note: note, Unconditional: false})
 	}
@@ -318,7 +318,7 @@ func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publish
 	if strings.Contains(r.Source, "kiwiswitch.co.nz") {
 		sourceName = "KiwiSwitch (Billy-cited)"
 	}
-	note := fmt.Sprintf("%s public Power Shift comparison is a third-party Auckland/Vector reference, not a Pulse quote or tariff effective date. It displays $%.3f/day, weekday peak $%.4f/kWh, off-peak $%.4f/kWh and night $%.4f/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Pulse's Help Centre says Power Shift is limited to new residential customers at their primary residence, an eligible communicating smart meter, a standard single-phase connection outside a private network, and its credit-check criteria; this is a conditional scenario, not verified ICP eligibility. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup returned no rates.", sourceName, r.Daily, r.WeekdayPeak, r.WeekdayOffPeak, r.WeekdayNight)
+	note := fmt.Sprintf("The public Power Shift comparison from %s gives third-party Auckland/Vector rates. It provides neither a Pulse quote nor a tariff effective date. It displays $%.3f/day, weekday peak $%.4f/kWh, off-peak $%.4f/kWh and night $%.4f/kWh. The estimate charges weekend usage at half the corresponding weekday rate and keeps the full daily charge, as specified in Pulse's product schedule. Pulse's Help Centre says Power Shift is for new residential customers at their primary residence. Customers need an eligible communicating smart meter and a standard single-phase connection outside a private network. They must also meet Pulse's credit-check criteria. Eligibility for this ICP is unverified. Official Pulse pages do not expose the numeric tariff. The public ICP lookup for an address quote returned no rates.", sourceName, r.Daily, r.WeekdayPeak, r.WeekdayOffPeak, r.WeekdayNight)
 	costs := []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (" + sourceName + " Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: note, Unconditional: false}}
 	pc, err := pulsePowerCompareRate(root)
 	if err != nil {
@@ -348,7 +348,7 @@ func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publish
 			costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (Power Compare approximate anytime reference)", Source: pc.Source, Monthly: base, Basis: "Third-party consumer-facing daily and anytime values replayed over actual half-hour consumption; GST basis not stated", Note: note, Unconditional: false})
 			if pc.CreditExpires != "" {
 				if expiry, err := time.ParseInLocation("2006-01-02", pc.CreditExpires, nz); err == nil && !time.Now().In(nz).After(expiry.Add(24*time.Hour)) {
-					costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (12-month credit-amortized reference)", Source: pc.Source, Monthly: base - pc.Credit/float64(pc.ContractMonths), Basis: "Power Compare approximate anytime reference, with $180 joining credit amortized across the advertised 12-month minimum", Note: note + " The one-time credit is shown as a 12-month average, not as a recurring tariff discount.", Unconditional: false})
+					costs = append(costs, publishedCost{Retailer: "Pulse Energy Alliance", Name: "Price Promise Standard (12-month credit-amortized reference)", Source: pc.Source, Monthly: base - pc.Credit/float64(pc.ContractMonths), Basis: "Power Compare approximate anytime reference, with $180 joining credit spread over the advertised 12-month minimum", Note: note + " The one-time credit is shown as a 12-month average, not as a recurring tariff discount.", Unconditional: false})
 				}
 			}
 		}
@@ -409,14 +409,14 @@ func stackMonthlyCosts(root string, months []observedMonth) ([]publishedCost, er
 	if count == 0 {
 		return nil, nil
 	}
-	return []publishedCost{{Retailer: "Stack Energy", Name: "C+nergy Residential ICP tariff", Source: source, Monthly: total / float64(count), Basis: "Public configured-ICP GST-inclusive daily and usage rates applied to actual half-hour consumption", Note: "The public rate RPC returned $2.60/day and $0.21/kWh. It supplies no separate effective date or separately itemized levy; no additional charge was invented.", Unconditional: true}}, nil
+	return []publishedCost{{Retailer: "Stack Energy", Name: "C+nergy Residential ICP tariff", Source: source, Monthly: total / float64(count), Basis: "Public configured-ICP GST-inclusive daily and usage rates applied to actual half-hour consumption", Note: "The public rate RPC returned $2.60/day and $0.21/kWh. The response gives no separate effective date or itemised levy. The estimate uses only the charges returned.", Unconditional: true}}, nil
 }
 
-// Public prices are evidence, not applications. Only a documented restriction
-// or incomplete cost schedule prevents an offer entering this comparison.
-// Normalize supported register-specific offers consistently for ranking and
-// market coverage. The absence of a controlled register must be established
-// by evidence tied to this same ICP.
+// This comparison uses public prices and does not submit applications. Only a
+// documented restriction or incomplete cost schedule excludes an offer.
+// Use the same rules for register-specific offers in the ranking and market
+// coverage. Check evidence for this ICP before treating it as having no
+// controlled register.
 func normalizePublishedMarket(d DirectMarket) DirectMarket {
 	noControlled := false
 	for _, c := range d.Catalogues {
@@ -464,8 +464,8 @@ func publishedCosts(d DirectMarket, months []observedMonth, kwh float64) []publi
 			if r.Restriction != "Low-user usage and residence requirements" || kwh > 8000 {
 				return
 			}
-			// A low-user offer requires knowing the annual consumption and residence;
-			// retain it as a scenario rather than claiming the lower price applies.
+			// Keep the low-user rate as a scenario until annual consumption and
+			// residence are confirmed.
 			return
 		}
 		// Validate the cap over the contiguous window before pricing individual
@@ -503,7 +503,7 @@ func publishedCosts(d DirectMarket, months []observedMonth, kwh float64) []publi
 			note = "Published advertised rates; location-specific daily variation disclosed, daily amount used as displayed. Fee schedule contains event-based charges; no recurring charge assumed."
 		}
 		if r.WeeklyInvoiceFee != nil {
-			note += "; weekly fee normalized by days"
+			note += "; weekly fee prorated by day"
 		}
 		if r.BroadbandOngoingMonthly != nil {
 			note += "; mandatory broadband included"
@@ -580,7 +580,7 @@ func plusPriceMatchScenario(reference []publishedCost) []publishedCost {
 		if cost.Retailer != "Powershop" || cost.Name != "Standard Power (current tariff, no packs)" {
 			continue
 		}
-		return []publishedCost{{Retailer: "Plus Energy / Community Power", Name: "Conditional current-rate price-match scenario", Source: "https://communitypower.co.nz/about-us/faqs/", Monthly: cost.Monthly, Basis: "Conditional public promise to match current electricity rates or less, modeled using the household's current Powershop tariff", Note: "Not a published Plus tariff or guaranteed quote: Community Power says it may be unable to match some low rates and may decline a switch. Assumes its price-match is available for this existing tariff; donation is included within its kWh rate, not added separately.", Unconditional: false}}
+		return []publishedCost{{Retailer: "Plus Energy / Community Power", Name: "Conditional current-rate price-match scenario", Source: "https://communitypower.co.nz/about-us/faqs/", Monthly: cost.Monthly, Basis: "Conditional public promise to match current electricity rates or less, estimated using the household's current Powershop tariff", Note: "Not a published Plus tariff or guaranteed quote: Community Power says it may be unable to match some low rates and may decline a switch. Assumes its price-match is available for this existing tariff; donation is included within its kWh rate, not added separately.", Unconditional: false}}
 	}
 	return nil
 }
@@ -645,7 +645,7 @@ func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, 
 			completeMonths++
 		}
 	}
-	fmt.Fprintf(w, "\n## Published electricity prices by recurring monthly cost\n\nAll rows use the same %d complete calendar months of observed usage, without extrapolating to a full year. Official advertised amounts are used as displayed. When wholesale charges are unavailable, the ranking uses sourced proxies and labels the resulting costs as estimates. One-off fees and hardware are listed separately. The ranking covers only the plans and modeled scenarios shown.\n\n| Retailer / plan | Average full month | Basis and assumptions |\n|---|---:|---|\n", completeMonths)
+	fmt.Fprintf(w, "\n## Published electricity prices by recurring monthly cost\n\nAll rows use the same %d complete calendar months of observed usage, without extrapolating to a full year. Official advertised amounts are used as displayed. When wholesale charges are unavailable, the ranking uses sourced proxies and labels the resulting costs as estimates. One-off fees and hardware are listed separately. The ranking covers only the plans and scenarios shown.\n\n| Retailer / plan | Average full month | Basis and assumptions |\n|---|---:|---|\n", completeMonths)
 	var best *publishedCost
 	for _, c := range costs {
 		if c.Unconditional && best == nil {
@@ -656,6 +656,6 @@ func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, 
 		fmt.Fprintf(w, "| [%s](%s) — %s | $%.2f | %s |\n", c.Retailer, c.Source, c.Name, c.Monthly, basis)
 	}
 	if best != nil {
-		fmt.Fprintf(w, "\n**Lowest comparable recurring published tariff: [%s](%s) — %s ($%.2f/month).** This is the lowest modeled unconditional price; estimates and conditional hardware scenarios are ranked separately and are not presented as guaranteed savings. Market coverage remains incomplete.\n", best.Retailer, best.Source, best.Name, best.Monthly)
+		fmt.Fprintf(w, "\n**Lowest comparable recurring published tariff: [%s](%s) — %s ($%.2f/month).** This is the lowest price among the plans ranked without conditions. The report ranks estimates and conditional hardware scenarios separately, with no guarantee of savings. The comparison does not cover the whole market.\n", best.Retailer, best.Source, best.Name, best.Monthly)
 	}
 }

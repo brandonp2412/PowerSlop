@@ -49,7 +49,7 @@ func TestPulseSelectraReferenceReplaysPublishedBandsAndWeekendDiscount(t *testin
 	// readings use 1 kWh per half-hour, so each eight-hour band has 16 kWh.
 	// Weekend rates are halved; daily charges stay full.
 	expected := 31*3.22 + 22*16*(.4459+.345+.2805) + 9*16*(.4459+.345+.2805)/2
-	if math.Abs(got[0].Monthly-expected) > 1e-8 || got[0].Unconditional || !strings.Contains(got[0].Name, "reference scenario") || !strings.Contains(got[0].Note, "new residential customers") || !strings.Contains(got[0].Note, "not verified ICP eligibility") {
+	if math.Abs(got[0].Monthly-expected) > 1e-8 || got[0].Unconditional || !strings.Contains(got[0].Name, "reference scenario") || !strings.Contains(got[0].Note, "new residential customers") || !strings.Contains(got[0].Note, "Eligibility for this ICP is unverified") {
 		t.Fatalf("unexpected Pulse reference scenario: got %.8f want %.8f (%+v)", got[0].Monthly, expected, got[0])
 	}
 }

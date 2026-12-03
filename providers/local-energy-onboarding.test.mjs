@@ -50,10 +50,10 @@ test('authorized submission is journalled before clicking, with no blind retry',
   page.waitForURL=async()=>{page.url=()=> 'https://switch.local.energy/en_NZ/contactus-thank-you'};
   const journal={reserve:async()=>{if(reserved)throw Error('Already attempted');reserved=true},record:async(id,s)=>{state=s}};
   const auth={providerId:'local-energy',applicationId:'test-id',switchApproved:true,termsAccepted:true,termsURL:'https://www.local.energy/terms-conditions'};
-  await assert.rejects(submitOnboarding(page,'local-energy',sample,{},journal),/authorization required/);
-  await assert.rejects(submitOnboarding(page,'local-energy',{...sample,creditCheckConsent:true},auth,journal),/credit-check authorization/);
+  await assert.rejects(submitOnboarding(page,'local-energy',sample,{},journal,{allowSwitch:true}),/authorization required/);
+  await assert.rejects(submitOnboarding(page,'local-energy',{...sample,creditCheckConsent:true},auth,journal,{allowSwitch:true,allowCreditCheck:true}),/credit-check authorization/);
   assert.equal(submitted,0);
-  const result=await submitOnboarding(page,'local-energy',sample,auth,journal);
+  const result=await submitOnboarding(page,'local-energy',sample,auth,journal,{allowSwitch:true});
   assert.equal(result.state,'application-received');
   assert.equal(state,'application-received');
   assert.equal(submitted,1);

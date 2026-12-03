@@ -1,4 +1,5 @@
 // Provider onboarding is independent of pricing, supply confirmation and payment.
+import {requireCapability} from './automation-policy.mjs';
 import { localEnergyOnboarding } from './local-energy-onboarding.mjs';
 
 const adapters = new Map([[localEnergyOnboarding.id, localEnergyOnboarding]]);
@@ -16,9 +17,11 @@ export async function prepareOnboarding(page, providerId, customer) {
   return onboardingAdapter(providerId).prepare(page, customer);
 }
 
-// A durable reservation is made before the first possible external side effect.
-// An unknown outcome never permits an automatic retry.
-export async function submitOnboarding(page, providerId, customer, authorization, journal) {
+// Reserve the application in the journal before anything can change externally.
+// Never retry automatically if the outcome is unknown.
+export async function submitOnboarding(page, providerId, customer, authorization, journal, policy) {
+  requireCapability(policy,'allowSwitch');
+  if(customer.creditCheckConsent === true) requireCapability(policy,'allowCreditCheck');
   const adapter = onboardingAdapter(providerId);
   if (authorization?.switchApproved !== true || authorization?.termsAccepted !== true ||
       authorization.termsURL !== adapter.termsURL || authorization.providerId !== providerId) {

@@ -11,7 +11,7 @@ export function simplySpot(text){
 export function plusTerms(text){
  text=text.replace(/\s+/g,' ');
  need(/price match \(or less\) promise is based on standard pricing/i.test(text)&&/reserve the right to decline switching/i.test(text),'Price-match terms changed');
- return ' Terms limit price matching to standard existing-customer rates; retailer may decline unprofitable offers. Residential applications accepted for review, no guaranteed price match or ICP eligibility.';
+ return ' Terms limit price matching to standard existing-customer rates; retailer may decline unprofitable offers. The retailer accepts residential applications for review. A price match and ICP eligibility are not guaranteed.';
 }
 export function plusFees(text){
  text=text.replace(/\s+/g,' ');
@@ -52,11 +52,11 @@ export function plusFees(text){
   fee('cancelled site visit',cancelledVisit,/where you cancel a pre arranged site visit \$([\d.]+)/i),
  ];
  need(/no charge for a new meter installation or for changing your meter when using our preferred meter equipment provider/i.test(text),'Preferred meter-provider terms changed');
- return ' Published ancillary fees (schedule effective 1 Feb 2017; source says subject to change), GST-inclusive conversions: '+fees.join('; ')+'. Preferred-provider meter installation/change is free; other providers are time and materials. Not recurring supply charges.';
+ return ' Published ancillary fees (schedule effective 1 Feb 2017; source says subject to change), GST-inclusive conversions: '+fees.join('; ')+'. Meter installation or changes are free with the preferred provider. Work by other providers is charged on a time-and-materials basis. These fees are separate from recurring supply charges.';
 }
 export function adonisFeeDocument(bytes){
  const digest=createHash('sha256').update(bytes).digest('hex');
- // Visually reviewed official PDF, effective 22 October 2024; use only if the exact document is unchanged.
+ // Use the visually checked official PDF, effective 22 October 2024, only if its hash matches.
  need(digest==='96f7f12875d44c2ed499beac7b101433b8445f99534e7282fdd932c3bcd931a7','Adonis fee document changed; requires review');
  return ' Official fee schedule (effective 22 Oct 2024): direct debit and internet/phone banking free; paper bill $2.50 incl. GST; card, PayPal and Afterpay per separate terms. [Fee PDF](https://terms.adonisenergy.net/servicefees.pdf).';
 }

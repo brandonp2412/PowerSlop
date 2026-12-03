@@ -112,8 +112,8 @@ func mergePartial(old activeCataloguePlan, v catalogueRevision, rt *RawRetailer,
 	if len(p.Rates) == 0 || len(old.Plan.Rates) == 0 {
 		return old, errors.New("missing tariff identifiers")
 	}
-	// Plan and customer terms may be changed in a partial file, but such a
-	// change is not safely attributable to only the listed tariffs.
+	// A partial file can change plan and customer terms that may apply
+	// beyond the listed tariffs.
 	if old.Plan.Name != p.Name || old.Plan.Start != p.Start || old.Plan.End != p.End || old.Plan.Close != p.Close || old.Plan.Low != p.Low || old.Plan.Customer != p.Customer || strings.TrimSpace(old.Plan.Attr) != "" || strings.TrimSpace(old.Plan.CustomerAttr) != "" || strings.TrimSpace(p.Attr) != "" || strings.TrimSpace(p.CustomerAttr) != "" {
 		return old, errors.New("partial catalogue changes plan terms or has plan-level attributes")
 	}
@@ -153,8 +153,8 @@ func mergePartial(old activeCataloguePlan, v catalogueRevision, rt *RawRetailer,
 	for k, x := range b.Schedules {
 		a.Schedules[k] = x
 	}
-	// Hash the complete composite rather than allowing an old per-file review
-	// to authorize changed terms; retain all contributing file hashes.
+	// Hash the combined catalogue so an old per-file review cannot authorise
+	// changed terms. Keep each contributing file hash.
 	hashes := append(append([]string(nil), old.SourceHashes...), v.Hash)
 	v.Hash = fmt.Sprintf("%x", sha256.Sum256([]byte(strings.Join(hashes, "\n"))))
 	return activeCataloguePlan{Revision: v, Retailer: a, Plan: ap, SourceHashes: hashes}, nil

@@ -109,7 +109,7 @@ func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, 
 			best = p
 		}
 	}
-	fmt.Fprintf(w, "\n## Billy cross-validation — modeled annual costs\n\nThese external estimates are retained for cross-validation only. They are not independent retailer quotes and are excluded from Powerslop's recommendation ranking.\n\nSource: [%s](%s), checked %s using actual invoice %s to %s (%g kWh, $%.2f). %d displayed plans. The external forecast uses %.0f kWh/year and estimated consumption timing, not measured annual half-hours. Amounts include GST; some source prices are rounded.\n", m.Source, m.Source, m.VerifiedOn, m.BillStart, m.BillEnd, m.BillKWh, m.BillPaid, len(m.Plans), m.ForecastKWh)
+	fmt.Fprintf(w, "\n## Billy's estimated annual costs\n\nPowerslop uses Billy's modelled costs only to cross-check pricing, outside the recommendation ranking. Billy's estimates do not come from independent retailer quotes.\n\nSource: [%s](%s), checked %s using the invoice for %s to %s (%g kWh, $%.2f). Billy displayed %d plans. The forecast assumes %.0f kWh/year and estimates when that electricity is used. It does not use a year of measured half-hourly consumption. Amounts include GST; some source prices are rounded.\n", m.Source, m.Source, m.VerifiedOn, m.BillStart, m.BillEnd, m.BillKWh, m.BillPaid, len(m.Plans), m.ForecastKWh)
 	if m.Method != "" {
 		fmt.Fprintln(w, "\nRetrieved automatically from the existing Billy results page. The retailer's effective dates and whether Billy recalculates cached profiles are not independently verified.")
 	}
@@ -120,7 +120,7 @@ func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, 
 			cost := flatInvoiceCost(b, *best.Daily, *best.Flat)
 			fmt.Fprintf(w, "\nQuoted tariff: $%.4f/day + %.2f cents/kWh. Repricing the same %d observed billed days at this tariff gives $%.2f versus $%.2f actually paid.\n", *best.Daily, *best.Flat*100, b.Days, cost, b.Paid)
 			if cost > b.Paid {
-				fmt.Fprintln(w, "\nThis lowest Billy model estimate costs more on the observed periods. Compare the same observed consumption against official published tariffs; annual totals need a full year of data.")
+				fmt.Fprintln(w, "\nEven Billy's lowest estimate gives a higher cost for the observed period. Use the same consumption to compare official published tariffs. Annual totals need a full year of data.")
 			}
 		}
 	}
@@ -130,7 +130,7 @@ func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, 
 	}
 	fmt.Fprintln(w, "\n*First-year estimate deducts separately verified introductory credits only, subject to eligibility; unverified offers, bundles and ineligible plans are not recommended. Annual estimates assume current tariffs remain unchanged.")
 	if b.Days > 0 {
-		fmt.Fprintln(w, "\n## Observed-period flat-rate replay\n\nThese are today's rates applied to the same invoiced consumption, not historical tariffs or a full-year replay.\n\n| Plan | Actual-period cost | Difference vs actual paid |\n|---|---:|---:|")
+		fmt.Fprintln(w, "\n## Observed-period flat-rate replay\n\nThe replay applies today's rates to the same invoiced consumption and covers only the observed period.\n\n| Plan | Actual-period cost | Difference vs actual paid |\n|---|---:|---:|")
 		fmt.Fprintf(w, "| Current actual invoices (%d days, %.1f kWh) | $%.2f | — |\n", b.Days, b.KWh, b.Paid)
 		for _, p := range m.Plans {
 			if p.Daily == nil || p.Excluded {
@@ -141,7 +141,7 @@ func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, 
 		}
 		if r := m.PublicRate; r != nil {
 			v := flatInvoiceCost(b, r.Daily, r.Flat)
-			fmt.Fprintf(w, "\nGeneral advertised rate, not a property quote: [%s](%s), $%.4f/day and %.2f cents/kWh. Same billed period would cost $%.2f (difference %+.2f). %s\n", r.Retailer, r.Source, r.Daily, r.Flat*100, v, v-b.Paid, r.Note)
+			fmt.Fprintf(w, "\nAdvertised rate (no property-specific quote): [%s](%s), $%.4f/day and %.2f cents/kWh. Same billed period would cost $%.2f (difference %+.2f). %s\n", r.Retailer, r.Source, r.Daily, r.Flat*100, v, v-b.Paid, r.Note)
 		}
 	}
 	return writeCoverage(w, root, m, b, asOf)

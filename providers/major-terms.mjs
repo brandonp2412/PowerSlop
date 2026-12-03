@@ -49,7 +49,7 @@ export function parseTerms(name,body){
  }else if(name==='Electric Kiwi'){
   match(t,/free off-peak hour, every single day/i);
   const m=match(t,new RegExp('pick any hour between '+span+' or '+span+', including weekends','i'));
-  notes.push('Selectable free hour each day, not automatically the highest-consumption hour; eligible windows '+m.slice(1,5).join(' / ')+'.');
+  notes.push('Customers choose one free hour each day. The plan does not automatically apply it to the hour with the most usage. Eligible windows '+m.slice(1,5).join(' / ')+'.');
   match(t,/Pay \$(\d+) in advance and get free power every Sunday for your first 12 months when you bundle Electricity with Broadband or Mobile/i);
   notes.push('Free Sundays only with eligible bundle and advance payment; no unconditional weekend discount assumed.');
  }else if(name==='Meridian'){

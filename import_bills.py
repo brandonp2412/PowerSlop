@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime
+
 from pypdf import PdfReader
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -34,7 +35,7 @@ def parse(data):
     num = lambda s: float(s.replace(",", ""))
     if abs(num(gross[2]) - num(totals[2])) > .01:
         raise ValueError("pack value does not reconcile with gross")
-    return dict(Hash=hashlib.sha256(data).hexdigest(), Start=start, End=end, ICP=icp[1], Plan=plan[1], KWh=num(gross[1]), Gross=num(gross[2]), Paid=num(totals[1]))
+    return {"Hash": hashlib.sha256(data).hexdigest(), "Start": start, "End": end, "ICP": icp[1], "Plan": plan[1], "KWh": num(gross[1]), "Gross": num(gross[2]), "Paid": num(totals[1])}
 
 def main():
     files = subprocess.check_output(["notmuch", "--config="+str(HOME/".config/notmuch-config"), "search", "--output=files", 'from:powershop and subject:"Account Review"'], text=True).splitlines()

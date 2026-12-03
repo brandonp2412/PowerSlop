@@ -4,6 +4,13 @@ import {additionalEvidence} from './seven-terms.mjs';
 import {liveSwitchExact,liveNau,liveWiseExact,registrySuburb} from './seven-exact.mjs';
 async function config(){return JSON.parse(await readFile(new URL('../data/household.json',import.meta.url),'utf8'))}
 const go=async(page,url)=>{await page.goto(url,{waitUntil:'domcontentloaded',timeout:12000});return page.locator('body').innerText({timeout:5000})};
+export const plusCampaignURL='https://communitypower.co.nz/trackpower/';
+export function parsePlusCampaign(text){
+ const t=text.replace(/\u00a0/g,' ');
+ if(!/Pay the same you pay now \(or less\)/i.test(t)||!/Request a quote to find out how much your donation would be/i.test(t)||!/attach this/i.test(t))throw Error('Community Power campaign route changed');
+ if(/(?:\$\s*[\d.]+\s*\/\s*(?:day|kWh)|\b[\d.]+\s*(?:c|¢)\s*\/\s*kWh)/i.test(t))throw Error('Community Power campaign page now exposes numeric prices; review adapter');
+ return 'The Track Power campaign page repeats the conditional promise to match or beat your current price and links to a quote request that uses your bill. The page gives no standard daily or unit rate.';
+}
 const cash=n=>'$'+n.toFixed(4);
 const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
 const round=n=>Number(n.toFixed(6));
@@ -20,18 +27,18 @@ export function freedomRates(plans,network,connection=null){
  return ['standard','low'].map(key=>{
  const b=read(matches[0],key);if(matches.some(x=>JSON.stringify(read(x,key))!==JSON.stringify(b)))throw Error('Ambiguous network tariff');
  const daily=round(b.fixed*mult),flat=round((b.anytime+b.levy)*mult);
- return {Name:'Freedom '+(key==='standard'?'standard':'low user'),Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime; separate controlled register',ControlledRate:round((b.controlled+b.levy)*mult),ExactICP:Boolean(connection),Note:'[Freedom catalogue](https://hanergy.nz/join/), '+(connection?'exact residential ICP; registry class '+(connection.isStandardUsage?'standard':'low')+'. ':'not ICP-confirmed. ')+'Controlled '+cash((b.controlled+b.levy)*mult)+'/kWh; catalogue levy '+cash(b.levy*mult)+'/kWh; export advertised '+cash(b.solarBuyBack)+'/kWh (export tax treatment unverified). No fixed term or break fee per catalogue. '+(key==='low'?'Low-user eligibility unverified. ':'')+'Controlled consumption not modeled; current catalogue displays the levy separately. Welcome and prompt-payment discounts not quantified; historical levy notice differs.'};
+ return {Name:'Freedom '+(key==='standard'?'standard':'low user'),Daily:daily,Peak:flat,OffPeak:flat,PeakSchedule:'Anytime; separate controlled register',ControlledRate:round((b.controlled+b.levy)*mult),ExactICP:Boolean(connection),Note:'[Freedom catalogue](https://hanergy.nz/join/), '+(connection?'exact residential ICP; registry class '+(connection.isStandardUsage?'standard':'low')+'. ':'not ICP-confirmed. ')+'Controlled '+cash((b.controlled+b.levy)*mult)+'/kWh; catalogue levy '+cash(b.levy*mult)+'/kWh; export advertised '+cash(b.solarBuyBack)+'/kWh (export tax treatment unverified). No fixed term or break fee per catalogue. '+(key==='low'?'Low-user eligibility unverified. ':'')+'The model excludes controlled consumption. The current catalogue lists the levy separately, and the historical levy notice differs. Welcome and prompt-payment discounts have not been quantified.'};
  });
 }
-// The application's public residential plan query is read-only. Resolve the current
-// minified module ID from the delivered join bundle rather than hardcoding a build ID.
+// The application's public residential plan query is read-only. Read
+// the current minified module ID from the delivered join bundle.
 export async function liveFreedom(page,network,connection=null){
  await go(page,'https://hanergy.nz/join/');
  const script=await page.locator('script[src*="/pages/join-"]').getAttribute('src',{timeout:5000});
  const url=new URL(script,page.url());if(url.origin!=='https://hanergy.nz')throw Error('Unexpected join bundle');
  const response=await page.request.get(url.href,{timeout:8000});if(!response.ok())throw Error('Join bundle unavailable');
  const source=await response.text();
- // Find the module alias actually used for collection("plan"), then its import.
+ // Find the alias used for collection("plan"), then find its import.
  const alias=source.match(/\(0,([\w$]+)\.rJ\)\(\(0,\1\.aU\)\(\),"plan"\)/)?.[1];
  const module=alias&&source.match(new RegExp('(?:^|[,;])'+alias+'=\\w+\\((\\d+)\\)'))?.[1];
  if(!module||!source.includes('subscriptionType')||!source.includes('Residential'))throw Error('Public plan query changed');
@@ -146,6 +153,8 @@ export async function enhanceSeven(page,name,r){
  c.Source='https://check.naumaira.nz/';
  c.Status='Nau Mai Rā trades through For Our Good. Exact ICP serviceable; GST-inclusive rates obtained. Live and published weekly invoice fees agree. '+(c.ConditionalRates.every(r=>r.WeeklyInvoiceGSTInclusive)?'The exact serviceable-price card explicitly labels the invoice fee excluding GST; recurring fee converted to GST-inclusive.':'Weekly fee uses displayed consumer amount; GST label not established.');
  }else if(name==='Plus Energy'){
+ const campaign=await go(page,plusCampaignURL);
+ c.Status+=' '+parsePlusCampaign(campaign);
  const join=await go(page,'https://communitypower.co.nz/join-now/');
  if(/Attach a recent bill/i.test(join))c.Status+=' Join page requires contact details and invoice upload for bespoke offer.';
  }else if(name==='Switch'){

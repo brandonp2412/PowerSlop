@@ -1,11 +1,14 @@
 import datetime as dt
-from email.message import EmailMessage
 import unittest
-from credit_consent import match,compose
+from email.message import EmailMessage
+
+from credit_consent import compose, match
 from tariff_requests import add_icp
+
+
 class ConsentTests(unittest.TestCase):
     def setUp(self):
-        self.now=dt.datetime(2026,12,2,3,tzinfo=dt.timezone.utc)
+        self.now=dt.datetime(2026,12,2,3,tzinfo=dt.UTC)
         self.cfg={"consentEnabled":True,"applicationId":"test","applicationSubmittedAt":"2026-12-01T00:00:00Z","consentExpiresAt":"2026-12-10T00:00:00Z","sender":"admin1@local.energy","account":"customer@example.com","subject":"Credit Check Consent","trustedAuthserv":"mx.example.com","dkimDomain":"signed.example.com","messageId":"<request@example.com>"}
         self.m=EmailMessage()
         for k,v in {"From":self.cfg["sender"],"To":self.cfg["account"],"Subject":self.cfg["subject"],"Date":"Wed, 02 Dec 2026 01:00:00 +0000","Message-ID":self.cfg["messageId"],"Authentication-Results":"mx.example.com; dkim=pass (2048-bit key; unprotected) header.d=signed.example.com"}.items(): self.m[k]=v

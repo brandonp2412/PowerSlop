@@ -24,7 +24,7 @@ test('exact residential rates and EV schedule; no hypothetical Shout credit',()=
  const r=genesisRates(data(offer(),offer('EVHOME'),offer('POWERHOMEPS50')),icp,date,terms).ConditionalRates;
  assert.equal(r[0].PublishedComplete,true);assert.equal(r[0].Restriction,'');assert.equal(r[1].Restriction,'EV required');assert.equal(r[0].Daily,2.3);assert.equal(r[0].Peak,.23);
  assert.equal(r[1].OffPeak,.115);assert.match(r[1].PeakSchedule,/21:00/);
- assert.match(r[2].Note,/50 Power Shout hours/);assert.match(r[2].Note,/No assumed bookings/);
+ assert.match(r[2].Note,/50 Power Shout hours/);assert.match(r[2].Note,/assumes no bookings and deducts no credits/);
 });
 test('reject mismatch, duplicate, invalid GST, additional charge, expired date, unverified terms',()=>{
  assert.throws(()=>genesisRates({...data(offer()),ICPIdentifier:'wrong'},icp,date,terms),/mismatch/);

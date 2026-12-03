@@ -69,7 +69,7 @@ func writeMajorTerms(w io.Writer, root string, asOf time.Time) error {
 		fmt.Fprintln(w, "\n## Independently published offer terms\n\nSource refresh stale; public offers withheld.")
 		return nil
 	}
-	fmt.Fprintf(w, "\n## Independently published offer terms\n\nOfficial provider pages, checked %s. These are usage discounts and conditional credits, not ICP-qualified tariffs. No annual price is inferred from them.\n\n| Plan | Usage schedule | Conditional credits | Remaining conditions |\n|---|---|---|---|\n", snapshot.VerifiedOn)
+	fmt.Fprintf(w, "\n## Independently published offer terms\n\nOfficial provider pages, checked %s. The published usage discounts and conditional credits do not establish an ICP-qualified tariff. The comparison does not use them to infer an annual price.\n\n| Plan | Usage schedule | Conditional credits | Remaining conditions |\n|---|---|---|---|\n", snapshot.VerifiedOn)
 	for _, o := range snapshot.Offers {
 		if o.Name == "" || !strings.HasPrefix(o.Source, "https://") || strings.ContainsAny(o.Source, "|()\r\n") || o.Status != "Public terms only; no ICP tariff" {
 			return fmt.Errorf("invalid public offer")

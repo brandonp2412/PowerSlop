@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,14 +10,15 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
 )
 
-type MatrixConfig struct{ Homeserver, UserID, RoomID, TokenEnv string }
+type MatrixConfig struct{ Homeserver, UserID, RoomID, TokenEnv, TokenRef string }
 
-func notify(root string) error {
+func notifyMatrix(root string) error {
 	cfgPath := filepath.Join(root, "data", "matrix.json")
 	b, e := os.ReadFile(cfgPath)
 	if os.IsNotExist(e) {
@@ -31,6 +33,17 @@ func notify(root string) error {
 		return e
 	}
 	token := os.Getenv(c.TokenEnv)
+	if c.TokenRef != "" {
+		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, "python3", filepath.Join(root, "credentials.py"), "resolve", "--root", root)
+		input, _ := json.Marshal(map[string]string{"secretRef": c.TokenRef})
+		cmd.Stdin = bytes.NewReader(input)
+		result, err := cmd.Output()
+		if err != nil || json.Unmarshal(result, &token) != nil {
+			return errors.New("Matrix credential resolution failed")
+		}
+	}
 	if !strings.HasPrefix(c.Homeserver, "https://") || c.UserID == "" || !strings.HasPrefix(c.RoomID, "!") || token == "" {
 		return errors.New("Matrix private room or credentials not configured")
 	}
@@ -80,7 +93,7 @@ func notify(root string) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	// This sender is not configured for E2EE. Refuse encrypted or public rooms rather than leak data.
+	// This sender is not configured for E2EE. Refuse encrypted or public rooms to protect private data.
 	var enc event.EncryptionEventContent
 	e = cli.StateEvent(ctx, id.RoomID(c.RoomID), event.StateEncryption, "", &enc)
 	if e == nil {
@@ -93,9 +106,9 @@ func notify(root string) error {
 	if e = cli.StateEvent(ctx, id.RoomID(c.RoomID), event.StateJoinRules, "", &join); e != nil || join.JoinRule != event.JoinRuleInvite {
 		return errors.New("Matrix room is not confirmed invite-only")
 	}
-	msg := fmt.Sprintf("Powerslop: verified comparable offer improves costs: %s. Ongoing savings $%.2f/year; first-year savings $%.2f. Full private report: ~/powerslop/reports/latest.md", snapshot.Best.Plan, snapshot.Current.Ongoing-snapshot.Best.Ongoing, snapshot.Current.FirstYear-snapshot.Best.FirstYear)
+	msg := fmt.Sprintf("Powerslop: %s is cheaper. Ongoing savings: $%.2f/year. First-year savings: $%.2f. Full private report: ~/powerslop/reports/latest.md", snapshot.Best.Plan, snapshot.Current.Ongoing-snapshot.Best.Ongoing, snapshot.Current.FirstYear-snapshot.Best.FirstYear)
 	if reason == "current tariff changed" {
-		msg = fmt.Sprintf("Powerslop: verified current tariff changed: %s. Annual cost $%.2f → $%.2f on identical actual consumption. Full private report: ~/powerslop/reports/latest.md", snapshot.Current.Plan, old.Current.Ongoing, snapshot.Current.Ongoing)
+		msg = fmt.Sprintf("Powerslop: %s changed its rates. Annual cost for the same consumption: $%.2f to $%.2f. Full private report: ~/powerslop/reports/latest.md", snapshot.Current.Plan, old.Current.Ongoing, snapshot.Current.Ongoing)
 	}
 	if _, e = cli.SendMessageEvent(ctx, id.RoomID(c.RoomID), event.EventMessage, &event.MessageEventContent{MsgType: event.MsgNotice, Body: msg}); e != nil {
 		return errors.New("Matrix delivery failed")

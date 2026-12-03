@@ -26,7 +26,7 @@ async function visit(name){try{return await owned(async page=>{
  await page.waitForFunction(()=>document.body.innerText.includes('wholesale purchase only'),{},{timeout:10000});
  captured.BillingSource=parseHubBilling(await page.evaluate(()=>document.body.innerText));
  captured.Note='Published GST-inclusive fees. Bill explainer confirms loss-adjusted wholesale, exact distributor pass-through and separate Vector transmission. Meter-specific charge and Vector transmission amount still unavailable; refundable prudential separate. Membership upfront; optional hardware excluded.';
- }catch(e){captured.Note+=' Bill explainer refresh unavailable; no loss-treatment assertion.'}
+ }catch(e){captured.Note+=' The bill explainer could not be refreshed, so loss treatment remains unverified.'}
  }
  if(name==='Aotea Energy'){
  const link=await page.evaluate(()=>[...document.links].find(a=>a.innerText.trim()==='OUR PRICING POLICY')?.href);
@@ -42,7 +42,7 @@ async function visit(name){try{return await owned(async page=>{
 try{
  for(let i=0;i<Object.keys(urls).length;i+=3)result.Catalogues.push(...await Promise.all(Object.keys(urls).slice(i,i+3).map(visit)));
  try{
- // Public AJAX action observed in the provider's form JS: read-only connection details, not a quote or enrolment.
+ // The provider's form JavaScript uses this read-only public AJAX action for connection details only. It cannot request a quote or enrol a customer.
  const r=await context.request.post('https://poweredge.nz/wp-admin/admin-ajax.php',{form:{action:'eri_get_icp_details_ajax',icp_number:h.ICP},headers:{Referer:urls['Power Edge']},timeout:15000});if(!r.ok())throw Error('ICP lookup HTTP '+r.status());
  result.Connection=parseICP(await r.json(),h.ICP);
  result.ICPHash=createHash('sha256').update(h.ICP).digest('hex');

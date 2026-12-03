@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseDeep,parseDeepJoin,deepJoinURL,parseHanergy,parseAdonis,parsePowerHub,parseSimply,parsePlusDonation,parseStatus,sources,refreshAssigned,simplySpotPricing,simplyTransmissionPricing,plusTerms} from './assigned-auckland.mjs';
+import {parseDeep,parseDeepJoin,deepJoinURL,parseHanergy,parseAdonis,parsePowerHub,parseSimply,parsePlusDonation,parsePlusMoveInPlan,parsePlusMoveRestriction,parsePlusQuoteRequest,parsePlusQuoteHelp,plusQuoteHelp,parsePlusAccountEnquiries,plusAccountEnquiries,parseStatus,sources,refreshAssigned,simplySpotPricing,simplyTransmissionPricing,plusTerms} from './assigned-auckland.mjs';
 import {plusFees} from './seven-terms.mjs';
+import {parsePlusCampaign} from './seven-followup.mjs';
 import {globugAreaForProperty,globugJoinStatus} from './direct-browser.mjs';
 const fixture=n=>readFileSync(new URL('./assigned-auckland-fixtures/'+n+'.txt',import.meta.url),'utf8');
 test('exactly ten assigned traders, no overlap with other workstream',()=>assert.equal(Object.keys(sources).length,10));
@@ -10,14 +11,14 @@ test('Deep current tariffs include levy and GST, not future or TOU prices',()=>{
  const r=parseDeep(fixture('deep'));
  assert.deepEqual(r.Rates.map(x=>[x.Daily,x.Flat]),[[3.1001,.3742],[2.07,.4211]]);
  assert.ok(r.Rates.every(x=>x.GSTInclusive));
- assert.match(r.Rates[1].Note,/application required/);
+ assert.match(r.Rates[1].Note,/Apply for this tariff/);
  assert.throws(()=>parseDeep(fixture('deep').replaceAll('Incl. GST','Unknown tax')));
  assert.throws(()=>parseDeep(fixture('deep').replaceAll('Electricity Authority levy','Unknown levy')));
 });
 test('Deep property eligibility route is an application, never submitted',()=>{
  const text='Request to open a Deep Energy account. We will review your request and send a secure link to confirm your supply details and accept our terms. This is not an instant approval. We will contact you before any supply starts.';
  const form={action:'https://www.deepenergy.co.nz/join/?success=1',method:'post',fields:['full_name','email','phone','supply_address','icp','message']};
- assert.match(parseDeepJoin(text,form),/no submission or address lookup was made/);
+ assert.match(parseDeepJoin(text,form),/We did not submit an application or look up an address/);
  assert.equal(deepJoinURL,'https://www.deepenergy.co.nz/join/');
  assert.throws(()=>parseDeepJoin(text,{...form,fields:['full_name','email']}));
  assert.throws(()=>parseDeepJoin(text,{...form,action:'https://evil.example/join/'}));
@@ -62,6 +63,48 @@ test('Plus Energy separates the included 1c/kWh donation from extra household ch
  assert.equal(result.Rates.length,0);assert.equal(result.Catalogues[0].Components[0].Amount,.01);
  assert.match(result.Catalogues[0].Status,/no standard unit\/daily rate/);
  assert.throws(()=>parsePlusDonation('The donation amount is included in the charge.'));
+});
+test('Plus Energy move-in plan records published route without inventing numeric rates',()=>{
+ const terms='<strong>8.2. Our prices for electricity supply to your Premises</strong><br>(a) When you join Community Power our prices to you will be based on a price match (or less).<br>(b) If you are moving into a new premise and don’t have a bill from another Retailer for us to price match (or better) we will place you on a pricing plan which includes your donation component. You will never pay any additional amount.';
+ assert.match(parsePlusMoveInPlan(terms.replace('(b) If','\n(b) If').replace('don’t have','don’t\nhave')),/moving into a new premise without a bill.*no daily or unit rate/i);
+ assert.throws(()=>parsePlusMoveInPlan(terms.replace('pricing plan which includes your donation component.','pricing plan which includes your donation component at 24c/kWh.')),/tariff amount detected/);
+ assert.throws(()=>parsePlusMoveInPlan('A pricing plan includes a donation component.'),/Expected source evidence missing/);
+});
+test('Plus Energy move restriction keeps network and meter change as conditions, not prices',()=>{
+ const faq='If you move but stay within the same Network Company area and the meter set up is the same as the property you were previously at, then your rates will stay the same. If you move to an area which is supplied by a different Network Company or the meter set up at your new premise is different then your rates may change. This is because each Network Company charges different rates for their services. Contact us via email or phone to let us know your new address and we can confirm whether your rates will change.';
+ assert.match(parsePlusMoveRestriction(faq),/only when both the network area and meter setup remain the same; otherwise rates may change/i);
+ assert.throws(()=>parsePlusMoveRestriction(faq+' New rate 22c/kWh'),/contains tariff amounts/);
+ assert.throws(()=>parsePlusMoveRestriction('Rates stay the same.'),/Expected source evidence missing/);
+});
+test('Plus separate quote route records its bill/contact gate without producing a price',()=>{
+ const result=parsePlusQuoteRequest({text:'Request a quote. To find out how much of your bill you may donate simply complete the form below and attach a recent bill. You will pay no more than you do today and possibly even less. Your Name (required) Your Email (required) Contact Phone Number (required)',fields:[{name:'your-name'},{name:'your-email'},{name:'tel-phone-request'},{name:'file-339'}]});
+ assert.match(result,/requires a name, email address and phone number/);
+ assert.match(result,/no price preview/);
+ assert.match(result,/We did not submit the form/);
+ assert.throws(()=>parsePlusQuoteRequest({text:'Request a quote. To find out how much of your bill you may donate simply complete the form below and attach a recent bill. You will pay no more than you do today. Your Name (required) Your Email (required) Contact Phone Number (required) Rate 21c/kWh.',fields:[{name:'your-name'},{name:'your-email'},{name:'tel-phone-request'},{name:'file-339'}]}),/numeric residential price detected/);
+ assert.throws(()=>parsePlusQuoteRequest({text:'Request a quote. To find out how much of your bill you may donate simply complete the form below and attach a recent bill. You will pay no more than you do today.',fields:[]}),/contact requirements changed/);
+});
+test('Plus Auckland quote-help route records the bill requirement without a price preview',()=>{
+ const text='Request a quote HELP Auckland To find out how much of your bill you may donate simply complete the form below and attach a recent bill. You will pay no more than you do today and possibly even less. Your Name (required) Your Email (required) Contact Phone Number (required) Attach a recent bill here.';
+ const fields=[{name:'your-name',type:'text'},{name:'your-email',type:'email'},{name:'tel-phone-request',type:'tel'},{name:'file-340',type:'file'}];
+ assert.equal(plusQuoteHelp,'https://communitypower.co.nz/request-a-quote-help/');
+ assert.match(parsePlusQuoteHelp({text,fields}),/requires a name, email address, phone number and recent bill/);
+ assert.match(parsePlusQuoteHelp({text,fields}),/no price preview/);
+ assert.throws(()=>parsePlusQuoteHelp({text:text+' Rate 22c/kWh',fields}),/numeric residential price detected/);
+ assert.throws(()=>parsePlusQuoteHelp({text,fields:fields.slice(0,3)}),/bill attachment field changed/);
+});
+test('Plus account-enquiry route remains contact-only and fails closed if rates appear',()=>{
+ const text='Account Enquiries\nCustomer Service and Account Enquiries\nEmail: support@communitypower.co.nz or complete the form below.\nYour Network Company is responsible for the delivery of electricity to your home/premise.';
+ assert.equal(plusAccountEnquiries,'https://communitypower.co.nz/account-enquiries/');
+ assert.match(parsePlusAccountEnquiries({text,fields:['your-name','your-email','your-subject','your-message']}),/general support form.*no recurring rates/);
+ assert.throws(()=>parsePlusAccountEnquiries({text:text+' Daily charge $1.23/day',fields:['your-name','your-email','your-message']}),/Numeric Plus rate appeared/);
+ assert.throws(()=>parsePlusAccountEnquiries({text,fields:['name','email','message']}),/form fields changed/);
+});
+test('Plus campaign page keeps bill-based price match conditional and fails closed if rates appear',()=>{
+ const text='Pay the same you pay now (or less). Simply click here to Request a quote to find out how much your donation would be. Have a copy of a recent electricity bill handy, you will need to attach this.';
+ assert.match(parsePlusCampaign(text),/conditional promise to match or beat your current price/);
+ assert.throws(()=>parsePlusCampaign(text+' Rate $2.50/day and 20c/kWh.'),/numeric prices/);
+ assert.throws(()=>parsePlusCampaign('Contact us for electricity.'),/route changed/);
 });
 test('Plus ancillary schedule keeps each dated GST-exclusive fee in its own category',()=>{
  const fees=`All fees are exclusive of GST. Prices are effective 1 February 2017 and subject to change.

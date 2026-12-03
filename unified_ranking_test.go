@@ -91,7 +91,7 @@ func TestImportedMonthlyCostsAndMeterOnlyReport(t *testing.T) {
 	if e = report(db, root, h, &out); e != nil {
 		t.Fatal(e)
 	}
-	if !strings.Contains(out.String(), "Lowest comparable recurring published tariff: [Imported]") || !strings.Contains(out.String(), "No matching bills") {
+	if !strings.Contains(out.String(), "Lowest comparable recurring published tariff: [Imported]") || !strings.Contains(out.String(), "There are no matching bills to use as a savings baseline.") {
 		t.Fatal(out.String())
 	}
 }

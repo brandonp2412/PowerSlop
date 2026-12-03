@@ -84,10 +84,10 @@ export function contactRate(planId, offer, request, quote, icp, date) {
     Restriction:low ? 'Low-user usage and residence requirements' : '',
     Note:'Exact ICP, open term, GST-inclusive price preview. Effective ' + iso(from) +
       (to === '99991231' ? '' : ' through ' + iso(to)) + '. ' +
-      (levy ? 'Includes the separately itemized EA levy. ' : '') +
+      (levy ? 'Includes the separately itemised EA levy. ' : '') +
       (plan.discount ? 'Communicating smart meter required. ' : '') +
       (planId === 'FREENIGHTS' ? 'Distributed generation excluded. ' : '') +
-      (plan.limit ? 'Free usage subject to ' + plan.limit + ' kWh/week fair use. ' : '') +
+      (plan.limit ? 'Free usage is subject to a fair-use limit of ' + plan.limit + ' kWh/week. ' : '') +
       '[Plan terms](' + terms + ').',
   };
 }
@@ -132,7 +132,7 @@ async function previewContact(page, household, date) {
     if (!catalogue) throw Error('Contact plan catalogue did not render');
     if (!await wait(() => responses.length, 2000)) {
       // The search accepts the configured postal spelling, while the selection
-      // uses the normalized address and then confirms the exact registry ICP.
+      // uses the normalised address and then confirms the exact registry ICP.
       const norm = text => text.trim().toLowerCase().replace(/^(?:unit|flat|[a-z])\s+/, '')
         .replace(/\brd\b/g, 'road').replace(/[^a-z0-9]/g, '');
       await page.locator('input:visible').first().fill(household.Property, {timeout:5000});

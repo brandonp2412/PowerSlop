@@ -11,7 +11,7 @@ import (
 )
 
 // Use complete local calendar days, never extrapolate missing readings.
-// Reject internal gaps instead of selecting a misleading favorable subset.
+// Reject windows with internal gaps, even if a subset of the readings is complete.
 func observedWindow(rows []Interval, start, end time.Time) ([]Interval, time.Time, time.Time, error) {
 	if len(rows) == 0 {
 		return nil, start, end, errors.New("no actual readings")
@@ -189,9 +189,9 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 		}
 	}
 	annual := a.AddDate(1, 0, 0).Equal(z)
-	fmt.Fprintf(w, "\n%d complete days, %.2f kWh (%s through %s inclusive). Current published prices applied to actual historical imports; not historical bills. No estimated intervals, no Billy forecast.\n", days, totalKWh, a.Format("2006-01-02"), z.AddDate(0, 0, -1).Format("2006-01-02"))
+	fmt.Fprintf(w, "\n%d complete days, %.2f kWh (%s through %s inclusive). These estimates apply current published prices to actual historical consumption. The comparison excludes estimated readings and Billy forecasts. The totals are estimates for the observed period.\n", days, totalKWh, a.Format("2006-01-02"), z.AddDate(0, 0, -1).Format("2006-01-02"))
 	if !annual {
-		fmt.Fprintln(w, "\nAnnual costs withheld: a full year is unavailable. Monthly averages below use only complete calendar months; the observed total includes partial calendar months with complete days.")
+		fmt.Fprintln(w, "\nAnnual costs require a full year of readings. Monthly averages use complete calendar months; the observed total also includes complete days from partial months.")
 	}
 	var d DirectMarket
 	ok, e := readOptionalJSON(root, "direct-market.json", &d)
@@ -246,12 +246,12 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 					emit(c.Retailer, c.Source, r)
 				}
 			}
-			fmt.Fprintln(w, "\nOfficial published prices are accepted without account approval. Disclosed missing components and restrictions are shown; broadband is shown separately. Low-user rates are omitted when observed imports already exceed 8,000 kWh.")
+			fmt.Fprintln(w, "\nThe comparison uses official published prices without account approval. The table lists disclosed gaps and restrictions, with broadband in its own column. The comparison omits low-user rates when measured imports already exceed 8,000 kWh.")
 
 			writeProviderCosts(w, d, months, totalKWh)
 		}
 	}
-	// The current tariff belongs in the same ranking, not a separate annual-only table.
+	// Include the current tariff in the same ranking as the alternatives.
 	card, err := loadPowershopRatecard(root, icp, today)
 	if err != nil {
 		return err

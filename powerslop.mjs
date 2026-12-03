@@ -1,3 +1,5 @@
+import {resolveCredentials} from './providers/credentials.mjs';
+import {loadPolicy,requireCapability} from './providers/automation-policy.mjs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -54,6 +56,9 @@ function command(file, argv) {
   catch { throw new Error(file + ' failed; check local configuration'); }
 }
 function vaultEmail() {
+  const configured=process.env.POWERSLOP_POWERSHOP_EMAIL;
+  if(configured) return configured;
+  if(household.PowershopEmailRef) return resolveCredentials({secretRef:household.PowershopEmailRef});
   const matches = command('rbw',['list','--fields','name,user']).split('\n').map(x=>x.split('\t')).filter(([name,user])=>name === 'secure.powershop.co.nz' && user);
   check(matches.length === 1, 'Expected exactly one Powershop vault entry');
   return matches[0][1];
@@ -77,12 +82,12 @@ async function freshLoginLink(email, since) {
     command('mbsync',['-c',join(home,'.config/mbsync/config'),email]);
     command('notmuch',[config,'new','--quiet']);
     const ids = command('notmuch',[config,'search','--output=messages','--limit=2',query]).trim().split('\n').filter(Boolean);
-    check(ids.length <= 1,'Multiple new login emails; stop rather than use the wrong token');
+    check(ids.length <= 1,'Found multiple new login emails and could not identify the correct token.');
     if (ids.length === 1) {
       const data = JSON.parse(command('notmuch',[config,'show','--format=json','--body=true',ids[0]]));
       const link = extractLink(plainBodies(data).join('\n'));
       if (link) return link;
-      throw new Error('Fresh Powershop email has no unique expected magic link');
+      throw new Error('The new Powershop email did not contain exactly one matching sign-in link');
     }
     await sleep(5000);
   }
@@ -145,6 +150,7 @@ async function checkoutSummary(page) {
   return {price,value:cents(value[1]),button};
 }
 async function main() {
+  if (!inspect && !selfTest) requireCapability(await loadPolicy(new URL("data/automation.json",root)),"allowPurchases");
   check(!(pay && inspect),'Cannot combine --pay and --inspect');
   check(inspect || cap>0,'Provide --max-price=NN.NN');
   check(args.every(x=>['--pay','--inspect','--self-test'].includes(x)||x.startsWith('--max-price=')),'Unknown argument');
@@ -222,7 +228,7 @@ async function main() {
   const handle=await open(journal,'wx',0o600);
   try { await handle.writeFile(JSON.stringify(record,null,2)+'\n'); await handle.sync(); } finally { await handle.close(); }
   try {
-    // Final observed selector, dynamically derived from verified checkout total.
+    // The Pay Now button label includes the verified checkout total.
     await recheck.button.click({timeout:15000});
     record.status='submitted; confirmation not verified';
     await writeFile(journal,JSON.stringify(record,null,2)+'\n',{mode:0o600});

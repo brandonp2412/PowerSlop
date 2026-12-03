@@ -1,4 +1,4 @@
-// Public Genesis residential quote endpoints. No application or account mutation.
+// Public Genesis residential quote endpoints. This flow leaves applications and accounts untouched.
 export const genesisSource='https://www.genesisenergy.co.nz/join';
 const termsSource='https://www.genesisenergy.co.nz/terms-and-conditions';
 const powerShoutSource='https://www.genesisenergy.co.nz/offer-terms/power-shout-terms';
@@ -44,7 +44,7 @@ export function genesisRates(data,icp,asOf,terms){
   const note=['Exact ICP; GST-inclusive published daily and all-inclusive usage rates.'];
   if(category==='Low')note.push('Low-user eligibility depends on annual usage and primary residence.');
   if(ev)note.push('EVHome requires an eligible EV; 50% usage discount 21:00–07:00.');
-  if(shout)note.push(incentive.incentiveList[0].amount+' Power Shout hours require acceptance, booking and redemption; credit is the applicable variable hourly usage plus 1/24 of daily charge, excluding third-party/special fees. No assumed bookings or credits deducted. [Terms]('+powerShoutSource+').');
+  if(shout)note.push(incentive.incentiveList[0].amount+' Power Shout hours require acceptance, booking and redemption; credit is the applicable variable hourly usage plus 1/24 of daily charge, excluding third-party/special fees. The comparison assumes no bookings and deducts no credits. [Terms]('+powerShoutSource+').');
   rates.push({ExactICP:true,PublishedComplete:true,Restriction:ev?'EV required':category==='Low'?'Low-user usage and residence requirements':'',Name:offer.description+' — '+(category==='Low'?'Low user':'Standard user'),Daily:fixed.rateIncludingGST,Peak:usage.rateIncludingGST,OffPeak:ev?usage.rateIncludingGST/2:usage.rateIncludingGST,PeakSchedule:ev?'Genesis EVHome daily 07:00–21:00; night 21:00–07:00':'Anytime',Note:note.join(' ')});
  }
  need(rates.length>0,'No usable Genesis rates');

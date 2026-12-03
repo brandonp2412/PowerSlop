@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseTensorServiceCharges,parseTensorHome,parseTensorHistoricExample,tensorHistoricExample,parseTensorCostComponents,tensorCostComponents,retainRecentConfirmedExclusions} from './remaining-nine.mjs';
-import {captureCatalogue,orangeCatalogue,sources,parsePauaFees,parseEAICPConnection,pauaWholesaleCost,orangeCurrentEvidence,lodestoneEmbed,lodestoneTermsPage,vectorTransmissionMethodology,vectorTransmissionSchedule,eaICPInfo,toastQualification,lodestoneWidget,lodestoneWidgetFailure,lodestoneConnection,lodestoneQualification,parseOrangeGrowth,parseLodestoneBillExample} from './remaining-nine.mjs';
+import {captureCatalogue,orangeCatalogue,sources,parsePauaFees,parsePauaCustomerCarePolicy,pauaCustomerCarePolicy,parsePauaPriicer,pauaPriicerURL,pauaPowerCompareProfile,parsePauaPowerCompareResults,parseEAICPConnection,pauaWholesaleCost,orangeCurrentEvidence,lodestoneEmbed,lodestoneTermsPage,vectorTransmissionMethodology,vectorTransmissionSchedule,eaICPInfo,toastQualification,lodestoneWidget,lodestoneWidgetFailure,lodestoneConnection,lodestoneQualification,parseOrangeGrowth,parseLodestoneBillExample,parseOrangePlanCatalogueGuidance,orangePlanCatalogueGuidance} from './remaining-nine.mjs';
 const fixtures={
  'Power Edge':'Ethical Power packages exclusively for owners of solar systems. GET A QUOTE',
  'Aotea Energy':'Once we have installed your AE-1, you pay the wholesale price. Lines, metering and levies at cost.',
@@ -41,11 +41,20 @@ test('Orange source evidence requires active registry entry',()=>{
  assert.match(r.Note,/No application or contact was initiated/);
  assert.throws(()=>orangeCatalogue({traders:[]}));
 });
+test('EA plan-catalogue rule is retained separately and never mistaken for Orange pricing',()=>{
+ const rule='5 Retailer to publish plan catalogue. Each retailer must publish and keep updated a plan catalogue containing the name of every generally available retail tariff plan, product identification code, structure of, and prices available under, every plan including goods and services tax (GST), if any. Plans designed for consumers with electric vehicles, solar generation or particular load profiles. A plan will not satisfy this definition if the plan is personalised to a consumer. Prices published in the plan catalogue must include GST.';
+ assert.match(parseOrangePlanCatalogueGuidance(rule),/Current Electricity Authority v3\.0 guidance/);
+ assert.match(parseOrangePlanCatalogueGuidance(rule),/Personalised offers are excluded/);
+ assert.match(orangePlanCatalogueGuidance,/Improving_electricity_billing_-_Retailer_guidance/);
+ assert.throws(()=>parseOrangePlanCatalogueGuidance('Tariffs are described in the terms.'));
+ const result=orangeCatalogue({traders:[{name:'Orange Services',connections:1}]},true,null,{error:'net::ERR_CERT_DATE_INVALID',planCatalogueGuidance:parseOrangePlanCatalogueGuidance(rule)});
+ assert.match(result.Note,/prices including GST/);assert.match(result.Note,/no numeric rates/);assert.equal(result.Rates,undefined);
+});
 test('failed refresh retains only recent same-ICP verified exclusions',()=>{
  const prior={VerifiedOn:'2026-12-02',Region:'Auckland',ICP:'ICP1',Catalogues:[{Retailer:'Lodestone Energy',Source:'https://lodestone.co.nz/join-us/',Status:'ICP ineligible — supply unavailable',Note:'Exact ICP is outside the supply area.',Eligibility:'excluded'}]};
  const failed={VerifiedOn:'2026-12-03',Region:'Auckland',ICP:'ICP1',Catalogues:[{Retailer:'Lodestone Energy',Source:sources['Lodestone Energy'],Status:'Refresh failed; pricing unavailable',Note:'Refresh failed.'}]};
  const retained=retainRecentConfirmedExclusions(failed,prior).Catalogues[0];
- assert.equal(retained.Eligibility,'excluded');assert.match(retained.Note,/Latest refresh failed/);
+ assert.equal(retained.Eligibility,'excluded');assert.match(retained.Note,/The latest refresh failed/);
  assert.equal(retainRecentConfirmedExclusions({...failed,ICP:'ICP2'},prior).Catalogues[0].Status,'Refresh failed; pricing unavailable');
  assert.equal(retainRecentConfirmedExclusions({...failed,VerifiedOn:'2027-02-01'},prior).Catalogues[0].Status,'Refresh failed; pricing unavailable');
  const current={...failed,Catalogues:[{Retailer:'Lodestone Energy',Source:sources['Lodestone Energy'],Status:'Current offer',Note:'New live data.'}]};
@@ -57,6 +66,42 @@ test('Paua published fees retain cent units and unknown GST',()=>{
  assert.equal(f.standard.daily,.67);assert.equal(f.standard.variable,.0115);
  assert.ok(Math.abs(f.low.variable-.031568)<1e-9);assert.equal(f.components.metering.standardDaily,.3);assert.equal(f.components.administration.standardPerKWh,.01);assert.equal(f.components.electricityAuthorityLevyPerKWh,.0015);assert.equal(f.gstBasis,null);
  assert.throws(()=>parsePauaFees('Metering charges are 30c per day'));
+});
+test('Paua customer-care policy captures conditional $15 late fee separately from recurring tariff',()=>{
+ const text='Paua to the People only offer wholesale price tariffs. We have a late payment fee of $15 per invoice but typically only apply this if you are being disconnected or your debt is being transferred to our debt collection agency. We also typically waive the late payment fees if we can agree on a payment plan with you.';
+ const fee=parsePauaCustomerCarePolicy(text);
+ assert.equal(pauaCustomerCarePolicy,'https://pauatothepeople.co.nz/__static/jdj5jdewjhp0bgx5uxlsstfvc2u1rnp6/Caring-for-our-customers.pdf');
+ assert.equal(fee.amountNZD,15);assert.equal(fee.unit,'invoice');assert.equal(fee.gstBasis,'not stated');assert.equal(fee.effectiveFrom,null);assert.match(fee.conditions,/typically waived/);assert.match(fee.classification,/excluded from recurring tariff/);
+ const result=captureCatalogue('Paua to the People',fixtures['Paua to the People'],{pauaCustomerCareFee:fee});
+ assert.deepEqual(result.ConditionalFees,[fee]);assert.match(result.Note,/\$15\.00 late-payment fee per invoice/);assert.match(result.Note,/excluded from recurring cost/);
+ assert.equal(parsePauaCustomerCarePolicy(text.replace('$15','$12')).amountNZD,12);
+ assert.throws(()=>parsePauaCustomerCarePolicy(text.replace('typically only apply this if','always apply this if')));
+ assert.throws(()=>parsePauaCustomerCarePolicy('No published prices or fees'));
+});
+test('Priicer Paua formula retains its numeric ranges and Wellington-only limitation',()=>{
+ const source='Paua to the People - Cheap As Tariff Price: New Zealand Half Hourly Wholesale Price + from 2.86 cents to 15 cents per kWh + from NZ$9.90 to NZ$51.75 per month Only serves the Wellington region';
+ const p=parsePauaPriicer(source);
+ assert.equal(p.VariableAdderMinNZDcPerKWh,2.86);assert.equal(p.VariableAdderMaxNZDcPerKWh,15);
+ assert.equal(p.MonthlyAdderMinNZD,9.90);assert.equal(p.MonthlyAdderMaxNZD,51.75);
+ assert.equal(p.Region,'Wellington');assert.equal(p.RegionRestricted,true);assert.equal(p.GSTBasis,null);assert.equal(p.EffectiveFrom,null);
+ assert.equal(p.Source,pauaPriicerURL);assert.match(p.Classification,/not an official rate card or Auckland offer/);
+ assert.throws(()=>parsePauaPriicer(source.replace('Only serves the Wellington region','')));
+ assert.throws(()=>parsePauaPriicer(source.replace('2.86 cents to 15 cents','15 cents to 2.86 cents')));
+ const result=captureCatalogue('Paua to the People',fixtures['Paua to the People'],{pauaPriicerPricing:p});
+ assert.deepEqual(result.PublicRegionalPricing,p);assert.match(result.Note,/Wellington-only/);assert.match(result.Note,/GST basis and effective date are not stated/);
+ assert.ok(!result.Note.includes('Auckland tariff'));
+});
+test('Paua public Power Compare endpoint retains empty address-free result without inferring eligibility',()=>{
+ const url='https://mail.powercompare.co.nz/plan/search/index?f%5Bfilters%5D%5Baddons%5D%5Bgas%5D=&f%5Bfilters%5D%5Baddons%5D%5Blpg%5D=&f%5Bfilters%5D%5Baddons%5D%5Bbroadband%5D=&f%5Bfilters%5D%5Buser%5D=standard&f%5Bfilters%5D%5Bcontract%5D%5Bno_contract%5D=&f%5Bfilters%5D%5Bcontract%5D%5Bm12%5D=&f%5Bfilters%5D%5Bcontract%5D%5Bm24%5D=&f%5Bfilters%5D%5Bprovider_id%5D=16&f%5Bprice_period%5D=&f%5Bsort%5D=default&f%5Bpage%5D=0&f%5Bper_page%5D=20&f%5Baddress%5D=&f%5Busage%5D%5Bdays%5D=30&f%5Busage%5D%5Bcons%5D%5B%5D=800';
+ const result=parsePauaPowerCompareResults({meta:{total_count:0,page_count:0,current_page:0,per_page:20,price_period:30,price_category_code:null},data:{plans:[]}},url);
+ assert.equal(pauaPowerCompareProfile,'https://mail.powercompare.co.nz/company/paua-to-the-people');
+ assert.equal(result.TotalCount,0);assert.deepEqual(result.Plans,[]);assert.equal(result.AddressProvided,false);assert.equal(result.AddressMatching,'off');assert.equal(result.DefaultUsageKWh,800);assert.equal(result.RequiresReview,false);assert.match(result.Classification,/not an eligibility determination/);
+ const catalogue=captureCatalogue('Paua to the People',fixtures['Paua to the People'],{pauaPowerCompare:result});
+ assert.deepEqual(catalogue.PublicComparison,result);assert.match(catalogue.Note,/0 plan rows/);assert.match(catalogue.Note,/not a Paua eligibility result/);
+ assert.throws(()=>parsePauaPowerCompareResults({meta:{total_count:1,current_page:0,per_page:20},data:{plans:[{price:1}]}},url.replace('provider_id%5D=16','provider_id%5D=17')),/provider ID changed/);
+ assert.throws(()=>parsePauaPowerCompareResults({meta:{total_count:0,current_page:0,per_page:20},data:{plans:[]}},url.replace('address%5D=&','address%5D=ICP123&')),/address-free default/);
+ const newRows=parsePauaPowerCompareResults({meta:{total_count:1,current_page:0,per_page:20},data:{plans:[{price:1}]}},url);
+ assert.equal(newRows.RequiresReview,true);assert.deepEqual(newRows.Plans,[{price:1}]);
 });
 test('Paua requires the retailer GXP share that Vector derives from private ICP-level EIEP data',()=>{
  assert.equal(vectorTransmissionMethodology,'https://media.vector.co.nz/production/documents/2026electricitydistributionpricingmethodology.pdf');

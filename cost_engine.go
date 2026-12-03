@@ -6,8 +6,8 @@ import (
 )
 
 // All monetary values supplied to the engine are GST-inclusive NZD.
-// A nil charge is unknown, not zero. A caller must explicitly verify any
-// mandatory charge or omit it only when the charge is demonstrably absent.
+// A nil charge means its amount is unknown. Callers must verify mandatory
+// charges and may omit a charge only if they can verify that it does not apply.
 type CostCharge struct {
 	Name      string
 	Amount    *float64
@@ -54,9 +54,9 @@ func replayElectricity(rows []Interval, a, z time.Time, daily float64, rate func
 	return total, nil
 }
 
-// Recurring monthly fees are counted only for complete billing months. When
-// the supplied period includes a partial month, the exact bill-cycle rule
-// must be established before reporting a complete household total.
+// We count recurring monthly fees only for complete billing months. If the
+// period includes a partial month, confirm the billing cycle rule before
+// reporting a complete household total.
 func addCostCharges(base float64, a, z time.Time, charges []CostCharge) (CostBreakdown, error) {
 	b := CostBreakdown{Electricity: base, Complete: true}
 	if !finite(base) || !a.Before(z) {
@@ -118,8 +118,8 @@ func addCostCharges(base float64, a, z time.Time, charges []CostCharge) (CostBre
 	return b, nil
 }
 
-// monthlyHouseholdCost compares recurring obligations on an actual full month.
-// Normalized weekly/annual fees are not actual invoice counts.
+// monthlyHouseholdCost compares recurring charges for a complete month.
+// Normalised weekly and annual fees do not reflect actual invoice counts.
 func monthlyHouseholdCost(r ConditionalRate, m observedMonth) (CostBreakdown, error) {
 	if !m.full() {
 		return CostBreakdown{}, errors.New("full month required")

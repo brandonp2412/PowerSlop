@@ -1,4 +1,4 @@
-// Additional public pricing components; never converts partial offers into ranked plans.
+// Collect additional public pricing components. Keep partial offers out of the rankings.
 export const urls={
  'Stack Energy':'https://app.cnergy.co.nz/quote',
  'PowerHub':'https://www.powerhubgroup.com/powerhub-plans',
@@ -88,11 +88,11 @@ export function finalLinks(links){
 export function capture(name,text,extra={}){
  const t=normalize(text),base={Retailer:name,Source:urls[name],Status:'Not ranked',Fees:[],Note:''};
  switch(name){
- case 'Stack Energy':need(t,/After reviewing your quote request, we will email you an offer/i);need(t,/Request a quote/i);base.Note='Public quote page requires review and emailed offer. No online import tariff verified; ICP acceptance is not established by address matching.';break;
+ case 'Stack Energy':need(t,/After reviewing your quote request, we will email you an offer/i);need(t,/Request a quote/i);base.Note='The public quote page requires a review before the retailer emails an offer. No online import tariff was verified. An address match does not confirm ICP acceptance.';break;
  case 'PowerHub':base.Fees=parseHub(text);base.Note='Published GST-inclusive components; Cat 1 membership is upfront, not annual; optional battery and solar excluded from base offer. Refundable prudential separate. Metering, network charges, loss treatment, actual half-hours and property acceptance required.';break;
  case 'Power Edge':need(t,/exclusively for owners of solar systems/i);need(t,/ICP will attempt to autofill/i);base.Note='Solar eligibility unconfirmed; export rates are not import rates. Quote form requires personal details and bill; read-only ICP lookup is separate from offer.';break;
  case 'Aotea Energy':base.Fees=parseAotea(t);base.Note='Mandatory AE-1 and installation, subscription plus wholesale pass-through; advertised amounts GST basis not verified here. Battery simulation and actual half-hours required. Public network schedule links available; bill analysis requires upload.';base.Schedules=extra.schedules??[];break;
- case 'Ecosmart':base.Fees=parseEco(extra.rows??[],t);base.Source=extra.url??base.Source;base.Note='Published GST-inclusive components including separate Vector transmission charge. Delivery, loss factor, actual half-hours and acceptance still required; signup gated by email verification and customer API keyed.';break;
+ case 'Ecosmart':base.Fees=parseEco(extra.rows??[],t);base.Source=extra.url??base.Source;base.Note='Published GST-inclusive components including separate Vector transmission charge. Delivery, the loss factor, actual half-hour data and acceptance still need confirmation. Signup requires email verification, and the customer API requires a key.';break;
  case 'Telnet Energy':{
   need(t,/Example prices for Auckland \(Vector network\), before GST/i);need(t,/Prices shown are before GST/i);need(t,/Everyday Anytime/i);need(t,/Time of Use Saver/i);
   const cards=extra.cards;

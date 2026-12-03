@@ -10,7 +10,7 @@ test('Toast parses eligible uncontrolled quotes with GST', () => {
   const rows = toastRates(profile, icp, '2026-12-02');
   assert.deepEqual(rows.map(r => [r.Daily,r.Peak]), [[1.6675,.2881],[2.0183,.2738]]);
   assert.ok(rows[0].Restriction);
-  assert.match(rows[1].Note, /GST-inclusive/);
+  assert.match(rows[1].Note, /including GST/);
 });
 
 test('Toast distinguishes exclusion, unknown meter charges and foreign ICP', () => {

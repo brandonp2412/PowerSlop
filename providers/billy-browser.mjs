@@ -68,7 +68,7 @@ export function importBilly(capture,prior,household,now){
   const previous=old.get(key);
   const excluded=/\bEV required\b|\(Low User\)|battery homes exporting/i.test(c.text)||/eligibility not confirmed/i.test(previous?.Terms??'')||c.name==='ecoSOLAR';
   const current=c.retailer===prior.CurrentRetailer&&c.name===prior.CurrentPlan;
-  // A promotional claim is not a second deduction without reconciliation.
+  // Check whether the estimate already includes a promotion before deducting it.
   const intro=(!current&&previous?.IntroCredit>0&&c.text.includes('$'+previous.IntroCredit)&&Math.abs(detail.annual-previous.Annual)<.01)?previous.IntroCredit:0;
   const terms=c.text.split('\n').map(x=>x.trim()).filter(x=>x&&x!==c.name&&!['Next 12 months','Includes GST','Plan features and conditions','Plan features','Plan term','Preview plan pricing and details','?','Add to comparison','Switch'].includes(x)&&!/^\$[\d,]+$/.test(x)).join('; ').replace(/\|/g,'/');
   return {Retailer:c.retailer,Name:c.name,Annual:detail.annual,IntroCredit:intro,Terms:terms,Daily:detail.daily,Flat:detail.flat,Signup:previous?.Signup??'',Excluded:excluded,Charges:detail.charges};

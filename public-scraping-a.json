@@ -147,7 +147,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T09:24:37.578Z",
+        "captured_at": "2026-12-03T20:43:23.860Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -166,7 +166,7 @@
         "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
         "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T09:24:37.579Z",
+        "captured_at": "2026-12-03T20:43:23.863Z",
         "billy_checked_date": "18 Oct 2026",
         "typical_annual_usage_kwh": 8000
       }
@@ -182,7 +182,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T09:24:37.578Z",
+      "captured_at": "2026-12-03T20:43:23.860Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -201,7 +201,7 @@
       "data_basis": "Third-party comparison citing the Electricity Authority Billy result for an Auckland (Vector) address, GST included, 18 Oct 2026; not a Pulse quote or a retailer tariff effective date.",
       "tax_basis": "GST-inclusive per KiwiSwitch citation to Billy",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T09:24:37.579Z",
+      "captured_at": "2026-12-03T20:43:23.863Z",
       "billy_checked_date": "18 Oct 2026",
       "typical_annual_usage_kwh": 8000
     },
@@ -484,7 +484,7 @@
           "monthly_nzd_for_600kwh": 275
         }
       ],
-      "captured_at": "2026-12-03T09:25:34.526Z"
+      "captured_at": "2026-12-03T20:44:18.393Z"
     }
   },
   "Adonis Energy": {
@@ -1755,7 +1755,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T09:25:20.718Z",
+    "captured_at": "2026-12-03T20:44:04.556Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1802,7 +1802,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; a separate solar-package landing page advertises 14.37c/kWh export but no effective date, GST basis or associated import tariff; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; the versioned contract states quoted prices are GST-exclusive unless otherwise stated; exact ICP levy amount is unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The homepage says “NO exit fee”, while the fee schedule lists a $150 contract-breaking fee applicable for 24 months; public pages do not reconcile them. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T09:25:32.656Z",
+    "captured_at": "2026-12-03T20:44:16.715Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -2212,7 +2212,7 @@
           "monthly_nzd_for_600kwh": 238
         }
       ],
-      "captured_at": "2026-12-03T09:25:34.526Z"
+      "captured_at": "2026-12-03T20:44:18.393Z"
     }
   },
   "Telnet Energy": {
@@ -2233,7 +2233,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding prices including 15% GST. Terms say plan export credits are the applicable cents/kWh plus GST if any; the public cards provide no numeric export rate. The cards show regional examples only. The address page gave no suggestions for the configured ICP. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T09:25:37.687Z",
+    "captured_at": "2026-12-03T20:44:20.908Z",
     "network": "Vector",
     "rates": [
       {

@@ -1,5 +1,5 @@
-"""Parse the retailer's published PDF, and reconcile it against existing read-only evidence.
-No account credentials, property details or identifiers are transmitted by this module.
+"""Parse the retailer's published PDF and reconcile it against existing read-only evidence.
+This module sends no account credentials, property details or identifiers.
 """
 import csv
 import datetime as dt
@@ -7,11 +7,11 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import re
 import sys
 from collections import defaultdict
 from decimal import Decimal
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 NZ = ZoneInfo("Pacific/Auckland")
@@ -117,7 +117,7 @@ def read_intervals(path):
             k=D(r["kwh"])
             if t.tzinfo is None or t.utcoffset() is None or not k.is_finite() or k<0:
                 raise ValueError("Invalid meter reading")
-            t=t.astimezone(dt.timezone.utc)
+            t=t.astimezone(dt.UTC)
             if t.minute not in (0,30) or t.second or t.microsecond or t in result:
                 raise ValueError("Invalid or duplicate half-hour")
             result[t]=k
@@ -130,8 +130,8 @@ def complete_days(intervals):
         grouped[t.astimezone(NZ).date()].append((t,k))
     complete={}
     for d,rows in grouped.items():
-        a=dt.datetime.combine(d,dt.time(),NZ).astimezone(dt.timezone.utc)
-        z=dt.datetime.combine(d+dt.timedelta(days=1),dt.time(),NZ).astimezone(dt.timezone.utc)
+        a=dt.datetime.combine(d,dt.time(),NZ).astimezone(dt.UTC)
+        z=dt.datetime.combine(d+dt.timedelta(days=1),dt.time(),NZ).astimezone(dt.UTC)
         expected=[a+dt.timedelta(minutes=30*i) for i in range(int((z-a).total_seconds()/1800))]
         if [t for t,k in rows]==expected:
             complete[d]=rows
@@ -212,8 +212,8 @@ def main():
     household=json.loads((root/"data/household.json").read_text())
     if os.environ.get("POWERSLOP_ICP"):
         household["ICP"]=os.environ["POWERSLOP_ICP"]
-    refreshed=dt.datetime.fromisoformat(h["refreshedAt"].replace("Z","+00:00"))
-    age=dt.datetime.now(dt.timezone.utc)-refreshed
+    refreshed=dt.datetime.fromisoformat(h["refreshedAt"])
+    age=dt.datetime.now(dt.UTC)-refreshed
     if h["refreshedAt"]!=m["refreshedAt"] or not m["icpMatched"] or not dt.timedelta(0)<=age<=dt.timedelta(days=7):
         raise ValueError("Meter/account evidence mismatch")
     intervals=read_intervals(private/"powershop-half-hour.csv")

@@ -170,7 +170,7 @@ func writeMeterCoverage(w io.Writer) error {
 	if m.ExpectedLocalDates < 1 || m.CoveredLocalDates < 0 || m.CoveredLocalDates > m.ExpectedLocalDates || m.Intervals < 0 || m.InternalGaps < 0 || m.ObservedKWh < 0 {
 		return errors.New("invalid Powershop meter coverage values")
 	}
-	fmt.Fprintf(w, "\n## Authenticated Powershop meter evidence\n\n- Actual intervals: %s; %d half-hour rows across %d/%d Auckland local dates; %d internal gaps.\n- Observed consumption within this retrieved window: %.3f kWh.\n", dateRange(m.StartOnInclusive, m.EndOnInclusive), m.Intervals, m.CoveredLocalDates, m.ExpectedLocalDates, m.InternalGaps, m.ObservedKWh)
+	fmt.Fprintf(w, "\n## Authenticated Powershop meter evidence\n\n- Actual intervals: %s; %d half-hour rows across %d/%d Auckland local dates; %d internal gaps.\n- Consumption recorded during this period: %.3f kWh.\n", dateRange(m.StartOnInclusive, m.EndOnInclusive), m.Intervals, m.CoveredLocalDates, m.ExpectedLocalDates, m.InternalGaps, m.ObservedKWh)
 	if m.Complete && m.InternalGaps == 0 {
 		fmt.Fprintln(w, "- Date coverage is complete for this requested window.")
 	} else {
@@ -184,10 +184,10 @@ func writeMeterCoverage(w io.Writer) error {
 		fmt.Fprintf(w, "- Account pack history: %d purchases, %d redemptions, $%.2f face value, $%.2f paid, $%.2f observed discounts (NZD).\n", m.Packs.Purchases, m.Packs.Redemptions, m.Packs.FaceValueNZD, m.Packs.PaidNZD, m.Packs.DiscountsNZD)
 	}
 	if s := m.StayingPower; s.Purchased > 0 {
-		fmt.Fprintf(w, "- Staying Power specifically: %d fully redeemed of %d purchased packs, $%.2f face value for $%.2f paid, $%.2f realized discount; %d pending and %d refunded/partially redeemed excluded. Future pack availability and value are not assumed; the pack discount is not a discount on all electricity consumption.\n", s.Redeemed, s.Purchased, s.FaceValueNZD, s.PaidNZD, s.RealizedDiscountNZD, s.Pending, s.Excluded)
+		fmt.Fprintf(w, "- Staying Power: %d fully redeemed of %d purchased packs, $%.2f face value for $%.2f paid, $%.2f realised discount; %d pending and %d refunded/partially redeemed excluded. The discount applies only to consumption covered by the packs. The comparison makes no assumptions about future pack availability or value.\n", s.Redeemed, s.Purchased, s.FaceValueNZD, s.PaidNZD, s.RealizedDiscountNZD, s.Pending, s.Excluded)
 	}
 	if a := m.AgreementRateAudit; a.MatchedSegments > 0 {
-		fmt.Fprintf(w, "- Agreement-rate audit: daily charge matched %d/%d billed segments; displayed usage rate matched %d/%d. Observed billed usage cost per kWh ranged from %.3f¢ to %.3f¢. %d unmatched/unsupported segments excluded. Displayed agreement rate is not assumed to be a complete seasonal tariff; historical effective rates are not a future quote.\n", a.DailyMatches, a.MatchedSegments, a.UsageMatches, a.MatchedSegments, a.MinObservedUsageRate*100, a.MaxObservedUsageRate*100, a.UnmatchedSegments)
+		fmt.Fprintf(w, "- Agreement-rate audit: daily charge matched %d/%d billed segments; displayed usage rate matched %d/%d. Observed billed usage cost per kWh ranged from %.3f¢ to %.3f¢. %d unmatched/unsupported segments excluded. The displayed agreement rate may cover only part of the seasonal tariff. The effective rates describe past charges only.\n", a.DailyMatches, a.MatchedSegments, a.UsageMatches, a.MatchedSegments, a.MinObservedUsageRate*100, a.MaxObservedUsageRate*100, a.UnmatchedSegments)
 	}
 	return nil
 }

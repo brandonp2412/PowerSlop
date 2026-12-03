@@ -25,7 +25,7 @@ test('Switch qualified broadband includes ongoing discount only',()=>{
 const nau={type:'ADDRESS_LOOKUP_RESULTS',payload:{icps:[{icpNumber:icp,retailerName:'Nau Mai Ra - Standard',canService:true,isBlackListed:false,reasons:[],hasCN:false,hasEG:false,hasDailyCharge:true,upcomingPriceList:null,currentPrices:{priceUncontrolled:.3126,priceFixedDailyCharge:.45}}]}};
 test('Nau exact serviceable ICP uses GST and uses the published consumer invoice fee',()=>{
  const terms='weekly basis; weekly invoice fee of $0.40';const r=nauRates(nau,icp,.4,terms);
- assert.equal(r[0].Daily,.5175);assert.equal(r[0].Peak,.35949);assert.equal(r[0].AnnualFee,undefined);assert.match(r[0].Note,/Fee uses the displayed consumer amount/);
+ assert.equal(r[0].Daily,.5175);assert.equal(r[0].Peak,.35949);assert.equal(r[0].AnnualFee,undefined);assert.match(r[0].Note,/fee uses the amount shown to customers/);
  assert.equal(r.length,1);assert.throws(()=>nauRates(nau,icp,.5,terms),/mismatch/);assert.throws(()=>nauRates(nau,'other',.4,terms));
  const bad=structuredClone(nau);bad.payload.icps[0].canService=false;assert.throws(()=>nauRates(bad,icp,.4,terms));
 });

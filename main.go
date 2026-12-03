@@ -361,7 +361,7 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	}
 
 	if len(bills) == 0 {
-		fmt.Fprintln(w, "\nNo matching bills. Actual meter imports can still be compared; no invoice savings baseline is available.")
+		fmt.Fprintln(w, "\nThere are no matching bills to use as a savings baseline. The comparison can still use actual meter imports.")
 		if err := writeObservedComparison(w, db, root, icp, nil, asOf, start, end); err != nil {
 			return err
 		}
@@ -430,7 +430,7 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 			}
 		}
 		if count == int(z.Sub(a)/(30*time.Minute)) && math.Abs(total-b.KWh) > math.Max(1, b.KWh*.01) {
-			fmt.Fprintln(w, "\nMeter/bill reconciliation failed; ranking withheld.")
+			fmt.Fprintln(w, "\nThe meter readings and bills could not be reconciled, so no ranking is available.")
 			return nil
 		}
 	}
@@ -464,7 +464,7 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	}
 	sort.Slice(quotes, func(i, j int) bool { return quotes[i].Cost < quotes[j].Cost })
 	if len(quotes) == 0 {
-		fmt.Fprintln(w, "\nNo imported plans eligible for full-year replay. This does not invalidate the observed monthly comparison.")
+		fmt.Fprintln(w, "\nNo imported plans qualify for the full-year comparison. The monthly comparison still applies.")
 		return nil
 	}
 	fmt.Fprintln(w, "\n| Plan | Ongoing annual | First year |\n|---|---:|---:|")
@@ -521,7 +521,7 @@ func main() {
 }
 
 // Import a single consumption register's half-hours from validated EIEP13A.
-// Reject ambiguous local DST timestamps and estimated readings instead of guessing.
+// Reject ambiguous local DST timestamps and estimated readings.
 // Multi-register files need an explicit register aggregation policy to prevent double counting.
 func eiepMeterRows(data []byte, icp string) ([]Interval, error) {
 	r := csv.NewReader(strings.NewReader(strings.ReplaceAll(strings.ReplaceAll(string(data), "\r\n", "\n"), "\r", "\n")))

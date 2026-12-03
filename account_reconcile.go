@@ -12,10 +12,10 @@ type accountAudit struct {
 	GrossDocumentCharges, GrossDocumentCredits, RecordedPayments, Reversals, NetPayments, NetDocumentCharges, GrossConsumption, NetConsumedCost, UnusedPackPaid int64
 }
 
-// Statement totals exclude cash transactions. Invoices issued for pack
-// purchases offset the voucher charge with its transfer, and are net zero.
+// Statement totals exclude cash transactions. On pack purchase invoices,
+// the transfer offsets the voucher charge, leaving a net total of zero.
 // Legacy POWERPACK records occur in equal charge/credit pairs. Reject
-// unknown transaction codes rather than classify them by amount alone.
+// unknown transaction codes. The amount alone cannot identify them.
 func reconcileAccount(h accountHistory, t ledgerTotals) (accountAudit, error) {
 	var a accountAudit
 	type payment struct {

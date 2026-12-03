@@ -51,7 +51,7 @@ func TestPrivateMeterEvidenceInReport(t *testing.T) {
 	if err := writeMeterCoverage(&out); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"300/365 Auckland local dates", "Annual baseline withheld", "10/12 consumption segments fully covered", "4000.00 kWh from actual intervals", "$50.00 observed discounts", "$40.00 realized discount", "not a discount on all electricity consumption"} {
+	for _, want := range []string{"300/365 Auckland local dates", "Annual baseline withheld", "10/12 consumption segments fully covered", "4000.00 kWh from actual intervals", "$50.00 observed discounts", "$40.00 realised discount", "discount applies only to consumption covered by the packs"} {
 		if !strings.Contains(out.String(), want) {
 			t.Fatalf("report missing %q: %s", want, out.String())
 		}
