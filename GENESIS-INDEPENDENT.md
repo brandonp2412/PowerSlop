@@ -1,9 +1,0 @@
-# Genesis independent pricing — 2026-12-02
-
-Read-only [public join flow](https://www.genesisenergy.co.nz/join). The delivered [frontend bundle](https://www.genesisenergy.co.nz/_next/static/chunks/4502-ce2b1bbf8b3bf5a1.js) identifies the residential WEB quote contract. Both POST /api/npa/proxy/supplyPoint/getICPList and POST /api/npa/proxy/online/pricing/getOffers returned HTTP 200 using the configured ICP. The qualification response uses type Electricity, status ACTIVE and responseStatus SUCCESS; the pricing response uses type ELECTRICITY. Both must match the configured ICP exactly.
-
-The public API returned eight offers (four standard and four low-user variants), including Flexi, PowerHome and EVHome. Standard GST-inclusive daily/usage rates: Flexi and PowerHome $2.7319/day and $0.2789/kWh; EVHome $2.8306/day and $0.2536/kWh before the published 50% night discount (21:00–07:00). [Public products](https://www.genesisenergy.co.nz/for-home/products). [Power Shout terms](https://www.genesisenergy.co.nz/offer-terms/power-shout-terms) require acceptance, booking and redemption, and credit variable hourly usage plus 1/24th of the daily charge. No hypothetical booking credited. [General terms](https://www.genesisenergy.co.nz/terms-and-conditions) allow separate third-party charges; these generic provisions do not invalidate the advertised all-inclusive tariff. Use the published prices for comparison without requesting customer acceptance; actual EV and low-user restrictions still apply.
-
-The live adapter and market refresh succeeded; household replay results are stored privately.
-
-No application, account creation, outbound email or switch. The daily refresh calls the deterministic adapter; unreviewed response variants, duplicate offers, mismatched ICPs and unexpected fees fail closed.
