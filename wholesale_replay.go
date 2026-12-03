@@ -247,28 +247,35 @@ func powerHubCatalogue(root string, market wholesaleMarket) (wholesaleCatalogue,
 	return wholesaleCatalogue{}, false, nil
 }
 
-func powerEdgePublicEvidence(root string) (string, bool, error) {
+func powerEdgePublicEvidence(root string) (string, float64, bool, error) {
 	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
 	if os.IsNotExist(err) {
-		return "", false, nil
+		return "", 0, false, nil
 	}
 	if err != nil {
-		return "", false, err
+		return "", 0, false, err
 	}
 	var all map[string]struct {
-		Status     string   `json:"status"`
-		Sources    []string `json:"sources"`
-		CapturedAt string   `json:"captured_at"`
+		Status          string   `json:"status"`
+		Sources         []string `json:"sources"`
+		CapturedAt      string   `json:"captured_at"`
+		EALevyReference struct {
+			TypicalMonthly float64 `json:"typical_monthly_nzd"`
+		} `json:"ea_levy_reference"`
 	}
 	if err = json.Unmarshal(raw, &all); err != nil {
-		return "", false, err
+		return "", 0, false, err
 	}
 	e := all["Power Edge"]
 	checked, err := time.Parse(time.RFC3339, e.CapturedAt)
 	if err != nil || checked.After(time.Now().Add(5*time.Minute)) || time.Since(checked) > 72*time.Hour || e.Status != "scraped" || !hasPublicSource(e.Sources, "https://poweredge.nz/tc/") || !hasPublicSource(e.Sources, "https://poweredge.nz/fees/") || !hasPublicSource(e.Sources, "https://poweredge.nz/faq/") {
-		return "", false, nil
+		return "", 0, false, nil
 	}
-	return "https://poweredge.nz/tc/", true, nil
+	levy := e.EALevyReference.TypicalMonthly
+	if levy != 0 && (!finite(levy) || levy < 0) {
+		return "", 0, false, errors.New("invalid Power Edge public EA levy estimate")
+	}
+	return "https://poweredge.nz/tc/", levy, true, nil
 }
 
 func hasPublicSource(sources []string, wanted string) bool {
@@ -482,7 +489,7 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 	// network and metering, but leaves its fixed offer price to the customer
 	// contract. Use actual Vector/settled inputs and Ecosmart's same-network
 	// recurring fees only as explicit comparable proxies.
-	if source, ok, e := powerEdgePublicEvidence(root); e != nil {
+	if source, typicalEALevy, ok, e := powerEdgePublicEvidence(root); e != nil {
 		return nil, e
 	} else if ok {
 		known := cloneReplayRates(base)
@@ -500,6 +507,19 @@ func wholesaleEstimateScenarios(root, icp string, months []observedMonth) ([]who
 		appendScenario(makeWholesaleEstimate("Power Edge", "Solar-owner import cost reference — same-network fee proxy", source,
 			"Modeled from Power Edge's disclosed wholesale/network/metering basis, actual settled GXP and Vector charges, with Ecosmart's same-network recurring fees proxied",
 			"Conditional on Power Edge solar-owner eligibility; no actual Power Edge import rates or hedge cost are published. This is a comparable-proxy scenario, not an offer or guaranteed price.", known, estimate, 0, 0, sensitivity, false, m, history, months))
+		if typicalEALevy > 0 {
+			levyEstimate := cloneReplayRates(estimate)
+			levyEstimate.LevyPerKWh = 0
+			levyEstimate.Monthly += typicalEALevy
+			levyPlusCent, e := sensitivityCostOnRate(levyEstimate, history, m, months, .01)
+			if e != nil {
+				return nil, e
+			}
+			levySensitivity := fmt.Sprintf("Power Edge's [FAQ](%s) says its EA levy is typically around $%.2f/month for an average household, on grid imports and not exports. This scenario replaces the Ecosmart per-kWh levy proxy with that disclosed approximate monthly amount; other Ecosmart same-network fees remain proxies. GST basis and exact ICP amount are unstated, so this is not a Power Edge quote. Each $0.25/month change in the levy shifts the estimate by $0.25; each additional 1¢/kWh retail margin would produce $%.2f/month.", "https://poweredge.nz/faq/", typicalEALevy, levyPlusCent)
+			appendScenario(makeWholesaleEstimate("Power Edge", "Solar-owner import reference — typical EA levy + fee proxies", "https://poweredge.nz/faq/",
+				"Modeled from actual settled GXP, Vector charges, Ecosmart same-network meter/transmission/retailer fee proxies and Power Edge's approximate typical monthly EA levy",
+				"Conditional on solar-owner eligibility. Power Edge publishes no numeric import tariff or hedge/margin; its FAQ describes the EA levy only as typically around $1/month for an average household. Comparable-proxy scenario, not an offer or guaranteed price.", known, levyEstimate, 0, 0, levySensitivity, false, m, history, months))
+		}
 	}
 
 	if c, found, readErr := powerHubCatalogue(root, *m); readErr != nil {

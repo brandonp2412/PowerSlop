@@ -36,7 +36,8 @@ func TestPowerEdgeModelRequiresFreshPublicFormulaSources(t *testing.T) {
 	root := t.TempDir()
 	entry := map[string]any{"Power Edge": map[string]any{
 		"status": "scraped", "captured_at": time.Now().UTC().Format(time.RFC3339),
-		"sources": []string{"https://poweredge.nz/tc/", "https://poweredge.nz/fees/", "https://poweredge.nz/faq/"},
+		"sources":           []string{"https://poweredge.nz/tc/", "https://poweredge.nz/fees/", "https://poweredge.nz/faq/"},
+		"ea_levy_reference": map[string]any{"typical_monthly_nzd": 1.0},
 	}}
 	raw, err := json.Marshal(entry)
 	if err != nil {
@@ -45,15 +46,15 @@ func TestPowerEdgeModelRequiresFreshPublicFormulaSources(t *testing.T) {
 	if err = os.WriteFile(filepath.Join(root, "public-scraping-a.json"), raw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	if source, ok, err := powerEdgePublicEvidence(root); err != nil || !ok || source != "https://poweredge.nz/tc/" {
-		t.Fatalf("source=%s ok=%v err=%v", source, ok, err)
+	if source, levy, ok, err := powerEdgePublicEvidence(root); err != nil || !ok || source != "https://poweredge.nz/tc/" || levy != 1 {
+		t.Fatalf("source=%s levy=%v ok=%v err=%v", source, levy, ok, err)
 	}
 	entry["Power Edge"].(map[string]any)["captured_at"] = time.Now().Add(-73 * time.Hour).UTC().Format(time.RFC3339)
 	raw, _ = json.Marshal(entry)
 	if err = os.WriteFile(filepath.Join(root, "public-scraping-a.json"), raw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	if _, ok, err := powerEdgePublicEvidence(root); err != nil || ok {
+	if _, _, ok, err := powerEdgePublicEvidence(root); err != nil || ok {
 		t.Fatalf("stale evidence accepted: ok=%v err=%v", ok, err)
 	}
 }

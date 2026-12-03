@@ -131,9 +131,14 @@ export function capturePowerEdge(home,join,feeText='',faqText='',alternateHome='
   }
  }
  const timeSchedule={};
- if(faqText){if(!/In general, Night rate is 11PM to 7AM 7 days a week/i.test(faqText)||!/For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week/i.test(faqText))throw Error('Power Edge public night-rate schedule changed');timeSchedule.general_night_hours='23:00–07:00 daily';timeSchedule.orion_and_wellington_night_hours='21:00–07:00 daily';timeSchedule.import_rate_values_published_in_faq=false;}
+ let eaLevyReference=null;
+ if(faqText){if(!/In general, Night rate is 11PM to 7AM 7 days a week/i.test(faqText)||!/For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week/i.test(faqText))throw Error('Power Edge public night-rate schedule changed');timeSchedule.general_night_hours='23:00–07:00 daily';timeSchedule.orion_and_wellington_night_hours='21:00–07:00 daily';timeSchedule.import_rate_values_published_in_faq=false;
+  const levy=faqText.match(/typically around \$([\d.]+) per month for an average household/i);
+  if(!levy||!/levy applies to electricity you use from the grid, but not to electricity you export/i.test(faqText))throw Error('Power Edge public EA levy disclosure changed');
+  eaLevyReference={typical_monthly_nzd:Number(levy[1]),data_basis:'Power Edge FAQ describes this as typically around $1/month for an average household; approximate typical amount, not an exact ICP tariff.',applies_to:'Grid imports; FAQ says the levy does not apply to exported electricity.',tax_basis:'Not stated; amount retained as displayed.',source:assignedPublicSources['Power Edge'][4]};
+ }
  if(alternateHome){if(!/Peak and Off Peak import rates are available/i.test(alternateHome))throw Error('Power Edge public homepage import plan statement changed');timeSchedule.peak_and_off_peak_import_offers_available=true;timeSchedule.numeric_import_prices_published=false;timeSchedule.import_rate_statement_source=assignedPublicSources['Power Edge'][5];}
- return {...captured,export_rate_effective_date:null,free_meter_upgrade:{price:0,minimum_stay_months:12,exclusion:'The Line Company network'},service_fees:serviceFees,time_schedule:timeSchedule};
+ return {...captured,export_rate_effective_date:null,free_meter_upgrade:{price:0,minimum_stay_months:12,exclusion:'The Line Company network'},service_fees:serviceFees,time_schedule:timeSchedule,...(eaLevyReference?{ea_levy_reference:eaLevyReference}:{})};
 }
 
 export function parsePulseSelectraReference(sourceText,pageLastUpdated=null,capturedAt=new Date().toISOString()){
