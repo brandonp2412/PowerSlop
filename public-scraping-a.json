@@ -17,9 +17,10 @@
       "https://pulseenergy.co.nz/customer-hub/your-freedom-plan/our-rates/",
       "https://pulseenergy.co.nz/assets/Pulse-Energy-Power-Shift-Product-Schedule-250224.pdf",
       "https://pulseenergy.co.nz/power-shift-rates/",
-      "https://selectra.nz/energy/providers/pulse-energy"
+      "https://selectra.nz/energy/providers/pulse-energy",
+      "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan"
     ],
-    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday.",
+    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday. Newly discovered official Help Centre eligibility article states Power Shift is limited to new residential customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria; these are plan conditions, not an exact configured-ICP result.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -75,6 +76,17 @@
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
+      },
+      "power_shift_current_eligibility": {
+        "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
+        "requirements": [
+          "New residential Pulse customer",
+          "Pulse supplies the primary residence",
+          "Eligible actively communicating electricity smart meter",
+          "Standard single-phase residential connection; not a private network",
+          "Satisfy Pulse credit-check criteria"
+        ],
+        "eligibility_not_independently_verified": true
       }
     },
     "selectra_comparable_reference": {
@@ -93,7 +105,7 @@
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
     },
-    "eligibility": "Power Shift requires an eligible actively communicating smart meter; $180 credit requires a new residential customer.",
+    "eligibility": "Help Centre says Power Shift requires a new residential customer, primary residence, eligible actively communicating smart meter, standard single-phase connection outside a private network, and Pulse credit-check criteria. Configured-ICP eligibility is not verified. The $180 first-bill promotion separately requires a new residential customer.",
     "service_fees": [
       {
         "label": "Manual Meter Read Fee",
@@ -196,7 +208,18 @@
       "compliance_disclosure": "Retailer states complete pricing schedules are obtained by email; no email sent.",
       "public_backend": "home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.",
       "client_bundle": "Public React bundle exposes callPriceCalculator and loadRates endpoints. Configured ICP callPriceCalculator returned success:false, empty data and “unable to find your rates”; no apiData was available for loadRates.",
-      "ordinary_signup": "Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted."
+      "ordinary_signup": "Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted.",
+      "current_eligibility_help": {
+        "source": "https://help.pulseenergy.co.nz/hc/en-us/articles/40418919669401-Can-I-go-on-the-Power-Shift-plan",
+        "requirements": [
+          "New residential Pulse customer",
+          "Pulse supplies the primary residence",
+          "Eligible actively communicating electricity smart meter",
+          "Standard single-phase residential connection; not a private network",
+          "Satisfy Pulse credit-check criteria"
+        ],
+        "eligibility_not_independently_verified": true
+      }
     }
   },
   "Adonis Energy": {
