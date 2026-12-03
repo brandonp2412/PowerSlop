@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:37:52.518Z"
+        "captured_at": "2026-12-03T06:45:47.673Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T06:37:52.517Z",
+        "captured_at": "2026-12-03T06:45:47.671Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T06:37:52.517Z",
+      "captured_at": "2026-12-03T06:45:47.671Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T06:37:52.518Z"
+      "captured_at": "2026-12-03T06:45:47.673Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -450,7 +450,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:37:52.518Z"
+        "captured_at": "2026-12-03T06:45:47.673Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -793,7 +793,7 @@
       "https://www.ea.govt.nz/documents/5193/Intellihub_Limited_-_6_May_Audit_report.pdf",
       "https://poweredge.nz/wp-admin/admin-ajax.php"
     ],
-    "live_validation": "Live public schedule (current at 30 September 2026): 2.3c/kWh consumption service; $5.75/month billing; 0.3335c/kWh Authority levy; Cat 1 memberships $368, $661.25, $1213.25; metering and Vector transmission are passed through, with household allocation inputs unresolved. Current Vector WRHSC distribution tariff: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST; wholesale loss factor 1.0659. Current Vector GXP transmission schedule is 1 April 2026, GST-exclusive; configured GXP ALB rate $23.1156/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate.",
+    "live_validation": "Live public schedule (current at 30 September 2026): 2.3c/kWh consumption service; $5.75/month billing; 0.3335c/kWh Authority levy; Cat 1 memberships $368, $661.25, $1213.25; metering and Vector transmission are passed through, with household allocation inputs unresolved. Current Vector WRHSC distribution tariff: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST; wholesale loss factor 1.0659. Current Vector GXP transmission schedule is 1 April 2026, GST-exclusive; configured GXP ALB rate $23.1156/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate. The export deduction is 10% of GST-inclusive wholesale export value; customer retains 90%.",
     "adapter": "providers/assigned-public-a.mjs",
     "fees": [
       {
@@ -1116,6 +1116,10 @@
       "source": "https://www.powerhubgroup.com/faqs"
     },
     "export_fee_terms": "Only to what you export. When your solar or battery sells electricity back to the wholesale market, PowerHub takes 10% of the value earned and you keep 90%. It never applies to the power you consume. Consumption is charged at the wholesale spot price plus 2.3 cents per kWh.",
+    "export_fee_rate_percent": 10,
+    "export_fee_basis": "GST-inclusive value earned from wholesale market",
+    "export_customer_share_percent": 90,
+    "export_fee_source": "https://www.powerhubgroup.com/powerhub-plans",
     "monthly_charge_terms": "Four things. The wholesale spot price for the electricity you used, at the times you used it. A PowerHub service fee of 2.3 cents per kWh. Network, metering and Electricity Authority levy charges, passed through at exactly what we are invoiced with no margin added. And $5.75 a month for billing. That is the entire list. The PowerHub charges above include GST.\n\nWhat is the 2.3 cents a kWh for?\n\nThat is our whole margin on the electricity you consume. It is flat, it is published, and it does not rise when the market does. It covers running a retail business: metering data, reconciliation, settlement, support and compliance.",
     "fee_schedule_complete_statement": "No charges from PowerHub. The fee schedule on our Plans page is the complete list of what we charge, including the one-off costs of joining - if a charge is not on it, we do not levy it.\n\nOne thing on that page is not ours. When your payment is processed, our payment provider charges a fee: $0.90 for a direct debit from a bank account, 1.95% (minimum $0.90) on a card, and $9.90 if a payment fails. They are on the schedule so you can see them, but they are the provider's charge and we add nothing to them.\n\nWhat happens when wholesale prices spike?\n\nSpot prices in New Zealand can rise sharply for a few hours, during a dry winter or when a generating plant trips. Your battery is what absorbs that. It charges through the cheap hours and runs your house through the expensive ones, so the spike passes over you rather than through you. Our Wholesale risk page sets out how large those moves can get.\n\nCould I pay more in a given month than I would have with my old retailer?\n\nYes, in a given month you could, and we will not tell you otherwise. What the model does is remove the retailer's margin permanently and give you an asset that shifts your consumption into cheap hours. Over a year, for a high-use home with a battery, that is where the gain is. A single bad month is not the measure.\n\nWhy does the battery matter so much?\n\nBecause the battery is the hedge. Every retailer hedges against the spot market; that is most of what your fixed tariff pays for. With PowerHub the hedge is a physical thing sitting at your property, working for your house, instead of a position on a trading book that gets quietly repriced into your rate each year.\n\nWho owns the battery?\n\nPowerHub owns the hardware. You own the hedge. We supply, maintain, replace and recycle the battery, so there is no capital outlay, no service bill, no warranty argument, and no obsolete battery on your hands in ten years. What belongs to you is everything the battery does: when it charges, when it discharges, and every dollar that saves on your bill. You own the decisions. We own the depreciation.\n\nWhat if regulations or market rules change?\n\nPass-through cuts both ways, and that is the point. When network charges or the Electricity Authority levy move, you pay exactly the new amount, no more and no less. There is no lag and no opportunity for us to hold a decrease back.\n\nWhich battery do you use?\n\nThe EcoWave Fever-1, 15 kWh, with a 6 kW hybrid inverter built in. It is one of only 17 products on EECA's approved list for solar and battery products in New Zealand, across five brands in total. We choose the hardware and we own it, which means when better technology arrives, upgrading is our problem to solve rather than yours.\n\nWhy does the EECA listing matter?\n\nEECA's approved list is the standard the New Zealand government set for solar and battery products sold here. Being on it means the product has been assessed against that standard rather than just marketed against it. Given how few products are on the list, it is a meaningful filter.\n\nWhat does the battery cost, and what if it breaks?\n\nThere is no capital cost, because you do not buy the battery: we do. You pay $171.35 a month for the use of it. Buying an equivalent battery outright typically costs $10,000 to $20,000. If it develops a fault we fix it, because it is our asset. There is no warranty claim for you to make and no service bill to pay.\n\nDo I need solar as well?\n\nNo. The battery alone does the work of shifting your consumption into cheap hours. Solar compounds it: you generate at close to zero marginal cost, fill the battery from your own panels, and export the surplus at wholesale value less our 10% service fee rather than at a retailer's buy-back rate.\n\nWhat does solar cost?\n\nA ground-mounted set of twelve 600 watt panels, pre-wired and pre-framed for connection to the battery, is $6,325. That is equivalent to a 7.2 kW array generating roughly 10,800 kWh a year. Unlike the battery, the solar is bought outright and owned by you.\n\nIs this better than a diesel generator?\n\nFor most sites, yes, and for different reasons than people expect. A diesel generator is backup: it does nothing at all until the power goes out, it needs fuel on hand, it needs servicing, and it earns you nothing in the 8,750 hours a year the grid is up. A battery is backup and an earning asset. It keeps your house running through an outage, and the rest of the time it is buying power cheaply and using it when power is expensive. If you need many hours of high-load run time in a remote location, a generator still has a place, and the two are not mutually exclusive.\n\nCan a diesel generator work alongside the PowerHub battery?\n\nIn most cases yes. The battery carries the house through short outages and the generator is there for a long one, which is a sensible split for a rural site. The specifics depend on your existing switchboard and changeover arrangement, so send us the details and we will tell you what will and will not work before you commit to anything.\n\nWhat is the membership fee?\n\nA one-off account setup charge, priced by your revenue meter category and the term you choose. For a standard residential connection, Cat 1, it is $368.00 for three years, $661.25 for six years, or $1,213.25 for twelve years. All prices here include GST. Larger connections are a multiple of the Cat 1 fee. The full table is on our Plans page.\n\nWhy is there a membership fee at all?\n\nBecause we do not recover our costs through your unit rate. A conventional retailer's setup costs are buried in the margin you pay every month for years. Ours are charged once, up front, and disclosed. It is the same money. The difference is that you can see it, and that once it is paid we have no further claim on your consumption beyond 2.3 cents per kWh.\n\nCan I leave?\n\nAny time, with 30 days' notice. Your supply agreement is open-ended: there is no fixed-term electricity contract and no exit penalty on supply.\n\nDo I get the membership fee back if I leave early?\n\nYou have ten working days from joining to change your mind and get the fee back in full. After that, the membership fee is a one-off charge for the term you selected: if you leave before the term ends there is no break cost, and there is no refund. We would rather you knew that before you paid it than after.\n\nWhat happens if I move house?\n\nYour membership belongs to you rather than to the property, so it moves with you. Tell us your new address and ICP number and we transfer the account rather than closing it: there is no second membership fee, only the standard $5.75 switch-in for the new connection. If you have a battery on subscription, talk to us before you move, because whether it is relocated or replaced depends on the new property and we would rather tell you what is possible before you commit to anything. If you are moving somewhere we cannot supply, we close the account on 30 days' notice and return your Refundable Prudential.\n\nI am a residential customer. How does this work for me?\n\nThe same way it works for any household, with one qualifier: the numbers need your usage to be high enough. Around $300 a month of electricity spend is where membership starts to pay, and around $450 is where a battery subscription does. If you have an EV, a pool or spa, or underfloor heating, you are almost certainly in that range. Send us a recent power bill and we will show you what the same usage would have cost on PowerHub.\n\nI run a small or medium business. How does this work for me?\n\nBroadly the same, with three differences. Your connection is likely Cat 2 or larger, which means the one-off membership fee is a multiple of the residential fee. Your credit check is $35.08 rather than $6.90. And a business load is often a better fit for wholesale pricing than a house, because a predictable weekday profile is easier to shift into cheap hours. Send us twelve months of bills and we will model it properly.\n\nYou are a new retailer. What happens if something goes wrong?\n\nWe are regulated on exactly the same terms as any other retailer. The Electricity Authority approved us in July 2026, our full certification audit is underway, and the standard consumer protections apply, including free and independent dispute resolution through Utilities Disputes if we cannot sort something out with you directly. Your Refundable Prudential is your money, held in a separate account used solely to meet PowerHub's Prudential requirement with the Clearing Manager, and it is returned to you when you leave.\n\nHow do I switch, and how long does it take?\n\nSend us a recent power bill and we will tell you what that same usage would have cost with us. If it stacks up, we run a credit check, $6.90 residential or $35.08 commercial, and a $5.75 switch-in, then the transfer runs on the standard industry timetable. You do not need to contact your current retailer: we handle it.\n\nWhat do you need from me?\n\nYour address and ICP number, which is on your current bill, photo identification for the credit check, and access to your meter. To take up membership ahead of your switch date, a recent power bill is enough to start.\n\nSee what this would cost you\n\nThese are our published numbers. What matters is what they do to your bill.\n\nSend us a recent power bill and we will price that same usage against the actual half-hourly market, so you see the difference on your own consumption rather than an average. It is free, it takes a couple of days, and it commits you to nothing.\n\nIf it stacks up, choosing your term and seeing your first invoice is the step after that.\n\nGet a free bill analysis\nSee membership terms\nReady for more reliable energy?\nCONTACT OUR TEAM\n\nHEAD OFFICE\n\nLevel 8, 139 Quay Street\nAuckland 1010, New Zealand\n\n0800 769 374\ninfo@powerhubgroup.com\n\nNAVIGATION\n\nPlans\n\nMore Services\n\nAbout\n\nFAQs\n\nApply Now\n\nNews\n\nWholesale risk\n\nIs wholesale cheaper?\n\nIn the media\n\nRefer a friend\n\nBill explainer\n\nFOLLOW US\n\nFacebook\n\nInstagram\n\nLinkedin\n\nYouTube\n\nTerms & Conditions\n\nBattery Subscription Agreement\n\nPrivacy Policy\n\nCustomer Care and Hardship Policy\n\n© 2026 PowerHub Limited\n\nHELP & CONSUMER INFORMATION\n\nSomething not right? Talk to us first on 0800 769 374. If we cannot resolve it, Utilities Disputes is free and independent: 0800 22 33 40.\n\nPower cut or lines fault? Call your lines company, 24/7 - numbers at powerhubgroup.com/faults.\n\nMedically dependent on electricity? Tell us today on 0800 769 374.\n\nStruggling to pay? Talk to us before the due date.\n\nCompare plans free at billy.govt.nz.\n\nFull help & consumer information",
     "pricing_gaps": [
@@ -1123,8 +1127,8 @@
     ],
     "research_fallback": {
       "browser": "Patchright",
-      "jev_attempt": "OpenJev opened the current PowerHub plans and FAQ pages. Its FAQ snapshot refs failed as selectors (INVALID_SELECTOR); a scoped browser goal exceeded the observation limit, and a regular FAQ button click timed out. No application or other form was submitted.",
-      "reason": "Patchright used a hidden background tab, clicked the public FAQ accordions by accessible button names and extracted the rendered answers. The live public Wix FAQ API returned HTTP 200 for categories and question entries. The plans page fee schedule and bill explainer were read directly; no authentication, application, or switch was involved."
+      "jev_attempt": "Jev showed membership and optional-equipment prices but its snapshot omitted the lower fee schedule. An indexed July schedule showed 0.29c/kWh Authority levy; its search result is older than the live page.",
+      "reason": "A hidden Patchright tab captured the full public plan-page DOM and current-at date of 30 September 2026; it displays a 0.3335c/kWh levy, GST-inclusive pricing, the 10% export fee on GST-inclusive value, and full payment/security schedules. The July 0.29c search result was retained as older evidence, not used in comparison. No pricing API call or authenticated action was needed."
     }
   },
   "Aotea Energy": {
@@ -1672,7 +1676,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:38:31.831Z",
+    "captured_at": "2026-12-03T06:46:27.466Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1717,7 +1721,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:38:41.264Z",
+    "captured_at": "2026-12-03T06:46:37.249Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -2098,7 +2102,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:38:43.976Z",
+    "captured_at": "2026-12-03T06:46:39.949Z",
     "network": "Vector",
     "rates": [
       {
