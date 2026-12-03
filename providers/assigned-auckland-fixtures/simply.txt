@@ -1,0 +1,11 @@
+We’re a leading electricity supplier to New Zealand’s commercial and industrial sectors, supporting more than 1300 customers nationwide.
+We offer a range of supply options to match your operational requirements, financial objectives, and carbon reduction goals.
+Want to learn more about our supply options? Leave us your details and we’ll be in touch.
+
+Understanding wholesale electricity costs
+Spot pricing means you’ll pay the real-time, fluctuating market costs of electricity.
+We calculate every half hour of load we supply in the following way:
+(Energy Charges + Spot Fee) x Load
+The Energy Charges is the final price at the relevant Grid Exit Point (GXP), in line with the Electricity Industry Participation Code 2010, for the half-hour period, expressed in $/MWh divided by 10.
+The Spot Fee is set at 0.7 c/kWh.
+The Load is the amount of electricity (in kilowatt-hours) supplied to each ICP number at the relevant GXP during the half-hour period when the Energy Charges apply.

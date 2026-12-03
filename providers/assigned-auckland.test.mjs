@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseDeep,parseDeepJoin,deepJoinURL,parseHanergy,parseAdonis,parsePowerHub,parseSimply,parsePlusDonation,parseStatus,sources,refreshAssigned,simplySpotPricing,simplyTransmissionPricing,plusTerms} from './assigned-auckland.mjs';
+import {globugAreaForProperty,globugJoinStatus} from './direct-browser.mjs';
+const fixture=n=>readFileSync(new URL('./assigned-auckland-fixtures/'+n+'.txt',import.meta.url),'utf8');
+test('exactly ten assigned traders, no overlap with other workstream',()=>assert.equal(Object.keys(sources).length,10));
+test('Deep current tariffs include levy and GST, not future or TOU prices',()=>{
+ const r=parseDeep(fixture('deep'));
+ assert.deepEqual(r.Rates.map(x=>[x.Daily,x.Flat]),[[3.1001,.3742],[2.07,.4211]]);
+ assert.ok(r.Rates.every(x=>x.GSTInclusive));
+ assert.match(r.Rates[1].Note,/application required/);
+ assert.throws(()=>parseDeep(fixture('deep').replaceAll('Incl. GST','Unknown tax')));
+ assert.throws(()=>parseDeep(fixture('deep').replaceAll('Electricity Authority levy','Unknown levy')));
+});
+test('Deep property eligibility route is an application, never submitted',()=>{
+ const text='Request to open a Deep Energy account. We will review your request and send a secure link to confirm your supply details and accept our terms. This is not an instant approval. We will contact you before any supply starts.';
+ const form={action:'https://www.deepenergy.co.nz/join/?success=1',method:'post',fields:['full_name','email','phone','supply_address','icp','message']};
+ assert.match(parseDeepJoin(text,form),/no submission or address lookup was made/);
+ assert.equal(deepJoinURL,'https://www.deepenergy.co.nz/join/');
+ assert.throws(()=>parseDeepJoin(text,{...form,fields:['full_name','email']}));
+ assert.throws(()=>parseDeepJoin(text,{...form,action:'https://evil.example/join/'}));
+});
+test('Hanergy GST conversion is correct but bundle is excluded from ranking',()=>{
+ const r=parseHanergy(fixture('hanergy'));
+ assert.equal(r.Rates.length,0);assert.match(r.Catalogues[0].Status,/\$3\.2085\/day, \$0\.2989\/kWh/);
+ assert.equal(r.Catalogues[0].ConditionalRates.length,6);
+ assert.deepEqual(r.Catalogues[0].ConditionalRates.slice(0,3).map(x=>x.BroadbandFirstYear),[630,945,1155]);
+ assert.throws(()=>parseHanergy(fixture('hanergy').replaceAll('First 3 months: $30/month','First 3 months: $31/month')));
+ assert.throws(()=>parseHanergy(fixture('hanergy').replaceAll('Vector Network Only','Other network')));
+});
+test('Adonis preserves distinct time-of-use rates and separate levy; no fake flat rate',()=>{
+ const r=parseAdonis(fixture('adonis'));assert.equal(r.Rates.length,0);
+ assert.match(r.Catalogues[0].Status,/\$0\.3030 peak \/ \$0\.2660 off-peak/);
+ assert.match(r.Catalogues[0].Status,/Location-specific/);
+ assert.equal(r.Catalogues[0].ConditionalRates[0].Peak,.303);
+ assert.match(r.Catalogues[0].ConditionalRates[0].PeakSchedule,/07:00/);
+ assert.throws(()=>parseAdonis(fixture('adonis').replaceAll('0700 to 1100','0700 to 1200')));
+});
+test('PowerHub pass-through, fees and prudential prevent fixed-rate ranking',()=>{
+ const r=parsePowerHub(fixture('powerhub'));assert.equal(r.Rates.length,0);
+ assert.match(r.Catalogues[0].Status,/2\.3c\/kWh service, \$5\.75\/month billing, \$368 three-year/);
+ assert.match(r.Catalogues[0].Status,/\$0\.9 direct debit or 1\.95% card fee/);
+ assert.throws(()=>parsePowerHub(fixture('powerhub').replace(/network, metering and Electricity Authority levy charges/gi,'unknown')));
+});
+test('Switch mandatory bundle and discount, no standalone eligibility',()=>{
+ const r=parseStatus('Switch',fixture('switch'));assert.equal(r.Rates.length,0);assert.match(r.Catalogues[0].Status,/10%/);
+});
+test('contact-only providers fail closed on missing evidence',()=>{
+ assert.match(parseStatus('For Our Good',fixture('forourgood')).Catalogues[0].Status,/eligibility unknown/);
+ assert.match(parseStatus('Simply Energy',fixture('simply').split('\n\n')[0]).Catalogues[0].Status,/unconfirmed/);
+ assert.match(parseStatus('Plus Energy',fixture('plus')).Catalogues[0].Status,/price-match/);
+ assert.throws(()=>parseStatus('Plus Energy','random page'));
+});
+test('Plus Energy separates the included 1c/kWh donation from extra household charges',()=>{
+ const terms='For residential consumers, 1 cent per kilowatt hour (kWh), for every kWh you consume each month will be donated on your behalf to the Recipient of your choice. Your donation amount of 1 cent per kWh is included within your per kWh electricity charge.';
+ const donation=parsePlusDonation(terms);
+ assert.equal(donation.Amount,.01);assert.equal(donation.IncludedInPerKWhRate,true);assert.equal(donation.AdditionalBillCharge,false);
+ assert.equal(donation.Source,plusTerms);
+ const result=parseStatus('Plus Energy',fixture('plus'),{terms});
+ assert.equal(result.Rates.length,0);assert.equal(result.Catalogues[0].Components[0].Amount,.01);
+ assert.match(result.Catalogues[0].Status,/no standard unit\/daily rate/);
+ assert.throws(()=>parsePlusDonation('The donation amount is included in the charge.'));
+});
+test('Simply spot fee and half-hour GXP formula are captured as non-comparable components',()=>{
+ const [supply,spot]=fixture('simply').split('\n\n');
+ const vectorNetwork=`VECT & UNET Vector Networks 7.8% Transmission charges Vector has split Transmission charges from its Lines charges. This means, rather than being bundled with other charges, Transmission Charges appear as a separate line item on your bill. We have used forecasted demand to apportion Vector's Transmission Charges and from 1 April 2026 this rate will change to $0.0286/kWh from the current $0.0289/kWh. We've calculated this using the annual Transmission charge Vector has allocated to us and divided it by the forecasted electricity consumption for our customers from 1 April 2026 to 31 March 2027. This enables us to create a single $/kWh value and to carry out a wash-up at the end of the year. Vector will also calculate a wash up before September 2027.`;
+ const r=parseSimply(supply,spot,vectorNetwork);assert.equal(r.Rates.length,0);
+ assert.ok(Math.abs(r.Catalogues[0].Components[0].Amount-.007)<1e-12);
+ assert.equal(r.Catalogues[0].Components[1].Label,'Vector transmission pass-through');
+ assert.equal(r.Catalogues[0].Components[1].Amount,.0286);
+ assert.equal(r.Catalogues[0].Components[1].TaxBasis,'unverified');
+ assert.equal(r.Catalogues[0].Components[1].EffectiveFrom,'2026-04-01');
+ assert.equal(r.Catalogues[0].Components[0].TaxBasis,'unverified');
+ assert.match(r.Catalogues[0].Status,/commercial and industrial/);
+ assert.match(r.Catalogues[0].Status,/not a complete household tariff/);
+ assert.equal(simplySpotPricing,'https://simplyenergy.co.nz/help-and-support/spot-pricing/');
+ assert.ok(Math.abs(parseSimply(supply,spot.replace('0.7 c/kWh','0.9 c/kWh'),vectorNetwork).Catalogues[0].Components[0].Amount-.009)<1e-12);
+ assert.equal(simplyTransmissionPricing,'https://simplyenergy.co.nz/price-change-notification-april-2026/');
+ assert.throws(()=>parseSimply(supply,spot.replace('final price at the relevant Grid Exit Point','wholesale area price at')));
+ assert.equal(parseSimply(supply,spot,vectorNetwork.replace('$0.0286/kWh','$0.0290/kWh')).Catalogues[0].Components[1].Amount,.029);
+});
+test('Glo-Bug area is matched from configured postcode and current join pause is explicit',()=>{
+ const area=globugAreaForProperty('private address 0622');
+ assert.equal(area.name,'Auckland North/West');
+ assert.match(area.evidence,/nzpost\.co\.nz/);
+ assert.throws(()=>globugAreaForProperty('private address 9999'));
+ assert.match(globugJoinStatus('We are temporarily pausing GLOBUG joins and new applications.'),/temporarily paused/);
+ assert.throws(()=>globugJoinStatus('Join now'));
+});
+test('failed live requests preserve other workstream and never keep stale assigned rates',async()=>{
+ const direct={Rates:[{Retailer:'Other'},{Retailer:'Deep Energy'}],Catalogues:[{Retailer:'Other'},{Retailer:'Wise Prepay Energy'}]};
+ await refreshAssigned({goto:async()=>{throw Error('ERR_CONNECTION_REFUSED')}},direct);
+ assert.deepEqual(direct.Rates,[{Retailer:'Other'}]);assert.equal(direct.Catalogues.length,11);
+ assert.match(direct.Catalogues.find(x=>x.Retailer==='Stack Energy').Status,/unreachable/);
+});
+
+test('Stack uses current C+nergy quote evidence, not the retired website',()=>{
+ const r=parseStatus('Stack Energy','One invoice is all it takes for a quick, easy quote. Sign upwith an address');
+ assert.equal(r.Rates.length,0);
+ assert.equal(r.Catalogues[0].Source,'https://cnergy.co.nz/');
+ assert.match(r.Catalogues[0].Status,/invoice-based quote/);
+ assert.throws(()=>parseStatus('Stack Energy','Unrelated website'));
+});

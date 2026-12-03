@@ -1,0 +1,221 @@
+import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {readFile,writeFile,rename} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {captureAssignedPublic,assignedPublicSources,adonisPublicRates,parseCnergyPublicClient,captureStackRates,parseVectorTransmissionSchedule} from './providers/assigned-public-a.mjs';
+import {adonisFeeDocument} from './providers/seven-terms.mjs';
+import {parseAotea,parseAoteaPolicy,parseICP,parseVector} from './providers/wholesale-six.mjs';
+import {livePulsePreview} from './providers/pulse.mjs';
+import {capturePowerEdge,capturePulse,captureAdonis,capturePowerHub,captureStack,captureTelnet,captureAotea,publicScrapingEntry,adonisLiveValidation,powerHubLiveValidation,parseIntellihubMeteringSupport,assignedPublicNames} from './providers/assigned-public-a.mjs';
+
+const require=createRequire(import.meta.url);
+let chromium;
+try{({chromium}=require('patchright'))}catch{({chromium}=require(join(homedir(),'.config/npm-global/lib/node_modules/patchright-mcp/node_modules/patchright')))}
+const browser=await chromium.connectOverCDP(process.env.POWERSLOP_CDP??'http://127.0.0.1:9223');
+const context=browser.contexts()[0],session=await browser.newBrowserCDPSession();
+async function owned(fn){
+ let page,target;
+ try{
+  target=(await session.send('Target.createTarget',{url:'about:blank',background:true})).targetId;
+  for(let i=0;i<40&&!page;i++){
+   for(const candidate of context.pages()){
+    let cdp;try{cdp=await context.newCDPSession(candidate);if((await cdp.send('Target.getTargetInfo')).targetInfo.targetId===target)page=candidate}
+    catch{/* an independently owned page may close */}finally{await cdp?.detach().catch(()=>{})}
+    if(page)break;
+   }
+   if(!page)await new Promise(r=>setTimeout(r,200));
+  }
+  if(!page)throw Error('Patchright-owned public research tab unavailable');
+  return await fn(page);
+ }finally{if(page)await page.close().catch(()=>{});else if(target)await session.send('Target.closeTarget',{targetId:target}).catch(()=>{})}
+}
+const pageText=async(page,url)=>{await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});await page.waitForFunction(()=>Boolean(document.body?.innerText?.trim()),{},{timeout:12000});await page.waitForTimeout(1200);return page.evaluate(()=>document.body.innerText)};
+const pageLinks=async(page)=>page.locator('a').evaluateAll(els=>els.map(a=>({text:a.innerText.trim(),href:a.href})).filter(x=>x.href.startsWith('https://')));
+const extractPdf=async(bytes)=>{
+ const p=spawnSync('uv',['run','--offline','--no-project','--with','pypdf','python','-c','import sys,io; from pypdf import PdfReader; print("\\n".join(x.extract_text() or "" for x in PdfReader(io.BytesIO(sys.stdin.buffer.read())).pages))'],{input:bytes,encoding:'utf8',timeout:30000,maxBuffer:5000000});
+ if(p.status!==0)throw Error('PDF text extraction failed');return p.stdout;
+};
+const pdfText=async(page,url)=>{
+ const u=new URL(url);if(u.protocol!=='https:')throw Error('Non-HTTPS document refused');
+ const r=await page.request.get(url,{timeout:25000}),type=r.headers()['content-type']??'';if(!r.ok()||!/application\/pdf/i.test(type))throw Error('Official PDF unavailable: '+r.status()+' '+type+' '+url);
+ return extractPdf(await r.body());
+};
+const rateSources=Object.fromEntries(assignedPublicNames.map(n=>[n,assignedPublicSources[n]]));
+const result={};
+try{
+ // Pulse: published offer and fee schedule; exact-ICP calculator is a separate
+ // qualification attempt and its error is not interpreted as eligibility.
+ try{const c=await owned(async page=>{
+  const plans=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][0]);
+  const powerShift=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][1]);
+  const priceInfo=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][9]);
+  const rateHelp=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][10]);
+  const residentialTerms=await pdfText(page,assignedPublicSources['Pulse Energy Alliance'][11]);
+  const productSchedule=await pdfText(page,assignedPublicSources['Pulse Energy Alliance'][13]);
+  const addressQuotePage=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][14]);
+  const selectraText=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][15]);
+  const selectraPageLastUpdated=await page.locator('meta[property="article:modified_time"]').getAttribute('content');
+  const rateContactText=await pageText(page,assignedPublicSources['Pulse Energy Alliance'][12]);
+  const rateContactFields=await page.locator('input').evaluateAll(xs=>xs.map(x=>x.name).filter(x=>['Name','Phone','Email'].includes(x)));
+  if(!['Name','Phone','Email'].every(x=>rateContactFields.includes(x)))throw Error('Pulse Our Rates public contact fields changed');
+  const rateContactPage=rateContactText+' Public form fields: '+rateContactFields.join(', ');
+  const promo=await pageText(page,'https://signup.pulseenergy.co.nz/150off');
+  await pageText(page,'https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/');
+  const fees=await page.locator('table').first().evaluate(t=>[...t.querySelectorAll('tr')].map(r=>[...r.cells].map(x=>x.innerText.trim())));
+  return {plans,powerShift,priceInfo,rateHelp,residentialTerms,productSchedule,addressQuotePage,selectraText,selectraPageLastUpdated,rateContactPage,promo,fees};
+ });
+  const preview=await owned(async page=>{
+   const household=JSON.parse(await readFile(new URL('./data/household.json',import.meta.url),'utf8'));
+   const x=await livePulsePreview(page,household);return x.Status;
+  });
+  const captured=capturePulse(c.plans,c.promo,c.fees,preview,c.powerShift,c.rateHelp,c.residentialTerms,c.rateContactPage,c.productSchedule,c.addressQuotePage,c.selectraText,c.selectraPageLastUpdated);
+  result['Pulse Energy Alliance']=publicScrapingEntry('Pulse Energy Alliance',captured,'Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday.',rateSources['Pulse Energy Alliance'],{partial_components:captured.partial_components,selectra_comparable_reference:captured.partial_components.selectra_comparable_reference,eligibility:captured.eligibility,service_fees:captured.service_fees,pricing_gaps:['Official Pulse numeric rates remain unavailable from public direct routes. Selectra provides dated third-party numeric references with no retailer tariff effective date; the comparison is modeled and labeled as a proxy.'],investigation_evidence:{product_schedule:'Official Power Shift Product Schedule states energy rates include delivery charges, network services, metering, billing, administration and the EA levy; daily charge remains standard over the weekend. It records smart-meter, primary-residence, single-phase and fair-use eligibility, but no numerical rates.',power_shift_address_quote:'Official page says entering an address shows Power Shift rates and that plan changes require a separate contact form. OpenJev filled the configured address and observed a blocked CORS preflight redirect from getICPFromEMI. Patchright fallback found the ordinary frontend request in public JavaScript; POST without trailing slash returned HTML rather than JSON, while slash URL returned 503. No rate card appeared and no contact or plan change was submitted.',selectra_reference:'Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a retailer quote; the page is last updated '+c.selectraPageLastUpdated+' and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.',our_rates_page:'Official Our Rates page requests name, phone and email for a staff comparison; numeric rates do not appear before contact.',price_info_page:'Current official price-info page states the account holder must enter a 7–10 digit account number; no public rate table is exposed before entry.',current_weekend_schedule:'Help Centre says Saturday 12am through Sunday 11:59pm is half price; the Product Schedule states midnight Friday to midnight Sunday.',compliance_disclosure:'Retailer states complete pricing schedules are obtained by email; no email sent.',public_backend:'home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.',client_bundle:'Public React bundle exposes callPriceCalculator and loadRates endpoints. Configured ICP callPriceCalculator returned success:false, empty data and “unable to find your rates”; no apiData was available for loadRates.',ordinary_signup:'Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted.'}});
+ }catch(e){console.error('Pulse public scrape: '+e.message);}
+
+ // Adonis: scrape the advertised Auckland/general card and both explicit
+ // regional selectors without submitting any offer request.
+ try{const c=await owned(async page=>{
+  const base='https://adonisenergy.net/electricity';await pageText(page,base);
+  const generalTab='General all areas except Aurora Energy and Network Tasman:';
+  const accordionButtons=page.locator('button.accordion-header');const accordionNames=await accordionButtons.allTextContents();const generalIndex=accordionNames.findIndex(x=>x.trim()==='General all areas except Aurora Energy and Network Tasman:');const selector=accordionButtons.nth(generalIndex);
+  if(generalIndex<0||await accordionButtons.count()<3)throw Error('Adonis general regional selector missing');const generalButtonId=await selector.getAttribute('id');await selector.evaluate(el=>el.click());await page.waitForFunction(id=>document.getElementById(id)?.getAttribute('aria-expanded')==='true',generalButtonId,{timeout:8000});
+  const text=await page.evaluate(()=>document.body.innerText);
+  const link=(await pageLinks(page)).find(x=>x.text==='Service Fees')?.href;
+  if(link!=='https://terms.adonisenergy.net/servicefees.pdf')throw Error('Adonis official fee PDF link changed');
+  const feeBytes=await page.request.get(link,{timeout:20000});if(!feeBytes.ok())throw Error('Adonis fees PDF HTTP '+feeBytes.status());
+  const feeBytesBody=await feeBytes.body(),feeSummary=adonisFeeDocument(feeBytesBody),feeText=await extractPdf(feeBytesBody);
+  const regional=[];
+  for(const region of ['Aurora Energy','Network Tasman']){
+   await pageText(page,base);
+   const accordionButtons=page.locator('button.accordion-header');const accordionNames=await accordionButtons.allTextContents();const regionIndex=accordionNames.findIndex(x=>x.trim()===region);const selector=accordionButtons.nth(regionIndex);if(regionIndex<0)throw Error('Adonis regional selector missing: '+region);await selector.evaluate(el=>el.click());
+   const buttonId=await selector.getAttribute('id');await page.waitForFunction(id=>document.getElementById(id)?.getAttribute('aria-expanded')==='true',buttonId,{timeout:8000});
+   const panelId=await selector.getAttribute('aria-controls');const regionText=await page.locator('#'+panelId).innerText();
+   regional.push({region,timeBands:regionText.replace(/\s+/g,' ').trim()});
+  }
+  return {text,feeSummary,feeText,regional};
+ });
+  const captured=captureAdonis(c.text,c.feeText,c.regional);
+  const src=[...rateSources['Adonis Energy'], 'https://terms.adonisenergy.net/servicefees.pdf'];
+  result['Adonis Energy']=publicScrapingEntry('Adonis Energy',captured,adonisLiveValidation(captured)+' Regional selectors live-checked: '+c.regional.map(x=>x.region+' ('+x.timeBands.replace(/\s+/g,' ').trim()+')').join('; '),src,{rates:captured.rates,fees:captured.fees,regional_schedules:captured.regional_schedules,not_current_export_rate:captured.not_current_export_rate,pricing_gaps:['Displayed daily figures are published as captured; Adonis warns new-customer/daily rates may vary by location. Effective date of the webpage price cards is not stated.'],research_fallback:{browser:'Patchright',jev_attempt:'OpenJev read the live selector and labels; its snapshot reference was parsed as CSS and a unique selector click timed out without activating the accordion.',reason:'Needed to reveal the normal published regional time bands. Patchright DOM click expanded the visible accordion; no authentication or access control was involved.'}});
+ }catch(e){console.error('Adonis public scrape: '+e.message);}
+
+ // PowerHub current plan page contains its fee schedule; bill explainer
+ // confirms which at-cost pass-through amounts cannot be known until invoiced.
+ try{const c=await owned(async page=>{
+  const plans=await pageText(page,assignedPublicSources.PowerHub[0]),bill=await pageText(page,assignedPublicSources.PowerHub[2]);
+  await pageText(page,assignedPublicSources.PowerHub[3]);const scheduleLink=(await pageLinks(page)).find(x=>x.text==='Electricity price schedules from 1 April 2026')?.href;
+  if(scheduleLink!==assignedPublicSources.PowerHub[4])throw Error('Current Vector public transmission schedule link changed');
+  const vectorTransmissionText=await pdfText(page,scheduleLink);
+  const intellihubSupport=await pageText(page,assignedPublicSources.PowerHub[5]),intellihubAudit=await pdfText(page,assignedPublicSources.PowerHub[6]);
+  const household=JSON.parse(await readFile(new URL('./data/household.json',import.meta.url),'utf8'));
+  const connectionResponse=await page.request.post(assignedPublicSources.PowerHub[7],{form:{action:'eri_get_icp_details_ajax',icp_number:household.ICP},headers:{Referer:'https://poweredge.nz/joinnow/'},timeout:15000});
+  if(!connectionResponse.ok())throw Error('Read-only public ICP connection metadata HTTP '+connectionResponse.status());
+  const connection=parseICP(await connectionResponse.json(),household.ICP),gxpCode=connection.POC.slice(0,3);
+  await pageText(page,assignedPublicSources.PowerHub[1]);const questions=['What do I actually pay each month?','What is the Refundable Prudential, and how much is it?','What is the 10%, and when does it apply?','Are there charges that are not on the fee schedule?','Do you add a markup to the wholesale price?'];const answers={};
+  for(const question of questions){const headers=page.locator('button[data-hook="accordion-item-header"]'),names=await headers.allTextContents(),index=names.findIndex(x=>x.trim()===question);if(index<0)throw Error('PowerHub FAQ question missing: '+question);const button=headers.nth(index),contentId=await button.getAttribute('aria-controls');await button.evaluate(el=>el.click());await page.waitForFunction(id=>Boolean(document.getElementById(id)?.innerText?.trim()),contentId,{timeout:8000}).catch(()=>{throw Error('PowerHub FAQ answer failed to render: '+question)});answers[question]=await page.evaluate(id=>document.getElementById(id)?.innerText??'',contentId);}
+  return {plans,bill,answers,vectorTransmissionText,scheduleLink,intellihubSupport,intellihubAudit,connection,gxpCode};
+ });
+  const captured=capturePowerHub(c.plans,c.bill,c.answers);
+  const transmission=parseVectorTransmissionSchedule(c.vectorTransmissionText,c.scheduleLink),gxpRate=transmission.rates.find(x=>x.gxp_code===c.gxpCode),mep=parseIntellihubMeteringSupport(c.intellihubSupport,c.intellihubAudit),asOf=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),vectorDistribution=parseVector([c.vectorTransmissionText],c.connection.PriceCategory,c.connection.Network,asOf);
+  if(!gxpRate)throw Error('Configured ICP GXP is not in current Vector schedule');
+  result.PowerHub=publicScrapingEntry('PowerHub',captured,powerHubLiveValidation(captured)+` Current Vector ${c.connection.PriceCategory} distribution tariff: $${vectorDistribution.Daily.toFixed(4)}/day, peak $${vectorDistribution.Peak.toFixed(4)}/kWh, off-peak $${vectorDistribution.OffPeak.toFixed(4)}/kWh ex GST; wholesale loss factor ${vectorDistribution.LossFactor}. Current Vector GXP transmission schedule is ${transmission.effective_date}, GST-exclusive; configured GXP ${c.gxpCode} rate $${gxpRate.monthly_nzd_per_0_001_percent_gxp_share_ex_gst.toFixed(4)}/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate.`,[...rateSources.PowerHub],{fees:captured.fees,membership_nzd:captured.membership,optional_battery_monthly_nzd:captured.optionalBatteryMonthly,billing_source:captured.billing_source,billing_component_terms:captured.billing_component_terms,configured_icp_network:{network:c.connection.Network,price_category:c.connection.PriceCategory,gxp_code:c.gxpCode,mep_identifier:c.connection.MEP,lookup_source:assignedPublicSources.PowerHub[7],lookup:'Read-only public connection metadata; raw ICP not retained'},configured_vector_distribution:{category:vectorDistribution.Category,daily_nzd_per_day_ex_gst:vectorDistribution.Daily,peak_nzd_per_kwh_ex_gst:vectorDistribution.Peak,off_peak_nzd_per_kwh_ex_gst:vectorDistribution.OffPeak,loss_factor:vectorDistribution.LossFactor,effective_date:vectorDistribution.Effective,source:c.scheduleLink,loss_factor_source:c.scheduleLink},wholesale_formula:{provider_statement:'Half-hour spot market price multiplied by the distribution loss factor; PowerHub service fee added separately.',loss_factor:vectorDistribution.LossFactor,service_fee_nzd_per_kwh_inc_gst:captured.fees.find(x=>x.Label==='Consumption service').Amount,service_fee_tax_basis:'GST-inclusive per PowerHub fee page',formula:'(GXP half-hour spot price × Vector distribution loss factor) + PowerHub consumption service fee'},vector_transmission_schedule:transmission,configured_gxp_transmission_rate:gxpRate,metering_provider_evidence:mep,metering_proxy:{basis:'Comparable published metering pass-through from a Vector-area retailer; scenario only, not the configured Intellihub lease price.',daily_nzd_inc_gst:0.4945,source:'https://www.ecosmart.co.nz/legal/rates/2026-09-01/',sensitivity:'Each $0.10/day difference in actual MEP charge changes a 30.4-day month by $3.04.'},prudential:captured.prudential,export_fee_terms:captured.export_fee_terms,monthly_charge_terms:captured.monthly_charge_terms,fee_schedule_complete_statement:captured.fee_schedule_complete_statement,pricing_gaps:['Vector’s official schedule supplies the configured GXP monthly price and invoice formula, but not PowerHub’s GXP percentage share; that share is based on PowerHub’s historic ICP submissions and cannot be assigned to this household from the public schedule. The configured MEP’s New Zealand support page directs billing questions to the retailer and publishes no lease amount; PowerHub only says its meter charge is passed through at cost. The Ecosmart metering amount is a proxy only, not PowerHub’s actual MEP charge.'],research_fallback:{browser:'Patchright',jev_attempt:'OpenJev read the official Vector pricing page and showed the Transmission pricing tab and 1 April 2026 schedule link. The tab ref was rejected as an invalid selector; semantic and direct-selector clicks both timed out before exposing the table. Jev read the public Power Edge ICP field but typing the configured ICP produced no connection metadata in the visible flow.',reason:'Patchright followed the first-party Vector schedule link, downloaded the open PDF and replayed the same public read-only connection-metadata request already exposed by Power Edge’s form code. The separate Intellihub support page and Electricity Authority MEP audit were checked; no login, application or submission was involved.'}});
+ }catch(e){console.error('PowerHub public scrape: '+e.message);}
+
+ // Aotea mandatory equipment/service charges, policy PDF and every linked
+ // current regional schedule PDF are fetched from the official pricing page.
+ try{const c=await owned(async page=>{
+  const text=await pageText(page,assignedPublicSources['Aotea Energy'][0]);
+  const links=await pageLinks(page);
+  const policy=links.find(x=>x.text==='OUR PRICING POLICY')?.href;
+  if(!policy||new URL(policy).hostname!=='offload-assets.framercoder.com')throw Error('Aotea linked pricing policy missing');
+  const policyText=await pdfText(page,policy);
+  const downloads=links.filter(x=>x.text==='Download'&&/\.pdf(?:$|\?)/i.test(x.href));
+  if(downloads.length<3)throw Error('Aotea regional download list changed');
+  const schedules=[];
+  for(const x of downloads){const extracted=await pdfText(page,x.href);const effectiveDate=extracted.match(/Effective\s+(\d{1,2} [A-Za-z]+ \d{4})/i)?.[1]??null;schedules.push({source:x.href,effectiveDate,extracted});}
+  const faqText=await pageText(page,assignedPublicSources['Aotea Energy'][4]);
+  return {text,faqText,policy,policyText,schedules};
+ });
+  const policyFees=parseAoteaPolicy(c.policyText);
+  const captured=captureAotea(c.text,c.policyText,c.schedules,c.faqText);
+  const src=[...rateSources['Aotea Energy'],c.policy,...c.schedules.map(x=>x.source),assignedPublicSources.PowerHub[3],assignedPublicSources.PowerHub[4]];
+  const auckland=captured.network_rate_tables.find(x=>x.network.includes('Vector Electricity — Auckland Network'));
+  const configuredNetwork=result.PowerHub?.configured_icp_network;
+  const configuredNetworkName=configuredNetwork?.network==='UNET'?'Vector Electricity — Northern Network':'Vector Electricity — Auckland Network';
+  const configuredTable=captured.network_rate_tables.find(x=>x.network.includes(configuredNetworkName));
+  const configuredNetworkRate=configuredTable?.rates.find(x=>x.category===configuredNetwork?.price_category)??null;
+  const configuredLossFactor=result.PowerHub?.configured_vector_distribution?.loss_factor??null;
+  const regionalRates=auckland.rates.map(x=>`${x.category} ${x.daily_nzd_inc_gst.toFixed(3)}/day; peak ${x.peak_nzd_per_kwh_inc_gst.toFixed(5)}/kWh; off-peak ${x.off_peak_nzd_per_kwh_inc_gst.toFixed(5)}/kWh`).join('; ');
+  const configuredRateText=configuredNetworkRate?`${configuredTable.network}, category ${configuredNetwork?.price_category}: $${configuredNetworkRate.daily_nzd_ex_gst.toFixed(4)}/day, peak $${configuredNetworkRate.peak_nzd_per_kwh_ex_gst.toFixed(4)}/kWh, off-peak $${configuredNetworkRate.off_peak_nzd_per_kwh_ex_gst.toFixed(4)}/kWh ex GST, effective 1 April 2026; official Vector loss factor ${configuredLossFactor}, with Aotea's customer treatment unstated.`:'Configured-ICP Vector delivery category not matched to the public regional schedule.';
+  result['Aotea Energy']=publicScrapingEntry('Aotea Energy',captured,`Live public AE Power Plan: AE-1 from $${captured.fees.find(x=>x.Label==='Minimum battery').Amount.toFixed(0)} plus installation $${captured.fees.find(x=>x.Label.startsWith('Advertised installation')).Amount.toFixed(0)} is the published access prerequisite; the plan fee is $${captured.fees.find(x=>x.Label==='Power plan').Amount.toFixed(2)}/month. Its Power Plan page says the plan is optional and customers may keep their existing retailer, while its FAQ says a customer must switch to Aotea during setup; the public eligibility claims conflict. ${configuredRateText} Current Auckland Vector residential rates, GST-inclusive derived at 15% from the 1 April 2026 ex-GST schedule: ${regionalRates}. Pricing policy lists metering $${policyFees[0].Amount.toFixed(2)}/day and levy $${policyFees[1].Amount.toFixed(4)}/kWh; their effective date and GST basis are not stated.`,src,{fees:[...captured.fees,...policyFees],eligibility:captured.eligibility,billing_faq:captured.billing_faq,configured_icp_network_rate:configuredNetworkRate,configured_loss_factor:configuredLossFactor,regional_network_schedules:captured.public_network_schedules,regional_rate_tables:captured.network_rate_tables,regulatory_levy_comparison:{source:assignedPublicSources['Aotea Energy'][2],gazette_source:assignedPublicSources['Aotea Energy'][3],effective_date:'2026-07-01',authority_purchaser_levy_nzd_per_mwh:{common_quality:0.2561,market_operations:0.6728,supply_reliability:0.0982,EECA:0.1925,other:0.1382,total:1.3578},authority_retailer_levy_nzd_per_icp_year:{registry_and_consumer_operations:0.6855,consumer_participation:2.9,total:3.5855},treatment:'Industry levy schedule is not substituted for Aotea’s published consumer-facing 0.15c/kWh charge; no conversion or incidence formula is disclosed.'},pricing_gaps:['Aotea publishes the wholesale plan and regional delivery rates, but its customer loss-factor treatment and exact MEP daily charge are not given. The Vector bill flyer’s transmission labeling does not resolve the retailer’s treatment; transmission share needs the GXP allocation input. The policy links the EA levy to its 2024/25 schedule and states 0.15c/kWh; the current official EA industry schedule differs and Aotea publishes no reconciliation. Metering 29c/day has no effective date or GST label. AE-1 dispatch changes household imports; this output does not simulate battery operation.']});
+ }catch(e){console.error('Aotea public scrape: '+e.message);}
+
+ // The C+nergy public application client exposes its ICP rate preview as an
+ // unauthenticated, read-only RPC. Retrieve applicable rates before personal
+ // details or any application/quote submission.
+ try{const c=await owned(async page=>{
+  const home=await pageText(page,'https://cnergy.co.nz/');
+  const quote=await pageText(page,'https://app.cnergy.co.nz/quote');
+  const apply=await pageText(page,'https://app.cnergy.co.nz/apply');
+  const scripts=await page.evaluate(()=>performance.getEntriesByType('resource').map(x=>x.name).filter(x=>x.startsWith(location.origin+'/_next/static/')&&/\.js(?:\?|$)/.test(x)));
+  if(!scripts.length)throw Error('C+nergy first-party public pricing client scripts missing');
+  const scriptTexts=await Promise.all(scripts.map(async u=>{const r=await page.request.get(u,{timeout:15000});return r.ok()?r.text():''}));
+  await page.goto('https://cnergy.co.nz/support.html#terms',{waitUntil:'domcontentloaded',timeout:20000});
+  await page.waitForTimeout(500);
+  await page.evaluate(()=>[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Terms & Conditions')?.click());
+  await page.waitForFunction(()=>document.body?.innerText?.includes('Version 1.2'),{},{timeout:15000});
+  const terms=await page.locator('details').evaluateAll(ds=>{for(const d of ds)if(/5\. Pricing and Plans|7\. Billing and Payment/.test(d.innerText))d.open=true;return ds.filter(d=>d.open).map(d=>d.innerText).join('\n')});
+  const client=parseCnergyPublicClient(scriptTexts);
+  const household=JSON.parse(await readFile(new URL('./data/household.json',import.meta.url),'utf8'));
+  const ICP=household.ICP;if(typeof ICP!=='string'||!ICP)throw Error('Configured ICP unavailable for C+nergy public rate lookup');
+  const response=await page.request.post(client.projectUrl+'/rest/v1/rpc/get_public_intake_rates',{headers:{apikey:client.publishableKey,Authorization:'Bearer '+client.publishableKey,'Content-Type':'application/json'},data:{p_type:'R',p_icp:ICP},timeout:20000});
+  const payload=await response.json().catch(()=>null);if(!response.ok())throw Error('C+nergy public ICP rate RPC HTTP '+response.status());
+  return {home,quote,apply,terms,scriptTexts,payload};
+ });
+  const captured=captureStackRates(c.home,c.terms,c.quote,c.apply,c.scriptTexts,c.payload),rate=captured.rates[0];
+  result['Stack Energy']=publicScrapingEntry('Stack Energy',captured,`Live configured-ICP C+nergy plan: $${rate.Daily.toFixed(2)}/day; $${rate.Volume.toFixed(2)}/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.`,rateSources['Stack Energy'],{captured_at:new Date().toISOString(),rates:captured.rates,public_rpc:captured.public_rpc,tax_basis:captured.tax_basis,rate_effective_date:captured.rate_effective_date,source_effective_date:captured.source_effective_date,pricing_gaps:captured.pricing_gaps,research_fallback:captured.research_fallback});
+ }catch(e){console.error('Stack public scrape: '+e.message);}
+
+ // Power Edge imports are not published. Extract the separate solar export
+ // offer and complimentary-meter terms, while retaining the solar restriction.
+ try{const c=await owned(async page=>({home:await pageText(page,'https://poweredge.nz/'),join:await pageText(page,assignedPublicSources['Power Edge'][0]),fees:await pageText(page,assignedPublicSources['Power Edge'][3]),faq:await pageText(page,assignedPublicSources['Power Edge'][4])}));
+  const captured=capturePowerEdge(c.home,c.join,c.fees,c.faq);
+  const terms=await owned(async page=>pageText(page,'https://poweredge.nz/tc/'));
+  if(!/8\.2\. Our prices for electricity supply to your premises/i.test(terms)||!/upon you becoming our customer we will provide to you a summary[\s\S]{0,500}our prices and fees for our services/i.test(terms))throw Error('Power Edge published contract price-notice terms changed');
+  result['Power Edge']=publicScrapingEntry('Power Edge',captured,`Live residential export offer: ${captured.export_rates.year_round_nzd_per_kwh*100}c/kWh year-round and ${captured.export_rates.winter_peak_nzd_per_kwh*100}c/kWh winter peak; current service fees are GST-inclusive. FAQ states night import periods are ${captured.time_schedule.general_night_hours} generally and ${captured.time_schedule.orion_and_wellington_night_hours} on Orion/Wellington. It publishes no import rate values; terms place those in the customer summary.`,[...assignedPublicSources['Power Edge']],{captured_at:new Date().toISOString(),export_rates:captured.export_rates,service_fees:captured.service_fees,time_schedule:captured.time_schedule,free_meter_upgrade:captured.free_meter_upgrade,eligibility:captured.eligibility,terms_evidence:'Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.',pricing_gaps:['No import usage rates or daily charge are published in the checked public pages or terms. Solar export rates and conditional/event service fees are partial components only.']});
+ }catch(e){console.error('Power Edge public scrape: '+e.message);}
+
+ // Telnet: follow the public application and terms PDFs. A fee schedule route
+ // mentioned in the terms is checked and currently returns no page.
+ try{const c=await owned(async page=>{
+  const url=assignedPublicSources['Telnet Energy'][0];const text=await pageText(page,url),modernPage=await pageText(page,assignedPublicSources['Telnet Energy'][1]);const links=await pageLinks(page);
+  const app=links.find(x=>x.text==='Download application form')?.href;
+  const terms=rateSources['Telnet Energy'][3];
+  if(!app)throw Error('Telnet application link missing');
+  const application=await pdfText(page,app),termsText=await pdfText(page,terms),consumerPolicy=await pdfText(page,'https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf');
+  const feeChecks=[];
+  for(const candidate of ['https://www.telnetnz.co.nz/en/service-fees/','https://www.telnetnz.co.nz/en/energy-service-fees/']){
+   const response=await page.request.get(candidate,{timeout:10000});feeChecks.push({url:candidate,status:response.status()});
+  }
+  const sitemaps=[];for(const candidate of ['https://www.telnetnz.co.nz/sitemap.xml','https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml']){const response=await page.request.get(candidate,{timeout:12000});sitemaps.push({url:candidate,status:response.status(),routes:(await response.text()).match(/<loc>[^<]+/g)?.map(x=>x.slice(5)).filter(x=>/energy|fee|charge|rate|pricing/i.test(x))??[]});}
+  const restUrl=assignedPublicSources['Telnet Energy'].find(x=>x.includes('/wp-json/'));
+  const restResponse=await page.request.get(restUrl,{timeout:12000});const restSearch=await restResponse.text();
+  if(!restResponse.ok()||!/\[/.test(restSearch))throw Error('Telnet public WordPress search route changed');
+  const mediaUrl='https://www.telnetnz.co.nz/en/wp-json/wp/v2/media?search=energy%20fee&per_page=100',mediaResponse=await page.request.get(mediaUrl,{timeout:12000}),mediaSearch=await mediaResponse.text();
+  if(!mediaResponse.ok()||!/^\s*\[/.test(mediaSearch))throw Error('Telnet public WordPress media search route changed');
+  return {text,modernPage,app,terms,application,termsText,consumerPolicy,feeChecks,sitemaps,restSearch:{url:restUrl,status:restResponse.status(),resultCount:(JSON.parse(restSearch)||[]).length,titles:(JSON.parse(restSearch)||[]).map(x=>x.title).filter(Boolean)},mediaSearch:{url:mediaUrl,status:mediaResponse.status(),resultCount:(JSON.parse(mediaSearch)||[]).length,titles:(JSON.parse(mediaSearch)||[]).map(x=>x.title?.rendered??x.title).filter(Boolean)}};
+ });
+  const captured=captureTelnet(c.text,c.termsText,c.application,c.feeChecks,c.consumerPolicy,c.modernPage);
+  const missingRoutes=c.sitemaps.flatMap(x=>x.routes).filter(u=>/pricing|rate|fees|charges/i.test(u));
+  result['Telnet Energy']=publicScrapingEntry('Telnet Energy',captured,'Older/current public energy pages and application/terms PDFs contain no rate card. Two fee routes return 404; sitemaps expose calling-rate pages unrelated to energy. WordPress page pricing search returns '+c.restSearch.resultCount+' general pages; public media search for energy fees returns '+c.mediaSearch.resultCount+' files. No numeric plan tariff or solar buyback is published.',rateSources['Telnet Energy'],{checked_routes:[...rateSources['Telnet Energy'],c.app,c.terms,c.mediaSearch.url],sitemap_checks:c.sitemaps,rest_search:c.restSearch,media_search:c.mediaSearch,unresolved_sitemap_pricing_routes:missingRoutes,document_findings:captured.document_findings,consumer_policy_finding:captured.consumer_policy_finding,fee_page_checks:captured.fee_page_checks,solar_buyback_disclosure:'Current Telnet Energy page promotes a solar buyback plan and an exclusive new-customer rebate; no cents/kWh or rebate amount is displayed.'});
+ }catch(e){console.error('Telnet public scrape: '+e.message);}
+
+ const missing=assignedPublicNames.filter(n=>!result[n]);if(missing.length)throw Error('Assigned live scraping incomplete: '+missing.join(', '));
+ const tmp=new URL('./public-scraping-a.json.tmp',import.meta.url),out=new URL('./public-scraping-a.json',import.meta.url);
+ await writeFile(tmp,JSON.stringify(result,null,2)+'\n',{mode:0o644});await rename(tmp,out);
+ console.log('Assigned public scraping A: '+assignedPublicNames.length+'/7; '+assignedPublicNames.map(n=>n+': '+result[n].status).join('; '));
+}finally{await session.detach().catch(()=>{})}
+// connectOverCDP can keep Node's event loop alive after all owned tabs close.
+process.exit(0);

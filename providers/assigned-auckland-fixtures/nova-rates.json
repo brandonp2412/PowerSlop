@@ -1,0 +1,117 @@
+{
+  "qualification": {
+    "icp": {
+      "Name": "TEST",
+      "unmFlag__c": false
+    },
+    "isCustomer": false,
+    "isMatched": true,
+    "isValidRegion": true,
+    "mtWrap": {
+      "meterType": "Composite",
+      "variableList": [
+        "Composite"
+      ]
+    }
+  },
+  "prices": [
+    {
+      "user_type": "Standard user",
+      "quote": [
+        {
+          "camp": {
+            "Id": "a054o00000F8QRaAAN",
+            "Name": "Electricity Standard User",
+            "Type__c": "Pricing",
+            "Pricebook__c": "a0AOm00000GMXYtMAP",
+            "Pricebook__r": {
+              "Name": "Electricity Standard User",
+              "Id": "a0AOm00000GMXYtMAP"
+            }
+          },
+          "eaLevy": 0.24,
+          "gisLevy": 1.5,
+          "name": "",
+          "pbe": {
+            "Id": "a09Om00000IPWlwIAH",
+            "Name": "H_UNET_STD_OT26",
+            "Daily_Charge__c": 316.414,
+            "Pricebook__c": "a0AOm00000GMXYtMAP",
+            "Product_c__c": "a0Bo0000001htsfEAA",
+            "Variable_1__c": 26.989,
+            "Variable_2__c": 0,
+            "Variable_3__c": 0,
+            "Variable_4__c": 0,
+            "Variable_5__c": 0,
+            "Variable_6__c": 0,
+            "Meter_Type__c": "Composite",
+            "Capacity_Charge__c": 0,
+            "Demand_Charge__c": 0,
+            "Unmetered_Lighting_Charge__c": 28.357,
+            "Pricebook__r": {
+              "Pricebook_Type__c": "Standard User",
+              "Name": "Electricity Standard User",
+              "Pricing_Level__c": "1",
+              "Id": "a0AOm00000GMXYtMAP"
+            },
+            "Product_c__r": {
+              "Id": "a0Bo0000001htsfEAA",
+              "Name": "R_AKLN",
+              "Customer_Type__c": "Residential",
+              "RecordTypeId": "012o0000000kWLtAAM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "user_type": "Low user",
+      "quote": [
+        {
+          "camp": {
+            "Id": "a054o00000F8QRQAA3",
+            "Name": "Electricity Low User",
+            "Type__c": "Pricing",
+            "Pricebook__c": "a0AOm00000GMXYoMAP",
+            "Pricebook__r": {
+              "Name": "Electricity Low User",
+              "Id": "a0AOm00000GMXYoMAP"
+            }
+          },
+          "eaLevy": 0.24,
+          "gisLevy": 1.5,
+          "name": "",
+          "pbe": {
+            "Id": "a09Om00000IPjMGIA1",
+            "Name": "H_UNET_LOW_OT26",
+            "Daily_Charge__c": 180,
+            "Pricebook__c": "a0AOm00000GMXYoMAP",
+            "Product_c__c": "a0Bo0000001htsfEAA",
+            "Variable_1__c": 33.212,
+            "Variable_2__c": 0,
+            "Variable_3__c": 0,
+            "Variable_4__c": 0,
+            "Variable_5__c": 0,
+            "Variable_6__c": 0,
+            "Meter_Type__c": "Composite",
+            "Capacity_Charge__c": 0,
+            "Demand_Charge__c": 0,
+            "Unmetered_Lighting_Charge__c": 28.357,
+            "Pricebook__r": {
+              "Pricebook_Type__c": "Low User",
+              "Name": "Electricity Low User",
+              "Pricing_Level__c": "1",
+              "Id": "a0AOm00000GMXYoMAP"
+            },
+            "Product_c__r": {
+              "Id": "a0Bo0000001htsfEAA",
+              "Name": "R_AKLN",
+              "Customer_Type__c": "Residential",
+              "RecordTypeId": "012o0000000kWLtAAM"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

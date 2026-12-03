@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$HOME/powerslop"
+mkdir -p reports data/incoming
+# A second invocation must not race imports or publish over an active refresh.
+exec 9>data/report.lock
+if ! flock -n 9; then
+  echo "Powerslop refresh already running; skipping" >&2
+  exit 0
+fi
+browser_pid=
+browser_profile=
+public_cdp="${POWERSLOP_CDP:-http://127.0.0.1:9223}"
+out=
+cleanup() {
+  if [[ -n "$browser_pid" ]]; then
+    kill "$browser_pid" 2>/dev/null || true
+    wait "$browser_pid" 2>/dev/null || true
+  fi
+  if [[ -n "$browser_profile" ]]; then rm -rf -- "$browser_profile"; fi
+  if [[ -n "$out" ]]; then rm -f -- "$out"; fi
+}
+trap cleanup EXIT
+if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
+  mkdir -p "$HOME/slop/powerslop"
+  browser_profile=$(mktemp -d "$HOME/slop/powerslop/refresh-brave.XXXXXX")
+  "$POWERSLOP_REFRESH_BRAVE" --headless --no-first-run --disable-dev-shm-usage \
+    --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 \
+    --user-data-dir="$browser_profile" about:blank > reports/refresh-browser.log 2>&1 &
+  browser_pid=$!
+  for ((attempt=0; attempt<50; attempt++)); do
+    if [[ -s "$browser_profile/DevToolsActivePort" ]]; then break; fi
+    if ! kill -0 "$browser_pid" 2>/dev/null; then break; fi
+    sleep .2
+  done
+  if [[ -s "$browser_profile/DevToolsActivePort" ]] &&
+      read -r port < "$browser_profile/DevToolsActivePort" &&
+      [[ "$port" =~ ^[0-9]+$ ]]; then
+    public_cdp="http://127.0.0.1:$port"
+  else
+    echo 'Scheduled Brave startup failed; see reports/refresh-browser.log' >&2
+    exit 1
+  fi
+fi
+./bin/powerslop bills
+if ! python incoming.py > reports/incoming-files.txt; then
+  echo 'Mailbox scan failed; processing previously archived attachments' >&2
+fi
+shopt -s nullglob
+for file in data/incoming/*.eiep; do
+  if [[ ! -f "$file.ok" ]]; then
+    if ./bin/powerslop import-eiep "$file" > "$file.log.tmp" 2>&1; then
+      mv "$file.log.tmp" "$file.log"
+      touch "$file.ok"
+    else
+      mv "$file.log.tmp" "$file.log"
+      printf 'EIEP file requires review: %s\n' "$(basename "$file")" >&2
+    fi
+  fi
+done
+shopt -u nullglob
+./bin/powerslop convert-tariffs
+# Refresh the user's existing Billy results and public retail price pages.
+# A new invoice or supplier requires a new comparison profile; old estimates are not silently reused.
+POWERSLOP_CDP="$public_cdp" timeout 210 node refresh-market.mjs || echo 'Market refresh failed; previous source-dated evidence retained' >&2
+# Independent provider evidence refresh; never initiates a switch.
+POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
+POWERSLOP_CDP="$public_cdp" timeout 150 node refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
+# Only use an already authenticated session for unattended API refresh.
+# Never initiate an email login in the daily timer.
+if [[ -f data/enable-meter-api ]]; then
+  if timeout 180 node meter.mjs --full; then
+    meter_csv="${POWERSLOP_PRIVATE_DATA_DIR:-$HOME/slop/powerslop/meter-data}/powershop-half-hour.csv"
+    if [[ -f "$meter_csv" ]] && python -c '
+import json, pathlib, sys
+manifest = pathlib.Path(sys.argv[1]).with_name("powershop-meter-manifest.json")
+with manifest.open() as source:
+    data = json.load(source)
+raise SystemExit(data.get("frequency") != "THIRTY_MIN_INTERVAL" or data.get("quality") != "ACTUAL only")
+' "$meter_csv"; then
+      ./bin/powerslop import-meter "$meter_csv" || echo 'Meter import needs review' >&2
+    else
+      echo 'Fresh actual half-hour export unavailable; no import performed' >&2
+    fi
+  else
+    echo 'Portal data unavailable; existing meter history retained' >&2
+  fi
+fi
+POWERSLOP_CDP="$public_cdp" timeout 120 node refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
+out=$(mktemp reports/.report.XXXXXX)
+./bin/powerslop report > "$out"
+mv "$out" reports/latest.md
+./bin/powerslop render-html
+./bin/powerslop notify

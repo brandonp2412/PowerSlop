@@ -1,0 +1,1006 @@
+[
+  {
+    "planId": "GOODCHARGE",
+    "offer": {
+      "Id": "GOODCHARGE",
+      "CampaignId": "R2GCH2O00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "R2GCH2O00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "R2GCH2O00",
+      "packCode": "R0PPD",
+      "electricityUserType": "L",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 9,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGDY",
+          "PriceKeyDesc": "7AM - 9PM (Low User)",
+          "Charge": "34.60000000",
+          "ChargeGst": "39.79000000",
+          "ChargePpdGst": "39.79000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGDY",
+          "PriceKeyDesc": "7AM - 9PM (Low User)",
+          "Charge": "34.60000000",
+          "ChargeGst": "39.79000000",
+          "ChargePpdGst": "39.79000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGDY",
+          "PriceKeyDesc": "7AM - 9PM (Low User)",
+          "Charge": "34.60000000",
+          "ChargeGst": "39.79000000",
+          "ChargePpdGst": "39.79000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGNT",
+          "PriceKeyDesc": "9PM - 7AM (Low User)",
+          "Charge": "17.30000000",
+          "ChargeGst": "19.89500000",
+          "ChargePpdGst": "19.89500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGNT",
+          "PriceKeyDesc": "9PM - 7AM (Low User)",
+          "Charge": "17.30000000",
+          "ChargeGst": "19.89500000",
+          "ChargePpdGst": "19.89500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGNT",
+          "PriceKeyDesc": "9PM - 7AM (Low User)",
+          "Charge": "17.30000000",
+          "ChargeGst": "19.89500000",
+          "ChargePpdGst": "19.89500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "GOODCHARGE",
+    "offer": {
+      "Id": "GOODCHARGE",
+      "CampaignId": "R2GCH2O00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "R2GCH2O00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "R2GCH2O00",
+      "packCode": "R0PPD",
+      "electricityUserType": "S",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 3,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGDY",
+          "PriceKeyDesc": "7AM - 9PM",
+          "Charge": "28.70000000",
+          "ChargeGst": "33.00500000",
+          "ChargePpdGst": "33.00500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDCHRGNT",
+          "PriceKeyDesc": "9PM - 7AM",
+          "Charge": "14.10000000",
+          "ChargeGst": "16.21500000",
+          "ChargePpdGst": "16.21500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R2GCH2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge",
+          "Charge": "3.10000000",
+          "ChargeGst": "3.56500000",
+          "ChargePpdGst": "3.56500000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "FREEWEEKEND",
+    "offer": {
+      "Id": "FREEWEEKEND",
+      "CampaignId": "RCGWKO00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "RCGWKO00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "RCGWKO00",
+      "packCode": "R0PPD",
+      "electricityUserType": "S",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 3,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours",
+          "Charge": "24.80000000",
+          "ChargeGst": "28.52000000",
+          "ChargePpdGst": "28.52000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDFP",
+          "PriceKeyDesc": "Free Saturday & Sunday, 9AM - 5PM",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge",
+          "Charge": "3.10000000",
+          "ChargeGst": "3.56500000",
+          "ChargePpdGst": "3.56500000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "FREEWEEKEND",
+    "offer": {
+      "Id": "FREEWEEKEND",
+      "CampaignId": "RCGWKO00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "RCGWKO00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "RCGWKO00",
+      "packCode": "R0PPD",
+      "electricityUserType": "L",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 9,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "31.70000000",
+          "ChargeGst": "36.45500000",
+          "ChargePpdGst": "36.45500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "31.70000000",
+          "ChargeGst": "36.45500000",
+          "ChargePpdGst": "36.45500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "31.70000000",
+          "ChargeGst": "36.45500000",
+          "ChargePpdGst": "36.45500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDFP",
+          "PriceKeyDesc": "Free Saturday & Sunday, 9AM - 5PM (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDFP",
+          "PriceKeyDesc": "Free Saturday & Sunday, 9AM - 5PM (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDWKNDFP",
+          "PriceKeyDesc": "Free Saturday & Sunday, 9AM - 5PM (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RCGWKO00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "FREENIGHTS",
+    "offer": {
+      "Id": "FREENIGHTS",
+      "CampaignId": "R9GNT2O00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "R9GNT2O00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "R9GNT2O00",
+      "packCode": "R0PPD",
+      "electricityUserType": "L",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 9,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "36.00000000",
+          "ChargeGst": "41.40000000",
+          "ChargePpdGst": "41.40000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "36.00000000",
+          "ChargeGst": "41.40000000",
+          "ChargePpdGst": "41.40000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours (Low User)",
+          "Charge": "36.00000000",
+          "ChargeGst": "41.40000000",
+          "ChargePpdGst": "41.40000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTFP",
+          "PriceKeyDesc": "Free 9PM - Midnight, Monday To Friday (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTFP",
+          "PriceKeyDesc": "Free 9PM - Midnight, Monday To Friday (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTFP",
+          "PriceKeyDesc": "Free 9PM - Midnight, Monday To Friday (Low User)",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "FREENIGHTS",
+    "offer": {
+      "Id": "FREENIGHTS",
+      "CampaignId": "R9GNT2O00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "R9GNT2O00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "R9GNT2O00",
+      "packCode": "R0PPD",
+      "electricityUserType": "S",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 3,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTNFP",
+          "PriceKeyDesc": "Charged Outside of the Free Hours",
+          "Charge": "29.40000000",
+          "ChargeGst": "33.81000000",
+          "ChargePpdGst": "33.81000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "GDNGHTFP",
+          "PriceKeyDesc": "Free 9PM - Midnight, Monday To Friday",
+          "Charge": "0.00000000",
+          "ChargeGst": "0.00000000",
+          "ChargePpdGst": "0.00000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "R9GNT2O00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge",
+          "Charge": "3.00000000",
+          "ChargeGst": "3.45000000",
+          "ChargePpdGst": "3.45000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "BASIC",
+    "offer": {
+      "Id": "BASIC",
+      "CampaignId": "RPBASO00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "RPBASO00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        },
+        {
+          "mandatory": false,
+          "id": "ELEC"
+        },
+        {
+          "mandatory": false,
+          "id": "GAS"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "RPBASO00",
+      "packCode": "R0PPD",
+      "electricityUserType": "S",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 3,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "ERADECON",
+          "Registercode1": "IN-19",
+          "PriceKeyDesc": "All Day Economy",
+          "Charge": "24.40000000",
+          "ChargeGst": "28.06000000",
+          "ChargePpdGst": "28.06000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "LEVY",
+          "RateType": "LEVY",
+          "Registercode1": "",
+          "PriceKeyDesc": "Electricity Authority Levy",
+          "Charge": "0.20000000",
+          "ChargeGst": "0.23000000",
+          "ChargePpdGst": "0.23000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20261001",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRHSC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge",
+          "Charge": "2.80000000",
+          "ChargeGst": "3.22000000",
+          "ChargePpdGst": "3.22000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  },
+  {
+    "planId": "BASIC",
+    "offer": {
+      "Id": "BASIC",
+      "CampaignId": "RPBASO00",
+      "DynamicCampaignId": {
+        "Mappings": [],
+        "Default": "RPBASO00"
+      },
+      "PackCode": "R0PPD",
+      "BasePPD": "0",
+      "FixedTerm": false,
+      "Services": [
+        {
+          "mandatory": false,
+          "id": "BB"
+        },
+        {
+          "mandatory": false,
+          "id": "ELEC"
+        },
+        {
+          "mandatory": false,
+          "id": "GAS"
+        }
+      ]
+    },
+    "request": {
+      "icpNumber": "0000000000XX000",
+      "campaignId": "RPBASO00",
+      "packCode": "R0PPD",
+      "electricityUserType": "L",
+      "billingClass": "RESI",
+      "status": "connected",
+      "isUnmeteredLoad": false,
+      "registerContentCodes": [
+        "IN-19"
+      ],
+      "ami": "true",
+      "isDistributedGeneration": false,
+      "priceCategoryCode": "WRHSC"
+    },
+    "quote": {
+      "total": 7,
+      "pricingAvailable": "Y",
+      "priceList": [
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "ERADECON",
+          "Registercode1": "IN-19",
+          "PriceKeyDesc": "All Day Economy (Low User)",
+          "Charge": "28.90000000",
+          "ChargeGst": "33.23500000",
+          "ChargePpdGst": "33.23500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "ERADECON",
+          "Registercode1": "IN-19",
+          "PriceKeyDesc": "All Day Economy (Low User)",
+          "Charge": "28.90000000",
+          "ChargeGst": "33.23500000",
+          "ChargePpdGst": "33.23500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "ERADECON",
+          "Registercode1": "IN-19",
+          "PriceKeyDesc": "All Day Economy (Low User)",
+          "Charge": "28.90000000",
+          "ChargeGst": "33.23500000",
+          "ChargePpdGst": "33.23500000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "LEVY",
+          "RateType": "LEVY",
+          "Registercode1": "",
+          "PriceKeyDesc": "Electricity Authority Levy",
+          "Charge": "0.20000000",
+          "ChargeGst": "0.23000000",
+          "ChargePpdGst": "0.23000000",
+          "CurrType3": "Cents",
+          "UomTimeCat": "/KWH",
+          "PriceValidFrom": "20261001",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRCL",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRHLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        },
+        {
+          "CampaignId": "RPBASO00",
+          "RegPriceCateg": "WRNLC",
+          "RateType": "EDAILYCH",
+          "Registercode1": "",
+          "PriceKeyDesc": "Daily Charge (Low User)",
+          "Charge": "1.80000000",
+          "ChargeGst": "2.07000000",
+          "ChargePpdGst": "2.07000000",
+          "CurrType3": "Dollars",
+          "UomTimeCat": "/Day",
+          "PriceValidFrom": "20260901",
+          "PriceValidTo": "99991231"
+        }
+      ],
+      "isCapacity": false,
+      "isDemand": false
+    }
+  }
+]

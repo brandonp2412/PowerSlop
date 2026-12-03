@@ -1,0 +1,45 @@
+{
+  "text": "ICP 0000000000XX000\nSuccess - Yes, we can supply electricity to your address!\nBased on which plan suits you best, please choose either the Low or Standard user option.\nLow User\n\nBest for smaller households and/or those with gas heating using less than 9000 kWh/year.\n\nAll prices include GST and apply to new customers signing up with Toast Electric.\n\nType\tPrice\tLabel\nDaily Charge\t$1.6675\t/day\nUncontrolled\t$0.2881\t/kWh\nStandard User\n\nBest for larger all-electric homes using more than 9000 kWh/year e.g. elec bills that are over $230/month in summer and $350/month in winter.\n\nAll prices include GST and apply to new customers signing up with Toast Electric.\n\nType\tPrice\tLabel\nDaily Charge\t$2.0183\t/day\nUncontrolled\t$0.2738\t/kWh\nContinue ",
+  "tables": [
+    {
+      "label": "Best for smaller households and/or those with gas heating using less than 9000 kWh/year.\n\nAll prices include GST and apply to new customers signing up with Toast Electric.\n\nType\tPrice\tLabel\nDaily Charge\t$1.6675\t/day\nUncontrolled\t$0.2881\t/kWh",
+      "rows": [
+        [
+          "Type",
+          "Price",
+          "Label"
+        ],
+        [
+          "Daily Charge",
+          "$1.6675",
+          "/day"
+        ],
+        [
+          "Uncontrolled",
+          "$0.2881",
+          "/kWh"
+        ]
+      ]
+    },
+    {
+      "label": "Best for larger all-electric homes using more than 9000 kWh/year e.g. elec bills that are over $230/month in summer and $350/month in winter.\n\nAll prices include GST and apply to new customers signing up with Toast Electric.\n\nType\tPrice\tLabel\nDaily Charge\t$2.0183\t/day\nUncontrolled\t$0.2738\t/kWh",
+      "rows": [
+        [
+          "Type",
+          "Price",
+          "Label"
+        ],
+        [
+          "Daily Charge",
+          "$2.0183",
+          "/day"
+        ],
+        [
+          "Uncontrolled",
+          "$0.2738",
+          "/kWh"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "OPEN": {
+    "offer": "OPEN",
+    "rates": [
+      {
+        "membership": "A1",
+        "name": "Standard User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 3.3465
+          },
+          {
+            "text": "Inclusive",
+            "value": 0.2587
+          }
+        ],
+        "longDescription": "## Flat Rates\nWith Flat Rates, your electricity rates stay the same throughout the day and night. \n- You\u2019ll pay the same rate no matter when you use power.\n- Rates are based on your plan and the meter tariff. [Learn more about meter tariffs](https://ask.mercury.co.nz/app/answers/detail/a_id/117/kw/meter%20types).\n- Track your usage through the app."
+      },
+      {
+        "membership": "FLEXTOU",
+        "name": "Standard User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 3.3465
+          },
+          {
+            "text": "Peak",
+            "value": 0.315
+          },
+          {
+            "text": "Off-peak",
+            "value": 0.2133
+          }
+        ],
+        "longDescription": "## Flex Rates\nWith Flex Rates, your electricity rates change depending on the time of day. \n\n- Rates are higher during peak times and lower during off-peak times. These apply every day:\n  - Off-peak: 11.00am\u20134.59pm and 9.30pm\u20136.59am.\n  - Peak: 7.00am\u201310.59am and 5.00pm\u20139.29pm.\n- Track your usage through the app.\n- Not sure? You can change plans once per billing cycle.\n\nThe more you shift your usage to off-peak times, the more you could save. [Learn more about Flex Rates](https://www.mercury.co.nz/flex-rates).\u2028\u2028\n\n[View terms and conditions](https://www.mercury.co.nz/flex-rates-terms-and-conditions)"
+      },
+      {
+        "membership": "A1",
+        "name": "Low User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 1.725
+          },
+          {
+            "text": "Inclusive",
+            "value": 0.3326
+          }
+        ],
+        "longDescription": "## Flat Rates\nWith Flat Rates, your electricity rates stay the same throughout the day and night. \n- You\u2019ll pay the same rate no matter when you use power.\n- Rates are based on your plan and the meter tariff. [Learn more about meter tariffs](https://ask.mercury.co.nz/app/answers/detail/a_id/117/kw/meter%20types).\n- Track your usage through the app."
+      },
+      {
+        "membership": "FLEXTOU",
+        "name": "Low User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 1.725
+          },
+          {
+            "text": "Peak",
+            "value": 0.3877
+          },
+          {
+            "text": "Off-peak",
+            "value": 0.2844
+          }
+        ],
+        "longDescription": "## Flex Rates\nWith Flex Rates, your electricity rates change depending on the time of day. \n\n- Rates are higher during peak times and lower during off-peak times. These apply every day:\n  - Off-peak: 11.00am\u20134.59pm and 9.30pm\u20136.59am.\n  - Peak: 7.00am\u201310.59am and 5.00pm\u20139.29pm.\n- Track your usage through the app.\n- Not sure? You can change plans once per billing cycle.\n\nThe more you shift your usage to off-peak times, the more you could save. [Learn more about Flex Rates](https://www.mercury.co.nz/flex-rates).\u2028\u2028\n\n[View terms and conditions](https://www.mercury.co.nz/flex-rates-terms-and-conditions)"
+      }
+    ]
+  },
+  "1YEAR": {
+    "offer": "1YEAR",
+    "rates": [
+      {
+        "membership": "A1",
+        "name": "Standard User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 3.3465
+          },
+          {
+            "text": "Inclusive",
+            "value": 0.2587
+          }
+        ],
+        "longDescription": "## Flat Rates\nWith Flat Rates, your electricity rates stay the same throughout the day and night. \n- You\u2019ll pay the same rate no matter when you use power.\n- Rates are based on your plan and the meter tariff. [Learn more about meter tariffs](https://ask.mercury.co.nz/app/answers/detail/a_id/117/kw/meter%20types).\n- Track your usage through the app."
+      },
+      {
+        "membership": "FLEXTOU",
+        "name": "Standard User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 3.3465
+          },
+          {
+            "text": "Peak",
+            "value": 0.315
+          },
+          {
+            "text": "Off-peak",
+            "value": 0.2133
+          }
+        ],
+        "longDescription": "## Flex Rates\nWith Flex Rates, your electricity rates change depending on the time of day. \n\n- Rates are higher during peak times and lower during off-peak times. These apply every day:\n  - Off-peak: 11.00am\u20134.59pm and 9.30pm\u20136.59am.\n  - Peak: 7.00am\u201310.59am and 5.00pm\u20139.29pm.\n- Track your usage through the app.\n- Not sure? You can change plans once per billing cycle.\n\nThe more you shift your usage to off-peak times, the more you could save. [Learn more about Flex Rates](https://www.mercury.co.nz/flex-rates).\u2028\u2028\n\n[View terms and conditions](https://www.mercury.co.nz/flex-rates-terms-and-conditions)"
+      },
+      {
+        "membership": "A1",
+        "name": "Low User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 1.725
+          },
+          {
+            "text": "Inclusive",
+            "value": 0.3326
+          }
+        ],
+        "longDescription": "## Flat Rates\nWith Flat Rates, your electricity rates stay the same throughout the day and night. \n- You\u2019ll pay the same rate no matter when you use power.\n- Rates are based on your plan and the meter tariff. [Learn more about meter tariffs](https://ask.mercury.co.nz/app/answers/detail/a_id/117/kw/meter%20types).\n- Track your usage through the app."
+      },
+      {
+        "membership": "FLEXTOU",
+        "name": "Low User",
+        "productName": "Electricity",
+        "charges": [
+          {
+            "text": "Daily Charge",
+            "value": 1.725
+          },
+          {
+            "text": "Peak",
+            "value": 0.3877
+          },
+          {
+            "text": "Off-peak",
+            "value": 0.2844
+          }
+        ],
+        "longDescription": "## Flex Rates\nWith Flex Rates, your electricity rates change depending on the time of day. \n\n- Rates are higher during peak times and lower during off-peak times. These apply every day:\n  - Off-peak: 11.00am\u20134.59pm and 9.30pm\u20136.59am.\n  - Peak: 7.00am\u201310.59am and 5.00pm\u20139.29pm.\n- Track your usage through the app.\n- Not sure? You can change plans once per billing cycle.\n\nThe more you shift your usage to off-peak times, the more you could save. [Learn more about Flex Rates](https://www.mercury.co.nz/flex-rates).\u2028\u2028\n\n[View terms and conditions](https://www.mercury.co.nz/flex-rates-terms-and-conditions)"
+      }
+    ]
+  },
+  "catalogue": {
+    "docs": [
+      {
+        "marketingSchemeId": "1YEAR",
+        "active": true,
+        "title": "GET a $150 ELECTRICITY CREDIT*",
+        "terms": "*Terms and eligibility apply. Prices may change during the term.",
+        "mandatoryServices": [],
+        "termsLink": "https://www.mercury.co.nz/-/media/project/mercury/mercury/terms-conditions/residential/offer-terms/elec-credit/mcy00013--offer-terms-1yr-elec-190623.pdf?rev=92357b0db40d44829650ee9dab46e49e.pdf",
+        "sidebarIntro": "Offer only available to new residential customers who sign up for electricity for a 1 year term. This offer is not available in conjunction with any other offer, including bundled offers."
+      }
+    ]
+  }
+}

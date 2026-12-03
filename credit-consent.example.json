@@ -1,0 +1,15 @@
+{
+  "account": "",
+  "maildir": "",
+  "smtpAccount": "",
+  "consentEnabled": false,
+  "autoReplyEnabled": false,
+  "applicationId": "",
+  "applicationSubmittedAt": "",
+  "consentExpiresAt": "",
+  "sender": "admin1@local.energy",
+  "subject": "Credit Check Consent \u2013 Local Energy Application",
+  "trustedAuthserv": "",
+  "dkimDomain": "",
+  "messageId": ""
+}

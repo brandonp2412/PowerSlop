@@ -1,0 +1,346 @@
+{
+  "pricing_plans": [
+    {
+      "id": 60309,
+      "pricing_plan_name": "E - UNET - WRHLC - IN - LU - 12/08/2026 - Y",
+      "price_plan_desc": "Everyday All Inclusive Residential (Low User)",
+      "contract_type": "everyday_tou",
+      "plan_type": "low",
+      "default": 0,
+      "alternate_plan_id": 60310,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.4051",
+          "variable_incl_gst": "0.4659",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak": {
+          "variable_excl_gst": "0.4051",
+          "variable_incl_gst": "0.4659",
+          "tou_plus_label": "Off-peak",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-7am",
+            "Weekends": "12am-11:59pm"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak"
+        ],
+        "fixed_excl_gst": "1.8000",
+        "fixed_incl_gst": "2.0700"
+      },
+      "solar_tou_plus": {},
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60309,
+      "app_price_plan_label": "Your Everyday rates are...",
+      "signup_price_plan_blurb": "This is our simplest power plan, it has flat power rates and comes with no disconnection fees.",
+      "signup_price_plan_label": "Everyday"
+    },
+    {
+      "id": 60310,
+      "pricing_plan_name": "E - UNET - WRHSC - IN - SU - 12/08/2026 - Y",
+      "price_plan_desc": "Everyday All Inclusive Residential (Standard User)",
+      "contract_type": "everyday_tou",
+      "plan_type": "standard",
+      "default": 1,
+      "alternate_plan_id": 60309,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.4051",
+          "variable_incl_gst": "0.4659",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak": {
+          "variable_excl_gst": "0.4051",
+          "variable_incl_gst": "0.4659",
+          "tou_plus_label": "Off-peak",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-7am",
+            "Weekends": "12am-11:59pm"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak"
+        ],
+        "fixed_excl_gst": "1.8000",
+        "fixed_incl_gst": "2.0700"
+      },
+      "solar_tou_plus": {},
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60310,
+      "app_price_plan_label": "Your Everyday rates are...",
+      "signup_price_plan_blurb": "This is our simplest power plan, it has flat power rates and comes with no disconnection fees.",
+      "signup_price_plan_label": "Everyday"
+    },
+    {
+      "id": 61309,
+      "pricing_plan_name": "MM - UNET - WRHLC - IN - LU - 19/08/2026 - Y",
+      "price_plan_desc": "MoveMaster All Inclusive Residential (Low User)",
+      "contract_type": "movemaster_tou",
+      "plan_type": "low",
+      "default": 0,
+      "alternate_plan_id": 61310,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.5231",
+          "variable_incl_gst": "0.6016",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak_shoulder": {
+          "variable_excl_gst": "0.3923",
+          "variable_incl_gst": "0.4512",
+          "tou_plus_label": "Off-peak shoulder",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-11pm",
+            "Weekends": "7am-11pm"
+          }
+        },
+        "off_peak_night": {
+          "variable_excl_gst": "0.1569",
+          "variable_incl_gst": "0.1804",
+          "tou_plus_label": "Off-peak night",
+          "display_text": {
+            "Every day": "11pm-7am"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak_shoulder",
+          "off_peak_night"
+        ],
+        "fixed_excl_gst": "1.3900",
+        "fixed_incl_gst": "1.6000"
+      },
+      "solar_tou_plus": {
+        "peak": {
+          "band_name": "Peak",
+          "display_text": [
+            "Weekdays 7am-9am, 5pm-9pm"
+          ],
+          "price_excl_gst": 0.2,
+          "price_incl_gst": 0.23,
+          "band_percentage": 7
+        },
+        "off_peak": {
+          "band_name": "Off-peak",
+          "display_text": [
+            "Weekdays 9am-5pm, 9pm-7am",
+            "Weekends 12am-11:59pm"
+          ],
+          "price_excl_gst": 0.1,
+          "price_incl_gst": 0.115,
+          "band_percentage": 93
+        }
+      },
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60309,
+      "app_price_plan_label": "Your MoveMaster rates are...",
+      "signup_price_plan_blurb": "Save by shifting when you use power. Cheaper rates on weekdays (9am–5pm & 9pm–7am) and all day weekends, with our lowest rates overnight (11pm–7am).",
+      "signup_price_plan_label": "MoveMaster"
+    },
+    {
+      "id": 61310,
+      "pricing_plan_name": "MM - UNET - WRHSC - IN - SU - 19/08/2026 - Y",
+      "price_plan_desc": "MoveMaster All Inclusive Residential (Standard User)",
+      "contract_type": "movemaster_tou",
+      "plan_type": "standard",
+      "default": 1,
+      "alternate_plan_id": 61309,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.4687",
+          "variable_incl_gst": "0.5390",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak_shoulder": {
+          "variable_excl_gst": "0.3516",
+          "variable_incl_gst": "0.4043",
+          "tou_plus_label": "Off-peak shoulder",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-11pm",
+            "Weekends": "7am-11pm"
+          }
+        },
+        "off_peak_night": {
+          "variable_excl_gst": "0.1406",
+          "variable_incl_gst": "0.1617",
+          "tou_plus_label": "Off-peak night",
+          "display_text": {
+            "Every day": "11pm-7am"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak_shoulder",
+          "off_peak_night"
+        ],
+        "fixed_excl_gst": "2.1700",
+        "fixed_incl_gst": "2.5000"
+      },
+      "solar_tou_plus": {
+        "peak": {
+          "band_name": "Peak",
+          "display_text": [
+            "Weekdays 7am-9am, 5pm-9pm"
+          ],
+          "price_excl_gst": 0.2,
+          "price_incl_gst": 0.23,
+          "band_percentage": 7
+        },
+        "off_peak": {
+          "band_name": "Off-peak",
+          "display_text": [
+            "Weekdays 9am-5pm, 9pm-7am",
+            "Weekends 12am-11:59pm"
+          ],
+          "price_excl_gst": 0.1,
+          "price_incl_gst": 0.115,
+          "band_percentage": 93
+        }
+      },
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60310,
+      "app_price_plan_label": "Your MoveMaster rates are...",
+      "signup_price_plan_blurb": "Save by shifting when you use power. Cheaper rates on weekdays (9am–5pm & 9pm–7am) and all day weekends, with our lowest rates overnight (11pm–7am).",
+      "signup_price_plan_label": "MoveMaster"
+    },
+    {
+      "id": 57263,
+      "pricing_plan_name": "SS - UNET - WRHLC - IN - LU - 02/06/2026 - Y",
+      "price_plan_desc": "Sunday Saver All Inclusive Residential (Low User)",
+      "contract_type": "prepay_tou",
+      "plan_type": "low",
+      "default": 0,
+      "alternate_plan_id": 57264,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.3563",
+          "variable_incl_gst": "0.4097",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak": {
+          "variable_excl_gst": "0.3206",
+          "variable_incl_gst": "0.3687",
+          "tou_plus_label": "Off-peak",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-7am",
+            "Saturdays": "12am-11:59pm"
+          }
+        },
+        "free_sunday": {
+          "variable_excl_gst": "0.0000",
+          "variable_incl_gst": "0.0000",
+          "tou_plus_label": "Free Sunday",
+          "display_text": {
+            "Sundays": "12am-11:59pm"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak",
+          "free_sunday"
+        ],
+        "fixed_excl_gst": "1.8000",
+        "fixed_incl_gst": "2.0700"
+      },
+      "solar_tou_plus": {},
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60309,
+      "app_price_plan_label": "Your Sunday Saver rates are...",
+      "signup_price_plan_blurb": "Pay $250 in advance, and we'll give you <b>Free Sundays for the first year (12:00am-11:59pm),</b> better off-peak (9am–5pm & 9pm–7am) + Saturday and a free Hour of Power every day.",
+      "signup_price_plan_label": "Sunday Saver"
+    },
+    {
+      "id": 57264,
+      "pricing_plan_name": "SS - UNET - WRHSC - IN - SU - 02/06/2026 - Y",
+      "price_plan_desc": "Sunday Saver All Inclusive Residential (Standard User)",
+      "contract_type": "prepay_tou",
+      "plan_type": "standard",
+      "default": 1,
+      "alternate_plan_id": 57263,
+      "is_solar_tou": false,
+      "flat": {},
+      "tou": {},
+      "tou_plus": {
+        "peak": {
+          "variable_excl_gst": "0.3281",
+          "variable_incl_gst": "0.3773",
+          "tou_plus_label": "Peak",
+          "display_text": {
+            "Weekdays": "7am-9am, 5pm-9pm"
+          }
+        },
+        "off_peak": {
+          "variable_excl_gst": "0.2953",
+          "variable_incl_gst": "0.3396",
+          "tou_plus_label": "Off-peak",
+          "display_text": {
+            "Weekdays": "9am-5pm, 9pm-7am",
+            "Saturdays": "12am-11:59pm"
+          }
+        },
+        "free_sunday": {
+          "variable_excl_gst": "0.0000",
+          "variable_incl_gst": "0.0000",
+          "tou_plus_label": "Free Sunday",
+          "display_text": {
+            "Sundays": "12am-11:59pm"
+          }
+        },
+        "interval_types": [
+          "peak",
+          "off_peak",
+          "free_sunday"
+        ],
+        "fixed_excl_gst": "2.3200",
+        "fixed_incl_gst": "2.6700"
+      },
+      "solar_tou_plus": {},
+      "pricing_type": "tou_plus",
+      "feed_in_tariffs": {},
+      "compare_pricing_plan_id": 60310,
+      "app_price_plan_label": "Your Sunday Saver rates are...",
+      "signup_price_plan_blurb": "Pay $250 in advance, and we'll give you <b>Free Sundays for the first year (12:00am-11:59pm),</b> better off-peak (9am–5pm & 9pm–7am) + Saturday and a free Hour of Power every day.",
+      "signup_price_plan_label": "Sunday Saver"
+    }
+  ],
+  "default_contract_type": "movemaster_tou",
+  "service_type": "electricity"
+}

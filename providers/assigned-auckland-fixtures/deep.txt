@@ -1,0 +1,244 @@
+English
+Pricing
+We work hard to lower your energy cost.
+
+Below are our standard electricity tariffs and our full schedule of service fees. If you have a solar project with us, we will offer a deep discount for you. Install more, save more.
+
+For questions please feel free to contact us.
+
+Electricity tariffs
+
+Prices on this page are our published list prices. If you joined through an agent, property manager, or builder partner, please ask them for your price — it may be lower than the list rates below.
+
+We publish current list prices and upcoming plan changes below. Which plan suits you depends on how you use electricity, whether the site is occupied, and whether you apply for Low Fixed Charge while it remains available.
+
+Current (from now)
+Standard Anytime
+
+Product ID: DEEP-STD-ANY
+
+Homes that prefer a single anytime usage rate. Default plan unless a Low Fixed Charge application is approved.
+
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$2.6957 per day	$3.1001 per day
+Usage charge	$0.3235 per kWh	$0.3720 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+Low Fixed Charge Anytime
+
+Product ID: DEEP-LFC-ANY
+
+Homes using less than about 8,000 kWh per year at a principal place of residence. Lower daily charge, higher usage rate.
+
+Application required. This plan is only for a residential principal place of residence. Until an application is approved, Standard rates apply. Holiday homes, vacant properties, construction sites, and short-term rentals are not eligible.
+
+Under Electricity Authority rules, Low Fixed Charge plans will no longer be available from 1 April 2027. Until then this plan remains open to eligible customers who apply.
+
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$1.8000 per day	$2.0700 per day
+Usage charge	$0.3643 per kWh	$0.4189 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+From 1 January 2027
+
+From 1 January 2027 we add an optional Standard Saver Flex plan (time-of-use pricing). Daily charges stay the same as today’s Standard Anytime. Off-peak rates are lower so shifting usage can cost less. Saver Flex is available on application if your account is in good standing — see eligibility under the plan. Optional structure only — not a general price rise.
+
+Time-of-use peak periods: 07:00–11:00; 17:00–22:00 every day, year-round. All other times are off-peak.
+
+Standard Saver Flex
+
+Product ID: DEEP-STD-TOU
+
+Time-of-use alternative to Standard Anytime for homes that can shift some usage outside peak hours. Same daily charge as Standard Anytime; shifting off-peak can cost less than Anytime.
+
+Application required.
+
+Effective from 1 January 2027.
+
+Eligibility:
+
+Account in good standing: at least three completed billing cycles with on-time payment, and no arrears at application (and no disconnection/debt-collection pathway for non-payment in the previous 12 months).
+Residential principal place of residence only (not builder, vacant, or short-stay).
+Average usage of at least 5 kWh per day over the most recent 90 days.
+Communicating half-hourly smart meter required.
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$2.6957 per day	$3.1001 per day
+Peak usage (7–11am and 5–10pm every day)	$0.3587 per kWh	$0.4125 per kWh
+Off-peak usage (all other times)	$0.2418 per kWh	$0.2781 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+From 1 April 2027 (pre-release)
+
+From 1 April 2027 Low Fixed Charge plans end (regulatory phase-out). We will also update list prices and add builder/vacant and optional free-hours plans. Figures below for 1 April 2027 are pre-release list rates and remain subject to change; final prices will be confirmed with at least 30 days’ notice before they take effect.
+
+Standard Anytime
+
+Product ID: DEEP-STD-ANY-202704
+
+Pre-release list price — to be confirmed with at least 30 days’ notice before it takes effect.
+
+Pre-release list price from 1 April 2027 after Low Fixed Charge ends. Agents and partners may offer a lower contracted price. Subject to change before confirmation.
+
+Effective from 1 April 2027.
+
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$3.0987 per day	$3.5635 per day
+Usage charge	$0.3714 per kWh	$0.4271 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+Standard Saver Flex
+
+Product ID: DEEP-STD-TOU-202704
+
+Pre-release list price — to be confirmed with at least 30 days’ notice before it takes effect.
+
+Pre-release Saver Flex list price from 1 April 2027. Peak every day 7–11am and 5–10pm; all other times off-peak. Subject to change before confirmation.
+
+Application required.
+
+Effective from 1 April 2027.
+
+Eligibility:
+
+Account in good standing: at least three completed billing cycles with on-time payment, and no arrears at application (and no disconnection/debt-collection pathway for non-payment in the previous 12 months).
+Residential principal place of residence only (not builder, vacant, or short-stay).
+Average usage of at least 5 kWh per day over the most recent 90 days.
+Communicating half-hourly smart meter required.
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$3.0987 per day	$3.5635 per day
+Peak usage (7–11am and 5–10pm every day)	$0.4189 per kWh	$0.4817 per kWh
+Off-peak usage (all other times)	$0.3192 per kWh	$0.3671 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+Builder / Vacant Anytime
+
+Product ID: DEEP-BUILD-ANY-202704
+
+Pre-release list price — to be confirmed with at least 30 days’ notice before it takes effect.
+
+Construction sites, vacant properties, and other non-principal-place supply. Higher daily list charge reflects network fixed costs when usage is low. Not a residential Low Fixed Charge plan. Partners may receive a discount off this list. Subject to change before confirmation.
+
+Effective from 1 April 2027.
+
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$3.5119 per day	$4.0387 per day
+Usage charge	$0.3618 per kWh	$0.4161 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+Standard Free Hours
+
+Product ID: DEEP-STD-FREE-202704
+
+Pre-release list price — to be confirmed with at least 30 days’ notice before it takes effect.
+
+Optional residential plan: choose any continuous two hours between 10pm and 2am for free usage each day; all other usage is charged at the rate below. Intended for occupied homes that can shift load into that window. Subject to change before confirmation.
+
+Effective from 1 April 2027.
+
+Eligibility:
+
+Residential principal place of residence only (not builder, vacant, or short-stay).
+Must have been continuously supplied by us for at least three completed billing cycles.
+No arrears at application (and no disconnection/debt-collection pathway for non-payment in the previous 12 months).
+Communicating half-hourly smart meter required.
+Free window may be changed at most once per calendar month.
+Charge	Excl. GST	Incl. GST
+Daily fixed charge	$3.0987 per day	$3.5635 per day
+Free usage (chosen continuous 2 hours between 22:00 and 02:00)	$0.0000 per kWh	$0.0000 per kWh
+Usage at all other times	$0.3527 per kWh	$0.4056 per kWh
+Electricity Authority levy	$0.0019 per kWh	$0.0022 per kWh
+
+GST-inclusive amounts are rounded to four decimal places. The Electricity Authority levy may change from time to time.
+
+Other Services Fees
+
+Fees for optional or non-standard services.
+
+Service	Fee	Cost basis	Consumer care and hardship
+Account setup / onboarding	$0.00	Digital account setup and registry administration.	Always free.
+Reconnection (standard business hours)	$132.25
+($115.00 + GST)
+	Business-hours reconnection, including job coordination.	Can be waived, reduced, or spread into affordable instalments under our hardship policy.
+Reconnection (urgent / after hours)	$287.50
+($250.00 + GST)
+	Urgent or after-hours reconnection call-out.	We will always tell you about the lower-cost next-business-day option first. Hardship waivers apply.
+Disconnection (remote)	$172.50
+($150.00 + GST)
+	Remote disconnection of supply at the meter.	If you are selling, ask the new owner to switch to their chosen retailer on settlement day to avoid this fee. Never charged to verified medically dependent consumers. Eligible for hardship waiver.
+Disconnection (demolish)	$368.00
+($320.00 + GST)
+	On-site disconnection for demolition or permanent removal of supply.	Never charged to verified medically dependent consumers. Eligible for hardship waiver.
+Late payment administration fee	$11.50
+($10.00 + GST)
+	Follow-up on overdue accounts outside hardship arrangements.	$0 for customers in financial hardship, on an agreed payment arrangement, or working with a support agency such as MoneyTalks or MSD.
+Special meter read	$28.75
+($25.00 + GST)
+	Non-standard manual meter read at the premises.	Waived if the read is needed because of a billing dispute or a meter fault.
+Meter testing	$172.50
+($150.00 + GST)
+	Independent meter accuracy test.	Free if the meter is found to be faulty or non-compliant.
+New connection	$322.00
+($280.00 + GST)
+	Physical connection of a new ICP to the network (for example a newly built property). Not an account setup fee.	Switching an existing connected property to us is free.
+BTS to Permanent	$161.00
+($140.00 + GST)
+	Converting builder temporary supply (BTS) to permanent supply when the temporary stage was started with another retailer.	Waived if the temporary / earlier stage was already supplied by us.
+Meter upgrade (solar / distributed generation)	$218.50
+($190.00 + GST)
+	Changing or reconfiguring a meter so it can record export from solar or other distributed generation. Notify us before you install.	We will confirm the fee before booking.
+Site visit	$172.50
+($150.00 + GST)
+	Technician visit to the premises at your request, or to investigate a supply or metering issue, not covered by another fee on this page.	Waived if the visit finds a meter fault or a distributor network / line fault.
+Special matters and penalties
+
+These apply only in exceptional cases such as unauthorised work, meter tampering, or unlawful use of supply. They are separate from ordinary service fees.
+
+Service	Fee	Cost basis	Conditions
+Solar / DG installed without notice	$57.50
+($50.00 + GST)
+	You must notify us before installing solar or other distributed generation. If you install first without notice, export will not earn credit until we are notified and metering is upgraded.	Processing fee charged on top of the meter upgrade fee. Not eligible for hardship waiver.
+Meter bridging / seal tampering penalty	$575.00
+($500.00 + GST)
+	Additional penalty if a meter is found bridged, bypassed, or with a broken or missing seal. Charged on top of the site visit fee.	Not eligible for hardship waiver. Serious cases may be referred to Police or other authorities.
+Reconnection after illegal cultivation disconnection	$1,437.50
+($1,250.00 + GST)
+	If supply is used for illegal cannabis cultivation, we may disconnect immediately and notify Police.	Not eligible for hardship waiver. Reconnection requires payment of this fee and a Police release report.
+Financial hardship and fee waivers
+
+If you are experiencing financial difficulty, or you are on a payment plan we have agreed with you, you may be eligible for a full fee waiver, a reduced fee, or interest-free instalments. We don't want fees to stand in the way of getting your power restored. Please talk to us as early as you can. You can read more in clauses 7.5 to 7.7 of our Consumer Care Policy.
+
+Bonds
+
+In some situations we may ask for a bond, for example if you don't have a satisfactory payment or credit record, or if your supply has been disconnected and you have applied to be reconnected. If we need a bond:
+
+we will tell you in writing how much it is, when it is due, and why we need it;
+it will not be more than NZ$500, and you will have 14 days to pay it;
+we hold it in a separate account and it does not earn interest; and
+we will repay it within 1 month of you ceasing to be our customer, once everything you owe us has been paid. We may repay it sooner if you have met all your account obligations for at least 12 months.
+
+Full details are in clause 10 of our Terms and Conditions.
+
+Changes to our prices
+
+We publish all tariffs and service fees on this page so you can review them before signing up or requesting any non-standard field service. We will give you at least 30 days' notice before changing our prices, as set out in clause 33 of our Terms and Conditions.
+
+Free quotation
+
+Feel free to contact us for a free, no obligation quotation. Please have this ready for us:
+
+Your home address
+Your contact number
+Your recent electricity bills so we can evaluate how much we can offer to save you
+Our Impact
+Our Culture
+What We Do
+Residential Solar Systems
+Solar Farms
+Solar on Water Surface
+Mass Battery Systems
+Carport
+Sustainable energy planning
+Help
+FAQ
+Outages
+Moving house
+Selling your home
+Join Us
+Contact
+
+© 2026 Deep Energy Limited.
+Terms & Conditions · Consumer Care · Moving · Selling · Outages

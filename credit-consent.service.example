@@ -1,0 +1,7 @@
+[Unit]
+Description=Powerslop opt-in credit consent
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 %h/powerslop/credit_consent.py --automatic

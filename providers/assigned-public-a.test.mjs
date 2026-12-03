@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {adonisPublicRates,parseAdonisFeeSchedule,captureAssignedPublic,capturePulse,parsePulseSelectraReference,capturePowerEdge,assignedPublicSources,parseCnergyPublicClient,parseCnergyPublicRates,captureStackRates,parseAoteaNetworkSchedules,parseVectorTransmissionSchedule,parseIntellihubMeteringSupport,parseAoteaBillingFAQ} from './assigned-public-a.mjs';
+
+test('Adonis current public Auckland cards retain daily, usage, levy, schedule and future export separately',()=>{
+ const r=adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8'));
+ assert.deepEqual(r.rates.map(x=>[x.Daily,x.Peak,x.OffPeak]),[[2.35,.303,.266],[3.55,.324,.266],[2.35,.351,.351]]);
+ assert.match(r.rates[0].PeakSchedule,/0700 to 1100/);assert.equal(r.rates[0].WeekendSchedule,'All Times');
+ assert.equal(r.notYetAvailableExportRate,-.12);
+ assert.throws(()=>adonisPublicRates(readFileSync(new URL('./assigned-auckland-fixtures/adonis.txt',import.meta.url),'utf8').replaceAll('$0.0020','unknown')));
+});
+
+test('assigned public scraping distinguishes Pulse partial published offer from quote-only tariffs',()=>{
+ const pulse=captureAssignedPublic('Pulse Energy Alliance','Anytime Plan. Power Shift Plan. Half price weekends.',{promoText:'GET $180 OFF YOUR FIRST BILL. New residential electricity customers.'});
+ assert.equal(pulse.Status,'scraped');assert.equal(pulse.partial_components.signup_credit_nzd,180);
+ const stack=captureAssignedPublic('Stack Energy','One invoice makes a quick, easy quote. After reviewing your quote request, we will email you an offer.');
+ assert.equal(stack.Status,'no_public_tariff');assert.ok(stack.Note.length>=100);
+ assert.ok(assignedPublicSources['Power Edge'].includes('https://poweredge.nz/joinnow/'));
+ assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://signup.pulseenergy.co.nz/home/getDataFromBackend'));
+ assert.ok(assignedPublicSources['Power Edge'].includes('https://poweredge.nz/tc/'));
+ assert.ok(assignedPublicSources['Telnet Energy'].some(x=>x.includes('/wp-json/wp/v2/search')));
+});
+
+test('Pulse captures Power Shift time windows and smart-meter qualification while keeping unknown rates unpriced',()=>{
+ const result=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.', 'GET $180 OFF YOUR FIRST BILL', [], 'Public ICP price preview returned no rates', 'Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','Half Price Weekends: Saturday 12am - Sunday 11:59pm.','Pricing Plan Change (one free change per annum) $15.00','To see what your electricity rates would be, please leave your details below and our team will be in touch. Name Phone Email');
+ assert.equal(result.partial_components.power_shift_peak_hours,'07:00–11:00 and 17:00–21:00');assert.equal(result.partial_components.power_shift_night_hours,'23:00–07:00');assert.equal(result.partial_components.weekend_discount_period,'Saturday 00:00 through Sunday 23:59 at half price (current Help Centre definition)');assert.equal(result.service_fees[0].amount,15);assert.ok(result.service_fees[0].first_per_year_free);assert.match(result.public_rate_contact_flow,/name, phone and email/);assert.equal(result.partial_components.unit_rates_and_discounted_amounts_published,false);assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://pulseenergy.co.nz/power-shift-plan/'));
+});
+
+test('Pulse Power Shift product schedule normalizes included delivery charges and fair-use rules without inventing rates',()=>{
+ const schedule='Eligibility: have an eligible, and actively communicating, electricity smart meter. be supplied electricity by Pulse Energy at your primary residence. Rates: Your Energy rates include Delivery Charges, Network Services, Metering, Billing and Administration Charges and the Electricity Authority Levy. Fair Use: If your weekend consumption is over 50% of your total consumption, we may move you to an alternative plan with 30 days notice.';
+ const result=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','Half Price Weekends: Saturday 12am - Sunday 11:59pm.','','',schedule,'Enter your address below to view what your rates would be on the Power Shift plan. If you’d like to change your plan, complete your contact details on the form.');
+ assert.equal(result.partial_components.power_shift_product_schedule.numeric_rates_published,false);
+ assert.equal(result.partial_components.power_shift_product_schedule.daily_charge_weekend,'Standard daily charge applies during weekend discount period.');
+ assert.equal(result.partial_components.power_shift_product_schedule.included_components.length,6);
+ assert.match(result.partial_components.power_shift_product_schedule.fair_use,/30 days notice/);
+ assert.equal(result.partial_components.power_shift_address_quote.rates_returned,false);
+ assert.match(result.partial_components.power_shift_address_quote.configured_property_lookup_result,/OpenJev filled the ordinary address field[\s\S]*getICPFromEMI[\s\S]*HTTP 503/);
+ assert.ok(assignedPublicSources['Pulse Energy Alliance'].includes('https://pulseenergy.co.nz/power-shift-rates/'));
+ assert.throws(()=>capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','Half Price Weekends: Saturday 12am - Sunday 11:59pm.','','','numeric price added'));
+});
+
+test('Pulse third-party Auckland rate card is parsed only as a dated comparable reference',()=>{
+ const text='Power Shift Plan Low User Uncontrolled · Power Shift $3,264/year Daily 207.00c Weekdays - peak 50.65c Weekdays - off-peak 40.60c Weekdays - night 34.17c Power Shift Plan Uncontrolled · Power Shift +$54 $3,318/year Daily 322.00c Weekdays - peak 44.59c Weekdays - off-peak 34.50c Weekdays - night 28.05c Anytime Plan $3,711/year';
+ const r=parsePulseSelectraReference(text,'2026-10-13','2026-12-03T00:00:00Z');
+ assert.equal(r.daily_nzd_per_day,3.22);assert.equal(r.weekday_peak_nzd_per_kwh,.4459);assert.equal(r.weekday_off_peak_nzd_per_kwh,.345);assert.equal(r.weekday_night_nzd_per_kwh,.2805);assert.equal(r.typical_annual_price_nzd,3318);assert.equal(r.typical_annual_usage_kwh,7000);assert.equal(r.page_last_updated,'2026-10-13');assert.match(r.data_basis,/third-party comparable rate reference/);
+ assert.throws(()=>parsePulseSelectraReference(text.replace('Daily 322.00c','Daily unknown'),'2026-10-13'));
+});
+
+test('Power Edge captures the new GST-inclusive service fee card without treating event charges as recurring rates',()=>{
+ const home='We exclusively serve owners of solar systems in New Zealand. Residential: Winter Peak of 27c and 17c Year round export rates. We upgrade your meter and this will be FREE of charge, with minimum of 12 months, with exemption of The Line Company network.';
+ const fees='Bond (minimum charge where applicable) Residential $150. Each new installation control point up to $250. Including check or final read $35. Smart meter remote connection/disconnection $50. Paper bill / Non Direct Debit customer $10. Late Payment Interest 2% per month. Contract breaking fees (applicable for 24 months only) $150. All fees include GST.';
+ const faq='In general, Night rate is 11PM to 7AM 7 days a week. For Orion Network and Wellington Electricity connections, it is 9PM to 7AM 7 days a week.';
+ const r=capturePowerEdge(home,'',fees,faq);assert.equal(r.service_fees.length,7);assert.ok(r.service_fees.every(x=>x.gstInclusive&&x.conditional_or_event_based));assert.equal(r.export_rates.year_round_nzd_per_kwh,.17);assert.equal(r.time_schedule.general_night_hours,'23:00–07:00 daily');assert.equal(r.time_schedule.orion_and_wellington_night_hours,'21:00–07:00 daily');assert.throws(()=>capturePowerEdge(home,'',fees.replace('All fees include GST','GST basis unclear')));
+});
+
+test('Stack records failed Jev and Patchright quote preview without submitting lead',()=>{
+ const r=captureAssignedPublic('Stack Energy','One invoice makes a quick, easy quote. After reviewing your quote request, we will email you an offer.');
+ assert.equal(r.Status,'no_public_tariff');
+ assert.ok(assignedPublicSources['Stack Energy'].includes('https://app.cnergy.co.nz/quote'));
+});
+
+test('C+nergy public ICP RPC captures full GST-inclusive daily and usage tariff',()=>{
+ const scripts=['(0,t.eI)("https://pricing.supabase.co","sb_publishable_publickey123")','o.O.rpc("get_public_intake_rates",{p_type:eS.account_type,p_icp:eF})'];
+ const client=parseCnergyPublicClient(scripts);assert.equal(client.projectUrl,'https://pricing.supabase.co');
+ const fixture=[{daily_rate:2.60,volume_rate:0.21}];
+ assert.deepEqual([parseCnergyPublicRates(fixture).Daily,parseCnergyPublicRates(fixture).Volume],[2.6,.21]);
+ const result=captureStackRates('One invoice is all it takes for a quick, easy quote.','All available plans are published at www.cnergy.co.nz. All charges are stated inclusive of GST unless otherwise indicated.','After reviewing your quote request, we will email you an offer. Which address is the quote for?','Which address is the quote for?',scripts,fixture);
+ assert.equal(result.Status,'scraped');assert.equal(result.rates[0].TaxBasis,'GST-inclusive per C+nergy residential terms section 7.6');assert.equal(result.rates[0].EffectiveDate,null);
+ assert.throws(()=>parseCnergyPublicRates([]));assert.throws(()=>parseCnergyPublicRates([{daily_rate:2.6}]));assert.throws(()=>parseCnergyPublicRates([...fixture,...fixture]));
+});
+
+test('Aotea PDF parser normalizes current residential TOU delivery rates and GST',()=>{
+ const row='NETWORK PRICING SCHEDULE Vector Electricity — Northern Network · Northland · Effective 1 April 2026 TOU Period Definitions Peak every day June to August. Off-peak all remaining periods. Residential and General Network Rates (excl. GST) Full delivery price including distribution and transmission. Residential Standard — TOU Controlled 192.20 10.47 0.00 — (5.24) 0.00 WRHSC All prices exclude GST.';
+ const schedules=['one','two','three'].map(x=>({source:`https://framerusercontent.com/assets/${x}.pdf`,effectiveDate:'1 April 2026',extracted:row}));
+ const result=parseAoteaNetworkSchedules(schedules)[0];assert.equal(result.network,'Vector Electricity — Northern Network');assert.equal(result.rates[0].category,'WRHSC');assert.equal(result.rates[0].daily_nzd_ex_gst,1.922);assert.equal(result.rates[0].peak_nzd_per_kwh_ex_gst,.1047);assert.equal(result.rates[0].injection_peak_credit_nzd_per_kwh_ex_gst,-.0524);assert.equal(result.rates[0].peak_nzd_per_kwh_inc_gst,.120405);assert.match(result.period_definitions,/Peak every day/);assert.throws(()=>parseAoteaNetworkSchedules(schedules.map(x=>({...x,extracted:x.extracted.replace('All prices exclude GST','GST unclear')}))));
+});
+
+test('Aotea parser normalizes all published regional schedules including extracted line wraps',()=>{
+ const data=JSON.parse(readFileSync(new URL('../public-scraping-a.json',import.meta.url),'utf8'));
+ const schedules=data['Aotea Energy'].regional_network_schedules;
+ const tables=parseAoteaNetworkSchedules(schedules);
+ assert.equal(tables.length,4);
+ assert.deepEqual(tables.map(x=>x.rates.length),[3,4,6,6]);
+ assert.equal(tables[1].rates.find(x=>x.category==='URES').weekend_nzd_per_kwh_ex_gst,.045);
+ assert.equal(tables[1].rates.find(x=>x.category==='RSU').weekend_nzd_per_kwh_inc_gst,.04186);
+ assert.equal(tables[1].rates.find(x=>x.category==='RSC').super_off_peak_nzd_per_kwh_ex_gst,0);
+ const vector=tables.find(x=>x.network.includes('Auckland Network'));
+ assert.equal(vector.rates.find(x=>x.category==='ARHLD').category_name,'Residential Low User — TOU DER');
+ assert.equal(vector.rates.find(x=>x.category==='ARHLD').daily_nzd_ex_gst,0.9);
+ assert.ok(Math.abs(vector.rates.find(x=>x.category==='ARHLD').peak_nzd_per_kwh_ex_gst-0.144)<1e-12);
+});
+
+test('Aotea billing FAQ retains the published $20 price and switch contradiction without resolving eligibility',()=>{
+ const faq=parseAoteaBillingFAQ("What does the power plan cost? $20 a month, and that's the whole fee. There's no markup on power – energy, lines and network charges are all passed through at cost. Why do I need to be on your power plan? To trade on the wholesale market, you need a licensed electricity retailer. We're yours. Do I have to switch from my current provider? Yes. We handle the switchover as part of getting you set up.");
+ assert.equal(faq.plan_fee_nzd_per_month,20);assert.match(faq.switching_statement,/must switch/);assert.match(faq.conflicts_with_power_plan_page,/optional/);assert.throws(()=>parseAoteaBillingFAQ('Plan costs are private'));
+});
+
+test('Vector public schedule normalizes Auckland and Northern GXP transmission rates and allocation formula',()=>{
+ const fixture='Electricity prices effective 1 April 2026 Prices for transmission (excluding GST) Network GXP Code GXP name $/month per 1/1000% Auckland and Northern HEP Hepburn Road 15.9300 Auckland HOB Hobson Street 9.5026 MNG Mangere 15.3096 OTA Otahuhu 7.1752 PAK Pakuranga 15.8206 PEN Penrose 49.8653 ROS Mount Roskill 17.1256 TAK Takanini 12.8023 WIR Wiri 13.4538 Northern ALB Albany 23.1156 HEN Henderson 11.3855 LFD Lichfield 1.1637 SVL Silverdale 10.3264 WEL Wellsford 4.2908 WRD Wairau Road 9.1003 Monthly invoice amount Traders’ and direct billed customers’ Grid Exit Point (GXP) percentage shares are calculated using historic GXP total energy usage (year to September 2025). Customer’s GXP percentage share x GXP price for transmission x 100,000';
+ const r=parseVectorTransmissionSchedule(fixture);assert.equal(r.rates.length,15);assert.equal(r.rates.find(x=>x.gxp_code==='PEN').monthly_nzd_per_0_001_percent_gxp_share_ex_gst,49.8653);assert.equal(r.rates.find(x=>x.gxp_code==='HEP').region,'Auckland');assert.equal(r.rates.find(x=>x.gxp_code==='ALB').region,'Northern');assert.match(r.invoice_formula,/100000/);assert.throws(()=>parseVectorTransmissionSchedule(fixture.replace('HEP Hepburn Road 15.9300','')));
+ const captured=JSON.parse(readFileSync(new URL('../public-scraping-a.json',import.meta.url),'utf8')).PowerHub?.vector_transmission_schedule?.source_evidence_text;
+ assert.ok(captured,'Captured public Vector schedule fixture missing');const replay=parseVectorTransmissionSchedule(captured);assert.equal(replay.rates.find(x=>x.gxp_code==='ALB').monthly_nzd_per_0_001_percent_gxp_share_ex_gst,23.1156);assert.equal(replay.effective_date,'1 April 2026');
+});
+
+test('Intellihub public support and EA audit identify MEP ownership without inventing lease rates',()=>{
+ const result=parseIntellihubMeteringSupport('Your retailer is the company that sells you electricity and sends your bill. They manage your account, plan, and billing. Billing, account or plan questions Contact your energy retailer.','MTRX uses the MTRX identifier in all cases.');
+ assert.equal(result.provider,'Intellihub Limited');assert.equal(result.mep_identifier,'MTRX');assert.equal(result.numeric_lease_rate_nzd_per_day,null);assert.equal(result.residential_lease_amount_in_checked_sources,false);assert.throws(()=>parseIntellihubMeteringSupport('No price information','MTRX'));
+});
+
+test('live assigned results retain numeric tariffs and keep unresolved provider inputs explicit',()=>{
+ const data=JSON.parse(readFileSync(new URL('../public-scraping-a.json',import.meta.url),'utf8'));
+ assert.equal(data['Stack Energy'].status,'scraped');assert.equal(data['Stack Energy'].rates[0].Daily,2.6);assert.equal(data['Stack Energy'].rates[0].Volume,.21);
+ assert.equal(data.PowerHub.configured_vector_distribution.loss_factor,1.0659);assert.equal(data.PowerHub.configured_gxp_transmission_rate.monthly_nzd_per_0_001_percent_gxp_share_ex_gst,23.1156);assert.equal(data.PowerHub.metering_provider_evidence.numeric_lease_rate_nzd_per_day,null);
+ assert.equal(data['Aotea Energy'].configured_icp_network_rate.category,'WRHSC');assert.match(data['Aotea Energy'].eligibility,/claims conflict/);assert.equal(data['Telnet Energy'].status,'no_public_tariff');
+});
+
+test('Adonis PDF service fees retain published event costs and payment terms',()=>{
+ const pdfText='Direct debit (recurring payments from a bank account) None Internet/phone banking (payment by internet or phone banking) None Refer to Credit Card Terms and conditions Paypal Transaction fee: Refer Paypal Terms and conditions Afterpay Transaction fee: Refer AfterPay Terms and Conditions Credit reminder $5 Bill sent by post (including GST) $2.50 Copies of account $6 Late payment fee business customers only 2% Chargeback/Dishonor fee $28.00 Standard new connection at permanent connection point $85 Cancellation of new connection $85 Non-standard new connection or Changes to a meter $275 Issue is property related $125 After hours/urgent call out is cancelled $175 Meter reseal $125 Remote – disconnection or reconnection $25 After hours remote – reconnection $75 On site – disconnection or reconnection $125 After hours/urgent on site – disconnection or reconnection $175 Permanent disconnection, includes recovery of the meter $150 Meter test no equipment failure $299.99 Remote - meter configuration to change pricing plan: $25 Standard – on site meter change, removal or relocation $275 Complex – on site meter change involving CT metering $399 Import/export meter installation $299 Meter confirmation call out $299 Smart meter modification $299 Meter reading visit Standard on-site meter reading - $25 Urgent, on-site meter reading by appointment - $45';
+ const fees=parseAdonisFeeSchedule(pdfText);assert.equal(fees.fees.length,25);assert.equal(fees.fees.find(x=>x.label==='Meter test').amount,299.99);assert.equal(fees.fees.find(x=>x.label==='Business late payment').unit,'percent');assert.equal(fees.payment_fees.direct_debit,0);assert.throws(()=>parseAdonisFeeSchedule(pdfText.replace('Meter reading visit','Other')));
+});

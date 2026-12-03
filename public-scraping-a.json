@@ -1,0 +1,1605 @@
+{
+  "Pulse Energy Alliance": {
+    "status": "scraped",
+    "sources": [
+      "https://pulseenergy.co.nz/plans/",
+      "https://pulseenergy.co.nz/power-shift-plan/",
+      "https://signup.pulseenergy.co.nz/",
+      "https://signup.pulseenergy.co.nz/150off",
+      "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/",
+      "https://signup.pulseenergy.co.nz/home/callPriceCalculator",
+      "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/compliance-disclosure/",
+      "https://signup.pulseenergy.co.nz/home/getDataFromBackend",
+      "https://signup.pulseenergy.co.nz/resources/app/client-react/build/static/js/main.js",
+      "https://pulseenergy.co.nz/price-info/",
+      "https://help.pulseenergy.co.nz/hc/en-us/articles/40419728336665-What-are-the-rates-on-this-plan",
+      "https://pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Residential-Standard-Terms-and-Conditions_20260301.pdf",
+      "https://pulseenergy.co.nz/customer-hub/your-freedom-plan/our-rates/",
+      "https://pulseenergy.co.nz/assets/Pulse-Energy-Power-Shift-Product-Schedule-250224.pdf",
+      "https://pulseenergy.co.nz/power-shift-rates/",
+      "https://selectra.nz/energy/providers/pulse-energy"
+    ],
+    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components; eligibility and fair-use terms are captured from the current public PDF. It contains no numeric daily or usage rates. The new ordinary address-quote route was tried with OpenJev; its getICPFromEMI preflight redirected and was blocked. Patchright fallback replayed the same public frontend request: the no-slash endpoint returned HTML rather than JSON and the slash endpoint returned HTTP 503. No suggestions or rates appeared and no contact or plan-change form was submitted. Secondary Selectra Energy Core supplies a numeric Vector/Auckland Power Shift reference rate card; it is retained as a modeled proxy, not an official Pulse offer. Weekend schedule: Help Centre Saturday 00:00–Sunday 23:59; product schedule says midnight Friday to midnight Sunday.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "partial_components": {
+      "power_shift_weekend_discount": true,
+      "signup_credit_nzd": 180,
+      "signup_credit_condition": "New residential electricity customers; promo code 180OFF; offer terms apply",
+      "power_shift_daily_off_peak": true,
+      "power_shift_peak_hours": "07:00–11:00 and 17:00–21:00",
+      "power_shift_off_peak_hours": "11:00–17:00 and 21:00–23:00",
+      "power_shift_night_hours": "23:00–07:00",
+      "weekend_discount_period": "Saturday 00:00 through Sunday 23:59 at half price (current Help Centre definition)",
+      "power_shift_schedule_conflict": "Help Centre defines Saturday 00:00–Sunday 23:59; marketing page wording is midnight Friday to midnight Sunday.",
+      "power_shift_smart_meter_requirement": "Eligible actively communicating smart meter required",
+      "unit_rates_and_discounted_amounts_published": false,
+      "power_shift_product_schedule": {
+        "source": "https://pulseenergy.co.nz/assets/Pulse-Energy-Power-Shift-Product-Schedule-250224.pdf",
+        "included_components": [
+          "Delivery Charges",
+          "Network Services",
+          "Metering",
+          "Billing",
+          "Administration Charges",
+          "Electricity Authority Levy"
+        ],
+        "eligibility": [
+          "Eligible actively communicating smart meter",
+          "Residential customer at primary residence",
+          "Standard single-phase residential connection",
+          "Not on a private network"
+        ],
+        "fair_use": "If weekend consumption exceeds 50% of total consumption, or energy is exported at the primary residence, Pulse may ask the customer to alter usage or move them to another plan with 30 days notice.",
+        "daily_charge_weekend": "Standard daily charge applies during weekend discount period.",
+        "numeric_rates_published": false
+      },
+      "power_shift_address_quote": {
+        "source": "https://pulseenergy.co.nz/power-shift-rates/",
+        "page_offers_address_qualified_rates": true,
+        "plan_change_requires_contact_details": true,
+        "configured_property_lookup_result": "OpenJev filled the ordinary address field; the page attempted getICPFromEMI, but the preflight was blocked because the public endpoint redirected. No suggestions or rates appeared. Patchright fallback replayed the frontend POST: the no-slash URL returned HTML rather than JSON and the slash URL returned HTTP 503. No contact or plan-change form was submitted.",
+        "rates_returned": false
+      },
+      "selectra_comparable_reference": {
+        "plan": "Power Shift Plan",
+        "eligibility": "Standard user",
+        "daily_nzd_per_day": 3.22,
+        "weekday_peak_nzd_per_kwh": 0.4459,
+        "weekday_off_peak_nzd_per_kwh": 0.345,
+        "weekday_night_nzd_per_kwh": 0.2805,
+        "source": "https://selectra.nz/energy/providers/pulse-energy",
+        "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
+        "tax_basis": "GST-inclusive per Selectra Auckland comparator",
+        "network": "Vector Auckland",
+        "captured_at": "2026-12-03T04:15:21.181Z",
+        "page_last_updated": "2026-10-13T00:00:00+00:00",
+        "typical_annual_price_nzd": 3318,
+        "typical_annual_usage_kwh": 7000
+      }
+    },
+    "selectra_comparable_reference": {
+      "plan": "Power Shift Plan",
+      "eligibility": "Standard user",
+      "daily_nzd_per_day": 3.22,
+      "weekday_peak_nzd_per_kwh": 0.4459,
+      "weekday_off_peak_nzd_per_kwh": 0.345,
+      "weekday_night_nzd_per_kwh": 0.2805,
+      "source": "https://selectra.nz/energy/providers/pulse-energy",
+      "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
+      "tax_basis": "GST-inclusive per Selectra Auckland comparator",
+      "network": "Vector Auckland",
+      "captured_at": "2026-12-03T04:15:21.181Z",
+      "page_last_updated": "2026-10-13T00:00:00+00:00",
+      "typical_annual_price_nzd": 3318,
+      "typical_annual_usage_kwh": 7000
+    },
+    "eligibility": "Power Shift requires an eligible actively communicating smart meter; $180 credit requires a new residential customer.",
+    "service_fees": [
+      {
+        "label": "Manual Meter Read Fee",
+        "amount": "$12.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity Reconnection",
+        "amount": "From $95.00*",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity Disconnection (per visit)",
+        "amount": "$115.00*",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity After Hours Reconnection**",
+        "amount": "$170.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity Metering or Inspection Call Out (per visit and includes meter change, relocation, inspection and test)",
+        "amount": "As quoted",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity New Connection or Livening",
+        "amount": "$95.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Electricity Capacity Upgrade or Downgrade",
+        "amount": "As quoted",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Gas Metering or Inspection Call Out (per visit and includes meter change, relocation, inspection and test)",
+        "amount": "As quoted",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Bill Copy",
+        "amount": "$5.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "In Store Payment Fee",
+        "amount": "$2.50",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Credit Refund (Direct Credit only. Free on Closed Accounts).",
+        "amount": "$15.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "No Access Fee",
+        "amount": "$25.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Late Payment Fee",
+        "amount": "$10.00",
+        "optional_or_event_based": true,
+        "gstInclusive": true
+      },
+      {
+        "label": "Pricing plan change",
+        "amount": 15,
+        "first_per_year_free": true,
+        "subsequent_changes_nzd": 15,
+        "optional_or_event_based": true,
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Residential-Standard-Terms-and-Conditions_20260301.pdf"
+      }
+    ],
+    "pricing_gaps": [
+      "Official Pulse numeric rates remain unavailable from public direct routes. Selectra provides dated third-party numeric references with no retailer tariff effective date; the comparison is modeled and labeled as a proxy."
+    ],
+    "investigation_evidence": {
+      "product_schedule": "Official Power Shift Product Schedule states energy rates include delivery charges, network services, metering, billing, administration and the EA levy; daily charge remains standard over the weekend. It records smart-meter, primary-residence, single-phase and fair-use eligibility, but no numerical rates.",
+      "power_shift_address_quote": "Official page says entering an address shows Power Shift rates and that plan changes require a separate contact form. OpenJev filled the configured address and observed a blocked CORS preflight redirect from getICPFromEMI. Patchright fallback found the ordinary frontend request in public JavaScript; POST without trailing slash returned HTML rather than JSON, while slash URL returned 503. No rate card appeared and no contact or plan change was submitted.",
+      "selectra_reference": "Selectra Energy Core public Pulse page displays a Vector/Auckland Power Shift price and daily/weekday usage rates. Its pricing data is a secondary source, not a retailer quote; the page is last updated 2026-10-13T00:00:00+00:00 and does not provide a retailer rate effective date. KiwiSwitch independently shows the same standard-user weekday usage rates and a 2c higher daily price; it cites Billy and is used only as cross-check.",
+      "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates do not appear before contact.",
+      "price_info_page": "Current official price-info page states the account holder must enter a 7–10 digit account number; no public rate table is exposed before entry.",
+      "current_weekend_schedule": "Help Centre says Saturday 12am through Sunday 11:59pm is half price; the Product Schedule states midnight Friday to midnight Sunday.",
+      "compliance_disclosure": "Retailer states complete pricing schedules are obtained by email; no email sent.",
+      "public_backend": "home/getDataFromBackend returned UI/configuration and Power Shift footnotes, no numeric tariff.",
+      "client_bundle": "Public React bundle exposes callPriceCalculator and loadRates endpoints. Configured ICP callPriceCalculator returned success:false, empty data and “unable to find your rates”; no apiData was available for loadRates.",
+      "ordinary_signup": "Family signup accepts a public address or ICP to qualify location but exposes no plan price before application; no application was submitted."
+    }
+  },
+  "Adonis Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://adonisenergy.net/electricity",
+      "https://terms.adonisenergy.net/servicefees.pdf"
+    ],
+    "live_validation": "Standard Everyday: $2.350/day; $0.303/kWh peak, $0.266/kWh off-peak inclusive of $0.0020/kWh levy; Time of Use: $3.550/day; $0.324/kWh peak, $0.266/kWh off-peak inclusive of $0.0020/kWh levy; Go Green (Solar and alternative Generation): $2.350/day; $0.351/kWh peak, $0.351/kWh off-peak inclusive of $0.0020/kWh levy Regional selectors live-checked: Aurora Energy (Peak: All Days: 0700 to 1200 and 1700 to 2200 Off Peak: All Days: 1200 to 1700 and 2200 to 0700); Network Tasman (Peak: Monday to Friday: 0700 to 2300 Off Peak: Monday to Friday: 2300-0700 Saturday and Sunday: All times)",
+    "adapter": "providers/assigned-public-a.mjs",
+    "rates": [
+      {
+        "Name": "Standard Everyday",
+        "Daily": 2.35,
+        "Peak": 0.303,
+        "OffPeak": 0.266,
+        "UsageBeforeLevyPeak": 0.301,
+        "UsageBeforeLevyOffPeak": 0.264,
+        "Levy": 0.002,
+        "LevyUnit": "kWh",
+        "TaxBasis": "GST-inclusive",
+        "EffectiveDate": null,
+        "PeakSchedule": "Weekdays (including public holidays): 0700 to 1100 and 1700 to 2100",
+        "OffPeakSchedule": "Weekdays (including public holidays): 1100 to 1700 and 2100 to 0700",
+        "WeekendSchedule": "All Times",
+        "LocationDailyRateWarning": "Retailer says new-customer rates and daily rates vary by location."
+      },
+      {
+        "Name": "Time of Use",
+        "Daily": 3.55,
+        "Peak": 0.324,
+        "OffPeak": 0.266,
+        "UsageBeforeLevyPeak": 0.322,
+        "UsageBeforeLevyOffPeak": 0.264,
+        "Levy": 0.002,
+        "LevyUnit": "kWh",
+        "TaxBasis": "GST-inclusive",
+        "EffectiveDate": null,
+        "PeakSchedule": "Weekdays (including public holidays): 0700 to 1100 and 1700 to 2100",
+        "OffPeakSchedule": "Weekdays (including public holidays): 1100 to 1700 and 2100 to 0700",
+        "WeekendSchedule": "All Times",
+        "LocationDailyRateWarning": "Retailer says new-customer rates and daily rates vary by location."
+      },
+      {
+        "Name": "Go Green (Solar and alternative Generation)",
+        "Daily": 2.35,
+        "Peak": 0.351,
+        "OffPeak": 0.351,
+        "UsageBeforeLevyPeak": 0.349,
+        "UsageBeforeLevyOffPeak": 0.349,
+        "Levy": 0.002,
+        "LevyUnit": "kWh",
+        "TaxBasis": "GST-inclusive",
+        "EffectiveDate": null,
+        "PeakSchedule": "Anytime",
+        "OffPeakSchedule": "Anytime",
+        "WeekendSchedule": "Anytime",
+        "LocationDailyRateWarning": "Retailer says new-customer rates and daily rates vary by location."
+      }
+    ],
+    "fees": {
+      "summary": " \n \n \n \n \n \n \n \n \n \n \n \nService fees \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nAdonis Energy Service Fees\n\n \n \n \n \n \nService fees \nEffective 22 October 2024 \nPayment fees \n(Third parties such as your bank may charge their own fees) \nType Fee \nDirect debit (recurring payments from a bank \naccount) \nNone \nOnline one-off and recurring payments \n(credit or debit card) \nRefer to \nCredit Card \nTerms and \nconditions \nInternet/phone banking (payment by internet \nor phone banking) \nNone \nPaypal Transaction fee: Refer Paypal Terms and conditions \nAfterpay Transaction fee: Refer AfterPay Terms and Conditions \n \nAdministration Fees \nType Fee \nCredit reminder (written notice of an overdue \naccount) \n$5 \nBill sent by post (bill sent by standard mail will \nincur a fee - including GST) \n$2.50 \nCopies of account (fee for each paper bill copy \nrequested) \n$6 \nLate payment fee (business customers only) \nPercentage is applied to the total overdue \nbalance at time of missed payment (inc. gst) \n2% \nChargeback/Dishonor fee $28.00 \nper Dishonor \n \nMeter Fees \nWhere non-standard work is required, extra charges may apply and \nwill be quoted before work begins. This could include repairs to a \ncustomer owned meter board or the installation of current \ntransformers. \nType Fee \nConnection of electricity \nto a property for the first \ntime* \nStandard new connection \n \n \n \n \n \n(Where these are hung, livened and \ncertified in one visit at the permanent \nconnection point.) - $85 \n \nCancellation of new connection \n- $85 \nNon-standard new \nconnection or Changes to \na meter or temporary \nconnection** \n \n- $275 \nCall out fee for cancelled \nor absent visit \n+ \nIssue is property related \nand not with meter \n \nCall out is cancelled when \ncontractor is on route, no one is \nat the site at the prearranged \ntime, or the issue is property \nrelated - $125 \nAfter hours/urgent call out is \ncancelled when after \nhours/urgent contractor is on \nroute, no one is at the site at the \nprearranged time, or the issue is \nproperty-related - $175 \nMeter reseal Resealing the meter after work \nhas been completed - $125 \nDisconnection or \nreconnection of electricity \nto a property \nRemote – disconnection or \nreconnection is completed \nremotely - $25 \nAfter hours remote – \nreconnection is completed \nremotely - $75 \nOn site – disconnection or \nreconnection requires site visit \n- $125 \nAfter hours/urgent on site – \ndisconnection or reconnection \nrequires site visit - $175 \nPermanent disconnection, \nincludes recovery of the meter \n- $150 \n \n \n \n \n \nMeter test Fee only applies if the meter test \nestablishes no equipment failure \n- $299.99 \nMeter change, removal or \nrelocation \nRemote - meter configuration to \nchange pricing plan: $25 (if \nremote access is possible, \notherwise a standard fee of $299 \nwill apply) \nStandard – on site meter change, \nremoval or relocation** - $275 \nComplex – on site meter change \ninvolving current transformer \n(CT) metering or is otherwise \ncomplex** - $399 \nImport/export meter \ninstallation \nInstall a new, relocate or \nphysically reconfigure a standard \nimport/export meter** - $299 \nMeter confirmation call \nout \nSite visit is required to confirm \nthe meter details - $299 \nSmart meter modification Site visit is required to modify a \nsmart meter - $299 \nMeter reading visit Standard, on-site meter reading -\n$25 \nUrgent, on-site meter reading by \nappointment - $45 \n*Fee will be quoted where installation of current transformer (CT) onto \nswitchboard is required. \n**Please note these fees do not include the cost of any related work by an \nelectrician, electrical inspector or a network company \n \nTo contact us \n \nWeb:        adonisenergy.net \nPhone:    A K  +6 4  9  3 0 2  3 5 9 9  |  HAM  + 6 4  7  8 2 3  6 5 0 1  \n  W G N  + 6 4  4  8 8 8  1 3 6 5  |  C HC H  + 6 4  3  5 9 5  6 6 1  \n\n",
+      "effective_date": "2024-10-22",
+      "gst_basis": "Not stated unless noted per fee",
+      "payment_fees": {
+        "direct_debit": 0,
+        "internet_phone_banking": 0,
+        "card": "Per linked credit-card terms; amount not stated in fee PDF",
+        "paypal": "Per linked terms; amount not stated in fee PDF",
+        "afterpay": "Per linked terms; amount not stated in fee PDF"
+      },
+      "fees": [
+        {
+          "label": "Credit reminder",
+          "amount": 5,
+          "unit": "NZD/event",
+          "condition": "account reminder",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Bill sent by post",
+          "amount": 2.5,
+          "unit": "NZD/event",
+          "condition": "each mailed bill",
+          "gst_basis": "Inclusive (stated)",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Copies of account",
+          "amount": 6,
+          "unit": "NZD/event",
+          "condition": "each paper bill copy",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Business late payment",
+          "amount": 2,
+          "unit": "percent",
+          "condition": "business customers only; percentage of overdue balance",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Chargeback / dishonour",
+          "amount": 28,
+          "unit": "NZD/event",
+          "condition": "each dishonoured payment",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Standard new connection",
+          "amount": 85,
+          "unit": "NZD/event",
+          "condition": "first connection, one visit at permanent connection point",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Cancelled new connection",
+          "amount": 85,
+          "unit": "NZD/event",
+          "condition": "cancellation of new connection",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Non-standard connection or meter work",
+          "amount": 275,
+          "unit": "NZD/event",
+          "condition": "non-standard connection, meter change or temporary connection",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Cancelled / absent site visit",
+          "amount": 125,
+          "unit": "NZD/event",
+          "condition": "property-related issue, contractor en route or nobody present",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Cancelled / absent urgent visit",
+          "amount": 175,
+          "unit": "NZD/event",
+          "condition": "urgent contractor en route, property-related issue or nobody present",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Meter reseal",
+          "amount": 125,
+          "unit": "NZD/event",
+          "condition": "resealing after work",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Remote disconnection / reconnection",
+          "amount": 25,
+          "unit": "NZD/event",
+          "condition": "remote service action",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "After-hours remote reconnection",
+          "amount": 75,
+          "unit": "NZD/event",
+          "condition": "after-hours remote reconnection",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "On-site disconnection / reconnection",
+          "amount": 125,
+          "unit": "NZD/event",
+          "condition": "site visit required",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Urgent on-site disconnection / reconnection",
+          "amount": 175,
+          "unit": "NZD/event",
+          "condition": "after-hours urgent site visit",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Permanent disconnection",
+          "amount": 150,
+          "unit": "NZD/event",
+          "condition": "includes meter recovery",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Meter test",
+          "amount": 299.99,
+          "unit": "NZD/event",
+          "condition": "only if meter test finds no equipment failure",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Remote meter pricing-plan configuration",
+          "amount": 25,
+          "unit": "NZD/event",
+          "condition": "if remote access is possible",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Standard on-site meter change / removal / relocation",
+          "amount": 275,
+          "unit": "NZD/event",
+          "condition": "standard work",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Complex on-site meter work",
+          "amount": 399,
+          "unit": "NZD/event",
+          "condition": "CT metering or otherwise complex",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Import / export meter installation",
+          "amount": 299,
+          "unit": "NZD/event",
+          "condition": "standard import/export meter",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Meter confirmation callout",
+          "amount": 299,
+          "unit": "NZD/event",
+          "condition": "site visit to confirm meter details",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Smart meter modification",
+          "amount": 299,
+          "unit": "NZD/event",
+          "condition": "site visit",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Standard on-site meter read",
+          "amount": 25,
+          "unit": "NZD/event",
+          "condition": "standard visit",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        },
+        {
+          "label": "Urgent on-site meter read",
+          "amount": 45,
+          "unit": "NZD/event",
+          "condition": "urgent appointment",
+          "gst_basis": "Not stated",
+          "source": "https://terms.adonisenergy.net/servicefees.pdf",
+          "effective_date": "2024-10-22"
+        }
+      ],
+      "source": "https://terms.adonisenergy.net/servicefees.pdf"
+    },
+    "regional_schedules": [
+      {
+        "region": "Aurora Energy",
+        "timeBands": "Peak: All Days: 0700 to 1200 and 1700 to 2200 Off Peak: All Days: 1200 to 1700 and 2200 to 0700"
+      },
+      {
+        "region": "Network Tasman",
+        "timeBands": "Peak: Monday to Friday: 0700 to 2300 Off Peak: Monday to Friday: 2300-0700 Saturday and Sunday: All times"
+      }
+    ],
+    "not_current_export_rate": {
+      "status": "Coming soon per retailer page"
+    },
+    "pricing_gaps": [
+      "Displayed daily figures are published as captured; Adonis warns new-customer/daily rates may vary by location. Effective date of the webpage price cards is not stated."
+    ],
+    "research_fallback": {
+      "browser": "Patchright",
+      "jev_attempt": "OpenJev read the live selector and labels; its snapshot reference was parsed as CSS and a unique selector click timed out without activating the accordion.",
+      "reason": "Needed to reveal the normal published regional time bands. Patchright DOM click expanded the visible accordion; no authentication or access control was involved."
+    }
+  },
+  "PowerHub": {
+    "status": "scraped",
+    "sources": [
+      "https://www.powerhubgroup.com/powerhub-plans",
+      "https://www.powerhubgroup.com/faqs",
+      "https://www.powerhubgroup.com/billexplainer",
+      "https://www.vector.co.nz/our-services/electricity/electricity-pricing",
+      "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf",
+      "https://www.intellihub.com.au/help-centre/nz-customers/",
+      "https://www.ea.govt.nz/documents/5193/Intellihub_Limited_-_6_May_Audit_report.pdf",
+      "https://poweredge.nz/wp-admin/admin-ajax.php"
+    ],
+    "live_validation": "Live public schedule: 2.3c/kWh consumption service; $5.75/month billing; 0.3335c/kWh Authority levy; Cat 1 memberships $368, $661.25, $1213.25; metering and Vector transmission are passed through, with household allocation inputs unresolved. Current Vector WRHSC distribution tariff: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST; wholesale loss factor 1.0659. Current Vector GXP transmission schedule is 1 April 2026, GST-exclusive; configured GXP ALB rate $23.1156/month per 0.001% GXP share. The invoice formula uses each trader’s historic GXP percentage share; that retailer allocation is not a household rate.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "fees": [
+      {
+        "Label": "3-year Cat 1 membership",
+        "Amount": 368,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "3-year Cat 2 membership",
+        "Amount": 736,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "3-year Cat 3 membership",
+        "Amount": 1104,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "3-year Cat 4 membership",
+        "Amount": 1472,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "3-year Cat 5 membership",
+        "Amount": 1840,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "6-year Cat 1 membership",
+        "Amount": 661.25,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "6-year Cat 2 membership",
+        "Amount": 1322.5,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "6-year Cat 3 membership",
+        "Amount": 1983.75,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "6-year Cat 4 membership",
+        "Amount": 2645,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "6-year Cat 5 membership",
+        "Amount": 3306.25,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "12-year Cat 1 membership",
+        "Amount": 1213.25,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "12-year Cat 2 membership",
+        "Amount": 2426.5,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "12-year Cat 3 membership",
+        "Amount": 3639.75,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "12-year Cat 4 membership",
+        "Amount": 4853,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "12-year Cat 5 membership",
+        "Amount": 6066.25,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "Switch-in",
+        "Amount": 5.75,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "Residential credit check",
+        "Amount": 6.9,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "Billing",
+        "Amount": 5.75,
+        "Unit": "month"
+      },
+      {
+        "Label": "Direct debit",
+        "Amount": 0.9,
+        "Unit": "payment"
+      },
+      {
+        "Label": "Card rate",
+        "Amount": 1.95,
+        "Unit": "percent"
+      },
+      {
+        "Label": "Card minimum",
+        "Amount": 0.9,
+        "Unit": "payment"
+      },
+      {
+        "Label": "Failed payment",
+        "Amount": 9.9,
+        "Unit": "event"
+      },
+      {
+        "Label": "Consumption service",
+        "Amount": 0.023,
+        "Unit": "kWh"
+      },
+      {
+        "Label": "Levy",
+        "Amount": 0.0033350000000000003,
+        "Unit": "kWh"
+      },
+      {
+        "Label": "Network charges",
+        "Amount": null,
+        "Unit": "pass-through at invoiced rate"
+      },
+      {
+        "Label": "Metering (MEP)",
+        "Amount": null,
+        "Unit": "pass-through at metering provider rate"
+      },
+      {
+        "Label": "Wholesale energy",
+        "Amount": null,
+        "Unit": "half-hour market price times loss factor"
+      },
+      {
+        "Label": "Export deduction",
+        "Amount": 10,
+        "Unit": "percent"
+      },
+      {
+        "Label": "Optional battery",
+        "Amount": 171.35,
+        "Unit": "month"
+      },
+      {
+        "Label": "Optional solar (installation excluded)",
+        "Amount": 6325,
+        "Unit": "upfront"
+      }
+    ],
+    "membership_nzd": [
+      368,
+      661.25,
+      1213.25
+    ],
+    "optional_battery_monthly_nzd": 171.35,
+    "billing_source": "https://www.powerhubgroup.com/billexplainer",
+    "billing_component_terms": "Meter charge is MEP-set at cost. Vector transmission is a separate pass-through; public amount depends on invoice.",
+    "configured_icp_network": {
+      "network": "UNET",
+      "price_category": "WRHSC",
+      "gxp_code": "ALB",
+      "mep_identifier": "MTRX",
+      "lookup_source": "https://poweredge.nz/wp-admin/admin-ajax.php",
+      "lookup": "Read-only public connection metadata; raw ICP not retained"
+    },
+    "configured_vector_distribution": {
+      "category": "WRHSC",
+      "daily_nzd_per_day_ex_gst": 1.922,
+      "peak_nzd_per_kwh_ex_gst": 0.1047,
+      "off_peak_nzd_per_kwh_ex_gst": 0,
+      "loss_factor": 1.0659,
+      "effective_date": "2026-04-01",
+      "source": "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf",
+      "loss_factor_source": "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf"
+    },
+    "wholesale_formula": {
+      "provider_statement": "Half-hour spot market price multiplied by the distribution loss factor; PowerHub service fee added separately.",
+      "loss_factor": 1.0659,
+      "service_fee_nzd_per_kwh_inc_gst": 0.023,
+      "service_fee_tax_basis": "GST-inclusive per PowerHub fee page",
+      "formula": "(GXP half-hour spot price × Vector distribution loss factor) + PowerHub consumption service fee"
+    },
+    "vector_transmission_schedule": {
+      "effective_date": "1 April 2026",
+      "tax_basis": "GST-exclusive as stated; no household gross amount derived because the GXP allocation factor is required",
+      "gxp_share_basis": "Historic GXP total energy usage, year to September 2025; ICP retailer attribution at 31 December 2025",
+      "invoice_formula": "Customer GXP percentage share × GXP price for transmission × 100000, plus wash-up",
+      "rate_unit": "NZD per month per 0.001% GXP share",
+      "source_evidence_text": "Effective: 1 April 2026\nPrices for transmission (excluding GST)  Network GXP Code GXP name $/month per 1/1000% Auckland and Northern HEP Hepburn Road 15.9300 Auckland HOB Hobson Street 9.5026 MNG Mangere 15.3096 OTA Otahuhu 7.1752 PAK Pakuranga 15.8206 PEN Penrose 49.8653 ROS Mount Roskill 17.1256 TAK Takanini 12.8023 WIR Wiri 13.4538 Northern ALB Albany 23.1156 HEN Henderson 11.3855 LFD Lichfield 1.1637 SVL Silverdale 10.3264 WEL Wellsford 4.2908 WRD Wairau Road 9.1003  Monthly invoice amount\nhistoric GXP total energy usage (year to September 2025)\nCustomer’s GXP percentage share x GXP price for transmission x 100,000",
+      "rates": [
+        {
+          "gxp_code": "HEP",
+          "gxp_name": "Hepburn Road",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 15.93,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "HOB",
+          "gxp_name": "Hobson Street",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 9.5026,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "MNG",
+          "gxp_name": "Mangere",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 15.3096,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "OTA",
+          "gxp_name": "Otahuhu",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 7.1752,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "PAK",
+          "gxp_name": "Pakuranga",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 15.8206,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "PEN",
+          "gxp_name": "Penrose",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 49.8653,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "ROS",
+          "gxp_name": "Mount Roskill",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 17.1256,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "TAK",
+          "gxp_name": "Takanini",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 12.8023,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "WIR",
+          "gxp_name": "Wiri",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 13.4538,
+          "region": "Auckland"
+        },
+        {
+          "gxp_code": "ALB",
+          "gxp_name": "Albany",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 23.1156,
+          "region": "Northern"
+        },
+        {
+          "gxp_code": "HEN",
+          "gxp_name": "Henderson",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 11.3855,
+          "region": "Northern"
+        },
+        {
+          "gxp_code": "LFD",
+          "gxp_name": "Lichfield",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 1.1637,
+          "region": "Northern"
+        },
+        {
+          "gxp_code": "SVL",
+          "gxp_name": "Silverdale",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 10.3264,
+          "region": "Northern"
+        },
+        {
+          "gxp_code": "WEL",
+          "gxp_name": "Wellsford",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 4.2908,
+          "region": "Northern"
+        },
+        {
+          "gxp_code": "WRD",
+          "gxp_name": "Wairau Road",
+          "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 9.1003,
+          "region": "Northern"
+        }
+      ],
+      "source": "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf"
+    },
+    "configured_gxp_transmission_rate": {
+      "gxp_code": "ALB",
+      "gxp_name": "Albany",
+      "monthly_nzd_per_0_001_percent_gxp_share_ex_gst": 23.1156,
+      "region": "Northern"
+    },
+    "metering_provider_evidence": {
+      "provider": "Intellihub Limited",
+      "mep_identifier": "MTRX",
+      "billing_scope": "Retailer handles account and billing questions; the checked public support page and MEP audit contain no residential lease amount.",
+      "numeric_lease_rate_nzd_per_day": null,
+      "residential_lease_amount_in_checked_sources": false,
+      "support_source": "https://www.intellihub.com.au/help-centre/nz-customers/",
+      "identifier_source": "https://www.ea.govt.nz/documents/5193/Intellihub_Limited_-_6_May_Audit_report.pdf"
+    },
+    "metering_proxy": {
+      "basis": "Comparable published metering pass-through from a Vector-area retailer; scenario only, not the configured Intellihub lease price.",
+      "daily_nzd_inc_gst": 0.4945,
+      "source": "https://www.ecosmart.co.nz/legal/rates/2026-09-01/",
+      "sensitivity": "Each $0.10/day difference in actual MEP charge changes a 30.4-day month by $3.04."
+    },
+    "prudential": {
+      "status": "Refundable security, not a fee",
+      "estimated_nzd_per_expected_annual_kwh": 0.05,
+      "examples_nzd": {
+        "10000": 500,
+        "14000": 700,
+        "20000": 1000
+      },
+      "based_on_actual_invoiced_requirement": true,
+      "returned_when_leaving": true,
+      "source": "https://www.powerhubgroup.com/faqs"
+    },
+    "export_fee_terms": "Only to what you export. When your solar or battery sells electricity back to the wholesale market, PowerHub takes 10% of the value earned and you keep 90%. It never applies to the power you consume. Consumption is charged at the wholesale spot price plus 2.3 cents per kWh.",
+    "monthly_charge_terms": "Four things. The wholesale spot price for the electricity you used, at the times you used it. A PowerHub service fee of 2.3 cents per kWh. Network, metering and Electricity Authority levy charges, passed through at exactly what we are invoiced with no margin added. And $5.75 a month for billing. That is the entire list. The PowerHub charges above include GST.",
+    "fee_schedule_complete_statement": "No charges from PowerHub. The fee schedule on our Plans page is the complete list of what we charge, including the one-off costs of joining - if a charge is not on it, we do not levy it.\n\nOne thing on that page is not ours. When your payment is processed, our payment provider charges a fee: $0.90 for a direct debit from a bank account, 1.95% (minimum $0.90) on a card, and $9.90 if a payment fails. They are on the schedule so you can see them, but they are the provider's charge and we add nothing to them.",
+    "pricing_gaps": [
+      "Vector’s official schedule supplies the configured GXP monthly price and invoice formula, but not PowerHub’s GXP percentage share; that share is based on PowerHub’s historic ICP submissions and cannot be assigned to this household from the public schedule. The configured MEP’s New Zealand support page directs billing questions to the retailer and publishes no lease amount; PowerHub only says its meter charge is passed through at cost. The Ecosmart metering amount is a proxy only, not PowerHub’s actual MEP charge."
+    ],
+    "research_fallback": {
+      "browser": "Patchright",
+      "jev_attempt": "OpenJev read the official Vector pricing page and showed the Transmission pricing tab and 1 April 2026 schedule link. The tab ref was rejected as an invalid selector; semantic and direct-selector clicks both timed out before exposing the table. Jev read the public Power Edge ICP field but typing the configured ICP produced no connection metadata in the visible flow.",
+      "reason": "Patchright followed the first-party Vector schedule link, downloaded the open PDF and replayed the same public read-only connection-metadata request already exposed by Power Edge’s form code. The separate Intellihub support page and Electricity Authority MEP audit were checked; no login, application or submission was involved."
+    }
+  },
+  "Aotea Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://www.aoteaenergy.com/power-plan",
+      "https://offload-assets.framercoder.com/",
+      "https://www.ea.govt.nz/news/general-news/annual-levy-rates-calculated-for-202627/",
+      "https://gazette.govt.nz/notice/id/2026-au3672/",
+      "https://www.aoteaenergy.com/faq",
+      "https://offload-assets.framercoder.com/945ef504-b493-470d-b076-9ca56cf1462b/0547ab9f-a1e1-4586-9fee-a769436633eb_AE%20Pricing%20Policy.pdf",
+      "https://framerusercontent.com/assets/FPXM7yNztfcTAazkLNLkGfrTntc.pdf",
+      "https://framerusercontent.com/assets/ZikPQV9WGijeKWV5OvI5bvmU.pdf",
+      "https://framerusercontent.com/assets/GERaqvfxM8C1gL8IQ0LSRki70M.pdf",
+      "https://framerusercontent.com/assets/wjMMPwq37BQvjPwkwxmewWDGmdM.pdf",
+      "https://www.vector.co.nz/our-services/electricity/electricity-pricing",
+      "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf"
+    ],
+    "live_validation": "Live public AE Power Plan: AE-1 from $10500 plus installation $2000 is the published access prerequisite; the plan fee is $20.00/month. Its Power Plan page says the plan is optional and customers may keep their existing retailer, while its FAQ says a customer must switch to Aotea during setup; the public eligibility claims conflict. Vector Electricity — Northern Network Northland & Upper North Island, category WRHSC: $1.9220/day, peak $0.1047/kWh, off-peak $0.0000/kWh ex GST, effective 1 April 2026; official Vector loss factor 1.0659, with Aotea's customer treatment unstated. Current Auckland Vector residential rates, GST-inclusive derived at 15% from the 1 April 2026 ex-GST schedule: ARHLU 1.035/day; peak 0.17400/kWh; off-peak 0.05359/kWh; ARHLC 1.035/day; peak 0.17296/kWh; off-peak 0.05255/kWh; ARHLD 1.035/day; peak 0.16560/kWh; off-peak 0.04519/kWh; ARHSU 2.210/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSC 2.187/day; peak 0.12040/kWh; off-peak 0.00000/kWh; ARHSD 2.026/day; peak 0.12040/kWh; off-peak 0.00000/kWh. Pricing policy lists metering $0.29/day and levy $0.0015/kWh; their effective date and GST basis are not stated.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "fees": [
+      {
+        "Label": "Minimum battery",
+        "Amount": 10500,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "Advertised installation (conditions apply)",
+        "Amount": 2000,
+        "Unit": "upfront"
+      },
+      {
+        "Label": "Power plan",
+        "Amount": 20,
+        "Unit": "month"
+      },
+      {
+        "Label": "Metering (policy; GST unverified)",
+        "Amount": 0.29,
+        "Unit": "day"
+      },
+      {
+        "Label": "Levy (policy; GST unverified)",
+        "Amount": 0.0015,
+        "Unit": "kWh"
+      }
+    ],
+    "eligibility": "AE-1 installation is the published prerequisite. The Power Plan page calls the $20/month plan optional and says customers may keep their existing retailer; the public FAQ says the customer must switch to Aotea and that setup includes a switch. Public eligibility claims conflict; no switch was initiated.",
+    "billing_faq": {
+      "source": "https://www.aoteaenergy.com/faq",
+      "plan_fee_nzd_per_month": 20,
+      "fee_statement": "FAQ says $20/month is the whole fee and energy/network charges are passed through at cost with no markup.",
+      "switching_statement": "FAQ says the customer must switch to Aotea and that setup includes the switch.",
+      "conflicts_with_power_plan_page": "Power Plan page calls the plan optional and says the customer may keep their existing retailer."
+    },
+    "configured_icp_network_rate": {
+      "category": "WRHSC",
+      "category_name": "Residential Standard — TOU Controlled",
+      "daily_nzd_ex_gst": 1.922,
+      "peak_nzd_per_kwh_ex_gst": 0.1047,
+      "off_peak_nzd_per_kwh_ex_gst": 0,
+      "shoulder_nzd_per_kwh_ex_gst": null,
+      "weekend_nzd_per_kwh_ex_gst": null,
+      "super_off_peak_nzd_per_kwh_ex_gst": null,
+      "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+      "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+      "daily_nzd_inc_gst": 2.2103,
+      "peak_nzd_per_kwh_inc_gst": 0.120405,
+      "off_peak_nzd_per_kwh_inc_gst": 0,
+      "shoulder_nzd_per_kwh_inc_gst": null,
+      "weekend_nzd_per_kwh_inc_gst": null,
+      "super_off_peak_nzd_per_kwh_inc_gst": null,
+      "gst_rate": 0.15
+    },
+    "configured_loss_factor": 1.0659,
+    "regional_network_schedules": [
+      {
+        "source": "https://framerusercontent.com/assets/FPXM7yNztfcTAazkLNLkGfrTntc.pdf",
+        "effectiveDate": "1 April 2026",
+        "extracted": " \nNETWORK PRICING SCHEDULE \nCounties Energy \nSouth Auckland (Franklin, Pukekohe, Waiuku, Thames-Coromandel)  ·  Effective 1 April 2026 \nSource: Counties Energy 2026-27 Price Schedule \n \n \nTOU Period Definitions \nAll Aotea customers have HHR smart meters and are billed on TOU rates. Counties Energy uses a two-period \nTOU structure for residential and general customers. \nTime Period When it Applies \nPeak Monday to Friday (including public holidays): 7:00 am – 11:00 am and 5:00 pm – 9:00 pm \nOff-Peak All other periods \n \nNote: Counties Energy TOU peak periods apply on public holidays. All Aotea customers have HHR smart meters and are billed on \nTOU Peak and Off-Peak rates. \n \nResidential and General Network Rates (excl. GST) \nTOU smart meter categories only (excl. GST). Total delivery price including distribution and transmission. \nPrice Category Daily ¢/day Peak ¢/kWh Off-Peak ¢/kWh Shoulder ¢/kWh Injection Peak ¢/kWh Injection Off-Peak ¢/kWh Code \nResidential Low User \n(LFC) 90.00 27.30 12.30 — (2.50) 0.00 RLUC \nResidential Standard \nUser 200.00 22.30 7.30 — (2.50) 0.00 RSUC \nGeneral Mass Market 358.00 21.50 6.50 — (2.50) 0.00 GSUC \n \nNote: Peak Injection Rebate is available to mass-market customers (up to 45 kVA) exporting during peak periods weekdays 1 May to \n30 September, 5:00 pm to 9:00 pm. CT-metered customers are excluded. \n \nNote: Low User eligibility: primary residence only, annual consumption under 8,000 kWh. Customers may only switch between Low \nUser and Standard categories once per 12-month period. \n \nNote: Counties Energy's annual discount is applied against lines charges for the period 1 November 2025 to 31 October 2026, \ncapped at $50,000 per ICP. Aotea will reflect this discount as received. \nAll prices exclude GST. Source: Counties Energy — countiesenergy.co.nz/pricing. Prices effective 1 April 2026. Aotea Energy passes these charges \nthrough at cost with no markup. Rates are reviewed annually. \n  \n\n"
+      },
+      {
+        "source": "https://framerusercontent.com/assets/ZikPQV9WGijeKWV5OvI5bvmU.pdf",
+        "effectiveDate": "1 April 2026",
+        "extracted": " \nNETWORK PRICING SCHEDULE \nOrion NZ Ltd \nCanterbury (Christchurch, Selwyn, Waimakariri)  ·  Effective 1 April 2026 \nSource: Orion Electricity Delivery Price Schedule 1 April 2026 \n \n \nTOU Period Definitions \nAll Aotea customers have HHR smart meters and are billed on TOU rates. Orion uses a five-period TOU structure \n— all periods apply Monday to Friday unless stated, with a flat weekend rate. \nTime Period When it Applies \nPeak Monday to Friday: 7:00 am – 11:00 am and 5:00 pm – 10:00 pm \nShoulder Monday to Friday: 5:00 am – 7:00 am and 11:00 am – 5:00 pm \nOff Peak Monday to Friday: 10:00 pm – 3:00 am \nSuper Off Peak Any day: 3:00 am – 5:00 am \nWeekend All day Saturday and Sunday (except Super Off Peak 3:00 am – 5:00 am) \n \nNote: Orion's Winter Peak Injection credit is payable during Winter Peak only: 1 May to 31 August, Monday to Friday, 7:00 am – 11:00 \nam and 5:00 pm – 10:00 pm. \n \nResidential and General Network Rates (excl. GST) \nTOU smart meter categories only (excl. GST). Total delivery price including distribution, pass-through, and \ntransmission. Shoulder rates are shown in the Shoulder column. \nPrice Category Daily ¢/day Peak ¢/kWh Off- Peak ¢/kWh Shoulder ¢/kWh Injection Peak ¢/kWh Injection Off-Peak ¢/kWh Code \nResidential Low \nUser — \nUncontrolled \n90.00 17.25 0.83 10.01 (6.00) — URES \nResidential Low \nUser — \nControlled \n75.72 17.25 0.83 10.01 (6.00) — RES \nResidential \nStandard — \nUncontrolled \n125.01 14.19 0.66 7.99 (6.00) — RSU \nResidential \nStandard — \nControlled \n112.43 14.19 0.66 7.99 (6.00) — RSC \nSmall General \n(up to 15 kVA) \n178.09 \n/ \n162.46 \n11.75 0.51 6.43 (6.00) — UGENGC1/GENGC1 \n\n \nNote: Orion's rate table uses a Shoulder period (shown above) rather than a simple peak/off-peak split. The Weekend rate \n(4.50¢/kWh low user, 3.64¢/kWh standard) applies all day Saturday and Sunday. \n \nNote: Super Off Peak (3:00 am – 5:00 am) currently has a $0.00 rate for all residential categories. \n \nNote: Low User eligibility: primary residence, annual consumption under 8,000 kWh. Low User daily charges reflect the Orion low user \nthreshold. Standard User applies to all other residential connections. \nAll prices exclude GST. Source: Orion — oriongroup.co.nz/pricing. Prices effective 1 April 2026. Aotea Energy passes these charges through at cost \nwith no markup. Rates are reviewed annually. \n  \n"
+      },
+      {
+        "source": "https://framerusercontent.com/assets/GERaqvfxM8C1gL8IQ0LSRki70M.pdf",
+        "effectiveDate": "1 April 2026",
+        "extracted": " \nNETWORK PRICING SCHEDULE \nVector Electricity — Auckland Network \nAuckland & Surrounds  ·  Effective 1 April 2026 \nSource: Vector Pricing Schedule and Policy v2026.1 \n \n \nTOU Period Definitions \nAll Aotea customers have HHR smart meters. Only Time of Use (TOU) price categories apply — flat anytime \ncategories are not available to smart meter connections. Your network charge depends on when you consume \nelectricity. \nTime Period When it Applies \nPeak — Morning (Jun–\nAug) \nMonday to Sunday (incl. public holidays), June to August: 7:00 am – 11:00 am  |  \nTrading periods 15–22 \nPeak — Evening (May–\nSep) \nMonday to Sunday (incl. public holidays), May to September: 5:00 pm – 10:00 pm  |  \nTrading periods 35–44 \nOff-Peak (May & Sep) Monday to Sunday (incl. public holidays), May and September: 10:00 pm – 5:00 pm (all non-peak hours)  |  Trading periods 45–34 \nOff-Peak (Jun–Aug) Monday to Sunday (incl. public holidays), June to August: 10:00 pm – 7:00 am and 11:00 am – 5:00 pm  |  Trading periods 45–14 and 23–34 \nOff-Peak (Oct–Apr) Monday to Sunday (incl. public holidays), October to April: All times — all trading periods \n \nNote: Vector peak periods apply every day of the week including weekends and public holidays during the applicable months. October \nto April is entirely off-peak — no peak periods apply during summer months. Morning peak (7–11 am) only applies June to August. \nEvening peak (5–10 pm) applies May to September. \n \nResidential and General Network Rates (excl. GST) \nTOU smart meter categories only (excl. GST). Full delivery price including distribution and transmission. Aotea \npasses these through at cost with no markup. \nPrice Category Daily ¢/day Peak ¢/kWh Off-Peak ¢/kWh Shoulder ¢/kWh Injection Peak ¢/kWh Injection Off-Peak ¢/kWh Code \nResidential Low User \n— TOU Uncontrolled 90.00 15.13 4.66 — (5.24) 0.00 ARHLU \nResidential Low User \n— TOU Controlled 90.00 15.04 4.57 — (5.24) 0.00 ARHLC \nResidential Low User \n— TOU DER 90.00 14.40 3.93 — (5.24) 0.00 ARHLD \nResidential Standard — \nTOU Uncontrolled 192.20 10.47 0.00 — (5.24) 0.00 ARHSU \n\nResidential Standard — \nTOU Controlled 190.20 10.47 0.00 — (5.24) 0.00 ARHSC \nResidential Standard — \nTOU DER 176.20 10.47 0.00 — (5.24) 0.00 ARHSD \nGeneral — TOU \nUncontrolled 239.28 10.47 0.00 — (5.24) 0.00 ABSH \nGeneral — TOU DER 223.28 10.47 0.00 — (5.24) 0.00 ABSHD \n \nNote: All categories shown are Time of Use (TOU) only, applicable to HHR smart meters. DER categories (ARHLD, ARHSD, ABSHD) \napply to battery customers enrolled in Vector's Distributed Energy Resource programme. Injection credits shown in brackets are \ncredits applied to your bill. Off-peak injection rate is $0.00 from 1 April 2026. \n \nAll prices exclude GST. Source: Vector — vector.co.nz/about-our-network/pricing. Prices effective 1 April 2026. Aotea Energy passes these charges \nthrough at cost with no markup. Rates are reviewed annually. \n  \n"
+      },
+      {
+        "source": "https://framerusercontent.com/assets/wjMMPwq37BQvjPwkwxmewWDGmdM.pdf",
+        "effectiveDate": "1 April 2026",
+        "extracted": " \nNETWORK PRICING SCHEDULE \nVector Electricity — Northern Network \nNorthland & Upper North Island  ·  Effective 1 April 2026 \nSource: Vector Pricing Schedule and Policy v2026.1 \n \n \nTOU Period Definitions \nAll Aotea customers have HHR smart meters. The Northern network uses identical TOU period definitions to the \nAuckland network, including the same seasonal peak and off-peak schedule. \nTime Period When it Applies \nPeak — Morning (Jun–\nAug) \nMonday to Sunday (incl. public holidays), June to August: 7:00 am – 11:00 am  |  \nTrading periods 15–22 \nPeak — Evening (May–\nSep) \nMonday to Sunday (incl. public holidays), May to September: 5:00 pm – 10:00 pm  |  \nTrading periods 35–44 \nOff-Peak (May & Sep) Monday to Sunday (incl. public holidays), May and September: 10:00 pm – 5:00 pm (all non-peak hours)  |  Trading periods 45–34 \nOff-Peak (Jun–Aug) Monday to Sunday (incl. public holidays), June to August: 10:00 pm – 7:00 am and 11:00 am – 5:00 pm  |  Trading periods 45–14 and 23–34 \nOff-Peak (Oct–Apr) Monday to Sunday (incl. public holidays), October to April: All times — all trading periods \n \nResidential and General Network Rates (excl. GST) \nTOU smart meter categories only (excl. GST). Rates are near-identical to the Auckland network with minor \ntransmission component differences. \nPrice Category Daily ¢/day Peak ¢/kWh Off-Peak ¢/kWh Shoulder ¢/kWh Injection Peak ¢/kWh Injection Off-Peak ¢/kWh Code \nResidential Low User \n— TOU Uncontrolled 90.00 15.13 4.66 — (5.24) 0.00 WRHLU \nResidential Low User \n— TOU Controlled 90.00 15.13 4.66 — (5.24) 0.00 WRHLC \nResidential Low User \n— TOU DER 90.00 14.40 3.93 — (5.24) 0.00 WRHLD \nResidential Standard \n— TOU Uncontrolled 192.20 10.47 0.00 — (5.24) 0.00 WRHSU \nResidential Standard \n— TOU Controlled 192.20 10.47 0.00 — (5.24) 0.00 WRHSC \nResidential Standard \n— TOU DER 176.20 10.47 0.00 — (5.24) 0.00 WRHSD \n\nGeneral — TOU \nUncontrolled 239.28 10.47 0.00 — (5.24) 0.00 WBSH \nGeneral — TOU DER 223.28 10.47 0.00 — (5.24) 0.00 WBSHD \n \nNote: Northern network rates (WR/WB prefix) are structurally identical to Auckland (AR/AB prefix). Small differences exist in \ncontrolled-rate daily charges due to transmission component allocations. \nAll prices exclude GST. Source: Vector — vector.co.nz/about-our-network/pricing. Prices effective 1 April 2026. Aotea Energy passes these charges \nthrough at cost with no markup. Rates are reviewed annually. \n  \n"
+      }
+    ],
+    "regional_rate_tables": [
+      {
+        "network": "Counties Energy South Auckland (Franklin, Pukekohe, Waiuku, Thames-Coromandel)",
+        "effective_date": "1 April 2026",
+        "tax_basis": "GST-exclusive as stated; consumer gross derived at 15% GST",
+        "delivery_description": "Total delivery price including distribution and transmission",
+        "period_definitions": "TOU Period Definitions All Aotea customers have HHR smart meters and are billed on TOU rates. Counties Energy uses a two-period TOU structure for residential and general customers. Time Period When it Applies Peak Monday to Friday (including public holidays): 7:00 am – 11:00 am and 5:00 pm – 9:00 pm Off-Peak All other periods Note: Counties Energy TOU peak periods apply on public holidays. All Aotea customers have HHR smart meters and are billed on TOU Peak and Off-Peak rates.",
+        "smart_meter_required": true,
+        "rates": [
+          {
+            "category": "RLUC",
+            "category_name": "Residential Low User (LFC)",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.273,
+            "off_peak_nzd_per_kwh_ex_gst": 0.12300000000000001,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.025,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.31395,
+            "off_peak_nzd_per_kwh_inc_gst": 0.14145,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "RSUC",
+            "category_name": "Residential Standard User",
+            "daily_nzd_ex_gst": 2,
+            "peak_nzd_per_kwh_ex_gst": 0.223,
+            "off_peak_nzd_per_kwh_ex_gst": 0.073,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.025,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.3,
+            "peak_nzd_per_kwh_inc_gst": 0.25645,
+            "off_peak_nzd_per_kwh_inc_gst": 0.08395,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "GSUC",
+            "category_name": "General Mass Market",
+            "daily_nzd_ex_gst": 3.58,
+            "peak_nzd_per_kwh_ex_gst": 0.215,
+            "off_peak_nzd_per_kwh_ex_gst": 0.065,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.025,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 4.117,
+            "peak_nzd_per_kwh_inc_gst": 0.24725,
+            "off_peak_nzd_per_kwh_inc_gst": 0.07475,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          }
+        ],
+        "source": "https://framerusercontent.com/assets/FPXM7yNztfcTAazkLNLkGfrTntc.pdf"
+      },
+      {
+        "network": "Orion NZ Ltd Canterbury (Christchurch, Selwyn, Waimakariri)",
+        "effective_date": "1 April 2026",
+        "tax_basis": "GST-exclusive as stated; consumer gross derived at 15% GST",
+        "delivery_description": "Total delivery price including distribution, pass-through, and transmission",
+        "period_definitions": "TOU Period Definitions All Aotea customers have HHR smart meters and are billed on TOU rates. Orion uses a five-period TOU structure — all periods apply Monday to Friday unless stated, with a flat weekend rate. Time Period When it Applies Peak Monday to Friday: 7:00 am – 11:00 am and 5:00 pm – 10:00 pm Shoulder Monday to Friday: 5:00 am – 7:00 am and 11:00 am – 5:00 pm Off Peak Monday to Friday: 10:00 pm – 3:00 am Super Off Peak Any day: 3:00 am – 5:00 am Weekend All day Saturday and Sunday (except Super Off Peak 3:00 am – 5:00 am) Note: Orion's Winter Peak Injection credit is payable during Winter Peak only: 1 May to 31 August, Monday to Friday, 7:00 am – 11:00 am and 5:00 pm – 10:00 pm.",
+        "smart_meter_required": true,
+        "rates": [
+          {
+            "category": "URES",
+            "category_name": "Residential Low User — Uncontrolled",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.1725,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0083,
+            "shoulder_nzd_per_kwh_ex_gst": 0.1001,
+            "weekend_nzd_per_kwh_ex_gst": 0.045,
+            "super_off_peak_nzd_per_kwh_ex_gst": 0,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.06,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": null,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.198375,
+            "off_peak_nzd_per_kwh_inc_gst": 0.009545,
+            "shoulder_nzd_per_kwh_inc_gst": 0.115115,
+            "weekend_nzd_per_kwh_inc_gst": 0.05175,
+            "super_off_peak_nzd_per_kwh_inc_gst": 0,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "RES",
+            "category_name": "S Residential Low User — Controlled",
+            "daily_nzd_ex_gst": 0.7572,
+            "peak_nzd_per_kwh_ex_gst": 0.1725,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0083,
+            "shoulder_nzd_per_kwh_ex_gst": 0.1001,
+            "weekend_nzd_per_kwh_ex_gst": 0.045,
+            "super_off_peak_nzd_per_kwh_ex_gst": 0,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.06,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": null,
+            "daily_nzd_inc_gst": 0.87078,
+            "peak_nzd_per_kwh_inc_gst": 0.198375,
+            "off_peak_nzd_per_kwh_inc_gst": 0.009545,
+            "shoulder_nzd_per_kwh_inc_gst": 0.115115,
+            "weekend_nzd_per_kwh_inc_gst": 0.05175,
+            "super_off_peak_nzd_per_kwh_inc_gst": 0,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "RSU",
+            "category_name": "Residential Standard — Uncontrolled",
+            "daily_nzd_ex_gst": 1.2501,
+            "peak_nzd_per_kwh_ex_gst": 0.1419,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0066,
+            "shoulder_nzd_per_kwh_ex_gst": 0.0799,
+            "weekend_nzd_per_kwh_ex_gst": 0.0364,
+            "super_off_peak_nzd_per_kwh_ex_gst": 0,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.06,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": null,
+            "daily_nzd_inc_gst": 1.437615,
+            "peak_nzd_per_kwh_inc_gst": 0.163185,
+            "off_peak_nzd_per_kwh_inc_gst": 0.00759,
+            "shoulder_nzd_per_kwh_inc_gst": 0.091885,
+            "weekend_nzd_per_kwh_inc_gst": 0.04186,
+            "super_off_peak_nzd_per_kwh_inc_gst": 0,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "RSC",
+            "category_name": "Residential Standard — Controlled",
+            "daily_nzd_ex_gst": 1.1243,
+            "peak_nzd_per_kwh_ex_gst": 0.1419,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0066,
+            "shoulder_nzd_per_kwh_ex_gst": 0.0799,
+            "weekend_nzd_per_kwh_ex_gst": 0.0364,
+            "super_off_peak_nzd_per_kwh_ex_gst": 0,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.06,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": null,
+            "daily_nzd_inc_gst": 1.292945,
+            "peak_nzd_per_kwh_inc_gst": 0.163185,
+            "off_peak_nzd_per_kwh_inc_gst": 0.00759,
+            "shoulder_nzd_per_kwh_inc_gst": 0.091885,
+            "weekend_nzd_per_kwh_inc_gst": 0.04186,
+            "super_off_peak_nzd_per_kwh_inc_gst": 0,
+            "gst_rate": 0.15
+          }
+        ],
+        "source": "https://framerusercontent.com/assets/ZikPQV9WGijeKWV5OvI5bvmU.pdf"
+      },
+      {
+        "network": "Vector Electricity — Auckland Network Auckland & Surrounds",
+        "effective_date": "1 April 2026",
+        "tax_basis": "GST-exclusive as stated; consumer gross derived at 15% GST",
+        "delivery_description": "Full delivery price including distribution and transmission",
+        "period_definitions": "TOU Period Definitions All Aotea customers have HHR smart meters. Only Time of Use (TOU) price categories apply — flat anytime categories are not available to smart meter connections. Your network charge depends on when you consume electricity. Time Period When it Applies Peak — Morning (Jun– Aug) Monday to Sunday (incl. public holidays), June to August: 7:00 am – 11:00 am | Trading periods 15–22 Peak — Evening (May– Sep) Monday to Sunday (incl. public holidays), May to September: 5:00 pm – 10:00 pm | Trading periods 35–44 Off-Peak (May & Sep) Monday to Sunday (incl. public holidays), May and September: 10:00 pm – 5:00 pm (all non-peak hours) | Trading periods 45–34 Off-Peak (Jun–Aug) Monday to Sunday (incl. public holidays), June to August: 10:00 pm – 7:00 am and 11:00 am – 5:00 pm | Trading periods 45–14 and 23–34 Off-Peak (Oct–Apr) Monday to Sunday (incl. public holidays), October to April: All times — all trading periods Note: Vector peak periods apply every day of the week including weekends and public holidays during the applicable months. October to April is entirely off-peak — no peak periods apply during summer months. Morning peak (7–11 am) only applies June to August. Evening peak (5–10 pm) applies May to September.",
+        "smart_meter_required": true,
+        "rates": [
+          {
+            "category": "ARHLU",
+            "category_name": "Residential Low User — TOU Uncontrolled",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.15130000000000002,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0466,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.173995,
+            "off_peak_nzd_per_kwh_inc_gst": 0.05359,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "ARHLC",
+            "category_name": "Residential Low User — TOU Controlled",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.15039999999999998,
+            "off_peak_nzd_per_kwh_ex_gst": 0.045700000000000005,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.17296,
+            "off_peak_nzd_per_kwh_inc_gst": 0.052555,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "ARHLD",
+            "category_name": "Residential Low User — TOU DER",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.14400000000000002,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0393,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.1656,
+            "off_peak_nzd_per_kwh_inc_gst": 0.045195,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "ARHSU",
+            "category_name": "Residential Standard — TOU Uncontrolled",
+            "daily_nzd_ex_gst": 1.922,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.2103,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "ARHSC",
+            "category_name": "Residential Standard — TOU Controlled",
+            "daily_nzd_ex_gst": 1.902,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.1873,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "ARHSD",
+            "category_name": "Residential Standard — TOU DER",
+            "daily_nzd_ex_gst": 1.7619999999999998,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.0263,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          }
+        ],
+        "source": "https://framerusercontent.com/assets/GERaqvfxM8C1gL8IQ0LSRki70M.pdf"
+      },
+      {
+        "network": "Vector Electricity — Northern Network Northland & Upper North Island",
+        "effective_date": "1 April 2026",
+        "tax_basis": "GST-exclusive as stated; consumer gross derived at 15% GST",
+        "delivery_description": null,
+        "period_definitions": "TOU Period Definitions All Aotea customers have HHR smart meters. The Northern network uses identical TOU period definitions to the Auckland network, including the same seasonal peak and off-peak schedule. Time Period When it Applies Peak — Morning (Jun– Aug) Monday to Sunday (incl. public holidays), June to August: 7:00 am – 11:00 am | Trading periods 15–22 Peak — Evening (May– Sep) Monday to Sunday (incl. public holidays), May to September: 5:00 pm – 10:00 pm | Trading periods 35–44 Off-Peak (May & Sep) Monday to Sunday (incl. public holidays), May and September: 10:00 pm – 5:00 pm (all non-peak hours) | Trading periods 45–34 Off-Peak (Jun–Aug) Monday to Sunday (incl. public holidays), June to August: 10:00 pm – 7:00 am and 11:00 am – 5:00 pm | Trading periods 45–14 and 23–34 Off-Peak (Oct–Apr) Monday to Sunday (incl. public holidays), October to April: All times — all trading periods",
+        "smart_meter_required": true,
+        "rates": [
+          {
+            "category": "WRHLU",
+            "category_name": "Residential Low User — TOU Uncontrolled",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.15130000000000002,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0466,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.173995,
+            "off_peak_nzd_per_kwh_inc_gst": 0.05359,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "WRHLC",
+            "category_name": "Residential Low User — TOU Controlled",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.15130000000000002,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0466,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.173995,
+            "off_peak_nzd_per_kwh_inc_gst": 0.05359,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "WRHLD",
+            "category_name": "Residential Low User — TOU DER",
+            "daily_nzd_ex_gst": 0.9,
+            "peak_nzd_per_kwh_ex_gst": 0.14400000000000002,
+            "off_peak_nzd_per_kwh_ex_gst": 0.0393,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 1.035,
+            "peak_nzd_per_kwh_inc_gst": 0.1656,
+            "off_peak_nzd_per_kwh_inc_gst": 0.045195,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "WRHSU",
+            "category_name": "Residential Standard — TOU Uncontrolled",
+            "daily_nzd_ex_gst": 1.922,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.2103,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "WRHSC",
+            "category_name": "Residential Standard — TOU Controlled",
+            "daily_nzd_ex_gst": 1.922,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.2103,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          },
+          {
+            "category": "WRHSD",
+            "category_name": "Residential Standard — TOU DER",
+            "daily_nzd_ex_gst": 1.7619999999999998,
+            "peak_nzd_per_kwh_ex_gst": 0.1047,
+            "off_peak_nzd_per_kwh_ex_gst": 0,
+            "shoulder_nzd_per_kwh_ex_gst": null,
+            "weekend_nzd_per_kwh_ex_gst": null,
+            "super_off_peak_nzd_per_kwh_ex_gst": null,
+            "injection_peak_credit_nzd_per_kwh_ex_gst": -0.0524,
+            "injection_off_peak_credit_nzd_per_kwh_ex_gst": 0,
+            "daily_nzd_inc_gst": 2.0263,
+            "peak_nzd_per_kwh_inc_gst": 0.120405,
+            "off_peak_nzd_per_kwh_inc_gst": 0,
+            "shoulder_nzd_per_kwh_inc_gst": null,
+            "weekend_nzd_per_kwh_inc_gst": null,
+            "super_off_peak_nzd_per_kwh_inc_gst": null,
+            "gst_rate": 0.15
+          }
+        ],
+        "source": "https://framerusercontent.com/assets/wjMMPwq37BQvjPwkwxmewWDGmdM.pdf"
+      }
+    ],
+    "regulatory_levy_comparison": {
+      "source": "https://www.ea.govt.nz/news/general-news/annual-levy-rates-calculated-for-202627/",
+      "gazette_source": "https://gazette.govt.nz/notice/id/2026-au3672/",
+      "effective_date": "2026-07-01",
+      "authority_purchaser_levy_nzd_per_mwh": {
+        "common_quality": 0.2561,
+        "market_operations": 0.6728,
+        "supply_reliability": 0.0982,
+        "EECA": 0.1925,
+        "other": 0.1382,
+        "total": 1.3578
+      },
+      "authority_retailer_levy_nzd_per_icp_year": {
+        "registry_and_consumer_operations": 0.6855,
+        "consumer_participation": 2.9,
+        "total": 3.5855
+      },
+      "treatment": "Industry levy schedule is not substituted for Aotea’s published consumer-facing 0.15c/kWh charge; no conversion or incidence formula is disclosed."
+    },
+    "pricing_gaps": [
+      "Aotea publishes the wholesale plan and regional delivery rates, but its customer loss-factor treatment and exact MEP daily charge are not given. The Vector bill flyer’s transmission labeling does not resolve the retailer’s treatment; transmission share needs the GXP allocation input. The policy links the EA levy to its 2024/25 schedule and states 0.15c/kWh; the current official EA industry schedule differs and Aotea publishes no reconciliation. Metering 29c/day has no effective date or GST label. AE-1 dispatch changes household imports; this output does not simulate battery operation."
+    ]
+  },
+  "Stack Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://cnergy.co.nz/",
+      "https://cnergy.co.nz/support.html#terms",
+      "https://app.cnergy.co.nz/quote",
+      "https://app.cnergy.co.nz/apply",
+      "https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates"
+    ],
+    "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "captured_at": "2026-12-03T04:15:51.525Z",
+    "rates": [
+      {
+        "Name": "Residential ICP pricing plan",
+        "Daily": 2.6,
+        "Volume": 0.21,
+        "DailyUnit": "NZD/day",
+        "VolumeUnit": "NZD/kWh",
+        "TaxBasis": "GST-inclusive per C+nergy residential terms section 7.6",
+        "EffectiveDate": null,
+        "OtherMandatoryRecurringCharges": "No separate recurring charge fields returned by the public pricing plan RPC.",
+        "LevyTreatment": "No separate EA levy field returned; captured plan rates are used as published without an invented add-on."
+      }
+    ],
+    "public_rpc": {
+      "endpoint": "https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates",
+      "function": "get_public_intake_rates",
+      "account_type": "R",
+      "lookup": "Exact configured ICP; no ICP retained in output",
+      "client_key_type": "Supabase sb_publishable public client key; extracted from live first-party JS"
+    },
+    "tax_basis": "GST-inclusive per current residential terms section 7.6",
+    "rate_effective_date": null,
+    "source_effective_date": "Residential terms version 1.2, October 2026; RPC does not return rate effective date.",
+    "pricing_gaps": [
+      "RPC provides only daily and usage rates; it does not separately identify an EA levy component or an effective date. No extra levy or fee was inferred."
+    ],
+    "research_fallback": {
+      "browser": "Patchright",
+      "jev_attempt": "OpenJev discovered the RPC call in the public Next.js bundle, but the client-chunk read timed out and browser form/run actions returned INVALID_ARGUMENT.",
+      "reason": "Patchright loaded the same public application, extracted its published Supabase project and publishable key from first-party JavaScript, and replayed the frontend’s unauthenticated read-only RPC. No application or quote request was submitted."
+    }
+  },
+  "Power Edge": {
+    "status": "scraped",
+    "sources": [
+      "https://poweredge.nz/",
+      "https://poweredge.nz/joinnow/",
+      "https://poweredge.nz/tc/",
+      "https://poweredge.nz/fees/",
+      "https://poweredge.nz/faq/"
+    ],
+    "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; current service fees are GST-inclusive. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. It publishes no import rate values; terms place those in the customer summary.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "captured_at": "2026-12-03T04:16:02.455Z",
+    "export_rates": {
+      "year_round_nzd_per_kwh": 0.17,
+      "winter_peak_nzd_per_kwh": 0.27
+    },
+    "service_fees": [
+      {
+        "label": "Residential bond",
+        "displayed": "Bond (minimum charge where applicable) Residential $150",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "New connection per ICP",
+        "displayed": "Each new installation control point (where applicable) up to $250",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "Special meter read",
+        "displayed": "Including check or final read $35",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "Smart meter remote connect/disconnect",
+        "displayed": "Smart meter remote connection/disconnection $50",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "Paper bill or non-direct-debit customer",
+        "displayed": "Paper bill / Non Direct Debit customer $10",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "Late payment interest",
+        "displayed": "Late Payment Interest 2% per month",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      },
+      {
+        "label": "Contract breaking fee",
+        "displayed": "Contract breaking fees (applicable for 24 months only) $150",
+        "gstInclusive": true,
+        "conditional_or_event_based": true
+      }
+    ],
+    "time_schedule": {
+      "general_night_hours": "23:00–07:00 daily",
+      "orion_and_wellington_night_hours": "21:00–07:00 daily",
+      "import_rate_values_published_in_faq": false
+    },
+    "free_meter_upgrade": {
+      "price": 0,
+      "minimum_stay_months": 12,
+      "exclusion": "The Line Company network"
+    },
+    "eligibility": "Power packages exclusively for solar-system owners. No configured ICP eligibility determination.",
+    "terms_evidence": "Official terms clause 6.2 says import pricing is based on network charges, wholesale supply and metering, at a price agreed in the customer contract; public pages provide no numeric import tariff.",
+    "pricing_gaps": [
+      "No import usage rates or daily charge are published in the checked public pages or terms. Solar export rates and conditional/event service fees are partial components only."
+    ]
+  },
+  "Telnet Energy": {
+    "status": "no_public_tariff",
+    "sources": [
+      "https://www.telnetnz.co.nz/en/energy/",
+      "https://www.telnetnz.co.nz/en/energy-2/",
+      "https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf",
+      "https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf",
+      "https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf",
+      "https://www.telnetnz.co.nz/sitemap.xml",
+      "https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml",
+      "https://www.telnetnz.co.nz/en/service-fees/",
+      "https://www.telnetnz.co.nz/en/energy-service-fees/",
+      "https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100"
+    ],
+    "evidence": "Official residential energy page links only a downloadable application and says a team member will discuss the suitable offer after the form is returned. No public rate card, address/ICP preview, pricing endpoint or import fee schedule is linked or present in the page. Solar rebate/buyback amounts are also not specified.",
+    "checked_routes": [
+      "https://www.telnetnz.co.nz/en/energy/",
+      "https://www.telnetnz.co.nz/en/energy-2/",
+      "https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf",
+      "https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf",
+      "https://telnetnz.co.nz/doc/Consumer_Care_Policy.pdf",
+      "https://www.telnetnz.co.nz/sitemap.xml",
+      "https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml",
+      "https://www.telnetnz.co.nz/en/service-fees/",
+      "https://www.telnetnz.co.nz/en/energy-service-fees/",
+      "https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100",
+      "https://www.telnetnz.co.nz/doc/Online_Application_Form4.pdf",
+      "https://www.telnetnz.co.nz/doc/Energy-Terms_and_Conditions.pdf",
+      "https://www.telnetnz.co.nz/en/wp-json/wp/v2/media?search=energy%20fee&per_page=100"
+    ],
+    "live_validation": "Older/current public energy pages and application/terms PDFs contain no rate card. Two fee routes return 404; sitemaps expose calling-rate pages unrelated to energy. WordPress page pricing search returns 13 general pages; public media search for energy fees returns 0 files. No numeric plan tariff or solar buyback is published.",
+    "adapter": "providers/assigned-public-a.mjs",
+    "sitemap_checks": [
+      {
+        "url": "https://www.telnetnz.co.nz/sitemap.xml",
+        "status": 200,
+        "routes": []
+      },
+      {
+        "url": "https://www.telnetnz.co.nz/en/wp-sitemap-posts-page-1.xml",
+        "status": 200,
+        "routes": [
+          "https://www.telnetnz.co.nz/en/callingrates/",
+          "https://www.telnetnz.co.nz/en/calling-rates-r/",
+          "https://www.telnetnz.co.nz/en/energy/",
+          "https://www.telnetnz.co.nz/en/energy-2/"
+        ]
+      }
+    ],
+    "rest_search": {
+      "url": "https://www.telnetnz.co.nz/en/wp-json/wp/v2/search?search=pricing&per_page=100",
+      "status": 200,
+      "resultCount": 13,
+      "titles": [
+        "BROADBAND",
+        "CCTV Surveillance",
+        "IT Care",
+        "BROADBAND",
+        "Home  4",
+        "Home 3",
+        "Search Domain",
+        "VPN hosting",
+        "Cloud hosting",
+        "Web hosting",
+        "Home 2",
+        "Terms &#038; Conditions",
+        "HOME"
+      ]
+    },
+    "media_search": {
+      "url": "https://www.telnetnz.co.nz/en/wp-json/wp/v2/media?search=energy%20fee&per_page=100",
+      "status": 200,
+      "resultCount": 0,
+      "titles": []
+    },
+    "unresolved_sitemap_pricing_routes": [
+      "https://www.telnetnz.co.nz/en/callingrates/",
+      "https://www.telnetnz.co.nz/en/calling-rates-r/"
+    ],
+    "document_findings": "Official older and current energy pages plus application and terms contain no rate card or numeric import tariff. Current energy page advertises an unquantified solar buyback/rebate. Terms refer to a separate service-fee schedule.",
+    "consumer_policy_finding": "Official Consumer Care Policy states no conditional discounts; numeric service charges are not listed.",
+    "fee_page_checks": [
+      {
+        "url": "https://www.telnetnz.co.nz/en/service-fees/",
+        "status": 404
+      },
+      {
+        "url": "https://www.telnetnz.co.nz/en/energy-service-fees/",
+        "status": 404
+      }
+    ],
+    "solar_buyback_disclosure": "Current Telnet Energy page promotes a solar buyback plan and an exclusive new-customer rebate; no cents/kWh or rebate amount is displayed."
+  }
+}

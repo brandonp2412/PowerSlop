@@ -1,0 +1,17 @@
+# Calculation and evidence policy
+
+- Actual half-hours are checked against Auckland local calendar boundaries, including 46/50-interval daylight-saving days. Comparisons use the same contiguous observed window; annual costs require a complete actual year. Recurring monthly rankings use complete observed months only.
+- The shared calculator distinguishes electricity and mandatory household subscriptions. Recurring weekly fees normalized for monthly comparison are not actual invoice counts; the report also shows possible invoice counts. Setup fees belong to year one, exit fees are conditional, and optional discounts are not assumed.
+- [Nau Mai Rā](https://check.naumaira.nz/) estimator: the eligible price card explicitly labels the weekly invoice fee excluding GST. [2degrees](https://www.2degrees.nz/power) mandatory broadband includes the published ongoing rate and qualifying introductory offer; installation and hardware conditions remain separate. [Wise](https://www.wiseprepay.co.nz/service_fee) payment-method and closure fees are separate from redeemed electricity. [Hanergy](https://hanergy.nz/join/) controlled-register rates must not be used for uncontrolled consumption.
+- Account reconciliation uses integer cents, identifies internal transfers, matches unique transaction and document identities, matches recorded payments by date and amount, and reconciles reversals and unused packs. The retailer ledger is not an independently verified bank statement.
+- EIEP14A I/R/X files are applied in source run-date order, not receipt order. Replacements retire superseded plans; partial updates replace named tariff IDs and retain source hashes. Ambiguous terms, conflicting versions and unsupported mandatory components are excluded rather than repaired. A prior source review does not authorize a new bonus.
+- Matrix notifications require an unambiguous current plan, complete annual comparison on actual consumption and a NZD 12 annual materiality threshold. A new meter window establishes a baseline rather than generating a false price-change alert. No delivery is attempted without private room and token configuration.
+- Daily report publication is locked. Source evidence, account data, reports and screenshots stay outside version control. A failed refresh retains source-dated evidence, not a fabricated current quote.
+
+## December 2025 meter gap
+
+Both saved Powershop exports begin on 19 December 2025. Glass and Nox hold no half-hour records for 1–18 December. The [authenticated boundary checks](POWERSHOP-API.md#2026-12-02-historical-boundary-verification) found the same cutoff in the current portal. The existing EIEP13A request has an automated acknowledgement and no interval attachment. The archived EIEP14A response contains pricing, and its malformed register availability fields fail validation. The legacy portal has a separate password login. A fresh session or the EIEP13A reply is needed to check further back. Comparisons use the available actual overlap.
+
+## Scheduled refresh
+
+Nox sets `POWERSLOP_REFRESH_BRAVE=/usr/bin/brave` to start a temporary headless profile for public pricing tasks. The service assigns a loopback debugging port and cleans up the profile on exit. The separate opt-in authenticated meter collector still uses its configured browser. The refresh retries archived EIEP files until import succeeds, including on days when the mailbox scan fails. Rejected files and validation logs stay in the private incoming directory.

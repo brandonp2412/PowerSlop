@@ -1,0 +1,125 @@
+{
+  "Simply Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://simplyenergy.co.nz/electricity-supply/",
+      "https://simplyenergy.co.nz/help-and-support/spot-pricing/",
+      "https://simplyenergy.co.nz/help-and-support/bill-explainer/",
+      "https://simplyenergy.co.nz/price-change-notification-april-2026/",
+      "https://simplyenergy.co.nz/price-change-notification-may-2026/",
+      "https://simplyenergy.co.nz/price-change-notification-april-2025/",
+      "https://www.simplyenergy.co.nz/wp-content/uploads/2021/05/Service-Fees.pdf",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf",
+      "https://simplyenergy.co.nz/sitemap_index.xml",
+      "https://simplyenergy.co.nz/page-sitemap.xml",
+      "https://simplyenergy.co.nz/price-change-notification-july-2025/",
+      "https://simplyenergy.co.nz/price-change-notification-september-2025/",
+      "https://www.ea.govt.nz/your-power/your-meter/icp/"
+    ],
+    "adapter": "providers/assigned-auckland.mjs",
+    "live_validation": "Official spot-pricing page publishes GXP spot + 0.7c/kWh × actual half-hour load. The sitemap and 2025–2026 price-change notices were checked: they summarize local network price changes and link to distributors, not Simply residential tariffs. The linked Service Fees PDF is non-recurring service charges (all shown GST-inclusive), not an energy rate card. The public supply page describes commercial/custom supply; daily household delivery charges and a complete residential offer remain unpublished. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. Patchright adapter now refreshes the published Vector transmission pass-through at $0.0286/kWh from 1 April 2026, based on forecast consumption and subject to a wash-up before September 2027; tax basis is not stated. This is a partial network component, not a full tariff. New sitemap pass enumerated all six official price-change notices (July, May, September and April 2025; April and May 2026). July and September 2025 notices report only average percentage changes from metering suppliers (2.22%/2.2% in July and 1.683% metering plus 2.55% field services in September); they expose no absolute daily or per-kWh residential amounts. The sitemap contains no standard residential tariff card or public quote endpoint. The same live Patchright join now records the configured ICP’s exact WRHSC category, Vector loss factor 1.0659 and 2026 distributor charges ($1.922/day, $0.1047/kWh peak, $0 off-peak, ex GST) alongside Simply’s separately published $0.0286/kWh forecast-allocated transmission pass-through and 0.7c/kWh spot fee. The regional network component is not a Simply household retail rate; daily retail supply, metering/administration and tax basis remain missing, so no full tariff is emitted."
+  },
+  "Plus Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://communitypower.co.nz/about-us/faqs/",
+      "https://communitypower.co.nz/wp-content/uploads/2022/01/Consumer-Care-Policy-for-Plus-Energy-Limited-PLUS-31-December-2021.pdf",
+      "https://communitypower.co.nz/about-us/terms-and-conditions/",
+      "https://communitypower.co.nz/account-enquiries/additional-fees-and-charges/",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf",
+      "https://communitypower.co.nz/sitemap.xml"
+    ],
+    "adapter": "providers/assigned-auckland.mjs",
+    "live_validation": "FAQ advertises price-match against an existing bill but shows no standard residential unit or daily rate; terms reserve review of the match. Newly extracted Terms clause 5.2 states that the residential donation is 1c/kWh and is included within the per-kWh electricity charge; the adapter records it as an included component, not an extra fee. The published service schedule lists a $35 remote plan-change fee excluding GST ($40.25 including GST), effective 1 February 2017. Price matching or the moving-house plan's underlying electricity rates remain customer/bill-specific, so these figures are not a complete tariff. A newly indexed official 2021 consumer-care policy says customers over 8,000 kWh/year (9,000 in lower South Island) would be better off on standard-user pricing and that meter/register charges may vary by setup and local lines charges; it provides no Plus Energy unit or daily rates. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. New public sitemap review exposes no newer standard tariff route; its listed pricing-related pages remain join/quote, terms, fees and charges. No standard numeric residential usage/daily rate is published."
+  },
+  "Lodestone Energy": {
+    "status": "scraped",
+    "sources": [
+      "https://lodestone.co.nz/pricing-plan/",
+      "https://lodestone.co.nz/hawkes-bay-power/",
+      "https://lodestone.co.nz/waikato-power/",
+      "https://lodestone.co.nz/join-us/",
+      "https://lodestone.co.nz/terms/",
+      "https://lodestone.co.nz/wp-content/uploads/2026/08/EASY-Plan-Terms-and-Conditions.pdf",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf",
+      "https://lodestone.co.nz/contact-us/",
+      "https://lodestone.co.nz/page-sitemap.xml",
+      "https://lodestone.co.nz/for-home-interest-only/"
+    ],
+    "adapter": "providers/remaining-nine.mjs",
+    "live_validation": "The official EASY Plan page describes its daily allocation, 18:00–21:00 Evening band, Any Other Time band and annual carry-over, but no numeric rates. New regional landing pages for Hawke’s Bay and Waikato repeat the same no-amount offer; Waikato says supply is limited to nearby WEL Networks connections. A new public Terms & Conditions route links to the current EASY Plan terms PDF (effective 17 August 2026): clauses 3.1–3.4 say customer Daily Charge and Evening/Any Other Time Carry Over Rates are in Pricing Information provided when joining, the daily charge includes network, metering and EA levies, and separate Special Fees may apply. A Google indexed snippet contains a clearly labelled $9/day example that is absent from the current rendered page and is not a quote or tariff. The public Zoho/Sigma widget on /join-us/ displayed ‘Please wait while we save your form’, ‘Submission failed’ and a disabled ‘Try again’ before any address/ICP input. No ICP was entered and no form submitted. No numeric Daily Charge or Carry Over Rates are publicly exposed, so there is no Auckland tariff for coverage. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. OpenJev and Patchright confirmed /contact-us/ offers only a generic contact form (name, email, optional phone/topic/message) posting to the page; it exposes no tariff-request schema or public rate response. The form was not submitted. New sitemap page /for-home-interest-only/ describes the EASY Plan, links to “Learn more about EASY plan”, and offers only “Register your interest”; the embedded form requests name, email, phone, household count and consent. It publishes no daily charge or carry-over rates. No form was filled or submitted."
+  },
+  "Paua to the People": {
+    "status": "scraped",
+    "sources": [
+      "https://pauatothepeople.co.nz/electricity/",
+      "https://www.pauatothepeople.co.nz/__static/jdj5jdewjhg4ly94sdvwmnq5mxmublhw/Paua-Terms-and-Conditions-20250226.pdf",
+      "https://media.vector.co.nz/production/documents/2026electricitydistributionpricingmethodology.pdf",
+      "https://media.vector.co.nz/production/documents/electricitypricescheduleseffectivefrom1april2026.pdf",
+      "https://www.emi.ea.govt.nz/Retail/Reports/0YUCE0",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf",
+      "https://www.emi.ea.govt.nz/Wholesale/Datasets/Volumes/Reconciliation/2023",
+      "https://www.emi.ea.govt.nz/Wholesale/Datasets/Volumes/Reconciliation/2024",
+      "https://pauatothepeople.co.nz/sitemap.xml",
+      "https://pauatothepeople.co.nz/our-services/",
+      "https://www.ea.govt.nz/your-power/your-meter/icp/"
+    ],
+    "adapter": "providers/remaining-nine.mjs",
+    "live_validation": "Official Cheap As page publishes half-hour wholesale spot pass-through without markup, network pass-through without markup, meter fees, administration fees and the EA levy. Terms clauses 24.1–24.2 state that the current rates/fees list is supplied on request and spot charges are assessed for each half-hour against corresponding usage; no request was made. Vector's public pricing methodology (effective 1 April 2025) calculates retailer GXP shares from ICP-level EIEP1/EIEP3 volumes for the year to September 2024, assigning ICPs to retailer/GXP from EA registry data at 31 December 2024. Its separate schedule effective 1 April 2026 prices transmission per 1/1000% share unit. I checked the EA residential consumption trends report as a separate source route: its live controls expose region type only and report aggregate kWh trends, with no retailer or Vector GXP dimensions. Neither this report nor Vector's public documents disclose Paua's submitted historic usage/share. The required retailer input is absent from the public sources, so an exact Paua transmission amount cannot be derived reproducibly from public data. Proxy replay is not full tariff coverage. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. I also checked all 12 EA Reconciled Injection and Offtake monthly files from October 2023 through September 2024. The public data is keyed by PointOfConnection, Network, Participant, trading period and flow direction: participant GIVE has 0 kWh of Vector-network offtake in this period, versus 5,984,532,319 kWh total Vector offtake; GIVE has 1,537,528 kWh of offtake across all networks. This independently confirms no GIVE settlement offtake on Vector for the methodology year, but does not establish Paua's exact Vector retailer share: Vector's published method uses retailer ICP-level EIEP1/EIEP3 volumes and registry attribution, while this dataset is reconciled purchaser offtake. The zero is not treated as an eligibility result or a tariff charge. New official sitemap lists the residential electricity and Our Services pages. The Our Services page describes community reselling, setting up/operating a retailer, bespoke retail solutions, landlord solar billing, export-only solar and multiple trading; it contains no published residential import rate. These are business/custom routes and were not submitted. A fresh read-only search through the EA public Your Meter ICP form returned this configured ICP as active on Vector UNET, POC ALB1101, distributor category WRHSC and loss category VECW1. The expanded connection record exposes the category publicly; no contact or authorisation request was made. A live Patchright adapter now joins that exact category to Vector’s schedule effective 1 April 2026: $1.922/day, $0.1047/kWh peak, $0 off-peak, GST excluded, loss factor 1.0659. This adds the exact distributor component, but Paua’s Vector transmission share, retailer treatment of loss-adjusted wholesale, and GST basis of its own fees remain unavailable, so it is still not a complete tariff."
+  },
+  "Tensor NZ": {
+    "status": "scraped",
+    "sources": [
+      "https://www.tensor.co.nz/prices/",
+      "https://www.tensor.co.nz/contact/",
+      "https://www.tensor.co.nz/legals/terms/",
+      "https://www.tensor.co.nz/blog/how-electricity-prices-work-in-nz/",
+      "https://www.tensor.co.nz/sitemap.xml",
+      "https://www.tensor.co.nz/join/select_property/",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf",
+      "https://www.tensor.co.nz/home/"
+    ],
+    "adapter": "providers/remaining-nine.mjs",
+    "live_validation": "Pricing page says “Check Our Prices Now” goes to contact and says residential supply is cost plus a margin but publishes no property rate. A new educational blog explains wholesale, distribution, transmission, metering, regulatory charges and GST as general tariff cost categories, but provides no Tensor margin or customer rate. Sitemap lists /join/select_property/, whose live page title is “Join Us | Select Property”; it contains an ICP field and a Next submit button in a POST form to the same route. No ICP was entered and the form was not submitted because this is a join/application step, not a public quote preview. No numeric residential import tariff is exposed; service-fee table remains ancillary only. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. Patchright confirmed /contact/ is a generic POST form to the same URL with required first name, last name, email and a free-text message; it exposes no tariff-request schema or public rate response. The form was not submitted. New sitemap pass exposes only /prices/, /home/, /join/select_property/ and contact among relevant routes. The residential home page advertises an online quote, but “Join us now” and “Start Now” both lead to /contact/; the form asks first name, last name, email, optional address and message. It returns no tariff preview, and no form was submitted. The deterministic adapter now checks these CTAs and fails for review if their route or public rate content changes."
+  },
+  "Orange Services": {
+    "status": "scraped",
+    "sources": [
+      "https://smartorange.co.nz/",
+      "https://www.smartorange.co.nz/",
+      "https://smartorange.co.nz/about.html",
+      "https://smartorange.co.nz/contact.html",
+      "https://smartorange.co.nz/terms/",
+      "https://smartorange.co.nz/robots.txt",
+      "https://smartorange.co.nz/sitemap.xml",
+      "https://register.ea.govt.nz/",
+      "https://www.emi.ea.govt.nz/Retail/Reports/HR5D1V?MarketSegment=Res&ParentCompany=N&RegionType=REG_COUNCIL&Show=ICPs",
+      "https://www.ea.govt.nz/documents/5131/Orange_Services_Limited_-_17_May_Audit_report.pdf#page=26",
+      "https://www.ea.govt.nz/industry/consumer-data/",
+      "https://www.ea.govt.nz/industry/retail/eieps/",
+      "https://www.ea.govt.nz/documents/9797/EIEP14A.pdf"
+    ],
+    "adapter": "providers/remaining-nine.mjs",
+    "live_validation": "New official site indexed under the Orange Services brand: homepage describes renewable “Power for Home” and tailored plans, while About identifies Orange Services Ltd (NZBN 6011947). OpenJev and Patchright returned NET::ERR_CERT_DATE_INVALID for both smartorange.co.nz and www.smartorange.co.nz; Patchright also received this error for /terms/, robots.txt and sitemap.xml, plus the distinct likely pricing routes sitemap_index.xml, services.html, power-for-home.html, home.html and pricing.html. No certificate bypass was used. Search-indexed homepage/about/contact pages expose no numeric daily or unit rates; the current tariff therefore remains unresolved and is not counted as full numeric coverage. The adapter preserves the TLS failure separately from eligibility. New route found: EA tariff-data guidance says any person can request each retailer's generally available plans and that retailers must respond within five business days using EIEP14A; it directs requestors to contact the retailer by phone, email or website. This is a request-mediated channel, not a public tariff feed or ordinary quote preview. No request was sent, so the response data is not available to scrape; no customized quote, email, application or switch was initiated. The EIEP14A v1.1 specification permits JSON/API or CSV responses containing tariff regions, networks, customer groups, plans, schedules, attributes and numeric rates; it requires complex/unrepresentable tariff mechanisms to be described using REPRESENTATIVE_TARIFFS code 4. Searches of the provider domain found no publicly served/indexed EIEP14A file or API. A provider response is still request-mediated. A fresh ordinary HTTPS attempt to the newly enumerated sitemap still returns NET::ERR_CERT_DATE_INVALID, so no certificate bypass was used. No tariff content could be inspected."
+  },
+  "Toast Electric": {
+    "status": "scraped",
+    "sources": [
+      "https://www.toastelectric.nz/electricity-pricing",
+      "https://signup.toastelectric.nz/",
+      "https://www.toastelectric.nz/sitemap.xml"
+    ],
+    "adapter": "providers/toast-rates.mjs",
+    "live_validation": "Patchright read the four published areas and parsed all eight user/area cards. All prices state GST included: Wellington Electricity low user daily $1.6675, uncontrolled $0.3155/kWh, controlled $0.2918, composite $0.2987, day/night $0.3825/$0.1912, Night Boost $0.2634 and solar buyback $0.1250; standard user daily $2.5300 with respective rates $0.2761/$0.2524/$0.2594/$0.3361/$0.1681/$0.2470 and the same buyback. The parser also captures the Electra, PowerCo and Orion cards, low-user thresholds, daily charge, meter register components, 21:00–07:00 night window, legacy Night Boost restriction and export note. A fresh OpenJev inspection confirmed the static pricing page exposes only these four network tabs and its loaded requests contain the Webflow document/assets, with no pricing API request. A read-only Patchright exact-ICP preview for the configured Vector ICP returned “ICP outside Toast’s supply area”; no address form, enrolment or application was submitted. Auckland/Vector is not listed; public regional prices remain available independently of the configured ICP result. New official sitemap review lists the public electricity-pricing page as the only tariff route. It confirms the already parsed four network cards (Wellington Electricity, Electra, Powerco and Orion); there is no Vector/Auckland card."
+  }
+}

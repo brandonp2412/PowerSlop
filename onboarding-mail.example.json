@@ -1,0 +1,12 @@
+{
+  "applicationId": "",
+  "account": "",
+  "installAddress": "",
+  "maildir": "",
+  "notmuchConfig": "",
+  "trustedAuthserv": "",
+  "dkimDomain": "local.energy",
+  "creditDkimDomain": "local-energy.20260707.gappssmtp.com",
+  "autoReplyCreditConsent": false,
+  "smtpAccount": ""
+}

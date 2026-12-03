@@ -1,0 +1,409 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+)
+
+type publishedCost struct {
+	Retailer, Name, Source string
+	Monthly                float64
+	Basis, Note            string
+	Unconditional          bool
+}
+
+type stackPublishedRate struct {
+	Name, DailyUnit, VolumeUnit, TaxBasis string
+	Daily, Volume                         float64
+}
+
+type pulseComparableReference struct {
+	Plan                  string  `json:"plan"`
+	Daily                 float64 `json:"daily_nzd_per_day"`
+	WeekdayPeak           float64 `json:"weekday_peak_nzd_per_kwh"`
+	WeekdayOffPeak        float64 `json:"weekday_off_peak_nzd_per_kwh"`
+	WeekdayNight          float64 `json:"weekday_night_nzd_per_kwh"`
+	Source                string  `json:"source"`
+	TaxBasis              string  `json:"tax_basis"`
+	Network               string  `json:"network"`
+	DataBasis             string  `json:"data_basis"`
+	TypicalAnnualUsageKWh float64 `json:"typical_annual_usage_kwh"`
+}
+
+func pulseComparableRate(root string) (*pulseComparableReference, error) {
+	var all map[string]struct {
+		Status  string `json:"status"`
+		Partial struct {
+			Selectra *pulseComparableReference `json:"selectra_comparable_reference"`
+		} `json:"partial_components"`
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = json.Unmarshal(raw, &all); err != nil {
+		return nil, err
+	}
+	entry := all["Pulse Energy Alliance"]
+	r := entry.Partial.Selectra
+	if entry.Status != "scraped" || r == nil || r.Plan != "Power Shift Plan" || r.Network != "Vector Auckland" || r.TaxBasis != "GST-inclusive per Selectra Auckland comparator" ||
+		!strings.Contains(r.DataBasis, "third-party comparable rate reference") || r.Source != "https://selectra.nz/energy/providers/pulse-energy" {
+		return nil, nil
+	}
+	if !validMarketAmount(r.Daily) || !validMarketAmount(r.WeekdayPeak) || !validMarketAmount(r.WeekdayOffPeak) || !validMarketAmount(r.WeekdayNight) || r.TypicalAnnualUsageKWh <= 0 {
+		return nil, nil
+	}
+	return r, nil
+}
+
+// The Selectra card is a public third-party reference for Auckland/Vector,
+// not an official Pulse quote. Replay its numeric rates against real half-hour
+// use while applying Pulse's official weekday bands and weekend half-price rule.
+func pulseComparableMonthlyCosts(root string, months []observedMonth) ([]publishedCost, error) {
+	r, err := pulseComparableRate(root)
+	if err != nil || r == nil || len(months) == 0 {
+		return nil, err
+	}
+	total, count := 0.0, 0
+	for _, m := range months {
+		if !m.full() {
+			continue
+		}
+		cost, err := replayElectricity(m.Readings, m.Start, m.End, r.Daily, func(at time.Time) (float64, error) {
+			t := at.In(nz)
+			weekdayRate := r.WeekdayNight
+			h := t.Hour()
+			if (h >= 7 && h < 11) || (h >= 17 && h < 21) {
+				weekdayRate = r.WeekdayPeak
+			} else if (h >= 11 && h < 17) || (h >= 21 && h < 23) {
+				weekdayRate = r.WeekdayOffPeak
+			}
+			if t.Weekday() == time.Saturday || t.Weekday() == time.Sunday {
+				return weekdayRate / 2, nil
+			}
+			return weekdayRate, nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		total += cost
+		count++
+	}
+	if count == 0 {
+		return nil, nil
+	}
+	return []publishedCost{{Retailer: "Pulse Energy Alliance", Name: "Power Shift (Selectra Vector/Auckland reference scenario)", Source: r.Source, Monthly: total / float64(count), Basis: "Third-party GST-inclusive standard-user rate card replayed over actual half-hour consumption; official Pulse time bands and weekend half-price schedule applied", Note: "Selectra Energy Core's public Power Shift reference is dated by page update, not by a Pulse tariff effective date, and is not a Pulse quote. It displays $3.22/day, weekday peak $0.4459/kWh, off-peak $0.345/kWh, and night $0.2805/kWh. Weekend usage is modeled at half the corresponding weekday band; the daily charge remains full per Pulse's product schedule. Official Pulse pages do not expose the numeric tariff. The address quote route's public ICP lookup failed at its CORS preflight / API response.", Unconditional: false}}, nil
+}
+
+func stackPublicRate(root string) (*stackPublishedRate, error) {
+	var all map[string]struct {
+		Status string               `json:"status"`
+		Rates  []stackPublishedRate `json:"rates"`
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "public-scraping-a.json"))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = json.Unmarshal(raw, &all); err != nil {
+		return nil, err
+	}
+	entry, ok := all["Stack Energy"]
+	if !ok || entry.Status != "scraped" || len(entry.Rates) != 1 || !strings.Contains(entry.Rates[0].TaxBasis, "GST-inclusive") {
+		return nil, nil
+	}
+	rate := entry.Rates[0]
+	if rate.DailyUnit != "NZD/day" || rate.VolumeUnit != "NZD/kWh" || !validMarketAmount(rate.Daily) || !validMarketAmount(rate.Volume) {
+		return nil, nil
+	}
+	return &rate, nil
+}
+
+// Stack/C+nergy exposes the configured-ICP residential rates through its
+// public RPC. These GST-inclusive rates are a complete displayed daily and
+// usage tariff and belong in the same observed-month ranking as rate cards.
+func stackMonthlyCosts(root string, months []observedMonth) ([]publishedCost, error) {
+	rate, err := stackPublicRate(root)
+	if err != nil {
+		return nil, err
+	}
+	if rate == nil || len(months) == 0 {
+		return nil, nil
+	}
+	const source = "https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates"
+	total, count := 0.0, 0
+	for _, m := range months {
+		if !m.full() {
+			continue
+		}
+		cost, err := replayElectricity(m.Readings, m.Start, m.End, rate.Daily, func(time.Time) (float64, error) { return rate.Volume, nil })
+		if err != nil {
+			return nil, err
+		}
+		total += cost
+		count++
+	}
+	if count == 0 {
+		return nil, nil
+	}
+	return []publishedCost{{Retailer: "Stack Energy", Name: "C+nergy Residential ICP tariff", Source: source, Monthly: total / float64(count), Basis: "Public configured-ICP GST-inclusive daily and usage rates applied to actual half-hour consumption", Note: "The public rate RPC returned $2.60/day and $0.21/kWh. It supplies no separate effective date or separately itemized levy; no additional charge was invented.", Unconditional: true}}, nil
+}
+
+// Public prices are evidence, not applications. Only a documented restriction
+// or incomplete cost schedule prevents an offer entering this comparison.
+// Normalize supported register-specific offers consistently for ranking and
+// market coverage. The absence of a controlled register must be established
+// by evidence tied to this same ICP.
+func normalizePublishedMarket(d DirectMarket) DirectMarket {
+	noControlled := false
+	for _, c := range d.Catalogues {
+		for _, r := range c.ConditionalRates {
+			if r.ExactICP && r.ControlledRegisterAbsent {
+				noControlled = true
+			}
+		}
+	}
+	if !noControlled {
+		return d
+	}
+	d.Catalogues = append([]DirectCatalogue(nil), d.Catalogues...)
+	for i, c := range d.Catalogues {
+		if canonicalRetailer(c.Retailer) != "hanergy" {
+			continue
+		}
+		c.ConditionalRates = append([]ConditionalRate(nil), c.ConditionalRates...)
+		for j, r := range c.ConditionalRates {
+			if r.ControlledRate == nil || !r.ExactICP || r.PeakSchedule != "Anytime; separate controlled register" {
+				continue
+			}
+			r.PeakSchedule = "Anytime"
+			r.OffPeak = r.Peak
+			r.PublishedComplete = true
+			if strings.Contains(strings.ToLower(r.Name), "low user") {
+				r.Restriction = "Low-user usage and residence requirements"
+			}
+			c.ConditionalRates[j] = r
+		}
+		d.Catalogues[i] = c
+	}
+	return d
+}
+
+func publishedCosts(d DirectMarket, months []observedMonth, kwh float64) []publishedCost {
+	var costs []publishedCost
+	d = normalizePublishedMarket(d)
+	add := func(retailer, source string, r ConditionalRate) {
+		adonisPublished := canonicalRetailer(retailer) == "gallagher & co consultants" && (r.Name == "Standard Everyday" || r.Name == "Time of Use" || r.Name == "Go Green (solar)")
+		if (!r.PublishedComplete && !adonisPublished) || !strings.HasPrefix(source, "https://") || strings.ContainsAny(retailer+r.Name+source, "|\r\n") {
+			return
+		}
+		if r.Restriction != "" {
+			if r.Restriction != "Low-user usage and residence requirements" || kwh > 8000 {
+				return
+			}
+			// A low-user offer requires knowing the annual consumption and residence;
+			// retain it as a scenario rather than claiming the lower price applies.
+			return
+		}
+		// Validate the cap over the contiguous window before pricing individual
+		// months, since a seven-day window can cross a calendar-month boundary.
+		if r.FreeUsageWeeklyLimitKWh > 0 && len(months) > 0 {
+			combined := observedMonth{Start: months[0].Start, End: months[len(months)-1].End}
+			for _, m := range months {
+				combined.Readings = append(combined.Readings, m.Readings...)
+			}
+			electricity := r
+			electricity.AnnualFee = 0
+			if _, err := conditionalObservedCost(electricity, combined); err != nil {
+				return
+			}
+		}
+		total, n := 0.0, 0
+		for _, m := range months {
+			if !m.full() {
+				continue
+			}
+			v, err := monthlyHouseholdCost(r, m)
+			if err != nil || !v.Complete {
+				return
+			}
+			total += v.Electricity + v.MandatoryOther
+			n++
+		}
+		if n == 0 {
+			return
+		}
+		note := "Published recurring charges"
+		basis := "Published tariff applied to actual half-hour consumption"
+		if adonisPublished {
+			basis = "Official GST-inclusive advertised regional rates, applied as displayed; daily amount varies by location"
+			note = "Published advertised rates; location-specific daily variation disclosed, daily amount used as displayed. Fee schedule contains event-based charges; no recurring charge assumed."
+		}
+		if r.WeeklyInvoiceFee != nil {
+			note += "; weekly fee normalized by days"
+		}
+		if r.BroadbandOngoingMonthly != nil {
+			note += "; mandatory broadband included"
+		}
+		unconditional := r.Restriction == "" && !adonisPublished && !strings.Contains(strings.ToLower(r.Name), "evhome") && !strings.Contains(strings.ToLower(r.Name), "conditional")
+		if adonisPublished && r.Name != "Go Green (solar)" {
+			unconditional = true
+		}
+		costs = append(costs, publishedCost{Retailer: retailer, Name: r.Name, Source: source, Monthly: total / float64(n), Basis: basis, Note: note, Unconditional: unconditional})
+	}
+	for _, r := range d.Rates {
+		if r.GSTInclusive {
+			add(r.Retailer, r.Source, ConditionalRate{Name: r.Name, Daily: r.Daily, Peak: r.Flat, OffPeak: r.Flat, PeakSchedule: "Anytime", PublishedComplete: r.PublishedComplete, Restriction: r.Restriction})
+		}
+	}
+	for _, c := range d.Catalogues {
+		for _, r := range c.ConditionalRates {
+
+			source := c.Source
+			if canonicalRetailer(c.Retailer) == "hanergy" && strings.HasPrefix(r.Name, "Freedom ") {
+				source = "https://hanergy.nz/join/"
+			}
+			add(c.Retailer, source, r)
+		}
+	}
+	sort.SliceStable(costs, func(i, j int) bool { return costs[i].Monthly < costs[j].Monthly })
+	return costs
+}
+
+// Price the current Powershop tariff on exactly the same full months as
+// the advertised plans. Pack discounts are conditional, never guaranteed.
+func powershopMonthlyCosts(c *powershopRatecard, months []observedMonth) ([]publishedCost, error) {
+	if c == nil {
+		return nil, nil
+	}
+	var costs []publishedCost
+	for _, key := range []string{"Standard User, Standard Power Rates", "Standard User, Special Rates"} {
+		plan := c.Plans[key]
+		total, count := 0.0, 0
+		for _, m := range months {
+			if !m.full() {
+				continue
+			}
+			v, err := replayElectricity(m.Readings, m.Start, m.End, plan.Daily, func(at time.Time) (float64, error) {
+				t := at.In(nz)
+				band := "Off Peak"
+				h := t.Hour()
+				if t.Weekday() != time.Saturday && t.Weekday() != time.Sunday && ((h >= 7 && h < 11) || (h >= 17 && h < 21)) {
+					band = "Peak"
+				}
+				return plan.Rates[band][int(t.Month())-1], nil
+			})
+			if err != nil {
+				return nil, err
+			}
+			total += v
+			count++
+		}
+		if count == 0 {
+			continue
+		}
+		name, note := "Standard Power (current tariff, no packs)", "Current seasonal tariff; no future pack savings assumed"
+		if key == "Standard User, Special Rates" {
+			name = "Special rates (conditional)"
+			note = "Scenario only: all required packs and advertised discounts"
+		}
+		costs = append(costs, publishedCost{Retailer: "Powershop", Name: name, Source: c.Source, Monthly: total / float64(count), Basis: "Current authenticated tariff applied to actual half-hour consumption", Note: note, Unconditional: key == "Standard User, Standard Power Rates"})
+	}
+	return costs, nil
+}
+
+func plusPriceMatchScenario(reference []publishedCost) []publishedCost {
+	for _, cost := range reference {
+		if cost.Retailer != "Powershop" || cost.Name != "Standard Power (current tariff, no packs)" {
+			continue
+		}
+		return []publishedCost{{Retailer: "Plus Energy / Community Power", Name: "Conditional current-rate price-match scenario", Source: "https://communitypower.co.nz/about-us/faqs/", Monthly: cost.Monthly, Basis: "Conditional public promise to match current electricity rates or less, modeled using the household's current Powershop tariff", Note: "Not a published Plus tariff or guaranteed quote: Community Power says it may be unable to match some low rates and may decline a switch. Assumes its price-match is available for this existing tariff; donation is included within its kWh rate, not added separately.", Unconditional: false}}
+	}
+	return nil
+}
+
+// Reprice eligible imported EIEP plans on the same complete months as
+// directly published tariffs. One-off credits and setup fees are not recurring.
+func importedMonthlyCosts(root, icp, network string, today time.Time, months []observedMonth) ([]publishedCost, error) {
+	var costs []publishedCost
+	seen := map[string]bool{}
+	for _, name := range []string{"plans.json", "generated-plans.json"} {
+		raw, err := os.ReadFile(filepath.Join(root, "data", name))
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		var plans []Plan
+		if err = json.Unmarshal(raw, &plans); err != nil {
+			return nil, err
+		}
+		for _, p := range plans {
+			if validatePlan(p, today, icp, network) != nil || !strings.HasPrefix(p.Source, "https://") || strings.ContainsAny(p.Retailer+p.Name+p.Source, "|\r\n") {
+				continue
+			}
+			key := canonicalRetailer(p.Retailer) + "\x00" + p.ID
+			if seen[key] {
+				continue
+			}
+			total, count := 0.0, 0
+			valid := true
+			for _, m := range months {
+				if !m.full() {
+					continue
+				}
+				v, e := replayElectricity(m.Readings, m.Start, m.End, p.Daily, func(t time.Time) (float64, error) { return price(p, t) })
+				if e != nil {
+					valid = false
+					break
+				}
+				total += v - p.AnnualCredit/12
+				count++
+			}
+			if valid && count > 0 && total >= 0 {
+				seen[key] = true
+				costs = append(costs, publishedCost{Retailer: p.Retailer, Name: p.Name, Source: p.Source, Monthly: total / float64(count), Basis: "Current EIEP tariff applied to actual half-hour consumption", Note: "Imported recurring tariff; excludes one-off credits and charges", Unconditional: true})
+			}
+		}
+	}
+	return costs, nil
+}
+
+func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, kwh float64, extra ...publishedCost) {
+	costs := append(publishedCosts(d, months, kwh), extra...)
+	if len(costs) == 0 {
+		return
+	}
+	sort.SliceStable(costs, func(i, j int) bool { return costs[i].Monthly < costs[j].Monthly })
+	completeMonths := 0
+	for _, month := range months {
+		if month.full() {
+			completeMonths++
+		}
+	}
+	fmt.Fprintf(w, "\n## Ranked published electricity prices — recurring monthly cost\n\nEvery row averages the same %d complete observed calendar months; no annual usage is extrapolated. Official advertised amounts are used as displayed. Missing wholesale components use sourced proxies and remain visibly estimated. One-off fees and hardware are listed separately. This ranking covers priced plans and modeled scenarios, not the whole market.\n\n| Retailer / plan | Average full month | Basis and assumptions |\n|---|---:|---|\n", completeMonths)
+	var best *publishedCost
+	for _, c := range costs {
+		if c.Unconditional && best == nil {
+			v := c
+			best = &v
+		}
+		basis := strings.TrimSpace(c.Basis + ". " + c.Note)
+		fmt.Fprintf(w, "| [%s](%s) — %s | $%.2f | %s |\n", c.Retailer, c.Source, c.Name, c.Monthly, basis)
+	}
+	if best != nil {
+		fmt.Fprintf(w, "\n**Lowest comparable recurring published tariff: [%s](%s) — %s ($%.2f/month).** This is the lowest modeled unconditional price; estimates and conditional hardware scenarios are ranked separately and are not presented as guaranteed savings. Market coverage remains incomplete.\n", best.Retailer, best.Source, best.Name, best.Monthly)
+	}
+}

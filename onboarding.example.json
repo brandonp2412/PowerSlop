@@ -1,0 +1,15 @@
+{
+  "providerId": "local-energy",
+  "customer": {
+    "fullName": "", "email": "", "phone": "", "dateOfBirth": "",
+    "icp": "", "street": "", "suburb": "", "city": "", "postcode": "",
+    "propertyType": "Residential", "tariffType": "", "billingFrequency": "",
+    "creditCheckConsent": false
+  },
+  "authorization": {
+    "applicationId": "", "providerId": "local-energy",
+    "switchApproved": false, "termsAccepted": false,
+    "termsURL": "https://www.local.energy/terms-conditions",
+    "creditCheckApproved": false
+  }
+}
