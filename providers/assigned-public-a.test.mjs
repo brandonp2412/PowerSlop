@@ -98,6 +98,12 @@ test('Pulse captures further electricity fee rows from its current public fee sc
  assert.deepEqual(r.service_fees.map(x=>[x.label,x.amount]),rows.slice(0,5));assert.ok(r.service_fees.every(x=>x.optional_or_event_based&&x.gstInclusive));
 });
 
+test('Pulse current schedule retains quoted electricity safety and lost-asset fees',()=>{
+ const rows=[['Safety Reconnection and Disconnection (based on the network)','As quoted'],['Lost Asset Fee','As quoted'],['Gas Same Day Reconnection','$175.00']];
+ const r=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',rows,'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.');
+ assert.deepEqual(r.service_fees.map(x=>[x.label,x.amount]),rows.slice(0,2));assert.ok(r.service_fees.every(x=>x.gstInclusive&&x.source===assignedPublicSources['Pulse Energy Alliance'][4]));
+});
+
 test('Pulse retains the newly published new-customer and property eligibility restrictions',()=>{
  const help='To be eligible for the Power Shift plan you must have an eligible, and actively communicating, electricity smart meter; be a new residential customer of Pulse Energy; be supplied electricity by Pulse Energy at your primary residence; satisfy our credit checking criteria; and be on a standard, single-phase residential connection and not on a private network.';
  const result=capturePulse('Anytime Plan. Power Shift Plan. Half price weekends.','GET $180 OFF YOUR FIRST BILL',[],'Public ICP price preview returned no rates','Peak 7am - 11am and 5pm - 9pm. Off-Peak 11am - 5pm and 9pm - 11pm. Night 11pm - 7am. Eligible, and actively communicating electricity smart meter.','Half Price Weekends: Saturday 12am - Sunday 11:59pm.','','','', '', '',null,help);

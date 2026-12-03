@@ -22,7 +22,7 @@
       "https://www.powercompare.co.nz/plan/pulse-energy-freedom-standard?media=print",
       "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf"
     ],
-    "live_validation": "Official Power Shift Product Schedule publishes included delivery, network, metering, billing, administration and EA levy components but no numeric daily or usage rates. The newly checked official Price Promise schedule states that any signup discount applies monthly for 12 months and is nontransferable; its component list includes delivery, network, metering, billing and EA levy, with delivery passed through under Standard Terms. It publishes no numeric rates. The official Help Centre eligibility article says Power Shift is for new residential Pulse customers at their primary residence, with a communicating smart meter, standard single-phase connection outside private networks, and credit-check criteria. The ordinary public address preview still yielded no rates. Power Compare exposes a separate approximate Price Promise Standard card with numeric rates and a $180 offer; it has no stated GST basis or configured ICP qualification and remains a third-party modeled reference, not a Pulse quote.",
+    "live_validation": "Official Power Shift and Price Promise schedules publish components, discount duration and eligibility, but no numeric daily or usage rates. The ordinary public address preview still yielded no rates. The official fee schedule now captures 21 GST-inclusive conditional/event entries across electricity, metering and payment categories, including two rows priced “As quoted”. Power Compare exposes an approximate Price Promise Standard card with numeric rates and a $180 offer; it has no stated GST basis or configured ICP qualification and remains a third-party modeled reference, not a Pulse quote.",
     "adapter": "providers/assigned-public-a.mjs",
     "partial_components": {
       "power_shift_weekend_discount": true,
@@ -128,7 +128,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:27:58.024Z"
+        "captured_at": "2026-12-03T06:33:29.733Z"
       },
       "power_shift_address_quote": {
         "source": "https://pulseenergy.co.nz/power-shift-rates/",
@@ -148,7 +148,7 @@
         "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
         "tax_basis": "GST-inclusive per Selectra Auckland comparator",
         "network": "Vector Auckland",
-        "captured_at": "2026-12-03T06:27:58.023Z",
+        "captured_at": "2026-12-03T06:33:29.733Z",
         "page_last_updated": "2026-10-13T00:00:00+00:00",
         "typical_annual_price_nzd": 3318,
         "typical_annual_usage_kwh": 7000
@@ -165,7 +165,7 @@
       "data_basis": "Selectra says its Energy Core database records retailer-published rates for each network; this is a third-party comparable rate reference, not a Pulse quote.",
       "tax_basis": "GST-inclusive per Selectra Auckland comparator",
       "network": "Vector Auckland",
-      "captured_at": "2026-12-03T06:27:58.023Z",
+      "captured_at": "2026-12-03T06:33:29.733Z",
       "page_last_updated": "2026-10-13T00:00:00+00:00",
       "typical_annual_price_nzd": 3318,
       "typical_annual_usage_kwh": 7000
@@ -195,7 +195,7 @@
       "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
       "new_residential_customers_only": true,
       "fixed_price": false,
-      "captured_at": "2026-12-03T06:27:58.024Z"
+      "captured_at": "2026-12-03T06:33:29.733Z"
     },
     "price_promise_schedule": {
       "source": "https://www.pulseenergy.co.nz/assets/pulse-energy/terms-and-conditions/2026/Pulse-Energy-Terms-and-Conditions-Price-Promise-Product-Schedule-260301-v2.pdf",
@@ -232,109 +232,141 @@
         "label": "Special or Final Read",
         "amount": "$30.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Manual Meter Read Fee",
         "amount": "$12.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity Reconnection",
         "amount": "From $95.00*",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity Disconnection (per visit)",
         "amount": "$115.00*",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity After Hours Reconnection**",
         "amount": "$170.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
+      },
+      {
+        "label": "Safety Reconnection and Disconnection (based on the network)",
+        "amount": "As quoted",
+        "optional_or_event_based": true,
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Customer Site Visit",
         "amount": "$80.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity Metering or Inspection Call Out (per visit and includes meter change, relocation, inspection and test)",
         "amount": "As quoted",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
+      },
+      {
+        "label": "Lost Asset Fee",
+        "amount": "As quoted",
+        "optional_or_event_based": true,
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity New Connection or Livening",
         "amount": "$95.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Electricity Capacity Upgrade or Downgrade",
         "amount": "As quoted",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Gas Metering or Inspection Call Out (per visit and includes meter change, relocation, inspection and test)",
         "amount": "As quoted",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Bill Copy",
         "amount": "$5.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "In Store Payment Fee",
         "amount": "$2.50",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Physical Bill Delivery Fee",
         "amount": "$2.50",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Credit Refund (Direct Credit only. Free on Closed Accounts).",
         "amount": "$15.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "COV (Certificate of Verification)",
         "amount": "$170.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "No Access Fee",
         "amount": "$25.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Late Payment Fee",
         "amount": "$10.00",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Credit card surcharge (Mastercard/Visa)",
         "amount": "1.0% of payment",
         "optional_or_event_based": true,
-        "gstInclusive": true
+        "gstInclusive": true,
+        "source": "https://pulseenergy.co.nz/about-pulse/plans-and-pricing/schedule-of-fees/"
       },
       {
         "label": "Pricing plan change",
@@ -418,7 +450,7 @@
         "early_exit_credit_repayment": "Pro-rata portion of $180 repaid based on days remaining; falls to zero after 12 months.",
         "new_residential_customers_only": true,
         "fixed_price": false,
-        "captured_at": "2026-12-03T06:27:58.024Z"
+        "captured_at": "2026-12-03T06:33:29.733Z"
       },
       "our_rates_page": "Official Our Rates page requests name, phone and email for a staff comparison; numeric rates are not displayed before contact.",
       "price_info_page": "OpenJev read the official account price page. It states there are no changes to current electricity rates and that its October 2026 rates apply to natural gas only; prices exclude GST and an account number is required. No numeric household electricity rates are exposed.",
@@ -1631,7 +1663,7 @@
     ],
     "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:28:40.777Z",
+    "captured_at": "2026-12-03T06:34:08.167Z",
     "rates": [
       {
         "Name": "Residential ICP pricing plan",
@@ -1676,7 +1708,7 @@
     ],
     "live_validation": "Live residential export offer: 17c/kWh year-round and 27c/kWh winter peak; official fees page publishes 34 GST-inclusive conditional/event fees (no effective date displayed). FAQ states its EA levy is typically around $1.00/month for an average household, charged on grid imports but not exports; GST treatment and exact ICP amount are unstated. FAQ states night import periods are 23:00–07:00 daily generally and 21:00–07:00 daily on Orion/Wellington. The alternate public homepage advertises peak/off-peak import options, but it and the public quote form publish no numeric import rates. The quote form requests personal/contact and ICP details before any pricing is shown; no details were submitted.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:28:50.614Z",
+    "captured_at": "2026-12-03T06:34:18.087Z",
     "export_rates": {
       "year_round_nzd_per_kwh": 0.17,
       "winter_peak_nzd_per_kwh": 0.27
@@ -2057,7 +2089,7 @@
     ],
     "live_validation": "Live first-party Telnet plan cards returned four Auckland/Vector residential examples: standard Anytime $2.66/day + 23.2c/kWh; standard Time of Use $2.95/day + 27.3c daytime / 13.3c night; low-user Anytime $1.71/day + 27.5c/kWh; low-user Time of Use $1.71/day + 32.9c daytime / 16.4c night (all ex GST). The “With GST” toggle showed the corresponding 15%-inclusive displayed amounts. This is a regional example card, not exact-ICP pricing; the address page showed no suggestions. The plan page advertises cheaper weekends but publishes day/night rates labelled every day and no distinct weekend rate.",
     "adapter": "providers/assigned-public-a.mjs",
-    "captured_at": "2026-12-03T06:28:53.326Z",
+    "captured_at": "2026-12-03T06:34:20.802Z",
     "network": "Vector",
     "rates": [
       {
