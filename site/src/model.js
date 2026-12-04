@@ -4,7 +4,7 @@ export function retailers(d){
   const sources=d.manifest.filter(s=>(d.registry.aliases[s.retailer]??s.retailer)===name).map(s=>({...s,...d.sources.find(r=>r.source_id===s.id)}));
   const web=d.websiteRates.filter(r=>sources.some(s=>s.id===r.source_id));
   const email=d.emailRates.filter(r=>(d.registry.aliases[r.retailer]??r.retailer)===name);
-  const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='comparison-source-sample')?'comparison':web.length?'partial':'missing';
+  const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate','regional-monthly-ratecard'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='comparison-source-sample')?'comparison':web.length?'partial':'missing';
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
@@ -32,14 +32,19 @@ const gross=x=>x.amount*(x.gst==='exclusive'?1.15:1);
 export function sourceFreshness(source, now = new Date()) {
  const date=source?.last_verified;
  if(!date)return {label:'No verified data',stale:true};
- const age=Math.max(0,Math.floor((Date.parse(now.toISOString().slice(0,10))-Date.parse(date))/86400000));
- return {label:source.status==='source-unavailable-or-changed'?'Last valid data retained':age>30?'Older than 30 days':'Verified '+date,stale:age>30||source.status==='source-unavailable-or-changed',age};
+ const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const parsed=Date.parse(date);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed)||new Date(parsed).toISOString().slice(0,10)!==date)return {label:'Invalid verification date',stale:true};
+ const age=Math.floor((Date.parse(localDate)-parsed)/86400000);
+ if(!Number.isFinite(age)||age<0)return {label:'Invalid verification date',stale:true};
+ const retained=source.status!=='verified-components';
+ return {label:retained?'Last valid data retained':age>30?'Older than 30 days':'Verified '+date,stale:age>30||retained,age};
 }
 
 function completeWeeklySchedule(rows){
  const grid=Array.from({length:7},()=>Array(48).fill(null));
  for(const x of rows){
-  if(x.start==null||x.end==null||x.start%30||x.end%30||x.start>=x.end||!x.days)return null;
+  if(!Number.isInteger(x.start)||!Number.isInteger(x.end)||x.start<0||x.end>1440||x.start%30||x.end%30||x.start>=x.end||!/^([0-6]+)$/.test(x.days)||new Set(x.days).size!==x.days.length)return null;
   for(const day of x.days)for(let i=x.start/30;i<x.end/30;i++){
    if(grid[Number(day)][i]!==null)return null;
    grid[Number(day)][i]=gross(x);
@@ -48,12 +53,18 @@ function completeWeeklySchedule(rows){
  return grid.every(d=>d.every(x=>x!==null))?grid:null;
 }
 export function estimates(rs,kwh,network,userClass="standard",options={}){
- if(!['VECT','UNET'].includes(network))return [];
+ if(!['VECT','UNET'].includes(network)||!['standard','low'].includes(userClass)||!Number.isFinite(kwh)||kwh<=0||kwh>365000)return [];
  const {profile=null,includeSampled=false}=options;
  const out=[];
  const days=profile?.days??365.25;
+ if(!Number.isFinite(days)||days<=0)return [];
  for(const r of rs){
-  const groups=Map.groupBy(r.web,x=>x.source_id+'|'+x.plan);
+  const groups=new Map();
+  for(const row of r.web){
+   const key=JSON.stringify([row.source_id,row.plan]);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(row);
+  }
   for(const rows of groups.values()){
    const source=r.sources.find(s=>s.id===rows[0].source_id);
    const plan=rows[0].plan.toLowerCase();
@@ -71,11 +82,11 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
    }else if(!['regional-example','regional-list-rate'].includes(source?.scope)||(!hanergy&&network!=='VECT'))continue;
    const daily=rows.filter(x=>x.unit==='day'&&/daily/i.test(x.component));
    if(daily.length!==1)continue;
-   const isRate=x=>x.amount!=null&&x.amount>=0&&['inclusive','exclusive'].includes(x.gst);
+   const isRate=x=>Number.isFinite(x.amount)&&x.amount>=0&&['inclusive','exclusive'].includes(x.gst);
    if(!isRate(daily[0]))continue;
    // Only known metadata may be ignored. Unknown mandatory charges block the estimate.
    const fees=rows.filter(x=>x.component==='Weekly invoice fee');
-   if(fees.some(x=>!isRate(x)||x.unit!=='week'))continue;
+   if(fees.length>1||fees.some(x=>!isRate(x)||x.unit!=='week'))continue;
    const cap=rows.find(x=>x.component==='Free usage weekly limit');
    if(cap&&cap.amount>0)continue;
    const allowedMetadata=new Set(['Peak usage','Off-peak usage','Conditional monthly credit','Credit duration','Free usage weekly limit','Weekly invoice fee','Controlled including levy']);
@@ -84,7 +95,11 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
    let variableCost,method='Flat usage';
    if(monthly){
     const monthlyRates=Array.from({length:12},(_,i)=>rows.find(x=>x.component==='Anytime month '+String(i+1).padStart(2,'0')));
-    if(monthlyRates.some(x=>!x||!isRate(x)))continue;
+    const alternateRates=rows.filter(x=>/^(Peak|Off Peak) month (0[1-9]|1[0-2])$/.test(x.component));
+    // The ratecard lists alternative meter tariffs, not additional usage charges.
+    // Use the anytime column alone; reject unexpected units or duplicate components.
+    const monthlyRateValid=x=>isRate(x)&&x.unit==='kWh'&&x.start==null&&x.end==null&&!x.days;
+    if(monthlyRates.some(x=>!x||!monthlyRateValid(x))||rows.filter(x=>/^Anytime month /.test(x.component)).length!==12||alternateRates.some(x=>!monthlyRateValid(x))||new Set(alternateRates.map(x=>x.component)).size!==alternateRates.length||rows.some(x=>x!==daily[0]&&!monthlyRates.includes(x)&&!alternateRates.includes(x)&&!allowedMetadata.has(x.component)))continue;
     variableCost=profile.readings.reduce((n,x)=>n+x.kwh*gross(monthlyRates[x.month-1]),0);
     method='Monthly anytime rates';
    }else if(scheduled.length){
@@ -99,12 +114,13 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
     variableCost=gross(variable[0])*kwh;
    }
    const annual=gross(daily[0])*days+variableCost+fees.reduce((sum,x)=>sum+gross(x)*days/7,0);
+   if(!Number.isFinite(annual)||annual<0)continue;
    out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||'',sourceId:source.id,freshness:sourceFreshness(source)});
   }
  }
- const preferred=out.sort((a,b)=>b.asOf.localeCompare(a.asOf)||Number(a.sourceId.startsWith('snapshot-'))-Number(b.sourceId.startsWith('snapshot-')));
+ const preferred=out.sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||b.asOf.localeCompare(a.asOf)||Number(a.sourceId.startsWith('snapshot-'))-Number(b.sourceId.startsWith('snapshot-')));
  const unique=preferred.filter((r,i)=>preferred.findIndex(x=>x.name===r.name&&x.plan.toLowerCase()===r.plan.toLowerCase()&&x.method===r.method)===i);
- return unique.sort((a,b)=>a.annual-b.annual);
+ return unique.sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||a.annual-b.annual||a.name.localeCompare(b.name)||a.plan.localeCompare(b.plan));
 }
 export const money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',maximumFractionDigits:0}).format(n);
 export function rateText(r){return r.amount==null?'Variable':r.unit==='kWh'?(r.amount*100).toFixed(2)+'¢':['fraction','fraction/month'].includes(r.unit)?(r.amount*100).toFixed(1)+'%':r.unit==='multiplier'?r.amount+'×':r.unit==='boolean'?(r.amount?'Yes':'No'):['months','kWh/year'].includes(r.unit)?String(r.amount):'$'+r.amount.toFixed(2)}

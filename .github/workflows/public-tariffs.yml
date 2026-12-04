@@ -22,16 +22,15 @@ jobs:
           go-version-file: go.mod
           cache: false
       - run: go test ./... && go build -o bin/powerslop .
-      - run: python3 -m unittest discover -s automation -p 'test_*.py'
       - name: Collect and sanitize dedicated mailbox
         env:
           TARIFF_MAIL_ADDRESS: ${{ secrets.TARIFF_MAIL_ADDRESS }}
           TARIFF_MAIL_PASSWORD: ${{ secrets.TARIFF_MAIL_PASSWORD }}
           TARIFF_MAIL_HOST: ${{ secrets.TARIFF_MAIL_HOST }}
           TARIFF_SEND_ENABLED: ${{ vars.TARIFF_SEND_ENABLED }}
-        run: python3 automation/tariff_mail.py
+        run: bin/powerslop public-pipeline mail public-tariffs.sqlite
       - name: Verify public database
-        run: python3 automation/verify_public.py public-tariffs.sqlite
+        run: bin/powerslop public-pipeline verify public-tariffs.sqlite
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: public-tariffs
@@ -46,6 +45,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go build -o bin/powerslop .
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
@@ -73,7 +77,7 @@ jobs:
             echo 'Public scraper failed; raw diagnostics withheld.'
             exit 1
           fi
-          python3 automation/merge_catalogue.py --verify-scrape "$raw"
+          bin/powerslop public-pipeline normalize "$raw"
           cp "$raw" website-tariffs.json
           grep -E '^Public diagnostic [a-z0-9-]+: (navigation|extraction)$' "$logs" || true
           grep -E '^Byparr fallback: [0-9]+ attempted, [0-9]+ recovered$' "$logs" || true
@@ -95,7 +99,7 @@ jobs:
           else
             echo 'Connection refresh unavailable; previous rates retained.'
           fi
-          python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
+          bin/powerslop public-pipeline normalize website-tariffs.json
       - name: Refresh reviewed Billy tariff facts
         env:
           BILLY_RESULTS_URL: ${{ secrets.BILLY_RESULTS_URL }}
@@ -109,7 +113,7 @@ jobs:
           else
             echo 'Billy refresh unavailable; previous rates retained.'
           fi
-          python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
+          bin/powerslop public-pipeline normalize website-tariffs.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: website-tariffs
@@ -127,6 +131,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go build -o bin/powerslop .
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         continue-on-error: true
         with:
@@ -147,29 +156,28 @@ jobs:
             gh release download public-tariffs --pattern public-tariffs.sqlite --dir previous
           else
             # Distinguish a missing release from an API or authentication failure.
-            gh release list --limit 100 --json tagName > /tmp/release-tags.json
-            python3 -c 'import json; assert not any(r["tagName"] == "public-tariffs" for r in json.load(open("/tmp/release-tags.json")))'
+            test "$(gh release list --limit 100 --json tagName --jq 'any(.[]; .tagName == "public-tariffs")')" = false
           fi
       - name: Merge and validate available sources
         run: |
           if [ ! -f incoming-email/public-tariffs.sqlite ]; then
             mkdir -p incoming-email
-            cp previous/public-tariffs.sqlite incoming-email/public-tariffs.sqlite
+            bin/powerslop public-pipeline empty-email incoming-email/public-tariffs.sqlite
           fi
           if [ ! -f incoming-web/website-tariffs.json ]; then
             mkdir -p incoming-web
-            python3 -c 'import json; print(json.dumps([dict(id=s["id"],status="not-attempted",facts=[]) for s in json.load(open("automation/scraper-sources.json"))]))' > incoming-web/website-tariffs.json
+            bin/powerslop public-pipeline empty-scrape incoming-web/website-tariffs.json
           fi
-          python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
+          bin/powerslop public-pipeline merge incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
       - name: Report actual retailer coverage
-        run: python3 automation/coverage_report.py public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
+        run: bin/powerslop public-pipeline quality public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
       - name: Publish sanitized database only
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           # Never replace an existing public dataset with an empty snapshot.
-          python3 -c 'import sqlite3,sys; db=sqlite3.connect("public-tariffs.sqlite"); sys.exit(0 if db.execute("select (select count(*) from tariff_rates)+(select count(*) from website_rates)").fetchone()[0] else 2)' || { echo 'No validated rates; existing release retained.'; exit 0; }
+          bin/powerslop public-pipeline nonempty public-tariffs.sqlite || { echo 'No validated rates; existing release retained.'; exit 0; }
           if gh release view public-tariffs >/dev/null 2>&1; then
             gh release upload public-tariffs public-tariffs.sqlite --clobber
           else

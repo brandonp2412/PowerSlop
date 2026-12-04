@@ -17,7 +17,16 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - run: go test ./...
+      - run: go test -race ./...
+      - run: go vet ./...
       - run: go build -o bin/powerslop .
       - run: npm ci
       - run: npm run check
+      - run: node --test automation/*.test.mjs
+      - run: npm ci --ignore-scripts
+        working-directory: site
+      - run: npm test && npm run build
+        working-directory: site
+      - run: npm audit --audit-level=high
+      - run: npm audit --audit-level=high
+        working-directory: site

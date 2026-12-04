@@ -501,6 +501,13 @@ func main() {
 		must(e)
 		root = filepath.Join(h, "powerslop")
 	}
+	if len(os.Args) > 1 && os.Args[1] == "public-pipeline" {
+		if e := publicPipelineCLI(os.Args[2:]); e != nil {
+			fmt.Fprintln(os.Stderr, "Public pipeline failed; output withheld.")
+			os.Exit(1)
+		}
+		return
+	}
 	if len(os.Args) > 1 && os.Args[1] == "public-catalogue" {
 		must(check(len(os.Args) == 5, "usage: powerslop public-catalogue INPUT CONTACTS OUTPUT"))
 		must(buildPublicCatalogue(os.Args[2], os.Args[3], os.Args[4]))
@@ -526,7 +533,7 @@ func main() {
 			must(runCreditConsent(root, *automatic, *dryRun))
 			return
 		case "tariff-requests":
-			must(tariffRequests(root, os.Args[2:]))
+			must(tariffRequests(root, os.Stdout, os.Args[2:]))
 			return
 		case "incoming":
 			must(archiveIncoming(root))

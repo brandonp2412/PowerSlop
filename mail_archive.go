@@ -126,7 +126,7 @@ func mailAddress(raw string) string {
 	return strings.ToLower(a.Address)
 }
 
-const retailerDomains = "powershop.co.nz contactenergy.co.nz contact.co.nz mercury.co.nz genesisenergy.co.nz meridianenergy.co.nz electrickiwi.co.nz octopusenergy.nz ecotricity.co.nz novaenergy.co.nz pulseenergy.co.nz 2degrees.nz wiseprepay.co.nz forourgood.nz hanergy.nz simplyenergy.co.nz communitypower.co.nz gallagherandco.co.nz adonisenergy.net deepenergy.co.nz cnergy.co.nz powerhubgroup.com poweredge.nz aoteaenergy.com ecosmart.co.nz telnetnz.co.nz lodestoneenergy.co.nz lodestone.co.nz pauatothepeople.co.nz tensor.co.nz toastelectric.nz local.energy globug.co.nz"
+const retailerDomains = "powershop.co.nz contactenergy.co.nz contact.co.nz mercury.co.nz genesisenergy.co.nz meridianenergy.co.nz electrickiwi.co.nz octopusenergy.nz ecotricity.co.nz novaenergy.co.nz pulseenergy.co.nz 2degrees.nz wiseprepay.co.nz forourgood.nz hanergy.nz simplyenergy.co.nz communitypower.co.nz gallagherandco.co.nz adonisenergy.net deepenergy.co.nz cnergy.co.nz powerhubgroup.com poweredge.nz aoteaenergy.com ecosmart.co.nz telnetnz.co.nz lodestoneenergy.co.nz lodestone.co.nz pauatothepeople.co.nz tensor.co.nz toastelectric.nz local.energy globug.co.nz smartorange.co.nz"
 
 var eiepSubject = regexp.MustCompile(`\beiep(?:13a|14a)\b`)
 

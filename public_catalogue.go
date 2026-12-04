@@ -29,6 +29,7 @@ var publicFile = regexp.MustCompile(`^([0-9]+)-([a-f0-9]{64})\.eiep$`)
 
 //go:embed automation/public-codes.json
 var publicCodeJSON []byte
+
 var publicCodes = func() map[string][]string {
 	var codes map[string][]string
 	if err := json.Unmarshal(publicCodeJSON, &codes); err != nil {

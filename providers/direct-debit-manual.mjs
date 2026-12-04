@@ -216,8 +216,9 @@ export async function runManualRequest({
   if (!send) {
     return { state: "dry-run", recipient: request.contact.email };
   }
-  // The user initiates this one-off mandate request. Provider acceptance of emailed
-  // authorities remains unverified. This request does not enable automatic use.
+  // Local Energy acknowledged receipt of an authority using this template on
+  // 2026-12-04, but its direct debit facility was still being set up.
+  // Sending is not activation; keep unattended setup disabled until verified.
   await journal.reserve(request.authorityId, config.providerId);
 
   try {

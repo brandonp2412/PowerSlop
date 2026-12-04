@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,parseUsageCSV} from './model.js';
+import {retailers,estimates,parseUsageCSV,sourceFreshness} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
@@ -22,4 +22,55 @@ test('sampled prices only on matching network and explicit opt-in; TOU needs com
  assert.equal(estimates(rs,3000,'UNET','standard',{includeSampled:true}).length,0);
  assert.equal(estimates(rs,3000,'UNET','standard',{profile,includeSampled:true})[0].annual,1730);
  rows.pop();assert.equal(estimates(rs,3000,'UNET','standard',{profile,includeSampled:true}).length,0);
+});
+
+test('invalid consumption and non-finite prices never rank',()=>{
+ const rs=retailers(structuredClone(data));
+ for(const usage of [NaN,Infinity,-1,0,365001,'8000'])assert.deepEqual(estimates(rs,usage,'VECT'),[]);
+ rs[0].web[1].amount=Infinity;assert.deepEqual(estimates(rs,8000,'VECT'),[]);
+});
+test('last valid rates are stale whenever the current source lacks verified components',()=>{
+ const now=new Date('2026-12-04T00:00:00Z');
+ for(const status of ['no-numeric-components','source-unavailable-or-changed','not-attempted'])
+  assert.equal(sourceFreshness({last_verified:'2026-12-03',status},now).stale,true);
+ assert.equal(sourceFreshness({last_verified:'2026-12-03',status:'verified-components'},now).stale,false);
+ assert.equal(sourceFreshness({last_verified:'2026-12-05',status:'verified-components'},now).stale,true);
+});
+test('monthly rates must be complete, unique and have no unmodeled charges',()=>{
+ const common={source_id:'snapshot-powershop',plan:'standard power rates',gst:'inclusive'};
+ const rows=[{...common,component:'Daily charge',unit:'day',amount:2},...Array.from({length:12},(_,i)=>({...common,component:'Anytime month '+String(i+1).padStart(2,'0'),unit:'kWh',amount:.2}))];
+ const rs=[{name:'Powershop',sources:[{id:'snapshot-powershop',scope:'regional-monthly-ratecard'}],web:rows}];
+ const options={profile:{days:365,readings:[{month:1,kwh:1000}]}};
+ assert.equal(estimates(rs,1000,'UNET','standard',options)[0].annual,930);
+ rows.push({...common,component:'Meter rental',unit:'day',amount:1});
+ assert.equal(estimates(rs,1000,'UNET','standard',options).length,0);
+ rows.pop();rows.push(rows[1]);
+ assert.equal(estimates(rs,1000,'UNET','standard',options).length,0);
+});
+
+test('monthly ratecard alternative meter columns are not additive charges',()=>{
+ const common={source_id:'snapshot-powershop',plan:'Standard User, Standard Power Rates',gst:'inclusive'};
+ const rows=[{...common,component:'Daily charge',unit:'day',amount:2},...['Anytime','Peak','Off Peak'].flatMap((kind)=>Array.from({length:12},(_,i)=>({...common,component:kind+' month '+String(i+1).padStart(2,'0'),unit:'kWh',amount:kind==='Anytime'?.3:.1})))];
+ const rs=[{name:'Powershop',sources:[{id:'snapshot-powershop',scope:'regional-monthly-ratecard'}],web:rows}];
+ const opts={profile:{days:365,readings:[{month:1,kwh:1000}]}};
+ assert.equal(estimates(rs,1000,'UNET','standard',opts)[0].annual,1030);
+ rows[1].unit='day';
+ assert.equal(estimates(rs,1000,'UNET','standard',opts).length,0);
+});
+
+test('fresh evidence beats retained duplicates and stale examples sort last',()=>{
+ const fresh=new Date().toLocaleDateString('en-CA',{timeZone:'Pacific/Auckland'});
+ const make=(name,id,status,amount)=>({name,sources:[{id,scope:'regional-example',last_verified:fresh,status}],web:[{source_id:id,plan:'Flat',component:'Daily charge',unit:'day',amount:1,gst:'inclusive'},{source_id:id,plan:'Flat',component:'Anytime usage',unit:'kWh',amount,gst:'inclusive'}]});
+ const a=make('A','snapshot-fresh','verified-components',.3);
+ const duplicate=make('A','old','source-unavailable-or-changed',.01);
+ a.sources.push(...duplicate.sources);a.web.push(...duplicate.web);
+ const rows=estimates([a,make('B','retained','source-unavailable-or-changed',.01)],1000,'VECT');
+ assert.deepEqual(rows.map(x=>x.sourceId),['snapshot-fresh','retained']);
+ assert.equal(sourceFreshness({last_verified:'2026-02-30',status:'verified-components'}).stale,true);
+});
+
+test('published monthly ratecards are regional evidence, not comparison-site evidence',()=>{
+ const d=structuredClone(data);
+ d.manifest[0].scope='regional-monthly-ratecard';
+ assert.equal(retailers(d)[0].level,'regional');
 });

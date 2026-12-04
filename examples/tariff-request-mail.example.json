@@ -1,0 +1,4 @@
+{
+  "from": "tariffs@example.com",
+  "smtpAccount": "tariff-requests"
+}

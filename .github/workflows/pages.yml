@@ -2,7 +2,7 @@ name: Deploy tariff explorer
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'automation/verify_public.py', 'automation/catalogue_quality.py', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/merge_catalogue.py', 'automation/retailers.json', 'automation/scraper-sources.json', '.github/workflows/pages.yml']
+    paths: ['site/**', 'public_pipeline.go', 'public_catalogue.go', 'public_tariff_mail.go', 'go.mod', 'go.sum', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/retailers.json', 'automation/scraper-sources.json', 'automation/tariff-contacts.json', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['Public tariff catalogue']
@@ -22,6 +22,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go build -o bin/powerslop .
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -34,7 +38,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/catalogue"
           gh release download public-tariffs --pattern public-tariffs.sqlite --dir "$RUNNER_TEMP/catalogue"
-          python3 site/export_catalogue.py "$RUNNER_TEMP/catalogue/public-tariffs.sqlite" site/public/catalogue.json
+          bin/powerslop public-pipeline export "$RUNNER_TEMP/catalogue/public-tariffs.sqlite" site/public/catalogue.json
       - run: npm ci
         working-directory: site
       - run: npm test && npm run build
