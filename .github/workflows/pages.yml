@@ -1,0 +1,57 @@
+name: Deploy tariff explorer
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'automation/verify_public.py', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/merge_catalogue.py', 'automation/retailers.json', 'automation/scraper-sources.json', '.github/workflows/pages.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Public tariff catalogue']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: powerslop-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Read validated public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/catalogue"
+          gh release download public-tariffs --pattern public-tariffs.sqlite --dir "$RUNNER_TEMP/catalogue"
+          python3 site/export_catalogue.py "$RUNNER_TEMP/catalogue/public-tariffs.sqlite" site/public/catalogue.json
+      - run: npm ci
+        working-directory: site
+      - run: npm test && npm run build
+        working-directory: site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,6 +2,8 @@
 
 Find the cheapest electricity plan for your ICP using independently retrieved retailer tariffs and actual household consumption.
 
+[Open the web comparison](https://brandonp2412.github.io/PowerSlop/) — regional estimates and public tariff evidence. Full connection-specific comparison remains dependent on coverage and a secure ICP lookup.
+
 ## Project layout
 
 - The root contains the Go CLI and operational entry points such as `report.sh`.
