@@ -73,13 +73,13 @@ def revision(db, channel, source, rows, today):
 
 
 def merge(email_path, scrape_path, previous, output, backfill=None):
-    verify(email_path)
+    verify(email_path, allow_legacy_contacts=True)
     rows = normalized_scrape(scrape_path)
     from zoneinfo import ZoneInfo
     today = dt.datetime.now(ZoneInfo("Pacific/Auckland")).date().isoformat()
     assert not Path(output).exists()
     if Path(previous).exists():
-        verify(previous)
+        verify(previous, allow_legacy_contacts=True)
     with closing(sqlite3.connect(output)) as db, closing(sqlite3.connect(Path(email_path).resolve().as_uri()+"?mode=ro", uri=True)) as fresh:
         baseline = previous if Path(previous).exists() else email_path
         # Never copy pages, freelists, schema text, or other raw bytes from previous files.
@@ -102,6 +102,8 @@ def merge(email_path, scrape_path, previous, output, backfill=None):
             for name, columns in (TABLES | EXTRA).items():
                 if name in existing:
                     db.executemany("insert into "+name+" values("+",".join("?" for _ in columns)+")",old.execute("select "+",".join(columns)+" from "+name))
+        from verify_public import CONTACTS
+        db.executemany("insert or ignore into providers values(?,?,?,?)", ((name,"awaiting-valid-data","",0) for name in sorted(CONTACTS)))
         for retailer,status,source_date,count in fresh.execute("select * from providers"):
             old = db.execute("select source_date,rate_rows from providers where retailer=?", (retailer,)).fetchone()
             if status == "validated-components" and count and (not old or not old[1] or source_date >= old[0]):
@@ -141,7 +143,7 @@ def merge(email_path, scrape_path, previous, output, backfill=None):
                 revision(db,"website",sid,facts,observed)
         for r in rows:
             source = SOURCES[r["id"]]
-            if source.get("snapshot_only") and db.execute("select 1 from website_rates where source_id=? limit 1",(r["id"],)).fetchone():
+            if source.get("snapshot_only") and not r["facts"] and db.execute("select 1 from website_rates where source_id=? limit 1",(r["id"],)).fetchone():
                 continue
             last = db.execute("select last_verified from website_sources where source_id=?", (r["id"],)).fetchone()
             valid = today if r["facts"] else (last[0] if last else "")

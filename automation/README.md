@@ -31,3 +31,7 @@ The reviewed tariff backfill contains fixed, allowlisted public rate components 
 ## Reviewed historical backfill
 
 The repository includes reviewed-tariff-backfill.json, a projection of rate components from independent retailer price previews, public schedules and Billy comparison breakdowns. It contains no address, ICP, customer identifiers, consumption, annual bill estimates or raw page text. Source scopes distinguish sampled connection prices and comparison-source samples from region-wide prices. Historical snapshots keep their original observation dates and are not relabelled as freshly scraped. The public comparison must not treat sampled rates as universally applicable. A failed source leaves its last valid data intact.
+
+### Automated comparison-source refresh
+
+The daily public workflow reads BILLY_RESULTS_URL only in the dedicated refresh step. It captures the reviewed plan breakdowns and projects only known retailer/plan/component/unit combinations with numeric GST-inclusive rates. Changed or incomplete source shapes retain previous data. No result URL, bill amounts, quantities, raw HTML or household identifiers are exported. Orange Services is enrolled in EIEP14A collection; Hanergy Freedom rates are refreshed via its public network catalogue.

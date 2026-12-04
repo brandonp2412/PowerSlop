@@ -78,5 +78,10 @@
     "retailer": "Toast Electric",
     "email": "hello@toastelectric.nz",
     "initialRequestDate": "2026-12-04"
+  },
+  {
+    "retailer": "Orange Services",
+    "email": "info@smartorange.co.nz",
+    "initialRequestDate": ""
   }
 ]

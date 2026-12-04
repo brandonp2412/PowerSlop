@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "automation"))
 from verify_public import verify
 
 def export(database, output):
-    verify(database)
+    verify(database, allow_legacy_contacts=True)
     registry = json.loads((ROOT / "automation/retailers.json").read_text())
     manifest = json.loads((ROOT / "automation/scraper-sources.json").read_text())
     with closing(sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)) as db:

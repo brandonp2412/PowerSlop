@@ -62,6 +62,20 @@ jobs:
           fi
           python3 automation/merge_catalogue.py --verify-scrape "$raw"
           cp "$raw" website-tariffs.json
+      - name: Refresh reviewed Billy tariff facts
+        env:
+          BILLY_RESULTS_URL: ${{ secrets.BILLY_RESULTS_URL }}
+        run: |
+          umask 077
+          logs="$(mktemp "$RUNNER_TEMP/powerslop-billy.XXXXXX")"
+          trap 'rm -f "$logs" website-tariffs.json.billy-tmp' EXIT
+          if timeout 300 node automation/billy_refresh.mjs website-tariffs.json >"$logs" 2>&1; then
+            # Print only fixed status lines with numeric counters, not browser output.
+            grep -E '^Billy refresh: [0-9]+ reviewed sources, [0-9]+ rate components$' "$logs" || true
+          else
+            echo 'Billy refresh unavailable; previous rates retained.'
+          fi
+          python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: website-tariffs

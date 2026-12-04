@@ -91,7 +91,7 @@ def marker_state(imap):
 
 def send_due(imap, mailbox, password, host, state):
     today = dt.datetime.now(dt.timezone.utc).date()
-    due = [c for c in CONTACTS if (today - dt.date.fromisoformat(max(c["initialRequestDate"], state.get(c["retailer"], "")))).days >= 90]
+    due = [c for c in CONTACTS if not (last := max(c["initialRequestDate"], state.get(c["retailer"], ""))) or (today - dt.date.fromisoformat(last)).days >= 90]
     if not due or os.environ.get("TARIFF_SEND_ENABLED") != "true":
         return 0
     sent = 0

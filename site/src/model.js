@@ -8,21 +8,91 @@ export function retailers(d){
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
-export function estimates(rs,kwh,network,userClass="standard"){
- if(network!=='VECT')return [];
+const nzClock = new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',weekday:'short',month:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+export function parseUsageCSV(text) {
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ if(lines.shift()?.toLowerCase()!=='timestamp,kwh')throw Error('CSV must start with timestamp,kwh');
+ if(![17520,17568].includes(lines.length))throw Error('Supply 365 or 366 complete days of half-hour readings');
+ const readings=lines.map(line=>{
+  const [stamp,quantity,...rest]=line.split(',');
+  if(rest.length||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::00(?:\.000)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(stamp)||!/^\d+(?:\.\d+)?$/.test(quantity??''))throw Error('Use ISO timestamps with time zones and numeric kWh');
+  const t=Date.parse(stamp),kwh=Number(quantity);
+  if(!Number.isFinite(t)||!Number.isFinite(kwh)||kwh<0||kwh>10000||t%1800000)throw Error('Invalid half-hour reading');
+  const parts=Object.fromEntries(nzClock.formatToParts(t).map(p=>[p.type,p.value]));
+  return {t,kwh,day:weekdays.indexOf(parts.weekday),month:Number(parts.month),minute:Number(parts.hour)*60+Number(parts.minute)};
+ }).sort((a,b)=>a.t-b.t);
+ if(readings.some((r,i)=>i>0&&r.t-readings[i-1].t!==1800000))throw Error('Readings must be unique and contiguous');
+ const kwh=readings.reduce((sum,r)=>sum+r.kwh,0);
+ if(!(kwh>0&&kwh<=365000))throw Error('Invalid annual consumption');
+ return {readings,kwh,days:readings.length/48};
+}
+const flatLabels=/^(anytime usage|usage|usage including levy|anytime including levy)$/i;
+const gross=x=>x.amount*(x.gst==='exclusive'?1.15:1);
+function completeWeeklySchedule(rows){
+ const grid=Array.from({length:7},()=>Array(48).fill(null));
+ for(const x of rows){
+  if(x.start==null||x.end==null||x.start%30||x.end%30||x.start>=x.end||!x.days)return null;
+  for(const day of x.days)for(let i=x.start/30;i<x.end/30;i++){
+   if(grid[Number(day)][i]!==null)return null;
+   grid[Number(day)][i]=gross(x);
+  }
+ }
+ return grid.every(d=>d.every(x=>x!==null))?grid:null;
+}
+export function estimates(rs,kwh,network,userClass="standard",options={}){
+ if(!['VECT','UNET'].includes(network))return [];
+ const {profile=null,includeSampled=false}=options;
  const out=[];
+ const days=profile?.days??365.25;
  for(const r of rs){
   const groups=Map.groupBy(r.web,x=>x.source_id+'|'+x.plan);
   for(const rows of groups.values()){
    const source=r.sources.find(s=>s.id===rows[0].source_id);
    const plan=rows[0].plan.toLowerCase();
-   if((userClass==='standard'&&/low[_ -]?user/.test(plan))||(userClass==='low'&&!/low[_ -]?user/.test(plan)))continue;
-   if(!['regional-example','regional-list-rate'].includes(source?.scope)||rows.length!==2||rows.some(x=>x.amount==null||x.amount<0||!['inclusive','exclusive'].includes(x.gst)))continue;
-   const daily=rows.find(x=>x.unit==='day'&&/daily/i.test(x.component));
-   const use=rows.find(x=>x.unit==='kWh'&&x.start==null&&/^(anytime usage|usage|usage including levy|anytime including levy)$/i.test(x.component));
-   if(!daily||!use)continue;
-   const gross=x=>x.amount*(x.gst==='exclusive'?1.15:1);
-   out.push({name:r.name,plan:daily.plan,annual:gross(daily)*365.25+gross(use)*kwh,daily:gross(daily),unit:gross(use),url:source.url});
+   const low=/\blow(?:[ _-]*(?:user|fixed charge))?\b/.test(plan);
+   if((userClass==='standard'&&low)||(userClass==='low'&&!low))continue;
+   const sampled=source?.scope==='sampled-connection-rate';
+   const monthly=source?.scope==='regional-monthly-ratecard';
+   const hanergy=source?.id==='hanergy-freedom';
+   if(sampled){
+    // Observed on a single North Shore connection, not a universal network tariff.
+    if(!includeSampled||network!=='UNET'||!/(standard|low[ _-]*user)/.test(plan))continue;
+    if(/evhome|solar|broadband|fibre|1-year credit|power shout|sunday saver/.test(plan)||['snapshot-2degrees','snapshot-wise','snapshot-electric-kiwi','snapshot-ecotricity'].includes(source.id))continue;
+   }else if(monthly){
+    if(network!=='UNET'||!profile||!/standard power rates/.test(plan))continue;
+   }else if(!['regional-example','regional-list-rate'].includes(source?.scope)||(!hanergy&&network!=='VECT'))continue;
+   const daily=rows.filter(x=>x.unit==='day'&&/daily/i.test(x.component));
+   if(daily.length!==1)continue;
+   const isRate=x=>x.amount!=null&&x.amount>=0&&['inclusive','exclusive'].includes(x.gst);
+   if(!isRate(daily[0]))continue;
+   // Only known metadata may be ignored. Unknown mandatory charges block the estimate.
+   const fees=rows.filter(x=>x.component==='Weekly invoice fee');
+   if(fees.some(x=>!isRate(x)||x.unit!=='week'))continue;
+   const cap=rows.find(x=>x.component==='Free usage weekly limit');
+   if(cap&&cap.amount>0)continue;
+   const allowedMetadata=new Set(['Peak usage','Off-peak usage','Conditional monthly credit','Credit duration','Free usage weekly limit','Weekly invoice fee','Controlled including levy']);
+   const variable=rows.filter(x=>x.unit==='kWh'&&flatLabels.test(x.component));
+   const scheduled=rows.filter(x=>x.component==='Scheduled usage');
+   let variableCost,method='Flat usage';
+   if(monthly){
+    const monthlyRates=Array.from({length:12},(_,i)=>rows.find(x=>x.component==='Anytime month '+String(i+1).padStart(2,'0')));
+    if(monthlyRates.some(x=>!x||!isRate(x)))continue;
+    variableCost=profile.readings.reduce((n,x)=>n+x.kwh*gross(monthlyRates[x.month-1]),0);
+    method='Monthly anytime rates';
+   }else if(scheduled.length){
+    if(!profile||scheduled.some(x=>!isRate(x))||variable.length)continue;
+    const grid=completeWeeklySchedule(scheduled);if(!grid)continue;
+    if(rows.some(x=>x!==daily[0]&&!scheduled.includes(x)&&!allowedMetadata.has(x.component)))continue;
+    variableCost=profile.readings.reduce((n,x)=>n+x.kwh*grid[x.day][x.minute/30],0);
+    method='Half-hour usage';
+   }else{
+    if(variable.length!==1||!isRate(variable[0]))continue;
+    if(rows.some(x=>x!==daily[0]&&!variable.includes(x)&&!allowedMetadata.has(x.component)))continue;
+    variableCost=gross(variable[0])*kwh;
+   }
+   const annual=gross(daily[0])*days+variableCost+fees.reduce((sum,x)=>sum+gross(x)*days/7,0);
+   out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||''});
   }
  }
  return out.filter((r,i)=>out.findIndex(x=>x.name===r.name&&Math.abs(x.annual-r.annual)<0.01)===i).sort((a,b)=>a.annual-b.annual);

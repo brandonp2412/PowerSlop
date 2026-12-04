@@ -83,7 +83,7 @@ def website_fact(sid,row):
     assert isinstance(days,str) and re.fullmatch(r"[0-6]{0,7}",days)
     assert (start is None and end is None and not days) or (type(start) is int and type(end) is int and 0 <= start < end <= 1440 and days == "".join(sorted(set(days))) and days)
 
-def verify(path):
+def verify(path, allow_legacy_contacts=False):
     from merge_catalogue import EXTRA, SOURCES, digest, STATUSES
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         assert db.execute("pragma integrity_check").fetchone() == ("ok",)
@@ -94,8 +94,9 @@ def verify(path):
         assert {r[0] for r in db.execute("select name from sqlite_schema where type='index' and sql is not null")} <= {"rates_retailer","website_rates_source","revision_source"}
         for name, columns in schema.items():
             assert tuple(r[1] for r in db.execute(f"pragma table_info({name})")) == columns
-        assert {r[0] for r in db.execute("select retailer from providers")} == CONTACTS
-        assert db.execute("select count(*) from providers").fetchone()[0] == len(CONTACTS)
+        actual_contacts = {r[0] for r in db.execute("select retailer from providers")}
+        assert actual_contacts == CONTACTS or (allow_legacy_contacts and actual_contacts == CONTACTS - {"Orange Services"})
+        assert db.execute("select count(*) from providers").fetchone()[0] == len(actual_contacts)
         for retailer,status,source,n in db.execute("select * from providers"):
             assert retailer in CONTACTS and status in PROVIDER_STATUSES
             date(source)

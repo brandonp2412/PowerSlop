@@ -468,6 +468,12 @@
     "day"
   ],
   [
+    "billy-nova-energy",
+    "Electricity",
+    "EA Levy",
+    "kWh"
+  ],
+  [
     "billy-octopus-energy",
     "Octopus Free Lunch",
     "Daily fixed charge",
@@ -760,6 +766,42 @@
     "New customer availability",
     "New enrolments paused",
     "boolean"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom low user",
+    "Anytime including levy",
+    "kWh"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom low user",
+    "Controlled including levy",
+    "kWh"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom low user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom standard",
+    "Anytime including levy",
+    "kWh"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom standard",
+    "Controlled including levy",
+    "kWh"
+  ],
+  [
+    "hanergy-freedom",
+    "Freedom standard",
+    "Daily charge",
+    "day"
   ],
   [
     "local",

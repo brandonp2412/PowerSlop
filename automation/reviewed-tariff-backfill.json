@@ -6676,6 +6676,16 @@
         "start": null,
         "end": null,
         "days": ""
+      },
+      {
+        "plan": "Electricity",
+        "component": "EA Levy",
+        "unit": "kWh",
+        "amount": 0.0028,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
       }
     ]
   },
@@ -6838,6 +6848,72 @@
         "component": "Free Hour of Power",
         "unit": "kWh",
         "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "hanergy-freedom",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Freedom standard",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.082,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom standard",
+        "component": "Anytime including levy",
+        "unit": "kWh",
+        "amount": 0.29187,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom standard",
+        "component": "Controlled including levy",
+        "unit": "kWh",
+        "amount": 0.20562,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom low user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.932,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom low user",
+        "component": "Anytime including levy",
+        "unit": "kWh",
+        "amount": 0.34362,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom low user",
+        "component": "Controlled including levy",
+        "unit": "kWh",
+        "amount": 0.20562,
         "gst": "inclusive",
         "start": null,
         "end": null,
