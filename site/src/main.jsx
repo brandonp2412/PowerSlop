@@ -2,11 +2,12 @@ import React,{useState,useEffect,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {retailers,estimates,labels,money,rateText} from './model.js';
 import './style.css';
+import {VariantApp} from './variants.jsx';
 const repo='https://github.com/brandonp2412/PowerSlop',ea='https://www.ea.govt.nz/your-power/your-meter/icp/';
 const paths={bolt:'m13 2-10 12h8l-1 8 11-13h-8l1-7',arrow:'M5 12h14m-6-6 6 6-6 6',external:'M13 5h6v6m0-6L9 15M19 13v6H5V5h6',shield:'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-4-11 3 3 5-5',search:'M21 21l-4-4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0',down:'m6 9 6 6 6-6',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4'};
 function Icon({name}){return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>}
 function App(){
- const [data,setData]=useState(null),[error,setError]=useState(false),[page,setPage]=useState('compare'),[mode,setMode]=useState('address'),[property,setProperty]=useState(''),[network,setNetwork]=useState(''),[annual,setAnnual]=useState(''),[userClass,setUserClass]=useState('standard'),[result,setResult]=useState(null),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[attempt,setAttempt]=useState(0);
+ const [data,setData]=useState(null),[error,setError]=useState(false),[page,setPage]=useState(new URLSearchParams(location.search).get('page')==='catalogue'?'catalogue':'compare'),[mode,setMode]=useState('address'),[property,setProperty]=useState(''),[network,setNetwork]=useState(''),[annual,setAnnual]=useState(''),[userClass,setUserClass]=useState('standard'),[result,setResult]=useState(null),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[attempt,setAttempt]=useState(0);
  useEffect(()=>{let live=true;setError(false);fetch(import.meta.env.BASE_URL+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(live)setData(d)}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[attempt]);
  const rs=useMemo(()=>data?retailers(data):[],[data]);
  const covered=rs.filter(r=>r.count).length;
@@ -29,4 +30,5 @@ function App(){
  {error&&<div className="notice" role="alert">Public catalogue could not load. <button className="link" onClick={()=>setAttempt(a=>a+1)}>Retry</button></div>}
  </main><footer><span>PowerSlop · Open source · New Zealand</span><div><a href={repo+'/releases/tag/public-tariffs'}>Data release</a><a href={repo+'/blob/main/LICENSE'}>MIT licence</a></div></footer></>
 }
-createRoot(document.getElementById('root')).render(<App/>);
+const preview = new URLSearchParams(location.search).get('preview');
+createRoot(document.getElementById('root')).render(preview ? <VariantApp initial={preview}/> : <App/>);
