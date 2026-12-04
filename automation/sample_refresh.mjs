@@ -81,13 +81,14 @@ async function main(path){
  const updates=new Map();
  try{
   const queue=[...jobs];
-  async function worker(){
+  const retryQueue=[];
+  async function worker(queue, retry=false){
    while(queue.length){
     const [sid,fetchRates]=queue.shift();
     const context=await browser.newContext({acceptDownloads:false});
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
-    const deadline=setTimeout(()=>void context.close().catch(()=>{}),90000);
+    const deadline=setTimeout(()=>void context.close().catch(()=>{}),retry?40000:75000);
     let stage = "fetch";
     try{
      const raw=await fetchRates(page);
@@ -96,12 +97,13 @@ async function main(path){
      const result=projectSample(sid,Array.isArray(raw)?raw:raw.ConditionalRates,baseline);
      updates.set(sid,result);
      console.log("Sample source "+sid+": "+result.facts.length+" components");
-    }catch{updates.set(sid,{id:sid,status:"source-unavailable-or-changed",facts:[]});console.log("Sample source " + sid + ": retained previous data");
+    }catch{if(stage==="fetch"&&!retry){retryQueue.push([sid,fetchRates]);continue;}updates.set(sid,{id:sid,status:"source-unavailable-or-changed",facts:[]});console.log("Sample source " + sid + ": retained previous data");
           console.log("Sample diagnostic " + sid + ": " + stage)}
     finally{clearTimeout(deadline);await context.close().catch(()=>{})}
    }
   }
-  await Promise.all(Array.from({length:3},worker));
+  await Promise.all(Array.from({length:3},()=>worker(queue)));
+  await Promise.all(Array.from({length:3},()=>worker(retryQueue,true)));
   const rows=JSON.parse(await readFile(path,"utf8")).map(r=>updates.get(r.id)??r);
   const encoded=JSON.stringify(rows);
   if(encoded.toLowerCase().includes(ICP.toLowerCase()))throw Error("Private value in projection");

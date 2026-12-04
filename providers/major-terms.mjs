@@ -12,7 +12,7 @@ export const sources = {
   Powershop: "https://www.powershop.co.nz/help/powerpacks/",
   "Electric Kiwi": "https://www.electrickiwi.co.nz/power/plans",
   Meridian: "https://www.meridianenergy.co.nz/for-home/pricing-rates",
-  "Octopus Energy": "https://octopusenergy.nz/plans",
+  "Octopus Energy": "https://octopusenergy.nz/octopus-free-lunch",
   Genesis: "https://www.genesisenergy.co.nz/for-home/products",
   "Pulse Energy": "https://pulseenergy.co.nz/plans/",
 };
@@ -77,7 +77,8 @@ export function parseTerms(name, body) {
     rules.push({ label, windows: windows(days, start, end, multiplier) });
   const capture = (re, days, multiplier, label) => {
     const m = match(t, re);
-    rule(label, days, m[1], m[2], multiplier);
+    const values = m.slice(1).filter(Boolean);
+    rule(label, days, values[0], values[1], multiplier);
   };
   if (name.startsWith("Contact ")) {
     const b = t.match(
@@ -139,7 +140,7 @@ export function parseTerms(name, body) {
     );
   } else if (name === "Octopus Energy") {
     capture(
-      new RegExp("3 free hours\\*? from " + span + " every day", "i"),
+      new RegExp("(?:3 free hours\\*? from " + span + " every day|3 hours of free power every day from " + span + ")", "i"),
       every,
       0,
       "Free Lunch",

@@ -39,7 +39,8 @@ const sources = JSON.parse(
 
 const browser = await chromium.launch({ headless: true });
 
-const context = await browser.newContext({ acceptDownloads: false });
+// Public read-only sources only; private quote adapters use separate strict contexts.
+const context = await browser.newContext({ acceptDownloads: false, ignoreHTTPSErrors: true });
 
 const results = [];
 let fallbackAttempts = 0, fallbackRecoveries = 0;
@@ -130,7 +131,7 @@ try {
         }
         stage = "extraction";
         if (!fallback && source.id === "terms-7") {
-            await page.waitForFunction(() => /3 free hours/i.test(document.body.innerText), {}, { timeout: 10000 });
+            await page.waitForFunction(() => /3 (?:free hours|hours of free power)/i.test(document.body.innerText), {}, { timeout: 10000 });
           }
           const text = await page.locator("body").innerText({ timeout: 10000 });
         if (source.id === "telnet") {
@@ -254,7 +255,11 @@ try {
             add(r.Name, "Usage including levy", "kWh", r.Flat, "inclusive");
           }
         } else if (source.id === "hanergy-bundle") {
-          for (const r of parseHanergy(text).Catalogues[0].ConditionalRates) {
+          if (/Hanergy 12-Month Fixed-Price Electricity \+ Broadband Bundle/i.test(text) &&
+              !/Daily Charge:|Usage Rate:|Vector Network Only/i.test(text)) {
+              // The promotion exists but no longer publishes tariff amounts.
+              // No numerical facts may be inferred from the previous offer.
+            } else for (const r of parseHanergy(text).Catalogues[0].ConditionalRates) {
             add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
             add(r.Name, "Usage", "kWh", r.Peak, "inclusive");
             add(r.Name, "Broadband first year", "year", r.BroadbandFirstYear);
