@@ -50,8 +50,20 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: node --test automation/sample_refresh.test.mjs
+      - run: node --test automation/sample_refresh.test.mjs automation/byparr.test.mjs
       - run: npx --no-install patchright install --with-deps chromium
+      - name: Start optional Byparr public renderer
+        run: |
+          if docker run -d --rm --name powerslop-byparr -p 127.0.0.1:8191:8191 ghcr.io/thephaseless/byparr:3.1.1@sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b >/dev/null; then
+            for i in $(seq 1 30); do
+              if curl -fsS --max-time 2 http://127.0.0.1:8191/docs >/dev/null; then
+                echo "POWERSLOP_BYPARR=1" >> "$GITHUB_ENV"
+                exit 0
+              fi
+              sleep 2
+            done
+          fi
+          echo 'Byparr unavailable; direct scraper continues.'
       - run: |
           umask 077
           raw="$(mktemp "$RUNNER_TEMP/powerslop-web.XXXXXX")"
@@ -63,6 +75,12 @@ jobs:
           fi
           python3 automation/merge_catalogue.py --verify-scrape "$raw"
           cp "$raw" website-tariffs.json
+          grep -E '^Byparr fallback: [0-9]+ attempted, [0-9]+ recovered$' "$logs" || true
+      - name: Stop public renderer before private refresh
+        if: always()
+        run: |
+          docker rm -f powerslop-byparr >/dev/null 2>&1 || true
+          echo "POWERSLOP_BYPARR=0" >> "$GITHUB_ENV"
       - name: Refresh reviewed connection tariff facts
         env:
           TARIFF_SAMPLE_ICP: ${{ secrets.TARIFF_SAMPLE_ICP }}

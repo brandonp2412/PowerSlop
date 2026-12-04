@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "patchright";
+import { canUseByparr, publicHtml } from "./byparr.mjs";
 import {
   parseDeep,
   parseHanergy,
@@ -41,6 +42,7 @@ const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ acceptDownloads: false });
 
 const results = [];
+let fallbackAttempts = 0, fallbackRecoveries = 0;
 const selected = new Set(process.argv.slice(3));
 if ([...selected].some(id => !sources.some(source => source.id === id))) throw Error("Unknown source ID");
 
@@ -54,8 +56,12 @@ try {
       results.push({id:source.id,status:"not-attempted",facts:[]});
       continue;
     }
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const page = await context.newPage();
+    const maxAttempts =
+      process.env.POWERSLOP_BYPARR === "1" && canUseByparr(source) ? 3 : 2;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      const fallback = attempt === 2;
+      const isolated = fallback ? await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block", acceptDownloads: false }) : null;
+      const page = await (isolated ?? context).newPage();
       page.setDefaultTimeout(12000);
       const deadline = setTimeout(() => { void page.close().catch(() => {}); }, 45000);
       const facts = [];
@@ -78,18 +84,24 @@ try {
         facts.push({ plan, component, unit, amount, gst, start, end, days });
       };
       try {
-        const response = await page.goto(source.url, {
-          waitUntil: "domcontentloaded",
-          timeout: 25000,
-        });
-        if (
-          !response?.ok() ||
-          new URL(page.url()).hostname.replace(/^www\./, "") !==
-            new URL(source.url).hostname.replace(/^www\./, "")
-        ) {
-          throw Error("unexpected public page");
+        if (fallback) {
+          fallbackAttempts++;
+          await page.route("**/*", (route) => route.abort());
+          await page.setContent(await publicHtml(source), { waitUntil: "domcontentloaded" });
+        } else {
+          const response = await page.goto(source.url, {
+            waitUntil: "domcontentloaded",
+            timeout: 25000,
+          });
+          if (
+            !response?.ok() ||
+            new URL(page.url()).hostname.replace(/^www\./, "") !==
+              new URL(source.url).hostname.replace(/^www\./, "")
+          ) {
+            throw Error("unexpected public page");
+          }
+          await page.waitForTimeout(1200);
         }
-        await page.waitForTimeout(1200);
         if (source.id === "ecosmart") {
           const link = await page.evaluate(
             () =>
@@ -425,6 +437,7 @@ try {
             add(source.retailer, c.label, "months", c.months);
           }
         }
+        if (fallback && facts.length) fallbackRecoveries++;
         results.push({
           id: source.id,
           status: facts.length
@@ -434,7 +447,7 @@ try {
         });
         break;
       } catch {
-        if (attempt < 1) {
+        if (attempt + 1 < maxAttempts) {
           await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
           continue;
         }
@@ -446,6 +459,7 @@ try {
       } finally {
         clearTimeout(deadline);
         await page.close().catch(() => {});
+        await isolated?.close().catch(() => {});
       }
     }
    }
@@ -463,3 +477,5 @@ await writeFile(
 console.log(
   `Public scrape: ${results.filter((r) => r.facts.length).length}/${sources.length} sources returned numeric components`,
 );
+
+console.log("Byparr fallback: " + fallbackAttempts + " attempted, " + fallbackRecoveries + " recovered");
