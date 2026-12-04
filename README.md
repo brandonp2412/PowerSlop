@@ -4,6 +4,12 @@ Find the cheapest electricity plan for your ICP using independently retrieved re
 
 [Open the web comparison](https://brandonp2412.github.io/PowerSlop/) — regional estimates and public tariff evidence. Full connection-specific comparison remains dependent on coverage and a secure ICP lookup.
 
+## Connect your electricity account
+
+The [PowerSlop website](https://brandonp2412.github.io/PowerSlop/) offers a Chromium extension download. Unzip it, enable Developer mode on the browser extensions page, then load the unpacked folder. Alternatively build it locally with `cd site && npm ci && npm run build`, and load `extension/dist`.
+
+Click PowerSlop in the browser toolbar, sign in to Powershop normally, find your ICP, and retrieve actual half-hour readings. Open the comparison directly or save a CSV. No credentials or tokens leave the retailer tab; only the chosen ICP, network code (if available) and usage are transferred locally to the PowerSlop page. This is a read-only integration for Powershop, not a public API or a universal retailer login. Other providers remain manual. The site ranks public examples, not exact connection-qualified offers.
+
 ## Project layout
 
 - The root contains the Go CLI and operational entry points such as `report.sh`.

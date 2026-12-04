@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,parseUsageCSV,sourceFreshness} from './model.js';
+import {retailers,estimates,parseUsageCSV,sourceFreshness,parseRetailerImport} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
 
 test('complete half-hour profile is local and rejects duplicate readings',()=>{
- const start=Date.UTC(2025,0,1);
+ const start=Date.UTC(2024,11,31,11);
  const csv='timestamp,kwh\n'+Array.from({length:17520},(_,i)=>new Date(start+i*1800000).toISOString()+',0.5').join('\n');
  const profile=parseUsageCSV(csv);
  assert.equal(profile.kwh,8760);assert.equal(profile.days,365);
- assert.throws(()=>parseUsageCSV(csv.replace('2025-01-01T00:30','2025-01-01T00:00')));
+ assert.throws(()=>parseUsageCSV(csv.replace('2024-12-31T11:30','2024-12-31T11:00')));
 });
 test('sampled prices only on matching network and explicit opt-in; TOU needs complete usage',()=>{
  const common={source_id:'snapshot-mercury',plan:'Flex Rates — Standard User',gst:'inclusive'};
@@ -73,4 +73,21 @@ test('published monthly ratecards are regional evidence, not comparison-site evi
  const d=structuredClone(data);
  d.manifest[0].scope='regional-monthly-ratecard';
  assert.equal(retailers(d)[0].level,'regional');
+});
+
+test('retailer import uses complete observed days and never extrapolates missing days',()=>{
+ const start=Date.parse('2026-11-01T00:00:00+13:00');
+ const readings=Array.from({length:96},(_,i)=>({timestamp:new Date(start+i*1800000).toISOString(),kwh:0.5}));
+ readings.splice(51,1);
+ const next=parseRetailerImport({version:1,retailer:'Powershop',icp:'0000000000XX001',network:'UNET',readings});
+ assert.equal(next.profile.days,1);assert.equal(next.profile.kwh,24);assert.equal(next.profile.discarded,47);assert.equal(next.profile.completeYear,false);
+ const flat={name:'A',sources:[{id:'x',scope:'regional-example'}],web:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive'}]};
+ assert.ok(Math.abs(estimates([flat],24,'VECT','standard',{profile:next.profile})[0].annual-(2+24*.2)*1.15)<1e-8);
+ assert.throws(()=>parseRetailerImport({version:1,retailer:'Powershop',icp:'invalid',network:'UNET',readings}));
+});
+test('DST spring forward day has 46 actual intervals',()=>{
+ const start=Date.parse('2026-09-27T00:00:00+12:00');
+ const rows=Array.from({length:46},(_,i)=>new Date(start+i*1800000).toISOString()+',1');
+ const profile=parseUsageCSV('timestamp,kwh\n'+rows.join('\n'));
+ assert.equal(profile.days,1);assert.equal(profile.kwh,46);
 });

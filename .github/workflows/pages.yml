@@ -2,7 +2,7 @@ name: Deploy tariff explorer
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'public_pipeline.go', 'public_catalogue.go', 'public_tariff_mail.go', 'go.mod', 'go.sum', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/retailers.json', 'automation/scraper-sources.json', 'automation/tariff-contacts.json', '.github/workflows/pages.yml']
+    paths: ['site/**', 'extension/**', 'providers/powershop.mjs', 'public_pipeline.go', 'public_catalogue.go', 'public_tariff_mail.go', 'go.mod', 'go.sum', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/retailers.json', 'automation/scraper-sources.json', 'automation/tariff-contacts.json', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['Public tariff catalogue']

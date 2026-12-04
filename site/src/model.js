@@ -8,24 +8,44 @@ export function retailers(d){
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
-const nzClock = new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',weekday:'short',month:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const nzClock = new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const stampPattern=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::00(?:\.000)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const dateKey=p=>[p.year,String(p.month).padStart(2,'0'),String(p.day).padStart(2,'0')].join('-');
+const partsAt=t=>Object.fromEntries(nzClock.formatToParts(t).map(p=>[p.type,p.value]));
+export function usageProfile(rows) {
+ if(!Array.isArray(rows)||!rows.length||rows.length>17568)throw Error('Supply up to one year of half-hour readings');
+ const readings=rows.map(({timestamp,kwh})=>{
+  if(typeof timestamp!=='string'||!stampPattern.test(timestamp)||typeof kwh!=='number'||!Number.isFinite(kwh)||kwh<0||kwh>10000)throw Error('Invalid half-hour reading');
+  const t=Date.parse(timestamp);
+  if(!Number.isFinite(t)||t%1800000)throw Error('Invalid half-hour timestamp');
+  const p=partsAt(t);
+  return {t,kwh,date:dateKey(p),day:weekdays.indexOf(p.weekday),month:Number(p.month),minute:Number(p.hour)*60+Number(p.minute)};
+ }).sort((a,b)=>a.t-b.t);
+ if(readings.some((r,i)=>i>0&&r.t===readings[i-1].t))throw Error('Readings must be unique');
+ const groups=new Map();
+ for(const r of readings){if(!groups.has(r.date))groups.set(r.date,[]);groups.get(r.date).push(r)}
+ const complete=[...groups.values()].filter(day=>{
+  const first=day[0],last=day.at(-1),next=partsAt(last.t+1800000);
+  return first.minute===0&&Number(next.hour)===0&&Number(next.minute)===0&&dateKey(next)!==first.date&&day.every((r,i)=>!i||r.t-day[i-1].t===1800000);
+ });
+ const actual=complete.flat(),kwh=actual.reduce((sum,r)=>sum+r.kwh,0),days=complete.length;
+ if(!days||!(kwh>0&&kwh<=365000))throw Error('No complete local days of electricity consumption');
+ return {readings:actual,kwh,days,discarded:readings.length-actual.length,start:actual[0].date,end:actual.at(-1).date,completeYear:(days===365||days===366)&&actual.every((r,i)=>!i||r.t-actual[i-1].t===1800000)};
+}
 export function parseUsageCSV(text) {
  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
  if(lines.shift()?.toLowerCase()!=='timestamp,kwh')throw Error('CSV must start with timestamp,kwh');
- if(![17520,17568].includes(lines.length))throw Error('Supply 365 or 366 complete days of half-hour readings');
- const readings=lines.map(line=>{
-  const [stamp,quantity,...rest]=line.split(',');
-  if(rest.length||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::00(?:\.000)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(stamp)||!/^\d+(?:\.\d+)?$/.test(quantity??''))throw Error('Use ISO timestamps with time zones and numeric kWh');
-  const t=Date.parse(stamp),kwh=Number(quantity);
-  if(!Number.isFinite(t)||!Number.isFinite(kwh)||kwh<0||kwh>10000||t%1800000)throw Error('Invalid half-hour reading');
-  const parts=Object.fromEntries(nzClock.formatToParts(t).map(p=>[p.type,p.value]));
-  return {t,kwh,day:weekdays.indexOf(parts.weekday),month:Number(parts.month),minute:Number(parts.hour)*60+Number(parts.minute)};
- }).sort((a,b)=>a.t-b.t);
- if(readings.some((r,i)=>i>0&&r.t-readings[i-1].t!==1800000))throw Error('Readings must be unique and contiguous');
- const kwh=readings.reduce((sum,r)=>sum+r.kwh,0);
- if(!(kwh>0&&kwh<=365000))throw Error('Invalid annual consumption');
- return {readings,kwh,days:readings.length/48};
+ return usageProfile(lines.map(line=>{
+  const [timestamp,quantity,...rest]=line.split(',');
+  if(rest.length||!/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(quantity??''))throw Error('Use ISO timestamps with time zones and numeric kWh');
+  return {timestamp,kwh:Number(quantity)};
+ }));
+}
+export function parseRetailerImport(payload){
+ if(payload?.version!==1||payload.retailer!=='Powershop'||!/^\d{10}[A-Z0-9]{5}$/i.test(payload.icp))throw Error('Invalid retailer import');
+ if(!['','UNET','VECT'].includes(payload.network))throw Error('Invalid network');
+ return {icp:payload.icp.toUpperCase(),network:payload.network,profile:usageProfile(payload.readings)};
 }
 const flatLabels=/^(anytime usage|usage|usage including levy|anytime including levy)$/i;
 const gross=x=>x.amount*(x.gst==='exclusive'?1.15:1);

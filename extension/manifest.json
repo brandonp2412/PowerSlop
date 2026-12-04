@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "PowerSlop",
+  "version": "0.1.0",
+  "description": "Read your own Powershop consumption and send it locally to PowerSlop.",
+  "action": {
+    "default_title": "Connect Powershop"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://app.powershop.nz/*",
+    "https://brandonp2412.github.io/PowerSlop/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.powershop.nz/*"
+      ],
+      "js": [
+        "powershop.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://brandonp2412.github.io/PowerSlop/*"
+      ],
+      "js": [
+        "bridge.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "powershop.mjs",
+        "meter-import.mjs"
+      ],
+      "matches": [
+        "https://app.powershop.nz/*"
+      ]
+    }
+  ]
+}
