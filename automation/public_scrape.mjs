@@ -96,7 +96,8 @@ try {
           });
           if (
             !response?.ok() ||
-            new URL(page.url()).hostname.replace(/^www\./, "") !==
+            !(source.id === "nova" && new URL(page.url()).origin === "https://novaenergy.my.salesforce-sites.com" && new URL(page.url()).pathname === "/WebResApplication") &&
+              new URL(page.url()).hostname.replace(/^www\./, "") !==
               new URL(source.url).hostname.replace(/^www\./, "")
           ) {
             throw Error("unexpected public page");
@@ -128,7 +129,10 @@ try {
           await page.waitForTimeout(1200);
         }
         stage = "extraction";
-        const text = await page.locator("body").innerText({ timeout: 10000 });
+        if (!fallback && source.id === "terms-7") {
+            await page.waitForFunction(() => /3 free hours/i.test(document.body.innerText), {}, { timeout: 10000 });
+          }
+          const text = await page.locator("body").innerText({ timeout: 10000 });
         if (source.id === "telnet") {
           const cards = page.locator("#plans article");
           await cards.first().waitFor({ timeout: 8000 });
@@ -202,7 +206,7 @@ try {
             }
           }
         } else if (source.id === "adonis") {
-          await page.getByRole("button",{name:"General all areas except Aurora Energy and Network Tasman:",exact:true}).click({timeout:5000});
+          await page.getByText("General all areas except Aurora Energy and Network Tasman:", { exact: true }).click({ timeout: 10000 });
           await page.waitForFunction(()=>document.body.innerText.includes("Weekends: All Times"),{}, {timeout:5000});
           for (const p of adonisPublicRates(await page.locator("body").innerText()).rates) {
             // Location-dependent daily figures are examples only, not verified Vector prices.
@@ -322,7 +326,20 @@ try {
             );
           }
         } else if (source.id === "plus") {
-          const r = parsePlusDonation(text);
+          // The donation terms are inside a collapsed accordion.
+            const heading = page.getByText("5. Donations And Donation Amounts", { exact: true });
+            let donationText = text;
+            if (!/For residential consumers,\s*1 cent per kilowatt hour/i.test(text)) {
+              if (fallback) {
+                // Static rendering can only read the existing DOM; do not execute scripts.
+                donationText = await page.locator("body").textContent();
+              } else {
+                await heading.click({ timeout: 8000 });
+                await page.waitForFunction(() => /For residential consumers,\s*1 cent per kilowatt hour/i.test(document.body.innerText), {}, { timeout: 8000 });
+                donationText = await page.locator("body").innerText();
+              }
+            }
+            const r = parsePlusDonation(donationText);
           add("Residential", "Donation included in rate", "kWh", r.Amount);
         } else if (source.id === "simply") {
           simplySpot(text);

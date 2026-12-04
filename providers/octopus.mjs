@@ -146,7 +146,6 @@ export async function liveOctopus(page, { ICP }) {
   if (!response?.ok() || new URL(page.url()).pathname !== url.pathname) {
     throw Error("Octopus property lookup failed");
   }
-  const body = () => page.evaluate(() => document.body.innerText);
   const waitFor = async (ready, timeout) => {
     const until = Date.now() + timeout;
     do {
@@ -165,13 +164,15 @@ export async function liveOctopus(page, { ICP }) {
     } while (Date.now() < until);
     throw Error("Octopus rate preview did not render");
   };
-  await page.waitForTimeout(5500);
-  if (
-    !(await body()).includes("ICP: " + ICP) ||
-    !(await body()).includes("We can supply electricity to:")
-  ) {
-    throw Error("Octopus did not qualify the requested ICP");
-  }
+  // Wait for the property response, not a fixed delay. Never accept another ICP.
+  await page.waitForFunction(
+    (icp) => document.body.innerText.includes("ICP: " + icp) &&
+      document.body.innerText.includes("We can supply electricity to:") &&
+      Boolean(document.querySelector("input[name=propertyType][value=home]")) &&
+      Boolean(document.querySelector("input[name=hasSolar][value=false]")),
+    ICP,
+    { timeout: 18000 },
+  );
   await page.evaluate(() => {
     document.querySelector("input[name=propertyType][value=home]").click();
     document.querySelector("input[name=hasSolar][value=false]").click();
@@ -224,7 +225,10 @@ export async function liveOctopus(page, { ICP }) {
   );
   await waitFor(
     () =>
-      /Plan ID: OCTO\d{6}_RES(?:_FREELUNCH)?_LOW/.test(document.body.innerText),
+      (() => {
+        const ids = document.body.innerText.match(/Plan ID: OCTO\d{6}_RES(?:_FREELUNCH)?_(?:LOW|STD)/g) ?? [];
+        return ids.length === 2 && ids.every(id => id.endsWith("_LOW"));
+      })(),
     8000,
   );
   rows.push(...octopusRates(await capture(), ICP, "Low User"));
