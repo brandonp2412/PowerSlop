@@ -18,6 +18,708 @@
     "month"
   ],
   [
+    "billy-contact-energy",
+    "Basic",
+    "All day economy",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Basic",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "billy-contact-energy",
+    "Basic",
+    "Electricity Authority levy",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Charge",
+    "7am - 9pm",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Charge",
+    "9pm - 7am",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Charge",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Nights",
+    "Charged outside of the free hours",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Nights",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Nights",
+    "Free 9pm - midnight, monday to friday",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Weekends",
+    "Charged outside of the free hours",
+    "kWh"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Weekends",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "billy-contact-energy",
+    "Good Weekends",
+    "Free saturday & sunday, 9am - 5pm",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Admin & climate positive certification",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Anytime",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Daily fixed charge - network",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "EA levy",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Metering fee",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Off-peak - network",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Peak - network (May\u2013Sep)",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoANYTIME",
+    "Transmission charge - network",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Admin & climate positive certification",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Daily fixed charge - network",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "EA levy",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Metering fee",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Off-peak",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Off-peak - network",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Peak",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Peak - network (May\u2013Sep)",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSAVER",
+    "Transmission charge - network",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Admin & climate positive certification",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Anytime",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Daily fixed charge - network",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "EA levy",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Metering fee",
+    "day"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Off-peak - network",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Peak - network (May\u2013Sep)",
+    "kWh"
+  ],
+  [
+    "billy-ecotricity",
+    "ecoSOLAR",
+    "Transmission charge - network",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday",
+    "Flat",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday",
+    "Free Hour of Power",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday (Low User)",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday (Low User)",
+    "Flat",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "Everyday (Low User)",
+    "Free Hour of Power",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster",
+    "Free Hour of Power",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster",
+    "Off-peak - night",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster",
+    "Off-peak - shoulder",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster",
+    "Peak",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster (Low User)",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster (Low User)",
+    "Free Hour of Power",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster (Low User)",
+    "Off-peak - night",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster (Low User)",
+    "Off-peak - shoulder",
+    "kWh"
+  ],
+  [
+    "billy-electric-kiwi",
+    "MoveMaster (Low User)",
+    "Peak",
+    "kWh"
+  ],
+  [
+    "billy-genesis",
+    "EVHome",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-genesis",
+    "EVHome",
+    "Day",
+    "kWh"
+  ],
+  [
+    "billy-genesis",
+    "EVHome",
+    "Night",
+    "kWh"
+  ],
+  [
+    "billy-genesis",
+    "PowerHome",
+    "All inclusive",
+    "kWh"
+  ],
+  [
+    "billy-genesis",
+    "PowerHome",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-genesis",
+    "Time-Varied Pricing",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-genesis",
+    "Time-Varied Pricing",
+    "Day",
+    "kWh"
+  ],
+  [
+    "billy-genesis",
+    "Time-Varied Pricing",
+    "Night",
+    "kWh"
+  ],
+  [
+    "billy-local-energy",
+    "Local Residential Standard",
+    "Anytime",
+    "kWh"
+  ],
+  [
+    "billy-local-energy",
+    "Local Residential Standard",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-mercury",
+    "Electricity",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-mercury",
+    "Electricity",
+    "Inclusive",
+    "kWh"
+  ],
+  [
+    "billy-mercury",
+    "Flex Rates",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-mercury",
+    "Flex Rates",
+    "Off peak",
+    "kWh"
+  ],
+  [
+    "billy-mercury",
+    "Flex Rates",
+    "Peak",
+    "kWh"
+  ],
+  [
+    "billy-meridian-energy",
+    "Freedom Plan",
+    "Daily",
+    "day"
+  ],
+  [
+    "billy-meridian-energy",
+    "Freedom Plan",
+    "Economy 24",
+    "kWh"
+  ],
+  [
+    "billy-meridian-energy",
+    "Night Saver",
+    "Daily",
+    "day"
+  ],
+  [
+    "billy-meridian-energy",
+    "Night Saver",
+    "Day (7am - 9pm)",
+    "kWh"
+  ],
+  [
+    "billy-meridian-energy",
+    "Night Saver",
+    "Night (9pm - 7am)",
+    "kWh"
+  ],
+  [
+    "billy-nova-energy",
+    "Electricity",
+    "Composite",
+    "kWh"
+  ],
+  [
+    "billy-nova-energy",
+    "Electricity",
+    "Daily Charge",
+    "day"
+  ],
+  [
+    "billy-octopus-energy",
+    "Octopus Free Lunch",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-octopus-energy",
+    "Octopus Free Lunch",
+    "Free lunch (11am-2pm)",
+    "kWh"
+  ],
+  [
+    "billy-octopus-energy",
+    "Octopus Free Lunch",
+    "Off-peak (weekdays 12am-7am, 2pm-5pm, 9pm-12am, weekends 12am-11am, 2pm-12am)",
+    "kWh"
+  ],
+  [
+    "billy-octopus-energy",
+    "Octopus Free Lunch",
+    "Peak (weekdays 7am-11am, 5pm-9pm)",
+    "kWh"
+  ],
+  [
+    "billy-octopus-energy",
+    "OctopusFlexi",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-octopus-energy",
+    "OctopusFlexi",
+    "Night (11pm-12am, 12am-7am)",
+    "kWh"
+  ],
+  [
+    "billy-octopus-energy",
+    "OctopusFlexi",
+    "Off-peak (weekdays 9pm-11pm, 11am-5pm, weekends 7am-11pm)",
+    "kWh"
+  ],
+  [
+    "billy-octopus-energy",
+    "OctopusFlexi",
+    "Peak (weekdays 7am-11am, 5pm-9pm)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Daily fixed charge",
+    "day"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Apr)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Aug)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Dec)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Feb)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Jan)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Jul)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Jun)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Mar)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (May)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Nov)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Oct)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Off Peak (Sep)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Apr)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Aug)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Dec)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Feb)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Jan)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Jul)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Jun)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Mar)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (May)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Nov)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Oct)",
+    "kWh"
+  ],
+  [
+    "billy-powershop",
+    "Powershop Standard + Staying Power",
+    "Get Shifty Peak (Sep)",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Anytime Plan",
+    "Daily Charge",
+    "day"
+  ],
+  [
+    "billy-pulse-energy",
+    "Anytime Plan",
+    "IN19 - Inclusive - 19 Hours",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Daily Charge",
+    "day"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekdays Night",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekdays Off-Peak",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekdays Peak",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekends Night",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekends Off-Peak",
+    "kWh"
+  ],
+  [
+    "billy-pulse-energy",
+    "Power Shift Plan",
+    "Weekends Peak",
+    "kWh"
+  ],
+  [
     "globug",
     "Auckland Central/Manukau",
     "Standard daily",

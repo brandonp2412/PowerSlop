@@ -21,11 +21,13 @@ def report(path):
     lines = ["## Auckland retailer coverage", "", f"Registry: {registry['period']} ({len(names)} traders). A component is not a complete tariff.", "", "| Retailer | Coverage | Sources checked |", "|---|---|---:|"]
     counts = {}
     for name, entries in mapped.items():
-        usable = [scope for scope,status,last in entries if status == "verified-components"]
+        usable = [scope for scope,status,last in entries if last]
         if email.get(name,0):
             result = "Validated email components"
         elif any(s in {"regional-list-rate", "regional-example"} for s in usable):
             result = "Regional price components"
+        elif any(s in {"sampled-connection-rate","comparison-source-sample"} for s in usable):
+            result = "Sampled connection evidence (not a universal quote)"
         elif usable:
             result = "Partial / conditional / other-region evidence"
         elif any(last for _,_,last in entries):

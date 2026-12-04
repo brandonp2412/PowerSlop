@@ -421,5 +421,82 @@
     "url": "https://poweredge.nz/fees/",
     "scope": "ancillary-fees",
     "snapshot_only": true
+  },
+  {
+    "id": "billy-local-energy",
+    "retailer": "Local Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-genesis",
+    "retailer": "Genesis",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-octopus-energy",
+    "retailer": "Octopus Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-meridian-energy",
+    "retailer": "Meridian Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-powershop",
+    "retailer": "Powershop",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-mercury",
+    "retailer": "Mercury",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-ecotricity",
+    "retailer": "Ecotricity",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-contact-energy",
+    "retailer": "Contact Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-pulse-energy",
+    "retailer": "Pulse Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-nova-energy",
+    "retailer": "Nova Energy",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
+  },
+  {
+    "id": "billy-electric-kiwi",
+    "retailer": "Electric Kiwi",
+    "url": "https://billy.govt.nz/start",
+    "scope": "comparison-source-sample",
+    "snapshot_only": true
   }
 ]

@@ -5608,5 +5608,1241 @@
         "days": ""
       }
     ]
+  },
+  {
+    "id": "billy-local-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Local Residential Standard",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.1165,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Local Residential Standard",
+        "component": "Anytime",
+        "unit": "kWh",
+        "amount": 0.2415,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-genesis",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Time-Varied Pricing",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.7319,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Time-Varied Pricing",
+        "component": "Day",
+        "unit": "kWh",
+        "amount": 0.3002,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Time-Varied Pricing",
+        "component": "Night",
+        "unit": "kWh",
+        "amount": 0.2095,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.8306,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome",
+        "component": "Day",
+        "unit": "kWh",
+        "amount": 0.3363,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome",
+        "component": "Night",
+        "unit": "kWh",
+        "amount": 0.1679,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "PowerHome",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.7319,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "PowerHome",
+        "component": "All inclusive",
+        "unit": "kWh",
+        "amount": 0.2789,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-octopus-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "OctopusFlexi",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.6611,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "OctopusFlexi",
+        "component": "Peak (weekdays 7am-11am, 5pm-9pm)",
+        "unit": "kWh",
+        "amount": 0.3207,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "OctopusFlexi",
+        "component": "Off-peak (weekdays 9pm-11pm, 11am-5pm, weekends 7am-11pm)",
+        "unit": "kWh",
+        "amount": 0.2402,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "OctopusFlexi",
+        "component": "Night (11pm-12am, 12am-7am)",
+        "unit": "kWh",
+        "amount": 0.1603,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.6611,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch",
+        "component": "Peak (weekdays 7am-11am, 5pm-9pm)",
+        "unit": "kWh",
+        "amount": 0.359,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch",
+        "component": "Off-peak (weekdays 12am-7am, 2pm-5pm, 9pm-12am, weekends 12am-11am, 2pm-12am)",
+        "unit": "kWh",
+        "amount": 0.2598,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch",
+        "component": "Free lunch (11am-2pm)",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-meridian-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Freedom Plan",
+        "component": "Daily",
+        "unit": "day",
+        "amount": 2.8811,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom Plan",
+        "component": "Economy 24",
+        "unit": "kWh",
+        "amount": 0.2683,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver",
+        "component": "Daily",
+        "unit": "day",
+        "amount": 2.8811,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver",
+        "component": "Day (7am - 9pm)",
+        "unit": "kWh",
+        "amount": 0.3269,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver",
+        "component": "Night (9pm - 7am)",
+        "unit": "kWh",
+        "amount": 0.2462,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-powershop",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.1303,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Apr)",
+        "unit": "kWh",
+        "amount": 0.3939,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (May)",
+        "unit": "kWh",
+        "amount": 0.3939,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Jun)",
+        "unit": "kWh",
+        "amount": 0.3939,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Jul)",
+        "unit": "kWh",
+        "amount": 0.3939,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Aug)",
+        "unit": "kWh",
+        "amount": 0.389,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Sep)",
+        "unit": "kWh",
+        "amount": 0.3769,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Apr)",
+        "unit": "kWh",
+        "amount": 0.2505,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (May)",
+        "unit": "kWh",
+        "amount": 0.2505,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Jun)",
+        "unit": "kWh",
+        "amount": 0.2505,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Jul)",
+        "unit": "kWh",
+        "amount": 0.2505,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Aug)",
+        "unit": "kWh",
+        "amount": 0.2456,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Mar)",
+        "unit": "kWh",
+        "amount": 0.2377,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Mar)",
+        "unit": "kWh",
+        "amount": 0.2377,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Sep)",
+        "unit": "kWh",
+        "amount": 0.2335,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Oct)",
+        "unit": "kWh",
+        "amount": 0.2254,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Oct)",
+        "unit": "kWh",
+        "amount": 0.2254,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Feb)",
+        "unit": "kWh",
+        "amount": 0.2223,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Feb)",
+        "unit": "kWh",
+        "amount": 0.2223,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Nov)",
+        "unit": "kWh",
+        "amount": 0.2203,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Nov)",
+        "unit": "kWh",
+        "amount": 0.2203,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Jan)",
+        "unit": "kWh",
+        "amount": 0.2174,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Off Peak (Dec)",
+        "unit": "kWh",
+        "amount": 0.2174,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Jan)",
+        "unit": "kWh",
+        "amount": 0.2174,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powershop Standard + Staying Power",
+        "component": "Get Shifty Peak (Dec)",
+        "unit": "kWh",
+        "amount": 0.2174,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-mercury",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Electricity",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electricity",
+        "component": "Inclusive",
+        "unit": "kWh",
+        "amount": 0.2586,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates",
+        "component": "Peak",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates",
+        "component": "Off peak",
+        "unit": "kWh",
+        "amount": 0.2132,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-ecotricity",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "ecoSOLAR",
+        "component": "Daily fixed charge - network",
+        "unit": "day",
+        "amount": 2.2103,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Admin & climate positive certification",
+        "unit": "day",
+        "amount": 0.598,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Metering fee",
+        "unit": "day",
+        "amount": 0.4025,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Anytime",
+        "unit": "kWh",
+        "amount": 0.1955,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Peak - network (May\u2013Sep)",
+        "unit": "kWh",
+        "amount": 0.1204,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Transmission charge - network",
+        "unit": "kWh",
+        "amount": 0.0348,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "EA levy",
+        "unit": "kWh",
+        "amount": 0.0018,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSOLAR",
+        "component": "Off-peak - network",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Daily fixed charge - network",
+        "unit": "day",
+        "amount": 2.2103,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Admin & climate positive certification",
+        "unit": "day",
+        "amount": 0.598,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Metering fee",
+        "unit": "day",
+        "amount": 0.4025,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Anytime",
+        "unit": "kWh",
+        "amount": 0.2098,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Peak - network (May\u2013Sep)",
+        "unit": "kWh",
+        "amount": 0.1204,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Transmission charge - network",
+        "unit": "kWh",
+        "amount": 0.0348,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "EA levy",
+        "unit": "kWh",
+        "amount": 0.0018,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME",
+        "component": "Off-peak - network",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Daily fixed charge - network",
+        "unit": "day",
+        "amount": 2.2103,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Admin & climate positive certification",
+        "unit": "day",
+        "amount": 0.598,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Metering fee",
+        "unit": "day",
+        "amount": 0.4025,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Peak",
+        "unit": "kWh",
+        "amount": 0.2253,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Off-peak",
+        "unit": "kWh",
+        "amount": 0.2142,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Peak - network (May\u2013Sep)",
+        "unit": "kWh",
+        "amount": 0.1204,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Transmission charge - network",
+        "unit": "kWh",
+        "amount": 0.0348,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "EA levy",
+        "unit": "kWh",
+        "amount": 0.0018,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER",
+        "component": "Off-peak - network",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-contact-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Good Weekends",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends",
+        "component": "Charged outside of the free hours",
+        "unit": "kWh",
+        "amount": 0.2852,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends",
+        "component": "Free saturday & sunday, 9am - 5pm",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge",
+        "component": "7am - 9pm",
+        "unit": "kWh",
+        "amount": 0.3301,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge",
+        "component": "9pm - 7am",
+        "unit": "kWh",
+        "amount": 0.1622,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.22,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic",
+        "component": "All day economy",
+        "unit": "kWh",
+        "amount": 0.2806,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic",
+        "component": "Electricity Authority levy",
+        "unit": "kWh",
+        "amount": 0.0022,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.45,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights",
+        "component": "Charged outside of the free hours",
+        "unit": "kWh",
+        "amount": 0.3381,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights",
+        "component": "Free 9pm - midnight, monday to friday",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-pulse-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Power Shift Plan",
+        "component": "Daily Charge",
+        "unit": "day",
+        "amount": 3.243,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekdays Peak",
+        "unit": "kWh",
+        "amount": 0.4509,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekdays Off-Peak",
+        "unit": "kWh",
+        "amount": 0.3487,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekdays Night",
+        "unit": "kWh",
+        "amount": 0.2828,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekends Peak",
+        "unit": "kWh",
+        "amount": 0.2255,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekends Off-Peak",
+        "unit": "kWh",
+        "amount": 0.1743,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Power Shift Plan",
+        "component": "Weekends Night",
+        "unit": "kWh",
+        "amount": 0.1414,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Anytime Plan",
+        "component": "Daily Charge",
+        "unit": "day",
+        "amount": 4.3608,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Anytime Plan",
+        "component": "IN19 - Inclusive - 19 Hours",
+        "unit": "kWh",
+        "amount": 0.3123,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-nova-energy",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Electricity",
+        "component": "Daily Charge",
+        "unit": "day",
+        "amount": 3.6388,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electricity",
+        "component": "Composite",
+        "unit": "kWh",
+        "amount": 0.3104,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "billy-electric-kiwi",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "MoveMaster",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.5,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster",
+        "component": "Peak",
+        "unit": "kWh",
+        "amount": 0.539,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster",
+        "component": "Off-peak - shoulder",
+        "unit": "kWh",
+        "amount": 0.4043,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster",
+        "component": "Off-peak - night",
+        "unit": "kWh",
+        "amount": 0.1617,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster",
+        "component": "Free Hour of Power",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster (Low User)",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 1.6,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster (Low User)",
+        "component": "Peak",
+        "unit": "kWh",
+        "amount": 0.6016,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster (Low User)",
+        "component": "Off-peak - shoulder",
+        "unit": "kWh",
+        "amount": 0.4512,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster (Low User)",
+        "component": "Off-peak - night",
+        "unit": "kWh",
+        "amount": 0.1804,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster (Low User)",
+        "component": "Free Hour of Power",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday (Low User)",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday (Low User)",
+        "component": "Flat",
+        "unit": "kWh",
+        "amount": 0.4659,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday (Low User)",
+        "component": "Free Hour of Power",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday",
+        "component": "Daily fixed charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday",
+        "component": "Flat",
+        "unit": "kWh",
+        "amount": 0.4659,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday",
+        "component": "Free Hour of Power",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
   }
 ]

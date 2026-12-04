@@ -4,3 +4,5 @@
 .unranked{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 24px;margin:16px 0 22px}.unranked>div{display:flex;justify-content:space-between;gap:9px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:.87rem}.unranked small{text-align:right;font-size:.75rem}
 
 .meter i.sampled{background:#7bb992}.status.sampled{color:#a3d2b2}
+
+.meter i.comparison{background:#a8a9c5}.status.comparison{color:#c4c7e3}

@@ -1,10 +1,10 @@
-export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',partial:'Partial evidence',missing:'No pricing data'};
+export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',missing:'No pricing data'};
 export function retailers(d){
  return d.registry.traders.map(name=>{
   const sources=d.manifest.filter(s=>(d.registry.aliases[s.retailer]??s.retailer)===name).map(s=>({...s,...d.sources.find(r=>r.source_id===s.id)}));
   const web=d.websiteRates.filter(r=>sources.some(s=>s.id===r.source_id));
   const email=d.emailRates.filter(r=>(d.registry.aliases[r.retailer]??r.retailer)===name);
-  const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.length?'partial':'missing';
+  const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='comparison-source-sample')?'comparison':web.length?'partial':'missing';
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
@@ -17,7 +17,7 @@ export function estimates(rs,kwh,network,userClass="standard"){
    const source=r.sources.find(s=>s.id===rows[0].source_id);
    const plan=rows[0].plan.toLowerCase();
    if((userClass==='standard'&&/low[_ -]?user/.test(plan))||(userClass==='low'&&!/low[_ -]?user/.test(plan)))continue;
-   if(!['regional-example','regional-list-rate','sampled-connection-rate'].includes(source?.scope)||rows.length!==2||rows.some(x=>x.amount==null||x.amount<0||!['inclusive','exclusive'].includes(x.gst)))continue;
+   if(!['regional-example','regional-list-rate'].includes(source?.scope)||rows.length!==2||rows.some(x=>x.amount==null||x.amount<0||!['inclusive','exclusive'].includes(x.gst)))continue;
    const daily=rows.find(x=>x.unit==='day'&&/daily/i.test(x.component));
    const use=rows.find(x=>x.unit==='kWh'&&x.start==null&&/^(anytime usage|usage|usage including levy|anytime including levy)$/i.test(x.component));
    if(!daily||!use)continue;
