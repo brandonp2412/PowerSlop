@@ -34,7 +34,7 @@ class CatalogueHistoryTests(unittest.TestCase):
                 prev = out
             write(3)
             rows=json.loads(scrape.read_text()); rows[0]['facts'][0]['plan']='person@example.test'; scrape.write_text(json.dumps(rows))
-            with self.assertRaises(AssertionError): normalized_scrape(scrape)
+            self.assertFalse(next(r for r in normalized_scrape(scrape) if r["id"]=="telnet")["facts"])
 
     def test_unknown_website_labels_quarantined_and_history_rejected(self):
         from merge_catalogue import digest
@@ -60,3 +60,17 @@ class CatalogueHistoryTests(unittest.TestCase):
             row=rate.copy();row[idx]=bad
             with self.assertRaises(AssertionError):
                 rate_row(row)
+
+    def test_source_is_atomic_and_duplicates_quarantined(self):
+        fact = dict(plan="standard anytime",component="Daily charge",unit="day",amount=2.5,gst="exclusive",start=None,end=None,days="")
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"scrape.json"
+            rows=[dict(id=s,status="source-unavailable-or-changed",facts=[]) for s in SOURCES]
+            telnet=next(r for r in rows if r["id"]=="telnet")
+            telnet["status"]="verified-components"
+            for bad in (dict(fact,plan="unknown customer label"),dict(fact,amount=3.0),dict(fact,amount=float("inf"))):
+                telnet["facts"]=[fact,bad]
+                path.write_text(json.dumps(rows))
+                observed=next(r for r in normalized_scrape(path) if r["id"]=="telnet")
+                self.assertEqual(observed["facts"],[])
+                self.assertEqual(observed["status"],"source-unavailable-or-changed")

@@ -50,6 +50,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - run: node --test automation/sample_refresh.test.mjs
       - run: npx --no-install patchright install --with-deps chromium
       - run: |
           umask 077
@@ -62,6 +63,19 @@ jobs:
           fi
           python3 automation/merge_catalogue.py --verify-scrape "$raw"
           cp "$raw" website-tariffs.json
+      - name: Refresh reviewed connection tariff facts
+        env:
+          TARIFF_SAMPLE_ICP: ${{ secrets.TARIFF_SAMPLE_ICP }}
+        run: |
+          umask 077
+          logs="$(mktemp "$RUNNER_TEMP/powerslop-sample.XXXXXX")"
+          trap 'rm -f "$logs" website-tariffs.json.sample-tmp' EXIT
+          if timeout 240 node automation/sample_refresh.mjs website-tariffs.json >"$logs" 2>&1; then
+            grep -E '^Sample (source snapshot-[a-z-]+: ([0-9]+ components|retained previous data)|refresh: [0-9]+ of [0-9]+ reviewed sources)$' "$logs" || true
+          else
+            echo 'Connection refresh unavailable; previous rates retained.'
+          fi
+          python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
       - name: Refresh reviewed Billy tariff facts
         env:
           BILLY_RESULTS_URL: ${{ secrets.BILLY_RESULTS_URL }}
@@ -124,7 +138,7 @@ jobs:
           fi
           if [ ! -f incoming-web/website-tariffs.json ]; then
             mkdir -p incoming-web
-            python3 -c 'import json; print(json.dumps([dict(id=s["id"],status="source-unavailable-or-changed",facts=[]) for s in json.load(open("automation/scraper-sources.json"))]))' > incoming-web/website-tariffs.json
+            python3 -c 'import json; print(json.dumps([dict(id=s["id"],status="not-attempted",facts=[]) for s in json.load(open("automation/scraper-sources.json"))]))' > incoming-web/website-tariffs.json
           fi
           python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
       - name: Report actual retailer coverage

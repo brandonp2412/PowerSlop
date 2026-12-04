@@ -12,7 +12,7 @@ from verify_public import verify, TABLES, website_fact
 
 SOURCES = {x["id"]: x for x in json.loads((Path(__file__).parent / "scraper-sources.json").read_text())}
 FACTS = ("plan", "component", "unit", "amount", "gst", "start", "end", "days")
-STATUSES = {"verified-components", "no-numeric-components", "source-unavailable-or-changed"}
+STATUSES = {"verified-components", "no-numeric-components", "source-unavailable-or-changed", "not-attempted"}
 EXTRA = {
     "website_sources": ("source_id", "retailer", "url", "scope", "status", "checked_on", "last_verified"),
     "website_rates": ("source_id", *FACTS),
@@ -32,23 +32,20 @@ def normalized_scrape(path):
         assert set(r) == {"id", "status", "facts"} and r["status"] in STATUSES
         assert isinstance(r["facts"], list) and len(r["facts"]) <= 200
         assert bool(r["facts"]) == (r["status"] == "verified-components")
-        for f in r["facts"]:
-            assert set(f) == set(FACTS)
-            for key in ("plan", "component", "unit"):
-                assert isinstance(f[key], str) and 0 < len(f[key]) <= 100 and not any(x in f[key] for x in ("@", "\n", "\r", "\x00"))
-            assert f["gst"] in ("unknown", "inclusive", "exclusive")
-            assert f["amount"] is None or (type(f["amount"]) in (int, float) and math.isfinite(f["amount"]) and abs(f["amount"]) <= 1000000)
-            assert isinstance(f["days"], str) and re.fullmatch(r"[0-6]{0,7}", f["days"])
-            assert (f["start"] is None and f["end"] is None and not f["days"]) or (type(f["start"]) is int and type(f["end"]) is int and 0 <= f["start"] < f["end"] <= 1440 and f["days"])
-        safe = []
-        for f in r["facts"]:
-            try:
+        # A tariff schedule is an indivisible source revision. Publishing only
+        # recognized rows can silently discard mandatory fees or rate bands.
+        try:
+            seen = set()
+            for f in r["facts"]:
+                assert set(f) == set(FACTS)
+                for key in ("plan", "component", "unit"):
+                    assert isinstance(f[key], str) and 0 < len(f[key]) <= 100 and not any(x in f[key] for x in ("@", "\n", "\r", "\x00"))
                 website_fact(r["id"], tuple(f[k] for k in FACTS))
-            except (AssertionError, TypeError, ValueError):
-                continue
-            safe.append(f)
-        r["facts"] = safe
-        if not safe and r["status"] == "verified-components":
+                identity = tuple(f[k] for k in ("plan","component","unit","start","end","days"))
+                assert identity not in seen
+                seen.add(identity)
+        except (AssertionError, TypeError, ValueError, KeyError):
+            r["facts"] = []
             r["status"] = "source-unavailable-or-changed"
     return rows
 
@@ -136,6 +133,7 @@ def merge(email_path, scrape_path, previous, output, backfill=None):
                 source = SOURCES[sid]
                 facts = [tuple(f[k] for k in FACTS) for f in r["facts"]]
                 for fact in facts: website_fact(sid,fact)
+                assert len({(f[0],f[1],f[2],f[5],f[6],f[7]) for f in facts}) == len(facts)
                 if db.execute("select 1 from website_rates where source_id=? limit 1",(sid,)).fetchone():
                     continue
                 db.execute("insert or replace into website_sources values(?,?,?,?,?,?,?)",(sid,source["retailer"],source["url"],source["scope"],"verified-components",observed,observed))
@@ -143,13 +141,20 @@ def merge(email_path, scrape_path, previous, output, backfill=None):
                 revision(db,"website",sid,facts,observed)
         for r in rows:
             source = SOURCES[r["id"]]
-            if source.get("snapshot_only") and not r["facts"] and db.execute("select 1 from website_rates where source_id=? limit 1",(r["id"],)).fetchone():
+            if r["status"] == "not-attempted" and db.execute("select 1 from website_sources where source_id=? limit 1",(r["id"],)).fetchone():
                 continue
             last = db.execute("select last_verified from website_sources where source_id=?", (r["id"],)).fetchone()
             valid = today if r["facts"] else (last[0] if last else "")
             db.execute("insert or replace into website_sources values(?,?,?,?,?,?,?)", (r["id"],source["retailer"],source["url"],source["scope"],r["status"],today,valid))
             if r["facts"]:
                 facts = [tuple(f[k] for k in FACTS) for f in r["facts"]]
+                old_keys = set(db.execute("select plan,component,unit,start,end,days from website_rates where source_id=?", (r["id"],)))
+                new_keys = {(f[0],f[1],f[2],f[5],f[6],f[7]) for f in facts}
+                # If a previously known charge is absent, this could be a
+                # partial scrape. Keep the old revision until reviewed.
+                if not old_keys <= new_keys:
+                    db.execute("update website_sources set status=?,last_verified=? where source_id=?",("source-unavailable-or-changed",last[0] if last else "",r["id"]))
+                    continue
                 db.execute("delete from website_rates where source_id=?", (r["id"],))
                 db.executemany("insert into website_rates values(?,?,?,?,?,?,?,?,?)", ((r["id"],*f) for f in facts))
                 revision(db, "website", r["id"], facts, today)

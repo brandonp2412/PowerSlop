@@ -3,6 +3,7 @@ import json
 import sqlite3
 import sys
 from pathlib import Path
+from catalogue_quality import quality
 
 
 def report(path):
@@ -12,6 +13,7 @@ def report(path):
     with sqlite3.connect(path) as db:
         rows = db.execute("select retailer,scope,status,last_verified from website_sources").fetchall()
         email = dict(db.execute("select retailer,rate_rows from providers"))
+        metrics = quality(db)
     mapped = {name: [] for name in names}
     for name, scope, status, last in rows:
         key = aliases.get(name, name)
@@ -39,6 +41,10 @@ def report(path):
         counts[result] = counts.get(result, 0) + 1
         lines.append(f"| {name} | {result} | {len(entries)} |")
     print("\n".join(lines))
+    print("\nImport-price pairs (not complete quotes):",metrics["withImportPricePairs"],"/",metrics["retailerCount"])
+    print("Other evidence only:",", ".join(metrics["otherEvidenceOnly"]) or "none")
+    print("No evidence:",", ".join(metrics["noEvidence"]) or "none")
+    print("Source freshness:", "; ".join(f"{k}: {v}" for k,v in metrics["sourceFreshness"].items()))
     print("\nCoverage counts: " + "; ".join(f"{k}: {v}" for k,v in sorted(counts.items())))
 
 if __name__ == '__main__':

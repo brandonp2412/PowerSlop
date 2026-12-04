@@ -35,3 +35,7 @@ The repository includes reviewed-tariff-backfill.json, a projection of rate comp
 ### Automated comparison-source refresh
 
 The daily public workflow reads BILLY_RESULTS_URL only in the dedicated refresh step. It captures the reviewed plan breakdowns and projects only known retailer/plan/component/unit combinations with numeric GST-inclusive rates. Changed or incomplete source shapes retain previous data. No result URL, bill amounts, quantities, raw HTML or household identifiers are exported. Orange Services is enrolled in EIEP14A collection; Hanergy Freedom rates are refreshed via its public network catalogue.
+
+### Source completeness and sample refresh
+
+Catalogue revisions are atomic at source level: a malformed/unknown fact or conflicting component rejects the new source revision, and missing previously verified charges retain the prior revision. Skipped sources do not advance last-checked dates. The coverage report separately counts import price pairs and non-import evidence. Optional GitHub secret TARIFF_SAMPLE_ICP enables six independent retailer price previews; no raw provider response or ICP is uploaded. The secret must be configured privately by the repository owner. The stage only publishes previously reviewed, complete fact shapes.

@@ -115,6 +115,10 @@ def verify(path, allow_legacy_contacts=False):
                 date(checked); date(last)
             assert not db.execute("select 1 from website_rates where source_id not in (select source_id from website_sources) limit 1").fetchone()
             for sid,*row in db.execute("select * from website_rates"): website_fact(sid,row)
+            assert not db.execute("select 1 from website_rates group by source_id,plan,component,unit,start,end,days having count(*)>1 limit 1").fetchone()
+            assert not db.execute("select 1 from website_sources where last_verified > checked_on limit 1").fetchone()
+            assert not db.execute("select 1 from revisions where first_seen > last_seen limit 1").fetchone()
+
             for rid,channel,source,h,first,last in db.execute("select * from revisions"):
                 assert type(rid) is int and rid>0
                 assert (channel == "email" and source in CONTACTS) or (channel == "website" and source in SOURCES)

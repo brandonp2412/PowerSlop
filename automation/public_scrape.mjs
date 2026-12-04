@@ -41,6 +41,8 @@ const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ acceptDownloads: false });
 
 const results = [];
+const selected = new Set(process.argv.slice(3));
+if ([...selected].some(id => !sources.some(source => source.id === id))) throw Error("Unknown source ID");
 
 try {
   const queue = [...sources];
@@ -48,8 +50,8 @@ try {
    for (;;) {
     const source = queue.shift();
     if (!source) return;
-    if (source.snapshot_only) {
-      results.push({id:source.id,status:"source-unavailable-or-changed",facts:[]});
+    if (source.snapshot_only || (selected.size && !selected.has(source.id))) {
+      results.push({id:source.id,status:"not-attempted",facts:[]});
       continue;
     }
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -186,17 +188,20 @@ try {
             }
           }
         } else if (source.id === "adonis") {
-          for (const p of adonisPublicRates(text).rates) {
+          await page.getByRole("button",{name:"General all areas except Aurora Energy and Network Tasman:",exact:true}).click({timeout:5000});
+          await page.waitForFunction(()=>document.body.innerText.includes("Weekends: All Times"),{}, {timeout:5000});
+          for (const p of adonisPublicRates(await page.locator("body").innerText()).rates) {
             // Location-dependent daily figures are examples only, not verified Vector prices.
-            add(p.Name, "Advertised daily charge", "day", p.Daily, "inclusive");
-            add(p.Name, "Peak including levy", "kWh", p.Peak, "inclusive");
-            add(
-              p.Name,
-              "Off peak including levy",
-              "kWh",
-              p.OffPeak,
-              "inclusive",
-            );
+            const plan=p.Name==="Go Green (Solar and alternative Generation)"?"Go Green (solar)":p.Name;
+            add(plan,"Advertised daily charge","day",p.Daily,"inclusive");
+            add(plan,"Peak including levy","kWh",p.Peak,"inclusive");
+            add(plan,"Off peak including levy","kWh",p.OffPeak,"inclusive");
+            if(plan!=="Go Green (solar)" && p.PeakSchedule.includes("0700 to 1100 and 1700 to 2100") &&
+               p.OffPeakSchedule.includes("1100 to 1700 and 2100 to 0700") && p.WeekendSchedule.includes("All Times")){
+              for(const [start,end] of [[420,660],[1020,1260]])add(plan,"Scheduled usage","kWh",p.Peak,"inclusive",start,end,"12345");
+              for(const [start,end] of [[0,420],[660,1020],[1260,1440]])add(plan,"Scheduled usage","kWh",p.OffPeak,"inclusive",start,end,"12345");
+              add(plan,"Scheduled usage","kWh",p.OffPeak,"inclusive",0,1440,"06");
+            }
           }
         } else if (["ecosmart", "powerhub", "aotea"].includes(source.id)) {
           const fees =
@@ -217,9 +222,6 @@ try {
                 ? parseHub(text)
                 : parseAotea(text);
           for (const f of fees) {
-            if (f.Label.endsWith("UNET")) {
-              continue;
-            }
             add(
               "Published components",
               f.Label,
@@ -331,13 +333,12 @@ try {
           const r = parsePowerEdgeFeeSchedule(text);
           for (const fee of r) {
             if (!/business|builder/i.test(fee.label ?? "")) {
-              add(
-                "Service fees",
-                fee.label,
-                fee.unit,
-                fee.amount,
-                fee.gstInclusive === true ? "inclusive" : "unknown",
-              );
+              const units = {"NZD/event":"event","NZD/bill":"bill","%/month":"fraction/month","at-cost pass-through":"at-cost","actual costs":"at-cost"};
+              const unit = units[fee.unit];
+              if (!unit) throw Error("Unknown public fee unit");
+              add("Service fees",fee.label,unit,
+                fee.unit==="%/month"?fee.amount/100:fee.amount,
+                unit==="fraction/month"?"unknown":fee.gstInclusive===true?"inclusive":"unknown");
             }
           }
         } else if (source.id === "tensor") {
@@ -357,7 +358,14 @@ try {
           const r = await liveToastRegionalTariffs(page);
           for (const area of r) {
             for (const plan of area.plans) {
-              const key = area.area + " " + plan.name;
+              const regions = {
+                "Wellington, Hutt Valley & Porirua (Wellington Electricity area)": "Wellington Electricity",
+                "Kāpiti & Horowhenua (Electra area)": "Electra",
+                "Wairarapa (PowerCo area)": "Powerco",
+                "Christchurch & Central Canterbury (Orion area)": "Orion",
+              };
+              if (!regions[area.area]) throw Error("Unreviewed regional area");
+              const key = regions[area.area] + " " + plan.name.toLowerCase();
               for (const c of [
                 "daily",
                 "uncontrolled",

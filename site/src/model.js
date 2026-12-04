@@ -29,6 +29,13 @@ export function parseUsageCSV(text) {
 }
 const flatLabels=/^(anytime usage|usage|usage including levy|anytime including levy)$/i;
 const gross=x=>x.amount*(x.gst==='exclusive'?1.15:1);
+export function sourceFreshness(source, now = new Date()) {
+ const date=source?.last_verified;
+ if(!date)return {label:'No verified data',stale:true};
+ const age=Math.max(0,Math.floor((Date.parse(now.toISOString().slice(0,10))-Date.parse(date))/86400000));
+ return {label:source.status==='source-unavailable-or-changed'?'Last valid data retained':age>30?'Older than 30 days':'Verified '+date,stale:age>30||source.status==='source-unavailable-or-changed',age};
+}
+
 function completeWeeklySchedule(rows){
  const grid=Array.from({length:7},()=>Array(48).fill(null));
  for(const x of rows){
@@ -73,7 +80,7 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
    if(cap&&cap.amount>0)continue;
    const allowedMetadata=new Set(['Peak usage','Off-peak usage','Conditional monthly credit','Credit duration','Free usage weekly limit','Weekly invoice fee','Controlled including levy']);
    const variable=rows.filter(x=>x.unit==='kWh'&&flatLabels.test(x.component));
-   const scheduled=rows.filter(x=>x.component==='Scheduled usage');
+   const scheduled=rows.filter(x=>x.unit==='kWh'&&x.start!=null&&['Scheduled usage','Daytime usage','Night usage'].includes(x.component));
    let variableCost,method='Flat usage';
    if(monthly){
     const monthlyRates=Array.from({length:12},(_,i)=>rows.find(x=>x.component==='Anytime month '+String(i+1).padStart(2,'0')));
@@ -92,10 +99,12 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
     variableCost=gross(variable[0])*kwh;
    }
    const annual=gross(daily[0])*days+variableCost+fees.reduce((sum,x)=>sum+gross(x)*days/7,0);
-   out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||''});
+   out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||'',sourceId:source.id,freshness:sourceFreshness(source)});
   }
  }
- return out.filter((r,i)=>out.findIndex(x=>x.name===r.name&&Math.abs(x.annual-r.annual)<0.01)===i).sort((a,b)=>a.annual-b.annual);
+ const preferred=out.sort((a,b)=>b.asOf.localeCompare(a.asOf)||Number(a.sourceId.startsWith('snapshot-'))-Number(b.sourceId.startsWith('snapshot-')));
+ const unique=preferred.filter((r,i)=>preferred.findIndex(x=>x.name===r.name&&x.plan.toLowerCase()===r.plan.toLowerCase()&&x.method===r.method)===i);
+ return unique.sort((a,b)=>a.annual-b.annual);
 }
 export const money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',maximumFractionDigits:0}).format(n);
-export function rateText(r){return r.amount==null?'Variable':r.unit==='kWh'?(r.amount*100).toFixed(2)+'¢':r.unit==='fraction'?(r.amount*100).toFixed(1)+'%':r.unit==='multiplier'?r.amount+'×':r.unit==='boolean'?(r.amount?'Yes':'No'):['months','kWh/year'].includes(r.unit)?String(r.amount):'$'+r.amount.toFixed(2)}
+export function rateText(r){return r.amount==null?'Variable':r.unit==='kWh'?(r.amount*100).toFixed(2)+'¢':['fraction','fraction/month'].includes(r.unit)?(r.amount*100).toFixed(1)+'%':r.unit==='multiplier'?r.amount+'×':r.unit==='boolean'?(r.amount?'Yes':'No'):['months','kWh/year'].includes(r.unit)?String(r.amount):'$'+r.amount.toFixed(2)}

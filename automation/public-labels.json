@@ -1,9 +1,87 @@
 [
   [
+    "adonis",
+    "Go Green (solar)",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "adonis",
+    "Go Green (solar)",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Go Green (solar)",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Standard Everyday",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "adonis",
+    "Standard Everyday",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Standard Everyday",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Standard Everyday",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Time of Use",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "adonis",
+    "Time of Use",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Time of Use",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "adonis",
+    "Time of Use",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
     "aotea",
     "Published components",
     "Advertised installation (conditions apply)",
     "upfront"
+  ],
+  [
+    "aotea",
+    "Published components",
+    "Levy (policy; GST unverified)",
+    "kWh"
+  ],
+  [
+    "aotea",
+    "Published components",
+    "Metering (policy; GST unverified)",
+    "day"
   ],
   [
     "aotea",
@@ -726,6 +804,78 @@
     "kWh"
   ],
   [
+    "deep",
+    "Low Fixed Charge Anytime (approval required)",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "deep",
+    "Low Fixed Charge Anytime (approval required)",
+    "Usage including levy",
+    "kWh"
+  ],
+  [
+    "deep",
+    "Standard Anytime",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "deep",
+    "Standard Anytime",
+    "Usage including levy",
+    "kWh"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Low User \u2014 daily charge",
+    "day"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Low User \u2014 service fee",
+    "kWh"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Metering",
+    "day"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Network transmission \u2014 UNET",
+    "kWh"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Network transmission \u2014 VECT",
+    "kWh"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Regulatory levies",
+    "kWh"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Standard User \u2014 daily charge",
+    "day"
+  ],
+  [
+    "ecosmart",
+    "Published components",
+    "Standard User \u2014 service fee",
+    "kWh"
+  ],
+  [
     "globug",
     "Auckland Central/Manukau",
     "Standard daily",
@@ -862,6 +1012,204 @@
     "Solar package",
     "Export credit",
     "kWh"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Accurate meter test",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Connection after-hours",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Connection same-day",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Contract breaking",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Debt collection costs",
+    "at-cost"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Debt management",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Debt site visit",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Disconnection for non-payment",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Dishonoured payment",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Fault visit after-hours",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Fault visit non-urgent",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Fault visit same-day",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Import-export meter upgrade",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Incomplete service appointment",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Late payment interest",
+    "fraction/month"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Meter relocation",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Metering change visit",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "New connection per ICP",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "On-site investigation",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Paper bill or non-direct-debit customer",
+    "bill"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "PrePower balance clear",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "PrePower conversion",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "PrePower keypad install/removal",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "PrePower meter install/removal",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Residential bond",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Safety disconnection",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Smart meter installation",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Smart meter remote connection/disconnection",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Special disconnection access fee",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Special meter read",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Third-party network, metering and regulatory charges",
+    "at-cost"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Total disconnection and meter removal",
+    "event"
+  ],
+  [
+    "poweredge-fees",
+    "Service fees",
+    "Work cancellation",
+    "event"
   ],
   [
     "powerhub",
@@ -3840,6 +4188,72 @@
     "kWh"
   ],
   [
+    "tensor",
+    "Service fees",
+    "After hours on-site reconnection / disconnection (weekdays 4pm-8am + weekends/public holidays)",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "After hours smart meter reconnection (weekdays 9pm-7am + weekends/public holidays)",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Manual certified meter read",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Meter accuracy test",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Meter configuration change (manual)",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Meter configuration change (remote)",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Meter relocation / replacement",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "On site reconnection / disconnection",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Permanent disconnection",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Site visit",
+    "event"
+  ],
+  [
+    "tensor",
+    "Service fees",
+    "Smart meter reconnection / disconnection",
+    "event"
+  ],
+  [
     "terms-0",
     "Contact Good Nights",
     "Additional mobile add-on",
@@ -3982,5 +4396,389 @@
     "Pulse Energy",
     "Power Shift half-price weekend usage",
     "multiplier"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Electra standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Orion standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Powerco standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "toast",
+    "Wellington Electricity standard user",
+    "uncontrolled",
+    "kWh"
   ]
 ]

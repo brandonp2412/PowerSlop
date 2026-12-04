@@ -53,7 +53,7 @@ async function main(path) {
     const updates = projectBilly(cards,await read("reviewed-tariff-backfill.json"));
     const rows = JSON.parse(await readFile(path,"utf8"));
     const by = new Map(updates.map(r=>[r.id,r]));
-    const safe = rows.map(r=>by.get(r.id)??r);
+    const safe = rows.map(r=>by.get(r.id)??(r.id.startsWith("billy-")?{id:r.id,status:"source-unavailable-or-changed",facts:[]}:r));
     const encoded = JSON.stringify(safe);
     // Reject literal result URL or its opaque path identifiers in output.
     for (const value of [secret,...url.pathname.split("/").filter(x=>x.length>12)]) {

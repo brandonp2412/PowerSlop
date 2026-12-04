@@ -2,7 +2,7 @@ name: Deploy tariff explorer
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'automation/verify_public.py', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/merge_catalogue.py', 'automation/retailers.json', 'automation/scraper-sources.json', '.github/workflows/pages.yml']
+    paths: ['site/**', 'automation/verify_public.py', 'automation/catalogue_quality.py', 'automation/public-codes.json', 'automation/public-labels.json', 'automation/merge_catalogue.py', 'automation/retailers.json', 'automation/scraper-sources.json', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['Public tariff catalogue']

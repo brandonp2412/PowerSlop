@@ -8,6 +8,7 @@ from contextlib import closing
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "automation"))
 from verify_public import verify
+from catalogue_quality import quality
 
 def export(database, output):
     verify(database, allow_legacy_contacts=True)
@@ -19,6 +20,7 @@ def export(database, output):
             return [dict(row) for row in db.execute(query)]
         data = {
             "registry": registry,
+            "quality": quality(db),
             "manifest": manifest,
             "providers": rows("select retailer,status,source_date,rate_rows from providers"),
             "sources": rows("select source_id,retailer,url,scope,status,checked_on,last_verified from website_sources"),

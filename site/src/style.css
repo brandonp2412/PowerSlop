@@ -8,3 +8,5 @@
 .meter i.comparison{background:#a8a9c5}.status.comparison{color:#c4c7e3}
 
 .usage-profile{display:grid;gap:8px;margin-top:8px;border-top:1px solid currentColor;padding-top:10px}.usage-profile label{font-size:.86rem;font-weight:600}.usage-profile .sample-opt{display:flex;gap:8px;align-items:flex-start;font-weight:400}.usage-profile .sample-opt input{width:18px;min-height:18px;flex:none;margin-top:3px}.usage-profile input[type=file]{font-size:.8rem;padding:8px;min-width:0;max-width:100%}.usage-profile button{font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:4px;padding:3px 8px}.usage-profile small{font-size:.8rem}
+
+.quality-note{font-size:.9rem;margin:0 0 20px;max-width:72ch}.quality-note strong{color:inherit}
