@@ -83,6 +83,7 @@ try {
         }
         facts.push({ plan, component, unit, amount, gst, start, end, days });
       };
+      let stage = "navigation";
       try {
         if (fallback) {
           fallbackAttempts++;
@@ -126,6 +127,7 @@ try {
           }
           await page.waitForTimeout(1200);
         }
+        stage = "extraction";
         const text = await page.locator("body").innerText({ timeout: 10000 });
         if (source.id === "telnet") {
           const cards = page.locator("#plans article");
@@ -451,6 +453,7 @@ try {
           await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
           continue;
         }
+        console.log("Public diagnostic " + source.id + ": " + stage);
         results.push({
           id: source.id,
           status: "source-unavailable-or-changed",

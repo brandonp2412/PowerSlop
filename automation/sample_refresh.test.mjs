@@ -14,3 +14,18 @@ test("unqualified rates, unexpected labels, charges and missing rows are rejecte
  for(const r of [{...rate,ExactICP:false},{...rate,PublishedComplete:false},{...rate,Name:"Unknown"},{...rate,WeeklyInvoiceFee:1},{...rate,OffPeak:.4},{...rate,Daily:NaN}])assert.throws(()=>projectSample("snapshot-nova",[r],baseline));
  assert.throws(()=>projectSample("snapshot-nova",[],baseline));
 });
+
+test("actual Octopus fixture projects every-day bands against reviewed catalogue", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { octopusRates } = await import("../providers/octopus.mjs");
+  const fixture = JSON.parse(await readFile(new URL("../providers/assigned-auckland-fixtures/octopus-rates.json", import.meta.url), "utf8"));
+  const baseline = JSON.parse(await readFile(new URL("./reviewed-tariff-backfill.json", import.meta.url), "utf8"));
+  const icp = "0000000000XX000";
+  const rates = [
+    ...octopusRates(fixture.standard, icp, "Standard User"),
+    ...octopusRates(fixture.low, icp, "Low User"),
+  ];
+  const result = projectSample("snapshot-octopus", rates, baseline);
+  assert.equal(result.facts.length, 46);
+  assert.ok(result.facts.some(f => f.component === "Scheduled usage" && f.days === "0123456"));
+});

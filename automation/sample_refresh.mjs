@@ -50,7 +50,7 @@ export function projectSample(sid, rates, baseline) {
    if(sid!=="snapshot-ecotricity"){
     for(const b of r.Bands??[]){
      if(b.Months?.length)throw Error("Seasonal band requires review");
-     add(plan,"Scheduled usage","kWh",b.Rate,"inclusive",b.Start,b.End,[...(b.Days??[0,1,2,3,4,5,6])].sort().join(""));
+     add(plan,"Scheduled usage","kWh",b.Rate,"inclusive",b.Start,b.End,[...((b.Days?.length ? b.Days : [0, 1, 2, 3, 4, 5, 6]))].sort().join(""));
     }
    }
   }
@@ -88,12 +88,16 @@ async function main(path){
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
     const deadline=setTimeout(()=>void context.close().catch(()=>{}),90000);
+    let stage = "fetch";
     try{
      const raw=await fetchRates(page);
+
+     stage = "projection";
      const result=projectSample(sid,Array.isArray(raw)?raw:raw.ConditionalRates,baseline);
      updates.set(sid,result);
      console.log("Sample source "+sid+": "+result.facts.length+" components");
-    }catch{updates.set(sid,{id:sid,status:"source-unavailable-or-changed",facts:[]});console.log("Sample source "+sid+": retained previous data")}
+    }catch{updates.set(sid,{id:sid,status:"source-unavailable-or-changed",facts:[]});console.log("Sample source " + sid + ": retained previous data");
+          console.log("Sample diagnostic " + sid + ": " + stage)}
     finally{clearTimeout(deadline);await context.close().catch(()=>{})}
    }
   }

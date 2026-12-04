@@ -75,6 +75,7 @@ jobs:
           fi
           python3 automation/merge_catalogue.py --verify-scrape "$raw"
           cp "$raw" website-tariffs.json
+          grep -E '^Public diagnostic [a-z0-9-]+: (navigation|extraction)$' "$logs" || true
           grep -E '^Byparr fallback: [0-9]+ attempted, [0-9]+ recovered$' "$logs" || true
       - name: Stop public renderer before private refresh
         if: always()
@@ -89,6 +90,7 @@ jobs:
           logs="$(mktemp "$RUNNER_TEMP/powerslop-sample.XXXXXX")"
           trap 'rm -f "$logs" website-tariffs.json.sample-tmp' EXIT
           if timeout 240 node automation/sample_refresh.mjs website-tariffs.json >"$logs" 2>&1; then
+            grep -E '^Sample diagnostic snapshot-[a-z-]+: (fetch|projection)$' "$logs" || true
             grep -E '^Sample (source snapshot-[a-z-]+: ([0-9]+ components|retained previous data)|refresh: [0-9]+ of [0-9]+ reviewed sources)$' "$logs" || true
           else
             echo 'Connection refresh unavailable; previous rates retained.'
