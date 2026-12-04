@@ -306,6 +306,2730 @@
     "kWh"
   ],
   [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates)",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates)",
+    "Broadband first year",
+    "year"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates)",
+    "Broadband ongoing",
+    "month"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates)",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+    "Broadband first year",
+    "year"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+    "Broadband ongoing",
+    "month"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates)",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates)",
+    "Broadband first year",
+    "year"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates)",
+    "Broadband ongoing",
+    "month"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates)",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+    "Broadband first year",
+    "year"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+    "Broadband ongoing",
+    "month"
+  ],
+  [
+    "snapshot-2degrees",
+    "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-adonis",
+    "Go Green (solar)",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "snapshot-adonis",
+    "Go Green (solar)",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-adonis",
+    "Go Green (solar)",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-adonis",
+    "Standard Everyday",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "snapshot-adonis",
+    "Standard Everyday",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-adonis",
+    "Standard Everyday",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-adonis",
+    "Time of Use",
+    "Advertised daily charge",
+    "day"
+  ],
+  [
+    "snapshot-adonis",
+    "Time of Use",
+    "Off peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-adonis",
+    "Time of Use",
+    "Peak including levy",
+    "kWh"
+  ],
+  [
+    "snapshot-aotea",
+    "Published components",
+    "Advertised installation (conditions apply)",
+    "upfront"
+  ],
+  [
+    "snapshot-aotea",
+    "Published components",
+    "Levy (policy; GST unverified)",
+    "kWh"
+  ],
+  [
+    "snapshot-aotea",
+    "Published components",
+    "Metering (policy; GST unverified)",
+    "day"
+  ],
+  [
+    "snapshot-aotea",
+    "Published components",
+    "Minimum battery",
+    "upfront"
+  ],
+  [
+    "snapshot-aotea",
+    "Published components",
+    "Power plan",
+    "month"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Standard User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Basic \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Charge \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Nights \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-contact",
+    "Good Weekends \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-deep",
+    "Low Fixed Charge Anytime (approval required)",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-deep",
+    "Low Fixed Charge Anytime (approval required)",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-deep",
+    "Standard Anytime",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-deep",
+    "Standard Anytime",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Low User \u2014 daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Low User \u2014 service fee",
+    "kWh"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Metering",
+    "day"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Network transmission \u2014 UNET",
+    "kWh"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Network transmission \u2014 VECT",
+    "kWh"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Regulatory levies",
+    "kWh"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Standard User \u2014 daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecosmart",
+    "Published components",
+    "Standard User \u2014 service fee",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoANYTIME \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-ecotricity",
+    "ecoSAVER \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Everyday \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Everyday \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Everyday \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Everyday \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Low User",
+    "Free hour rate",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Standard User",
+    "Free hour rate",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "MoveMaster \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Sunday Saver \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Sunday Saver \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Sunday Saver \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-electric-kiwi",
+    "Sunday Saver \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Low user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Low user",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Low user",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Standard user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Standard user",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome \u2014 Standard user",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Low user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Low user",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Low user",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Standard user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Standard user",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "EVHome, 50 Power Shout Hours \u2014 Standard user",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "Flexi Plan \u2014 Low user",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "Flexi Plan \u2014 Low user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "Flexi Plan \u2014 Standard user",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "Flexi Plan \u2014 Standard user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "PowerHome Electricity, 50 Power Shout Hours \u2014 Low user",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "PowerHome Electricity, 50 Power Shout Hours \u2014 Low user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-genesis",
+    "PowerHome Electricity, 50 Power Shout Hours \u2014 Standard user",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-genesis",
+    "PowerHome Electricity, 50 Power Shout Hours \u2014 Standard user",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-globug",
+    "Auckland North/West",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-globug",
+    "Auckland North/West",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-local",
+    "Auckland advertised rate",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-local",
+    "Auckland advertised rate",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-lodestone",
+    "Illustrative bill only",
+    "Annual allocation",
+    "kWh/year"
+  ],
+  [
+    "snapshot-lodestone",
+    "Illustrative bill only",
+    "Fixed daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates (1-year credit) \u2014 Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates (1-year credit) \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates (1-year credit) \u2014 Standard User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates (1-year credit) \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates \u2014 Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates \u2014 Standard User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flat Rates \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates (1-year credit) \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-mercury",
+    "Flex Rates \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Low User",
+    "Conditional monthly credit",
+    "month"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Low User",
+    "Credit duration",
+    "months"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Standard User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Standard User",
+    "Conditional monthly credit",
+    "month"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Standard User",
+    "Credit duration",
+    "months"
+  ],
+  [
+    "snapshot-meridian",
+    "Freedom \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Conditional monthly credit",
+    "month"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Credit duration",
+    "months"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Conditional monthly credit",
+    "month"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Credit duration",
+    "months"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-meridian",
+    "Night Saver \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-nau",
+    "Nau Mai R\u0101 Standard",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-nau",
+    "Nau Mai R\u0101 Standard",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-nau",
+    "Nau Mai R\u0101 Standard",
+    "Weekly invoice fee",
+    "week"
+  ],
+  [
+    "snapshot-nova",
+    "Residential electricity \u2014 Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-nova",
+    "Residential electricity \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-nova",
+    "Residential electricity \u2014 Standard User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-nova",
+    "Residential electricity \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Flexi \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Low User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Low User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Low User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Low User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Standard User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Standard User",
+    "Free usage weekly limit",
+    "kWh/week"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Standard User",
+    "Off-peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Standard User",
+    "Peak usage",
+    "kWh"
+  ],
+  [
+    "snapshot-octopus",
+    "Octopus Free Lunch \u2014 Standard User",
+    "Scheduled usage",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "low",
+    "Administration per kWh",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "low",
+    "Electricity Authority levy",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "low",
+    "Metering daily",
+    "day"
+  ],
+  [
+    "snapshot-paua",
+    "low",
+    "Metering per kWh",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "standard",
+    "Administration daily",
+    "day"
+  ],
+  [
+    "snapshot-paua",
+    "standard",
+    "Administration per kWh",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "standard",
+    "Electricity Authority levy",
+    "kWh"
+  ],
+  [
+    "snapshot-paua",
+    "standard",
+    "Metering daily",
+    "day"
+  ],
+  [
+    "snapshot-plus",
+    "Residential",
+    "Donation included in rate",
+    "kWh"
+  ],
+  [
+    "snapshot-poweredge-export",
+    "Solar package",
+    "Export credit",
+    "kWh"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "Fault visit after-hours",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "Fault visit non-urgent",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "Fault visit same-day",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "New connection per ICP",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "On-site investigation",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "Residential bond",
+    "event"
+  ],
+  [
+    "snapshot-poweredge-fees",
+    "Service fees",
+    "Special meter read",
+    "event"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Anytime month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Off Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Special Rates",
+    "Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Anytime month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Off Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Low User, Standard Power Rates",
+    "Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Anytime month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Off Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Special Rates",
+    "Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Anytime month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Off Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 01",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 02",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 03",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 04",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 05",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 06",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 07",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 08",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 09",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 10",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 11",
+    "kWh"
+  ],
+  [
+    "snapshot-powershop",
+    "Standard User, Standard Power Rates",
+    "Peak month 12",
+    "kWh"
+  ],
+  [
+    "snapshot-simply",
+    "Commercial spot formula",
+    "Spot fee",
+    "kWh"
+  ],
+  [
+    "snapshot-stack",
+    "Residential ICP pricing plan",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-stack",
+    "Residential ICP pricing plan",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "After hours on-site reconnection / disconnection (weekdays 4pm-8am + weekends/public holidays)",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "After hours smart meter reconnection (weekdays 9pm-7am + weekends/public holidays)",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Manual certified meter read",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Meter accuracy test",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Meter configuration change (manual)",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Meter configuration change (remote)",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Meter relocation / replacement",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "On site reconnection / disconnection",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Permanent disconnection",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Site visit",
+    "event"
+  ],
+  [
+    "snapshot-tensor",
+    "Service fees",
+    "Smart meter reconnection / disconnection",
+    "event"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Electra standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Orion standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Powerco standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity low user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "composite",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "controlled",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "daily",
+    "day"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "day",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "night",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "nightBoost",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "solarBuyback",
+    "kWh"
+  ],
+  [
+    "snapshot-toast",
+    "Wellington Electricity standard user",
+    "uncontrolled",
+    "kWh"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Low User",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Low User",
+    "Card top-up fee",
+    "event"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Low User",
+    "Closure fee",
+    "event"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Low User",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Low User",
+    "Merchant top-up fee",
+    "event"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Standard User [Open term]",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Standard User [Open term]",
+    "Card top-up fee",
+    "event"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Standard User [Open term]",
+    "Closure fee",
+    "event"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Standard User [Open term]",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "snapshot-wise",
+    "Wise Standard User [Open term]",
+    "Merchant top-up fee",
+    "event"
+  ],
+  [
     "switch",
     "Broadband required",
     "Electricity discount",
@@ -372,6 +3096,120 @@
     "kWh"
   ],
   [
+    "terms-0",
+    "Contact Good Nights",
+    "Additional mobile add-on",
+    "month"
+  ],
+  [
+    "terms-0",
+    "Contact Good Nights",
+    "Additional mobile add-on",
+    "months"
+  ],
+  [
+    "terms-0",
+    "Contact Good Nights",
+    "Broadband add-on",
+    "month"
+  ],
+  [
+    "terms-0",
+    "Contact Good Nights",
+    "Broadband add-on",
+    "months"
+  ],
+  [
+    "terms-0",
+    "Contact Good Nights",
+    "Free weekday usage",
+    "multiplier"
+  ],
+  [
+    "terms-1",
+    "Contact Good Weekends",
+    "Additional mobile add-on",
+    "month"
+  ],
+  [
+    "terms-1",
+    "Contact Good Weekends",
+    "Additional mobile add-on",
+    "months"
+  ],
+  [
+    "terms-1",
+    "Contact Good Weekends",
+    "Broadband add-on",
+    "month"
+  ],
+  [
+    "terms-1",
+    "Contact Good Weekends",
+    "Broadband add-on",
+    "months"
+  ],
+  [
+    "terms-1",
+    "Contact Good Weekends",
+    "Free weekend usage",
+    "multiplier"
+  ],
+  [
+    "terms-2",
+    "Contact Good Charge",
+    "Additional mobile add-on",
+    "month"
+  ],
+  [
+    "terms-2",
+    "Contact Good Charge",
+    "Additional mobile add-on",
+    "months"
+  ],
+  [
+    "terms-2",
+    "Contact Good Charge",
+    "Broadband add-on",
+    "month"
+  ],
+  [
+    "terms-2",
+    "Contact Good Charge",
+    "Broadband add-on",
+    "months"
+  ],
+  [
+    "terms-2",
+    "Contact Good Charge",
+    "Half-price night usage",
+    "multiplier"
+  ],
+  [
+    "terms-3",
+    "Contact Basic",
+    "Additional mobile add-on",
+    "month"
+  ],
+  [
+    "terms-3",
+    "Contact Basic",
+    "Additional mobile add-on",
+    "months"
+  ],
+  [
+    "terms-3",
+    "Contact Basic",
+    "Broadband add-on",
+    "month"
+  ],
+  [
+    "terms-3",
+    "Contact Basic",
+    "Broadband add-on",
+    "months"
+  ],
+  [
     "terms-6",
     "Meridian",
     "Advertised new-customer offer",
@@ -382,6 +3220,12 @@
     "Meridian",
     "Advertised new-customer offer",
     "months"
+  ],
+  [
+    "terms-7",
+    "Octopus Energy",
+    "Free Lunch",
+    "multiplier"
   ],
   [
     "terms-8",

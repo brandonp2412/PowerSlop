@@ -232,5 +232,194 @@
     "retailer": "Octopus Energy",
     "url": "https://octopusenergy.nz/signup?rates",
     "scope": "catalogue-only"
+  },
+  {
+    "id": "snapshot-2degrees",
+    "retailer": "Switch",
+    "url": "https://www.2degrees.nz/power",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-wise",
+    "retailer": "Wise Prepay Energy",
+    "url": "https://www.wiseprepay.co.nz/plans",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-nau",
+    "retailer": "For Our Good",
+    "url": "https://check.naumaira.nz/",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-genesis",
+    "retailer": "Genesis Energy",
+    "url": "https://www.genesisenergy.co.nz/join",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-octopus",
+    "retailer": "Octopus Energy",
+    "url": "https://octopusenergy.nz/signup",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-contact",
+    "retailer": "Contact Energy",
+    "url": "https://journey.contact.co.nz/residential/find-a-plan",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-meridian",
+    "retailer": "Meridian Energy",
+    "url": "https://join.meridianenergy.nz/",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-ecotricity",
+    "retailer": "Ecotricity",
+    "url": "https://onboarding.ecotricity.co.nz/",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-mercury",
+    "retailer": "Mercury",
+    "url": "https://www.mercury.co.nz/electricity-open-term",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-electric-kiwi",
+    "retailer": "Electric Kiwi",
+    "url": "https://www.electrickiwi.co.nz/power/prices",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-nova",
+    "retailer": "Nova Energy",
+    "url": "https://www.novaenergy.co.nz/join",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-globug",
+    "retailer": "Glo-Bug",
+    "url": "https://www.globug.co.nz/pricing-plans/",
+    "scope": "regional-existing-customer",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-local",
+    "retailer": "Local Energy",
+    "url": "https://switch.local.energy/en_NZ",
+    "scope": "regional-example",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-deep",
+    "retailer": "Deep Energy",
+    "url": "https://www.deepenergy.co.nz/pricing/",
+    "scope": "regional-list-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-adonis",
+    "retailer": "Adonis Energy",
+    "url": "https://adonisenergy.net/electricity",
+    "scope": "public-example",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-toast",
+    "retailer": "Toast Electric",
+    "url": "https://www.toastelectric.nz/electricity-pricing",
+    "scope": "other-networks",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-ecosmart",
+    "retailer": "Ecosmart",
+    "url": "https://www.ecosmart.co.nz/legal/rates/",
+    "scope": "public-components",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-aotea",
+    "retailer": "Aotea Energy",
+    "url": "https://www.aoteaenergy.com/power-plan",
+    "scope": "public-components",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-paua",
+    "retailer": "Paua to the People",
+    "url": "https://pauatothepeople.co.nz/electricity/",
+    "scope": "public-components",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-tensor",
+    "retailer": "Tensor NZ",
+    "url": "https://www.tensor.co.nz/prices/",
+    "scope": "ancillary-fees",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-lodestone",
+    "retailer": "Lodestone Energy",
+    "url": "https://lodestone.co.nz/your-bill/",
+    "scope": "illustrative-only",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-simply",
+    "retailer": "Simply Energy",
+    "url": "https://simplyenergy.co.nz/help-and-support/spot-pricing/",
+    "scope": "commercial-components",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-plus",
+    "retailer": "Plus Energy",
+    "url": "https://communitypower.co.nz/about-us/terms-and-conditions/",
+    "scope": "public-components",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-powershop",
+    "retailer": "Powershop",
+    "url": "https://www.powershop.co.nz/public/Ratecards/2026/04-Auckland-North-West.pdf",
+    "scope": "regional-monthly-ratecard",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-stack",
+    "retailer": "Stack Energy",
+    "url": "https://cnergy.co.nz/",
+    "scope": "sampled-connection-rate",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-poweredge-export",
+    "retailer": "Power Edge",
+    "url": "https://poweredge.nz/get-a-quote-lp/",
+    "scope": "export-only",
+    "snapshot_only": true
+  },
+  {
+    "id": "snapshot-poweredge-fees",
+    "retailer": "Power Edge",
+    "url": "https://poweredge.nz/fees/",
+    "scope": "ancillary-fees",
+    "snapshot_only": true
   }
 ]

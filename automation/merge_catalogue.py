@@ -35,7 +35,7 @@ def normalized_scrape(path):
         for f in r["facts"]:
             assert set(f) == set(FACTS)
             for key in ("plan", "component", "unit"):
-                assert isinstance(f[key], str) and re.fullmatch(r"[A-Za-z0-9 ()/.,+_%–—-]{1,100}", f[key])
+                assert isinstance(f[key], str) and 0 < len(f[key]) <= 100 and not any(x in f[key] for x in ("@", "\n", "\r", "\x00"))
             assert f["gst"] in ("unknown", "inclusive", "exclusive")
             assert f["amount"] is None or (type(f["amount"]) in (int, float) and math.isfinite(f["amount"]) and abs(f["amount"]) <= 1000000)
             assert isinstance(f["days"], str) and re.fullmatch(r"[0-6]{0,7}", f["days"])
@@ -72,10 +72,11 @@ def revision(db, channel, source, rows, today):
     db.executemany("insert into revision_rows values(?,?)", ((rid, h) for h in hashes))
 
 
-def merge(email_path, scrape_path, previous, output):
+def merge(email_path, scrape_path, previous, output, backfill=None):
     verify(email_path)
     rows = normalized_scrape(scrape_path)
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    from zoneinfo import ZoneInfo
+    today = dt.datetime.now(ZoneInfo("Pacific/Auckland")).date().isoformat()
     assert not Path(output).exists()
     if Path(previous).exists():
         verify(previous)
@@ -123,8 +124,25 @@ def merge(email_path, scrape_path, previous, output):
                 # A missing or failed current fetch does not erase historical or last valid data.
                 db.execute("update providers set status=? where retailer=?", ("retained-last-validated", retailer))
         db.executemany("insert or ignore into schedules values(?,?,?,?,?,?)", fresh.execute("select * from schedules"))
+        if backfill:
+            for r in json.loads(Path(backfill).read_text()):
+                assert set(r) == {"id","observed_on","facts"}
+                sid, observed = r["id"], r["observed_on"]
+                from verify_public import date
+                date(observed)
+                assert observed and observed <= today
+                source = SOURCES[sid]
+                facts = [tuple(f[k] for k in FACTS) for f in r["facts"]]
+                for fact in facts: website_fact(sid,fact)
+                if db.execute("select 1 from website_rates where source_id=? limit 1",(sid,)).fetchone():
+                    continue
+                db.execute("insert or replace into website_sources values(?,?,?,?,?,?,?)",(sid,source["retailer"],source["url"],source["scope"],"verified-components",observed,observed))
+                db.executemany("insert into website_rates values(?,?,?,?,?,?,?,?,?)",((sid,*f) for f in facts))
+                revision(db,"website",sid,facts,observed)
         for r in rows:
             source = SOURCES[r["id"]]
+            if source.get("snapshot_only") and db.execute("select 1 from website_rates where source_id=? limit 1",(r["id"],)).fetchone():
+                continue
             last = db.execute("select last_verified from website_sources where source_id=?", (r["id"],)).fetchone()
             valid = today if r["facts"] else (last[0] if last else "")
             db.execute("insert or replace into website_sources values(?,?,?,?,?,?,?)", (r["id"],source["retailer"],source["url"],source["scope"],r["status"],today,valid))

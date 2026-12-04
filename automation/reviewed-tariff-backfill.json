@@ -1,0 +1,5612 @@
+[
+  {
+    "id": "snapshot-2degrees",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "2degrees Low User Plan (base electricity rates)",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates)",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.360985,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates)",
+        "component": "Broadband first year",
+        "unit": "year",
+        "amount": 720,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates)",
+        "component": "Broadband ongoing",
+        "unit": "month",
+        "amount": 60,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates)",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.457015,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates)",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.29785,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates)",
+        "component": "Broadband first year",
+        "unit": "year",
+        "amount": 720,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates)",
+        "component": "Broadband ongoing",
+        "unit": "month",
+        "amount": 60,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.360985,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Broadband first year",
+        "unit": "year",
+        "amount": 510,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Low User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Broadband ongoing",
+        "unit": "month",
+        "amount": 60,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.457015,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.29785,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Broadband first year",
+        "unit": "year",
+        "amount": 510,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "2degrees Standard User Plan (base electricity rates) + 12-month fibre promo",
+        "component": "Broadband ongoing",
+        "unit": "month",
+        "amount": 60,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-adonis",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Standard Everyday",
+        "component": "Advertised daily charge",
+        "unit": "day",
+        "amount": 2.35,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard Everyday",
+        "component": "Peak including levy",
+        "unit": "kWh",
+        "amount": 0.303,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard Everyday",
+        "component": "Off peak including levy",
+        "unit": "kWh",
+        "amount": 0.266,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Time of Use",
+        "component": "Advertised daily charge",
+        "unit": "day",
+        "amount": 3.55,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Time of Use",
+        "component": "Peak including levy",
+        "unit": "kWh",
+        "amount": 0.324,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Time of Use",
+        "component": "Off peak including levy",
+        "unit": "kWh",
+        "amount": 0.266,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Go Green (solar)",
+        "component": "Advertised daily charge",
+        "unit": "day",
+        "amount": 2.35,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Go Green (solar)",
+        "component": "Peak including levy",
+        "unit": "kWh",
+        "amount": 0.351,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Go Green (solar)",
+        "component": "Off peak including levy",
+        "unit": "kWh",
+        "amount": 0.351,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-aotea",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Published components",
+        "component": "Minimum battery",
+        "unit": "upfront",
+        "amount": 10500,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Advertised installation (conditions apply)",
+        "unit": "upfront",
+        "amount": 2000,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Power plan",
+        "unit": "month",
+        "amount": 20,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Metering (policy; GST unverified)",
+        "unit": "day",
+        "amount": 0.29,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Levy (policy; GST unverified)",
+        "unit": "kWh",
+        "amount": 0.0015,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-contact",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.2852,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2852,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2852,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 540,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 540,
+        "end": 1020,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2852,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 150,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.36455,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.36455,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.36455,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 540,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 540,
+        "end": 1020,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.36455,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Good Weekends \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 150,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.45,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.3381,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3381,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3381,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1260,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Nights \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 200,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.414,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.414,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.414,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 1260,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Good Nights \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 200,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.33005,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.16215,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16215,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.33005,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16215,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.3979,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.19895,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.19895,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3979,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.19895,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Good Charge \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.22,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Standard User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2829,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.33465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Basic \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-deep",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Standard Anytime",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.1001,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard Anytime",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3742,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low Fixed Charge Anytime (approval required)",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low Fixed Charge Anytime (approval required)",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.4211,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-ecosmart",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Published components",
+        "component": "Low User \u2014 service fee",
+        "unit": "kWh",
+        "amount": 0.046,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Low User \u2014 daily charge",
+        "unit": "day",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Standard User \u2014 service fee",
+        "unit": "kWh",
+        "amount": 0.023,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Standard User \u2014 daily charge",
+        "unit": "day",
+        "amount": 0.575,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Metering",
+        "unit": "day",
+        "amount": 0.4945,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Regulatory levies",
+        "unit": "kWh",
+        "amount": 0.00288,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Network transmission \u2014 VECT",
+        "unit": "kWh",
+        "amount": 0.0391,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Published components",
+        "component": "Network transmission \u2014 UNET",
+        "unit": "kWh",
+        "amount": 0.0391,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-ecotricity",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "ecoSAVER \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.2108,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.38228875,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.25084375,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.7825,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.45048375,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoSAVER \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.31397875,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.7825,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.4217188,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.3013138,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.2108,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.36682125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "ecoANYTIME \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.24641625,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-electric-kiwi",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Everyday \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.4659,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Everyday \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.4659,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.6,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.6016,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Low User",
+        "component": "Free hour rate",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.5,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.539,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "MoveMaster \u2014 Standard User",
+        "component": "Free hour rate",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Sunday Saver \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Sunday Saver \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.4097,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Sunday Saver \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.67,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Sunday Saver \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.3773,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-genesis",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "PowerHome Electricity, 50 Power Shout Hours \u2014 Low user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.6733,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "PowerHome Electricity, 50 Power Shout Hours \u2014 Low user",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3268,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "PowerHome Electricity, 50 Power Shout Hours \u2014 Standard user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.7319,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "PowerHome Electricity, 50 Power Shout Hours \u2014 Standard user",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2789,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Low user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.6733,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Low user",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.306,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Low user",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.153,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Standard user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.8306,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Standard user",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.2536,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome \u2014 Standard user",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.1268,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Low user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.6733,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Low user",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.306,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Low user",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.153,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Standard user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.8306,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Standard user",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.2536,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "EVHome, 50 Power Shout Hours \u2014 Standard user",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.1268,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flexi Plan \u2014 Low user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.6733,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flexi Plan \u2014 Low user",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3268,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flexi Plan \u2014 Standard user",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.7319,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flexi Plan \u2014 Standard user",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2789,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-globug",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Auckland North/West",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.1895,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Auckland North/West",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2504,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-local",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Auckland advertised rate",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.7,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Auckland advertised rate",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.23,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-lodestone",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Illustrative bill only",
+        "component": "Fixed daily charge",
+        "unit": "day",
+        "amount": 9,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Illustrative bill only",
+        "component": "Annual allocation",
+        "unit": "kWh/year",
+        "amount": 10000,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-mercury",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Flat Rates \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flat Rates \u2014 Standard User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2587,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1290,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 1290,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flat Rates \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flat Rates \u2014 Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3326,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1290,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 1290,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flat Rates (1-year credit) \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flat Rates (1-year credit) \u2014 Standard User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.2587,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.3465,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.315,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1290,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2133,
+        "gst": "inclusive",
+        "start": 1290,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flat Rates (1-year credit) \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flat Rates (1-year credit) \u2014 Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3326,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.3877,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1290,
+        "days": "0123456"
+      },
+      {
+        "plan": "Flex Rates (1-year credit) \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": 1290,
+        "end": 1440,
+        "days": "0123456"
+      }
+    ]
+  },
+  {
+    "id": "snapshot-meridian",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Freedom \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.881095,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Standard User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.268295,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Standard User",
+        "component": "Conditional monthly credit",
+        "unit": "month",
+        "amount": 10,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Standard User",
+        "component": "Credit duration",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.881095,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.326945,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.246215,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.246215,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.326945,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.246215,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Conditional monthly credit",
+        "unit": "month",
+        "amount": 10,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Standard User",
+        "component": "Credit duration",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.30521,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Low User",
+        "component": "Conditional monthly credit",
+        "unit": "month",
+        "amount": 10,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Freedom \u2014 Low User",
+        "component": "Credit duration",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.36386,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.28313,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.28313,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.36386,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.28313,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Conditional monthly credit",
+        "unit": "month",
+        "amount": 10,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Night Saver \u2014 Low User",
+        "component": "Credit duration",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-nau",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Nau Mai R\u0101 Standard",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 0.5175,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Nau Mai R\u0101 Standard",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.35949,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Nau Mai R\u0101 Standard",
+        "component": "Weekly invoice fee",
+        "unit": "week",
+        "amount": 0.46,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-nova",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Residential electricity \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.638761,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Residential electricity \u2014 Standard User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3131335,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Residential electricity \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Residential electricity \u2014 Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.384698,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-octopus",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.66114,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.35903,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.259785,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.259785,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.35903,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 840,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.259785,
+        "gst": "inclusive",
+        "start": 840,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.35903,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.259785,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 200,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.66114,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.320735,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.240235,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16031,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.320735,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.240235,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.320735,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1260,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.240235,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1380,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16031,
+        "gst": "inclusive",
+        "start": 1380,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16031,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.240235,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1380,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.16031,
+        "gst": "inclusive",
+        "start": 1380,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Standard User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.472305,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.372945,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.372945,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.472305,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 840,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.372945,
+        "gst": "inclusive",
+        "start": 840,
+        "end": 1020,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.472305,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1260,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.372945,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Octopus Free Lunch \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 200,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.725,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Peak usage",
+        "unit": "kWh",
+        "amount": 0.42642,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Off-peak usage",
+        "unit": "kWh",
+        "amount": 0.34592,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.21321,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.42642,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 660,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.34592,
+        "gst": "inclusive",
+        "start": 660,
+        "end": 1020,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.42642,
+        "gst": "inclusive",
+        "start": 1020,
+        "end": 1260,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.34592,
+        "gst": "inclusive",
+        "start": 1260,
+        "end": 1380,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.21321,
+        "gst": "inclusive",
+        "start": 1380,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.21321,
+        "gst": "inclusive",
+        "start": 0,
+        "end": 420,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.34592,
+        "gst": "inclusive",
+        "start": 420,
+        "end": 1380,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Scheduled usage",
+        "unit": "kWh",
+        "amount": 0.21321,
+        "gst": "inclusive",
+        "start": 1380,
+        "end": 1440,
+        "days": "06"
+      },
+      {
+        "plan": "Octopus Flexi \u2014 Low User",
+        "component": "Free usage weekly limit",
+        "unit": "kWh/week",
+        "amount": 0,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-paua",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "standard",
+        "component": "Metering daily",
+        "unit": "day",
+        "amount": 0.3,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "standard",
+        "component": "Administration per kWh",
+        "unit": "kWh",
+        "amount": 0.01,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "standard",
+        "component": "Electricity Authority levy",
+        "unit": "kWh",
+        "amount": 0.0015,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "low",
+        "component": "Metering daily",
+        "unit": "day",
+        "amount": 0.15,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "low",
+        "component": "Administration per kWh",
+        "unit": "kWh",
+        "amount": 0.03,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "low",
+        "component": "Electricity Authority levy",
+        "unit": "kWh",
+        "amount": 0.0015,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "standard",
+        "component": "Administration daily",
+        "unit": "day",
+        "amount": 0.37,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "low",
+        "component": "Metering per kWh",
+        "unit": "kWh",
+        "amount": 6.8e-05,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-plus",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Residential",
+        "component": "Donation included in rate",
+        "unit": "kWh",
+        "amount": 0.01,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-powershop",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.955,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2582,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2578,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 03",
+        "unit": "kWh",
+        "amount": 0.2696,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 04",
+        "unit": "kWh",
+        "amount": 0.4245,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 05",
+        "unit": "kWh",
+        "amount": 0.4345,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 06",
+        "unit": "kWh",
+        "amount": 0.4309,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 07",
+        "unit": "kWh",
+        "amount": 0.4265,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 08",
+        "unit": "kWh",
+        "amount": 0.4209,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 09",
+        "unit": "kWh",
+        "amount": 0.411,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2634,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2553,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Peak month 12",
+        "unit": "kWh",
+        "amount": 0.251,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2582,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2578,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 03",
+        "unit": "kWh",
+        "amount": 0.2696,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 04",
+        "unit": "kWh",
+        "amount": 0.2811,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 05",
+        "unit": "kWh",
+        "amount": 0.2911,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 06",
+        "unit": "kWh",
+        "amount": 0.2875,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 07",
+        "unit": "kWh",
+        "amount": 0.2831,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 08",
+        "unit": "kWh",
+        "amount": 0.2775,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 09",
+        "unit": "kWh",
+        "amount": 0.2676,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2634,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2553,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Off Peak month 12",
+        "unit": "kWh",
+        "amount": 0.251,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 01",
+        "unit": "kWh",
+        "amount": 0.2844,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 02",
+        "unit": "kWh",
+        "amount": 0.2841,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 03",
+        "unit": "kWh",
+        "amount": 0.2958,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 04",
+        "unit": "kWh",
+        "amount": 0.3073,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 05",
+        "unit": "kWh",
+        "amount": 0.3173,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 06",
+        "unit": "kWh",
+        "amount": 0.3137,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 07",
+        "unit": "kWh",
+        "amount": 0.3094,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 08",
+        "unit": "kWh",
+        "amount": 0.3037,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 09",
+        "unit": "kWh",
+        "amount": 0.2938,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 10",
+        "unit": "kWh",
+        "amount": 0.2896,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 11",
+        "unit": "kWh",
+        "amount": 0.2815,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Special Rates",
+        "component": "Anytime month 12",
+        "unit": "kWh",
+        "amount": 0.2773,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 1.955,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2861,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2915,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 03",
+        "unit": "kWh",
+        "amount": 0.3082,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 04",
+        "unit": "kWh",
+        "amount": 0.4654,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 05",
+        "unit": "kWh",
+        "amount": 0.4654,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 06",
+        "unit": "kWh",
+        "amount": 0.4654,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 07",
+        "unit": "kWh",
+        "amount": 0.4654,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 08",
+        "unit": "kWh",
+        "amount": 0.4602,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 09",
+        "unit": "kWh",
+        "amount": 0.447,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2949,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2893,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Peak month 12",
+        "unit": "kWh",
+        "amount": 0.2861,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2861,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2915,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 03",
+        "unit": "kWh",
+        "amount": 0.3082,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 04",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 05",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 06",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 07",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 08",
+        "unit": "kWh",
+        "amount": 0.3168,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 09",
+        "unit": "kWh",
+        "amount": 0.3036,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2949,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2893,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Off Peak month 12",
+        "unit": "kWh",
+        "amount": 0.2861,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 01",
+        "unit": "kWh",
+        "amount": 0.3123,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 02",
+        "unit": "kWh",
+        "amount": 0.3177,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 03",
+        "unit": "kWh",
+        "amount": 0.3344,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 04",
+        "unit": "kWh",
+        "amount": 0.3482,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 05",
+        "unit": "kWh",
+        "amount": 0.3482,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 06",
+        "unit": "kWh",
+        "amount": 0.3482,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 07",
+        "unit": "kWh",
+        "amount": 0.3482,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 08",
+        "unit": "kWh",
+        "amount": 0.343,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 09",
+        "unit": "kWh",
+        "amount": 0.3298,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 10",
+        "unit": "kWh",
+        "amount": 0.3211,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 11",
+        "unit": "kWh",
+        "amount": 0.3156,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Low User, Standard Power Rates",
+        "component": "Anytime month 12",
+        "unit": "kWh",
+        "amount": 0.3123,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.1303,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2046,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2042,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 03",
+        "unit": "kWh",
+        "amount": 0.216,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 04",
+        "unit": "kWh",
+        "amount": 0.3709,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 05",
+        "unit": "kWh",
+        "amount": 0.3809,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 06",
+        "unit": "kWh",
+        "amount": 0.3773,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 07",
+        "unit": "kWh",
+        "amount": 0.3729,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 08",
+        "unit": "kWh",
+        "amount": 0.3673,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 09",
+        "unit": "kWh",
+        "amount": 0.3574,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2098,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2017,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Peak month 12",
+        "unit": "kWh",
+        "amount": 0.1975,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2046,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2042,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 03",
+        "unit": "kWh",
+        "amount": 0.216,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 04",
+        "unit": "kWh",
+        "amount": 0.2275,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 05",
+        "unit": "kWh",
+        "amount": 0.2375,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 06",
+        "unit": "kWh",
+        "amount": 0.2339,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 07",
+        "unit": "kWh",
+        "amount": 0.2295,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 08",
+        "unit": "kWh",
+        "amount": 0.2239,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 09",
+        "unit": "kWh",
+        "amount": 0.214,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2098,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2017,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Off Peak month 12",
+        "unit": "kWh",
+        "amount": 0.1975,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 01",
+        "unit": "kWh",
+        "amount": 0.2308,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 02",
+        "unit": "kWh",
+        "amount": 0.2305,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 03",
+        "unit": "kWh",
+        "amount": 0.2422,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 04",
+        "unit": "kWh",
+        "amount": 0.2537,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 05",
+        "unit": "kWh",
+        "amount": 0.2637,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 06",
+        "unit": "kWh",
+        "amount": 0.2601,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 07",
+        "unit": "kWh",
+        "amount": 0.2558,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 08",
+        "unit": "kWh",
+        "amount": 0.2501,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 09",
+        "unit": "kWh",
+        "amount": 0.2402,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 10",
+        "unit": "kWh",
+        "amount": 0.236,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 11",
+        "unit": "kWh",
+        "amount": 0.2279,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Special Rates",
+        "component": "Anytime month 12",
+        "unit": "kWh",
+        "amount": 0.2237,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.1303,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2325,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2379,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 03",
+        "unit": "kWh",
+        "amount": 0.2546,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 04",
+        "unit": "kWh",
+        "amount": 0.4118,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 05",
+        "unit": "kWh",
+        "amount": 0.4118,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 06",
+        "unit": "kWh",
+        "amount": 0.4118,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 07",
+        "unit": "kWh",
+        "amount": 0.4118,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 08",
+        "unit": "kWh",
+        "amount": 0.4066,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 09",
+        "unit": "kWh",
+        "amount": 0.3934,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2413,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2358,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Peak month 12",
+        "unit": "kWh",
+        "amount": 0.2325,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 01",
+        "unit": "kWh",
+        "amount": 0.2325,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 02",
+        "unit": "kWh",
+        "amount": 0.2379,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 03",
+        "unit": "kWh",
+        "amount": 0.2546,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 04",
+        "unit": "kWh",
+        "amount": 0.2684,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 05",
+        "unit": "kWh",
+        "amount": 0.2684,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 06",
+        "unit": "kWh",
+        "amount": 0.2684,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 07",
+        "unit": "kWh",
+        "amount": 0.2684,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 08",
+        "unit": "kWh",
+        "amount": 0.2632,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 09",
+        "unit": "kWh",
+        "amount": 0.25,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 10",
+        "unit": "kWh",
+        "amount": 0.2413,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 11",
+        "unit": "kWh",
+        "amount": 0.2358,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Off Peak month 12",
+        "unit": "kWh",
+        "amount": 0.2325,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 01",
+        "unit": "kWh",
+        "amount": 0.2588,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 02",
+        "unit": "kWh",
+        "amount": 0.2642,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 03",
+        "unit": "kWh",
+        "amount": 0.2808,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 04",
+        "unit": "kWh",
+        "amount": 0.2946,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 05",
+        "unit": "kWh",
+        "amount": 0.2946,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 06",
+        "unit": "kWh",
+        "amount": 0.2946,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 07",
+        "unit": "kWh",
+        "amount": 0.2946,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 08",
+        "unit": "kWh",
+        "amount": 0.2895,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 09",
+        "unit": "kWh",
+        "amount": 0.2762,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 10",
+        "unit": "kWh",
+        "amount": 0.2675,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 11",
+        "unit": "kWh",
+        "amount": 0.262,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Standard User, Standard Power Rates",
+        "component": "Anytime month 12",
+        "unit": "kWh",
+        "amount": 0.2588,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-simply",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Commercial spot formula",
+        "component": "Spot fee",
+        "unit": "kWh",
+        "amount": 0.007,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-tensor",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Service fees",
+        "component": "Smart meter reconnection / disconnection",
+        "unit": "event",
+        "amount": 25,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "After hours smart meter reconnection (weekdays 9pm-7am + weekends/public holidays)",
+        "unit": "event",
+        "amount": 55,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "On site reconnection / disconnection",
+        "unit": "event",
+        "amount": 80,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "After hours on-site reconnection / disconnection (weekdays 4pm-8am + weekends/public holidays)",
+        "unit": "event",
+        "amount": 130,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Site visit",
+        "unit": "event",
+        "amount": 105,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Meter accuracy test",
+        "unit": "event",
+        "amount": 245,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Meter configuration change (remote)",
+        "unit": "event",
+        "amount": 25,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Meter configuration change (manual)",
+        "unit": "event",
+        "amount": 155,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Meter relocation / replacement",
+        "unit": "event",
+        "amount": 155,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Manual certified meter read",
+        "unit": "event",
+        "amount": 140,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Permanent disconnection",
+        "unit": "event",
+        "amount": 140,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-toast",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 1.6675,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.3155,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.2918,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.2987,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.3825,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.1912,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.2634,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity low user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 2.53,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.2761,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.2524,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.2594,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.3361,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.1681,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.247,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wellington Electricity standard user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 1.6675,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.4142,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.3795,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.4142,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.5106,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.2553,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.3678,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra low user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 2.9325,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.3565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.3565,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.4428,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.2214,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.3102,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Electra standard user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 1.6675,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.4589,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.3679,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.4589,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.544,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.272,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.3679,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco low user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 2.691,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.4123,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.3209,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.4123,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.4891,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.2446,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.3209,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Powerco standard user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 1.6675,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.2881,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.2673,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.2673,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.3387,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.1693,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.2128,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion low user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "daily",
+        "unit": "day",
+        "amount": 2.0183,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "uncontrolled",
+        "unit": "kWh",
+        "amount": 0.2738,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "controlled",
+        "unit": "kWh",
+        "amount": 0.253,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "composite",
+        "unit": "kWh",
+        "amount": 0.253,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "day",
+        "unit": "kWh",
+        "amount": 0.322,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "night",
+        "unit": "kWh",
+        "amount": 0.161,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "nightBoost",
+        "unit": "kWh",
+        "amount": 0.2161,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Orion standard user",
+        "component": "solarBuyback",
+        "unit": "kWh",
+        "amount": 0.125,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-wise",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Wise Low User",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.07,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Low User",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3942,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Low User",
+        "component": "Card top-up fee",
+        "unit": "event",
+        "amount": 0.4,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Low User",
+        "component": "Merchant top-up fee",
+        "unit": "event",
+        "amount": 0.75,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Low User",
+        "component": "Closure fee",
+        "unit": "event",
+        "amount": 30,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Standard User [Open term]",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 3.6387,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Standard User [Open term]",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.3226,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Standard User [Open term]",
+        "component": "Card top-up fee",
+        "unit": "event",
+        "amount": 0.4,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Standard User [Open term]",
+        "component": "Merchant top-up fee",
+        "unit": "event",
+        "amount": 0.75,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Wise Standard User [Open term]",
+        "component": "Closure fee",
+        "unit": "event",
+        "amount": 30,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-0",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Contact Good Nights",
+        "component": "Free weekday usage",
+        "unit": "multiplier",
+        "amount": 0,
+        "gst": "unknown",
+        "start": 1260,
+        "end": 1440,
+        "days": "12345"
+      },
+      {
+        "plan": "Contact Good Nights",
+        "component": "Broadband add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Nights",
+        "component": "Broadband add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Nights",
+        "component": "Additional mobile add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Nights",
+        "component": "Additional mobile add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-1",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Contact Good Weekends",
+        "component": "Free weekend usage",
+        "unit": "multiplier",
+        "amount": 0,
+        "gst": "unknown",
+        "start": 540,
+        "end": 1020,
+        "days": "06"
+      },
+      {
+        "plan": "Contact Good Weekends",
+        "component": "Broadband add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Weekends",
+        "component": "Broadband add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Weekends",
+        "component": "Additional mobile add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Weekends",
+        "component": "Additional mobile add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-2",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Contact Good Charge",
+        "component": "Half-price night usage",
+        "unit": "multiplier",
+        "amount": 0.5,
+        "gst": "unknown",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Contact Good Charge",
+        "component": "Half-price night usage",
+        "unit": "multiplier",
+        "amount": 0.5,
+        "gst": "unknown",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      },
+      {
+        "plan": "Contact Good Charge",
+        "component": "Broadband add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Charge",
+        "component": "Broadband add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Charge",
+        "component": "Additional mobile add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Good Charge",
+        "component": "Additional mobile add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-3",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Contact Basic",
+        "component": "Broadband add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Basic",
+        "component": "Broadband add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Basic",
+        "component": "Additional mobile add-on",
+        "unit": "month",
+        "amount": 25,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Contact Basic",
+        "component": "Additional mobile add-on",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-6",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Meridian",
+        "component": "Advertised new-customer offer",
+        "unit": "month",
+        "amount": 10,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Meridian",
+        "component": "Advertised new-customer offer",
+        "unit": "months",
+        "amount": 12,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "terms-7",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Octopus Energy",
+        "component": "Free Lunch",
+        "unit": "multiplier",
+        "amount": 0,
+        "gst": "unknown",
+        "start": 660,
+        "end": 840,
+        "days": "0123456"
+      }
+    ]
+  },
+  {
+    "id": "terms-8",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Genesis",
+        "component": "EVHome night usage",
+        "unit": "multiplier",
+        "amount": 0.5,
+        "gst": "unknown",
+        "start": 1260,
+        "end": 1440,
+        "days": "0123456"
+      },
+      {
+        "plan": "Genesis",
+        "component": "EVHome night usage",
+        "unit": "multiplier",
+        "amount": 0.5,
+        "gst": "unknown",
+        "start": 0,
+        "end": 420,
+        "days": "0123456"
+      }
+    ]
+  },
+  {
+    "id": "terms-9",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Pulse Energy",
+        "component": "Power Shift half-price weekend usage",
+        "unit": "multiplier",
+        "amount": 0.5,
+        "gst": "unknown",
+        "start": 0,
+        "end": 1440,
+        "days": "06"
+      }
+    ]
+  },
+  {
+    "id": "snapshot-stack",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Residential ICP pricing plan",
+        "component": "Daily charge",
+        "unit": "day",
+        "amount": 2.6,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Residential ICP pricing plan",
+        "component": "Anytime usage",
+        "unit": "kWh",
+        "amount": 0.21,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-poweredge-export",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Solar package",
+        "component": "Export credit",
+        "unit": "kWh",
+        "amount": 0.1437,
+        "gst": "unknown",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  },
+  {
+    "id": "snapshot-poweredge-fees",
+    "observed_on": "2026-12-04",
+    "facts": [
+      {
+        "plan": "Service fees",
+        "component": "Residential bond",
+        "unit": "event",
+        "amount": 150,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "New connection per ICP",
+        "unit": "event",
+        "amount": 250,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Special meter read",
+        "unit": "event",
+        "amount": 35,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "On-site investigation",
+        "unit": "event",
+        "amount": 150,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Fault visit same-day",
+        "unit": "event",
+        "amount": 150,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Fault visit after-hours",
+        "unit": "event",
+        "amount": 200,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      },
+      {
+        "plan": "Service fees",
+        "component": "Fault visit non-urgent",
+        "unit": "event",
+        "amount": 100,
+        "gst": "inclusive",
+        "start": null,
+        "end": null,
+        "days": ""
+      }
+    ]
+  }
+]

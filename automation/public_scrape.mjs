@@ -43,9 +43,19 @@ const context = await browser.newContext({ acceptDownloads: false });
 const results = [];
 
 try {
-  for (const source of sources) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+  const queue = [...sources];
+  async function worker() {
+   for (;;) {
+    const source = queue.shift();
+    if (!source) return;
+    if (source.snapshot_only) {
+      results.push({id:source.id,status:"source-unavailable-or-changed",facts:[]});
+      continue;
+    }
+    for (let attempt = 0; attempt < 2; attempt++) {
       const page = await context.newPage();
+      page.setDefaultTimeout(12000);
+      const deadline = setTimeout(() => { void page.close().catch(() => {}); }, 45000);
       const facts = [];
       const add = (
         plan,
@@ -416,8 +426,8 @@ try {
         });
         break;
       } catch {
-        if (attempt < 2) {
-          await page.waitForTimeout(1500 * (attempt + 1));
+        if (attempt < 1) {
+          await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
           continue;
         }
         results.push({
@@ -426,17 +436,20 @@ try {
           facts: [],
         });
       } finally {
-        await page.close();
+        clearTimeout(deadline);
+        await page.close().catch(() => {});
       }
     }
+   }
   }
+  await Promise.all(Array.from({length: 5}, worker));
 } finally {
   await browser.close();
 }
 
 await writeFile(
   process.argv[2] ?? "website-tariffs.json",
-  JSON.stringify(results),
+  JSON.stringify(results.sort((a,b)=>a.id.localeCompare(b.id))),
 );
 
 console.log(

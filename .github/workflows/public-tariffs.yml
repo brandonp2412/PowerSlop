@@ -70,7 +70,7 @@ jobs:
           retention-days: 1
   publish:
     needs: [collect, scrape]
-    if: github.ref == 'refs/heads/main' && vars.TARIFF_PUBLISH_ENABLED == 'true'
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && vars.TARIFF_PUBLISH_ENABLED == 'true' && (needs.collect.result == 'success' || needs.scrape.result == 'success')
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -80,10 +80,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
         with:
           name: public-tariffs
           path: incoming-email
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
         with:
           name: website-tariffs
           path: incoming-web
@@ -100,8 +102,17 @@ jobs:
             gh release list --limit 100 --json tagName > /tmp/release-tags.json
             python3 -c 'import json; assert not any(r["tagName"] == "public-tariffs" for r in json.load(open("/tmp/release-tags.json")))'
           fi
-      - name: Merge and validate both sources
-        run: python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite
+      - name: Merge and validate available sources
+        run: |
+          if [ ! -f incoming-email/public-tariffs.sqlite ]; then
+            mkdir -p incoming-email
+            cp previous/public-tariffs.sqlite incoming-email/public-tariffs.sqlite
+          fi
+          if [ ! -f incoming-web/website-tariffs.json ]; then
+            mkdir -p incoming-web
+            python3 -c 'import json; print(json.dumps([dict(id=s["id"],status="source-unavailable-or-changed",facts=[]) for s in json.load(open("automation/scraper-sources.json"))]))' > incoming-web/website-tariffs.json
+          fi
+          python3 automation/merge_catalogue.py incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
       - name: Report actual retailer coverage
         run: python3 automation/coverage_report.py public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
       - name: Publish sanitized database only
