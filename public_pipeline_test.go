@@ -171,3 +171,55 @@ func TestEmailCoverageGroupSeparatesConnectionTariffs(t *testing.T) {
 		}
 	}
 }
+
+func TestLegacyOctopusSourceURLMigration(t *testing.T) {
+	root := t.TempDir()
+	email := filepath.Join(root, "email.sqlite")
+	scrape := filepath.Join(root, "scrape.json")
+	previous := filepath.Join(root, "previous.sqlite")
+	output := filepath.Join(root, "output.sqlite")
+	if err := publicPipelineCLI([]string{"empty-email", email}); err != nil {
+		t.Fatal(err)
+	}
+	if err := publicPipelineCLI([]string{"empty-scrape", scrape}); err != nil {
+		t.Fatal(err)
+	}
+	if err := pipelineMerge(email, scrape, filepath.Join(root, "missing.sqlite"), previous, ""); err != nil {
+		t.Fatal(err)
+	}
+	db, err := sql.Open("sqlite", previous)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.Exec("update website_sources set url=?,status='verified-components' where source_id='terms-7'", "https://octopusenergy.nz/plans"); err != nil {
+		t.Fatal(err)
+	}
+	db.Close()
+	if verifyPipeline(previous, false) == nil {
+		t.Fatal("strict validation accepted old source URL")
+	}
+	if err = verifyPipeline(previous, true); err != nil {
+		t.Fatal(err)
+	}
+	if err = pipelineMerge(email, scrape, previous, output, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err = verifyPipeline(output, false); err != nil {
+		t.Fatal(err)
+	}
+	db, err = pipelineReadDB(output)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	var url, status string
+	if err = db.QueryRow("select url,status from website_sources where source_id='terms-7'").Scan(&url, &status); err != nil {
+		t.Fatal(err)
+	}
+	if url != pipelineSources["terms-7"].URL || status != "source-unavailable-or-changed" {
+		t.Fatal("legacy source not migrated conservatively")
+	}
+	if pipelineSourceURLValid(pipelineSources["terms-7"], "https://example.test", true) {
+		t.Fatal("unknown URL accepted")
+	}
+}

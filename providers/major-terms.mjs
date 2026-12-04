@@ -140,7 +140,14 @@ export function parseTerms(name, body) {
     );
   } else if (name === "Octopus Energy") {
     capture(
-      new RegExp("(?:3 free hours\\*? from " + span + " every day|3 hours of free power every day from " + span + ")", "i"),
+      new RegExp(
+        "(?:3 free hours\\*? from " +
+          span +
+          " every day|3 hours of free power every day from " +
+          span +
+          ")",
+        "i",
+      ),
       every,
       0,
       "Free Lunch",

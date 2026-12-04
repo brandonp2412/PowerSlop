@@ -95,7 +95,9 @@ export function projectSample(sid, rates, baseline) {
             "inclusive",
             b.Start,
             b.End,
-            [...((b.Days?.length ? b.Days : [0, 1, 2, 3, 4, 5, 6]))].sort().join(""),
+            [...(b.Days?.length ? b.Days : [0, 1, 2, 3, 4, 5, 6])]
+              .sort()
+              .join(""),
           );
         }
       }
@@ -198,7 +200,9 @@ async function main(path) {
       }
     }
     await Promise.all(Array.from({ length: 3 }, () => worker(queue)));
-    await Promise.all(Array.from({ length: 3 }, () => worker(retryQueue, true)));
+    await Promise.all(
+      Array.from({ length: 3 }, () => worker(retryQueue, true)),
+    );
     const rows = JSON.parse(await readFile(path, "utf8")).map(
       (r) => updates.get(r.id) ?? r,
     );

@@ -166,7 +166,8 @@ export async function liveOctopus(page, { ICP }) {
   };
   // Wait for the property response, not a fixed delay. Never accept another ICP.
   await page.waitForFunction(
-    (icp) => document.body.innerText.includes("ICP: " + icp) &&
+    (icp) =>
+      document.body.innerText.includes("ICP: " + icp) &&
       document.body.innerText.includes("We can supply electricity to:") &&
       Boolean(document.querySelector("input[name=propertyType][value=home]")) &&
       Boolean(document.querySelector("input[name=hasSolar][value=false]")),
@@ -226,8 +227,11 @@ export async function liveOctopus(page, { ICP }) {
   await waitFor(
     () =>
       (() => {
-        const ids = document.body.innerText.match(/Plan ID: OCTO\d{6}_RES(?:_FREELUNCH)?_(?:LOW|STD)/g) ?? [];
-        return ids.length === 2 && ids.every(id => id.endsWith("_LOW"));
+        const ids =
+          document.body.innerText.match(
+            /Plan ID: OCTO\d{6}_RES(?:_FREELUNCH)?_(?:LOW|STD)/g,
+          ) ?? [];
+        return ids.length === 2 && ids.every((id) => id.endsWith("_LOW"));
       })(),
     8000,
   );

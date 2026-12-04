@@ -432,6 +432,12 @@ func factRow(r []any) (publicFact, bool) {
 	return f, true
 }
 
+// Only explicitly reviewed historical URLs may be migrated; all other fields
+// and all current output remain subject to the strict manifest.
+func pipelineSourceURLValid(s publicSource, value string, legacy bool) bool {
+	return value == s.URL || (legacy && s.ID == "terms-7" && value == "https://octopusenergy.nz/plans")
+}
+
 func verifyPipeline(path string, legacy bool) error {
 	db, e := pipelineReadDB(path)
 	if e != nil {
@@ -557,7 +563,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 	for _, r := range all["website_sources"] {
 		sid := rowStr(r, 0)
 		s, ok := pipelineSources[sid]
-		if !ok || sources[sid] || !stringRow(r) || s.Retailer != rowStr(r, 1) || s.URL != rowStr(r, 2) || s.Scope != rowStr(r, 3) || !publicEnum(rowStr(r, 4), publicStatuses...) || !datesValid(r, 5, 6) || rowStr(r, 6) > rowStr(r, 5) {
+		if !ok || sources[sid] || !stringRow(r) || s.Retailer != rowStr(r, 1) || !pipelineSourceURLValid(s, rowStr(r, 2), legacy) || s.Scope != rowStr(r, 3) || !publicEnum(rowStr(r, 4), publicStatuses...) || !datesValid(r, 5, 6) || rowStr(r, 6) > rowStr(r, 5) {
 			return invalid
 		}
 		sources[sid] = true
@@ -849,6 +855,10 @@ func pipelineMerge(emailPath, scrapePath, previous, output, backfill string) err
 		}
 	}
 	old.Close()
+	// Preserve verified facts and history, but do not claim a changed URL was refreshed.
+	if _, e = tx.Exec("update website_sources set url=?,status='source-unavailable-or-changed' where source_id=? and url=?", pipelineSources["terms-7"].URL, "terms-7", "https://octopusenergy.nz/plans"); e != nil {
+		return e
+	}
 	for name := range pipelineContacts {
 		if _, e = tx.Exec("insert or ignore into providers values(?,?,?,?)", name, "awaiting-valid-data", "", 0); e != nil {
 			return e

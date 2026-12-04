@@ -48,7 +48,10 @@ test("Octopus and Pulse usage windows", () => {
 });
 
 test("Octopus dedicated plan wording preserves the free lunch schedule", () => {
-  const offer = parseTerms("Octopus Energy", "3 hours of free power every day from 11am–2pm");
+  const offer = parseTerms(
+    "Octopus Energy",
+    "3 hours of free power every day from 11am–2pm",
+  );
   assert.equal(usageMultiplier(offer.rules[0], 0, 660), 0);
   assert.equal(usageMultiplier(offer.rules[0], 6, 839), 0);
   assert.equal(usageMultiplier(offer.rules[0], 6, 840), 1);

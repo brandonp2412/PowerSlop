@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '23 19 * * *'
   workflow_dispatch:
+    inputs:
+      scrape_only:
+        description: Run without accessing the tariff mailbox
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main' && vars.TARIFF_MAIL_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.TARIFF_MAIL_ENABLED == 'true' && !inputs.scrape_only
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -80,6 +85,7 @@ jobs:
           bin/powerslop public-pipeline normalize "$raw"
           cp "$raw" website-tariffs.json
           grep -E '^Public diagnostic [a-z0-9-]+: (navigation|extraction)$' "$logs" || true
+          grep -E '^Public scrape: [0-9]+/[0-9]+ sources returned numeric components$' "$logs" || true
           grep -E '^Byparr fallback: [0-9]+ attempted, [0-9]+ recovered$' "$logs" || true
       - name: Stop public renderer before private refresh
         if: always()

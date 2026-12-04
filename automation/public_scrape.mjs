@@ -40,10 +40,15 @@ const sources = JSON.parse(
 const browser = await chromium.launch({ headless: true });
 
 // Public read-only sources only; private quote adapters use separate strict contexts.
-const context = await browser.newContext({ acceptDownloads: false, ignoreHTTPSErrors: true });
+const context = await browser.newContext({
+  acceptDownloads: false,
+  ignoreHTTPSErrors: true,
+});
 
 const results = [];
-let fallbackAttempts = 0, fallbackRecoveries = 0;
+
+let fallbackAttempts = 0,
+  fallbackRecoveries = 0;
 
 const selected = new Set(process.argv.slice(3));
 
@@ -68,7 +73,13 @@ try {
         process.env.POWERSLOP_BYPARR === "1" && canUseByparr(source) ? 3 : 2;
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
         const fallback = attempt === 2;
-        const isolated = fallback ? await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block", acceptDownloads: false }) : null;
+        const isolated = fallback
+          ? await browser.newContext({
+              javaScriptEnabled: false,
+              serviceWorkers: "block",
+              acceptDownloads: false,
+            })
+          : null;
         const page = await (isolated ?? context).newPage();
         page.setDefaultTimeout(12000);
         const deadline = setTimeout(() => {
@@ -98,7 +109,9 @@ try {
           if (fallback) {
             fallbackAttempts++;
             await page.route("**/*", (route) => route.abort());
-            await page.setContent(await publicHtml(source), { waitUntil: "domcontentloaded" });
+            await page.setContent(await publicHtml(source), {
+              waitUntil: "domcontentloaded",
+            });
           } else {
             const response = await page.goto(source.url, {
               waitUntil: "domcontentloaded",
@@ -106,9 +119,14 @@ try {
             });
             if (
               !response?.ok() ||
-              !(source.id === "nova" && new URL(page.url()).origin === "https://novaenergy.my.salesforce-sites.com" && new URL(page.url()).pathname === "/WebResApplication") &&
-              new URL(page.url()).hostname.replace(/^www\./, "") !==
-                new URL(source.url).hostname.replace(/^www\./, "")
+              (!(
+                source.id === "nova" &&
+                new URL(page.url()).origin ===
+                  "https://novaenergy.my.salesforce-sites.com" &&
+                new URL(page.url()).pathname === "/WebResApplication"
+              ) &&
+                new URL(page.url()).hostname.replace(/^www\./, "") !==
+                  new URL(source.url).hostname.replace(/^www\./, ""))
             ) {
               throw Error("unexpected public page");
             }
@@ -140,7 +158,14 @@ try {
           }
           stage = "extraction";
           if (!fallback && source.id === "terms-7") {
-            await page.waitForFunction(() => /3 (?:free hours|hours of free power)/i.test(document.body.innerText), {}, { timeout: 10000 });
+            await page.waitForFunction(
+              () =>
+                /3 (?:free hours|hours of free power)/i.test(
+                  document.body.innerText,
+                ),
+              {},
+              { timeout: 10000 },
+            );
           }
           const text = await page.locator("body").innerText({ timeout: 10000 });
           if (source.id === "telnet") {
@@ -217,7 +242,11 @@ try {
             }
           } else if (source.id === "adonis") {
             await page
-              .getByText("General all areas except Aurora Energy and Network Tasman:", { exact: true }).click({ timeout: 10000 });
+              .getByText(
+                "General all areas except Aurora Energy and Network Tasman:",
+                { exact: true },
+              )
+              .click({ timeout: 10000 });
             await page.waitForFunction(
               () => document.body.innerText.includes("Weekends: All Times"),
               {},
@@ -322,14 +351,26 @@ try {
               add(r.Name, "Usage including levy", "kWh", r.Flat, "inclusive");
             }
           } else if (source.id === "hanergy-bundle") {
-            if (/Hanergy 12-Month Fixed-Price Electricity \+ Broadband Bundle/i.test(text) &&
-              !/Daily Charge:|Usage Rate:|Vector Network Only/i.test(text)) {
+            if (
+              /Hanergy 12-Month Fixed-Price Electricity \+ Broadband Bundle/i.test(
+                text,
+              ) &&
+              !/Daily Charge:|Usage Rate:|Vector Network Only/i.test(text)
+            ) {
               // The promotion exists but no longer publishes tariff amounts.
               // No numerical facts may be inferred from the previous offer.
-            } else for (const r of parseHanergy(text).Catalogues[0].ConditionalRates) {
-              add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
-              add(r.Name, "Usage", "kWh", r.Peak, "inclusive");
-              add(r.Name, "Broadband first year", "year", r.BroadbandFirstYear);
+            } else {
+              for (const r of parseHanergy(text).Catalogues[0]
+                .ConditionalRates) {
+                add(r.Name, "Daily charge", "day", r.Daily, "inclusive");
+                add(r.Name, "Usage", "kWh", r.Peak, "inclusive");
+                add(
+                  r.Name,
+                  "Broadband first year",
+                  "year",
+                  r.BroadbandFirstYear,
+                );
+              }
             }
           } else if (source.id === "hanergy-freedom") {
             for (const r of await liveFreedom(page, "Vector")) {
@@ -406,15 +447,29 @@ try {
             }
           } else if (source.id === "plus") {
             // The donation terms are inside a collapsed accordion.
-            const heading = page.getByText("5. Donations And Donation Amounts", { exact: true });
+            const heading = page.getByText(
+              "5. Donations And Donation Amounts",
+              { exact: true },
+            );
             let donationText = text;
-            if (!/For residential consumers,\s*1 cent per kilowatt hour/i.test(text)) {
+            if (
+              !/For residential consumers,\s*1 cent per kilowatt hour/i.test(
+                text,
+              )
+            ) {
               if (fallback) {
                 // Static rendering can only read the existing DOM; do not execute scripts.
                 donationText = await page.locator("body").textContent();
               } else {
                 await heading.click({ timeout: 8000 });
-                await page.waitForFunction(() => /For residential consumers,\s*1 cent per kilowatt hour/i.test(document.body.innerText), {}, { timeout: 8000 });
+                await page.waitForFunction(
+                  () =>
+                    /For residential consumers,\s*1 cent per kilowatt hour/i.test(
+                      document.body.innerText,
+                    ),
+                  {},
+                  { timeout: 8000 },
+                );
                 donationText = await page.locator("body").innerText();
               }
             }
@@ -556,7 +611,9 @@ try {
               add(source.retailer, c.label, "months", c.months);
             }
           }
-          if (fallback && facts.length) fallbackRecoveries++;
+          if (fallback && facts.length) {
+            fallbackRecoveries++;
+          }
           results.push({
             id: source.id,
             status: facts.length
@@ -601,4 +658,10 @@ console.log(
   `Public scrape: ${results.filter((r) => r.facts.length).length}/${sources.length} sources returned numeric components`,
 );
 
-console.log("Byparr fallback: " + fallbackAttempts + " attempted, " + fallbackRecoveries + " recovered");
+console.log(
+  "Byparr fallback: " +
+    fallbackAttempts +
+    " attempted, " +
+    fallbackRecoveries +
+    " recovered",
+);
