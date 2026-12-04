@@ -3,12 +3,14 @@ package main
 import (
 	"crypto/sha256"
 	"database/sql"
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"math"
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -25,15 +27,36 @@ type publicSnapshot struct {
 
 var publicFile = regexp.MustCompile(`^([0-9]+)-([a-f0-9]{64})\.eiep$`)
 
-var publicCategory = regexp.MustCompile(`^[A-Z][A-Z0-9]{0,7}$`)
+//go:embed automation/public-codes.json
+var publicCodeJSON []byte
+var publicCodes = func() map[string][]string {
+	var codes map[string][]string
+	if err := json.Unmarshal(publicCodeJSON, &codes); err != nil {
+		panic("invalid public code registry")
+	}
+	return codes
+}()
 
-var publicNSP = regexp.MustCompile(`^[A-Z]{3}[0-9]{4}VECT$`)
+func publicAllowedTokens(s, field string) (string, bool) {
+	fields := strings.Fields(s)
+	if len(fields) > 100 {
+		return "", false
+	}
+	seen := map[string]bool{}
+	for _, v := range fields {
+		if !publicEnum(v, publicCodes[field]...) || seen[v] {
+			return "", false
+		}
+		seen[v] = true
+	}
+	// Canonical ordering prevents arbitrary ordering from carrying identifiers.
+	sort.Strings(fields)
+	return strings.Join(fields, " "), true
+}
 
 var publicDays = regexp.MustCompile(`^(MON|TUE|WED|THU|FRI|SAT|SUN|ANY)$`)
 
 var publicMonths = regexp.MustCompile(`^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|ANY)$`)
-
-var publicRegister = regexp.MustCompile(`^[A-Z0-9]{1,5}-[A-Z0-9]{1,5}$`)
 
 func publicTokens(s string, pattern *regexp.Regexp) (string, bool) {
 	fields := strings.Fields(s)
@@ -48,12 +71,21 @@ func publicTokens(s string, pattern *regexp.Regexp) (string, bool) {
 	return strings.Join(fields, " "), true
 }
 
+func publicAffiliation(value, marker string, suffix bool) bool {
+	for _, token := range strings.Fields(value) {
+		if suffix && !strings.HasSuffix(token, marker) || !suffix && !strings.HasPrefix(token, marker) {
+			return false
+		}
+	}
+	return true
+}
+
 func publicDate(s string) (string, bool) {
 	if s == "" {
 		return "", true
 	}
 	v, e := time.Parse("2006-01-02", s)
-	if e != nil {
+	if e != nil || v.Year() < 2000 || v.Year() > 2100 {
 		return "", false
 	}
 	return v.Format("2006-01-02"), true
@@ -146,7 +178,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
  CREATE TABLE schedules(schedule_key TEXT PRIMARY KEY,dst TEXT NOT NULL,start_minute INTEGER NOT NULL,end_minute INTEGER NOT NULL,days TEXT NOT NULL,months TEXT NOT NULL);
  CREATE INDEX rates_retailer ON tariff_rates(retailer,plan_key);
  CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
- INSERT INTO metadata VALUES('network','VECT'),('scope','generally available residential tariff components; not a household quote'),('gst_basis','as supplied; not assumed inclusive'),('schema_version','1'),('plan_keys','hashed source product identifiers; free text deliberately omitted');`)
+ INSERT INTO metadata VALUES('network','VECT,UNET'),('scope','generally available residential tariff components; not a household quote'),('gst_basis','as supplied; not assumed inclusive'),('schema_version','1'),('plan_keys','snapshot-local ordinal keys; source identifiers and free text omitted');`)
 	if e != nil {
 		return e
 	}
@@ -154,12 +186,16 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 		status, sourceDate, count := "awaiting-valid-data", "", 0
 		if snap, ok := snapshots[i]; ok {
 			sourceDate = snap.revision.Run.UTC().Format("2006-01-02")
+			if _, ok := publicDate(sourceDate); !ok {
+				sourceDate = ""
+				conflicts[i] = true
+			}
 			if conflicts[i] || !partial[i].Before(snap.revision.Run) && !partial[i].IsZero() {
 				status = "revision-needs-review"
 			} else {
 				status = "validated-components"
-				for _, rt := range snap.revision.Retailers {
-					for _, plan := range rt.Plans {
+				for ri, rt := range snap.revision.Retailers {
+					for pi, plan := range rt.Plans {
 						if !publicEnum(strings.ToLower(strings.TrimSpace(plan.Customer)), "residential", "general domestic", "domestic") {
 							continue
 						}
@@ -169,16 +205,16 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 						if !a || !b || !d || !publicEnum(plan.Low, "", "0", "1", "Y", "N", "Yes", "No", "TRUE", "FALSE") {
 							continue
 						}
-						for _, tariff := range plan.Rates {
+						for ti, tariff := range plan.Rates {
 							typ, ok := rt.Types[tariff.Type]
 							if !ok || !publicEnum(typ.Kind, "F", "V") || !publicEnum(typ.Unit, "Day", "kWh", "kW", "kVA", "kVAr", "QTYDAYS", "CENTSDAYS", "WDAYS", "kVAkm") || !publicEnum(typ.Flow, "I", "X", "B", "") {
 								continue
 							}
 							rate, err := strconv.ParseFloat(tariff.Rate, 64)
-							if err != nil || math.IsNaN(rate) || math.IsInf(rate, 0) || math.Abs(rate) > 10000 {
+							if err != nil || math.IsNaN(rate) || math.IsInf(rate, 0) || math.Abs(rate) > 1000 || math.Abs(rate*100000000-math.Round(rate*100000000)) > 0.001 {
 								continue
 							}
-							register, ok := publicTokens(typ.Register, publicRegister)
+							register, ok := publicAllowedTokens(typ.Register, "register")
 							if !ok {
 								continue
 							}
@@ -212,17 +248,25 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 								continue
 							}
 							for _, n := range region.Networks {
-								if len(n) != 4 || n[0] != "VECT" {
+								if len(n) != 4 || !publicEnum(n[0], "VECT", "UNET") {
 									continue
 								}
-								nsp, a := publicTokens(n[1], publicNSP)
-								cat, b := publicTokens(n[2], publicCategory)
-								loss, d := publicTokens(n[3], publicCategory)
+								nsp, a := publicAllowedTokens(n[1], "nsp")
+								cat, b := publicAllowedTokens(n[2], "price_category")
+								loss, d := publicAllowedTokens(n[3], "loss_category")
 								if !a || !b || !d {
 									continue
 								}
+								prefix, lossPrefix := "A", "VECA"
+								if n[0] == "UNET" {
+									prefix, lossPrefix = "W", "VECW"
+								}
+								if !publicAffiliation(nsp, n[0], true) || !publicAffiliation(cat, prefix, false) || !publicAffiliation(loss, lossPrefix, false) {
+									continue
+								}
+
 								conditions := strings.TrimSpace(plan.Attr+plan.CustomerAttr+tariff.Attr+typ.Attr) != ""
-								_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, publicID(rt.Name+"|"+plan.ID), publicID(tariff.ID), "VECT", start, end, closeDate, plan.Low, typ.Kind, typ.Unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
+								_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), fmt.Sprintf("t%d-%d-%d", ri, pi, ti), n[0], start, end, closeDate, plan.Low, typ.Kind, typ.Unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
 								if e != nil {
 									return e
 								}

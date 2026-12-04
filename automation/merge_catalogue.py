@@ -2,12 +2,13 @@
 import datetime as dt
 import hashlib
 import json
+from contextlib import closing
 import math
 import re
 import sqlite3
 import sys
 from pathlib import Path
-from verify_public import verify, TABLES
+from verify_public import verify, TABLES, website_fact
 
 SOURCES = {x["id"]: x for x in json.loads((Path(__file__).parent / "scraper-sources.json").read_text())}
 FACTS = ("plan", "component", "unit", "amount", "gst", "start", "end", "days")
@@ -39,6 +40,16 @@ def normalized_scrape(path):
             assert f["amount"] is None or (type(f["amount"]) in (int, float) and math.isfinite(f["amount"]) and abs(f["amount"]) <= 1000000)
             assert isinstance(f["days"], str) and re.fullmatch(r"[0-6]{0,7}", f["days"])
             assert (f["start"] is None and f["end"] is None and not f["days"]) or (type(f["start"]) is int and type(f["end"]) is int and 0 <= f["start"] < f["end"] <= 1440 and f["days"])
+        safe = []
+        for f in r["facts"]:
+            try:
+                website_fact(r["id"], tuple(f[k] for k in FACTS))
+            except (AssertionError, TypeError, ValueError):
+                continue
+            safe.append(f)
+        r["facts"] = safe
+        if not safe and r["status"] == "verified-components":
+            r["status"] = "source-unavailable-or-changed"
     return rows
 
 
@@ -68,11 +79,15 @@ def merge(email_path, scrape_path, previous, output):
     assert not Path(output).exists()
     if Path(previous).exists():
         verify(previous)
-    with sqlite3.connect(output) as db, sqlite3.connect(Path(email_path).resolve().as_uri()+"?mode=ro", uri=True) as fresh:
+    with closing(sqlite3.connect(output)) as db, closing(sqlite3.connect(Path(email_path).resolve().as_uri()+"?mode=ro", uri=True)) as fresh:
         baseline = previous if Path(previous).exists() else email_path
-        with sqlite3.connect(Path(baseline).resolve().as_uri()+"?mode=ro", uri=True) as old:
-            old.backup(db)
+        # Never copy pages, freelists, schema text, or other raw bytes from previous files.
         db.executescript("""
+          CREATE TABLE providers(retailer TEXT PRIMARY KEY,status TEXT NOT NULL,source_date TEXT NOT NULL,rate_rows INTEGER NOT NULL);
+          CREATE TABLE tariff_rates(retailer TEXT NOT NULL,plan_key TEXT NOT NULL,tariff_key TEXT NOT NULL,network TEXT NOT NULL,valid_from TEXT NOT NULL,valid_until TEXT NOT NULL,close_date TEXT NOT NULL,low_fixed_charge TEXT NOT NULL,kind TEXT NOT NULL,unit TEXT NOT NULL,flow TEXT NOT NULL,rate REAL NOT NULL,nsp TEXT NOT NULL,price_category TEXT NOT NULL,loss_category TEXT NOT NULL,register TEXT NOT NULL,schedule_key TEXT NOT NULL,conditions_present INTEGER NOT NULL,source_date TEXT NOT NULL);
+          CREATE TABLE schedules(schedule_key TEXT PRIMARY KEY,dst TEXT NOT NULL,start_minute INTEGER NOT NULL,end_minute INTEGER NOT NULL,days TEXT NOT NULL,months TEXT NOT NULL);
+          CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+          CREATE INDEX rates_retailer ON tariff_rates(retailer,plan_key);
           CREATE TABLE IF NOT EXISTS website_sources(source_id TEXT PRIMARY KEY,retailer TEXT,url TEXT,scope TEXT,status TEXT,checked_on TEXT,last_verified TEXT);
           CREATE TABLE IF NOT EXISTS website_rates(source_id TEXT,plan TEXT,component TEXT,unit TEXT,amount REAL,gst TEXT,start INTEGER,end INTEGER,days TEXT);
           CREATE INDEX IF NOT EXISTS website_rates_source ON website_rates(source_id,plan);
@@ -81,6 +96,11 @@ def merge(email_path, scrape_path, previous, output):
           CREATE TABLE IF NOT EXISTS historical_facts(row_hash TEXT PRIMARY KEY,payload TEXT NOT NULL);
           CREATE TABLE IF NOT EXISTS revision_rows(revision_id INTEGER,row_hash TEXT,PRIMARY KEY(revision_id,row_hash));
         """)
+        with closing(sqlite3.connect(Path(baseline).resolve().as_uri()+"?mode=ro", uri=True)) as old:
+            existing = {r[0] for r in old.execute("select name from sqlite_schema where type='table'")}
+            for name, columns in (TABLES | EXTRA).items():
+                if name in existing:
+                    db.executemany("insert into "+name+" values("+",".join("?" for _ in columns)+")",old.execute("select "+",".join(columns)+" from "+name))
         for retailer,status,source_date,count in fresh.execute("select * from providers"):
             old = db.execute("select source_date,rate_rows from providers where retailer=?", (retailer,)).fetchone()
             if status == "validated-components" and count and (not old or not old[1] or source_date >= old[0]):
@@ -114,14 +134,18 @@ def merge(email_path, scrape_path, previous, output):
                 db.executemany("insert into website_rates values(?,?,?,?,?,?,?,?,?)", ((r["id"],*f) for f in facts))
                 revision(db, "website", r["id"], facts, today)
         db.execute("insert or replace into metadata values('schema_version','2')")
+        db.execute("insert or replace into metadata values('network','VECT,UNET')")
+        db.execute("insert or replace into metadata values('plan_keys','snapshot-local ordinal keys; source identifiers and free text omitted')")
+        db.commit()
+        db.execute("VACUUM")
     verify(output)
-    with sqlite3.connect(output) as db:
+    with closing(sqlite3.connect(output)) as db:
         print("Merged catalogue:", db.execute("select count(*) from tariff_rates").fetchone()[0], "email rates,", db.execute("select count(*) from website_rates").fetchone()[0], "website components,", db.execute("select count(*) from revisions").fetchone()[0], "historical revisions")
 
 if __name__ == "__main__":
     try:
         if sys.argv[1] == "--verify-scrape":
-            normalized_scrape(sys.argv[2]); print("Scraped public component schema verified")
+            rows = normalized_scrape(sys.argv[2]); Path(sys.argv[2]).write_text(json.dumps(rows,separators=(",",":"))); print("Scraped public component schema verified")
         else:
             merge(*sys.argv[1:])
     except Exception:

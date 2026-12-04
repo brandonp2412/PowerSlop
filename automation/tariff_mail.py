@@ -158,6 +158,16 @@ def main():
         result = subprocess.run([str(ROOT / "bin/powerslop"), "public-catalogue", str(folder), str(ROOT / "automation/tariff-contacts.json"), str(ROOT / "public-tariffs.sqlite")], capture_output=True, timeout=180)
         if result.returncode:
             raise RuntimeError("public catalogue build failed")
+        # The output is the only file eligible for upload. Verify it in this
+        # secret-bearing process without sending credentials to another program.
+        from verify_public import verify
+        output = ROOT / "public-tariffs.sqlite"
+        verify(output)
+        published = output.read_bytes().lower()
+        for private in (mailbox, password):
+            if private and private.encode().lower() in published:
+                output.unlink(missing_ok=True)
+                raise RuntimeError("private material in public output")
         print(f"Requests submitted: {sent}; candidate attachments: {count}")
 
 

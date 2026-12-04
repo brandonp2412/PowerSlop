@@ -1,0 +1,398 @@
+[
+  [
+    "aotea",
+    "Published components",
+    "Advertised installation (conditions apply)",
+    "upfront"
+  ],
+  [
+    "aotea",
+    "Published components",
+    "Minimum battery",
+    "upfront"
+  ],
+  [
+    "aotea",
+    "Published components",
+    "Power plan",
+    "month"
+  ],
+  [
+    "globug",
+    "Auckland Central/Manukau",
+    "Standard daily",
+    "day"
+  ],
+  [
+    "globug",
+    "Auckland Central/Manukau",
+    "Standard usage",
+    "kWh"
+  ],
+  [
+    "globug",
+    "Auckland North/West",
+    "Standard daily",
+    "day"
+  ],
+  [
+    "globug",
+    "Auckland North/West",
+    "Standard usage",
+    "kWh"
+  ],
+  [
+    "globug",
+    "Counties",
+    "Standard daily",
+    "day"
+  ],
+  [
+    "globug",
+    "Counties",
+    "Standard usage",
+    "kWh"
+  ],
+  [
+    "globug-join",
+    "New customer availability",
+    "New enrolments paused",
+    "boolean"
+  ],
+  [
+    "local",
+    "Auckland advertised rate",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "local",
+    "Auckland advertised rate",
+    "Usage",
+    "kWh"
+  ],
+  [
+    "lodestone",
+    "Illustrative bill only",
+    "Annual allocation",
+    "kWh/year"
+  ],
+  [
+    "lodestone",
+    "Illustrative bill only",
+    "Fixed daily charge",
+    "day"
+  ],
+  [
+    "paua",
+    "low",
+    "Metering and administration daily",
+    "day"
+  ],
+  [
+    "paua",
+    "low",
+    "Retailer components including levy",
+    "kWh"
+  ],
+  [
+    "paua",
+    "standard",
+    "Metering and administration daily",
+    "day"
+  ],
+  [
+    "paua",
+    "standard",
+    "Retailer components including levy",
+    "kWh"
+  ],
+  [
+    "plus",
+    "Residential",
+    "Donation included in rate",
+    "kWh"
+  ],
+  [
+    "poweredge-export",
+    "Solar package",
+    "Export credit",
+    "kWh"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "12-year Cat 1 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "12-year Cat 2 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "12-year Cat 3 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "12-year Cat 4 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "12-year Cat 5 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "3-year Cat 1 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "3-year Cat 2 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "3-year Cat 3 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "3-year Cat 4 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "3-year Cat 5 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "6-year Cat 1 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "6-year Cat 2 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "6-year Cat 3 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "6-year Cat 4 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "6-year Cat 5 membership",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Billing",
+    "month"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Card minimum",
+    "payment"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Card rate",
+    "percent"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Consumption service",
+    "kWh"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Direct debit",
+    "payment"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Export deduction",
+    "percent"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Failed payment",
+    "event"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Levy",
+    "kWh"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Metering (MEP)",
+    "pass-through at metering provider rate"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Network charges",
+    "pass-through at invoiced rate"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Optional battery",
+    "month"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Optional solar (installation excluded)",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Residential credit check",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Switch-in",
+    "upfront"
+  ],
+  [
+    "powerhub",
+    "Published components",
+    "Wholesale energy",
+    "half-hour market price times loss factor"
+  ],
+  [
+    "simply",
+    "Commercial spot formula",
+    "Spot fee",
+    "kWh"
+  ],
+  [
+    "switch",
+    "Broadband required",
+    "Electricity discount",
+    "fraction"
+  ],
+  [
+    "telnet",
+    "low_user anytime",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "telnet",
+    "low_user anytime",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "telnet",
+    "low_user time_of_use",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "telnet",
+    "low_user time_of_use",
+    "Daytime usage",
+    "kWh"
+  ],
+  [
+    "telnet",
+    "low_user time_of_use",
+    "Night usage",
+    "kWh"
+  ],
+  [
+    "telnet",
+    "standard anytime",
+    "Anytime usage",
+    "kWh"
+  ],
+  [
+    "telnet",
+    "standard anytime",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "telnet",
+    "standard time_of_use",
+    "Daily charge",
+    "day"
+  ],
+  [
+    "telnet",
+    "standard time_of_use",
+    "Daytime usage",
+    "kWh"
+  ],
+  [
+    "telnet",
+    "standard time_of_use",
+    "Night usage",
+    "kWh"
+  ],
+  [
+    "terms-6",
+    "Meridian",
+    "Advertised new-customer offer",
+    "month"
+  ],
+  [
+    "terms-6",
+    "Meridian",
+    "Advertised new-customer offer",
+    "months"
+  ],
+  [
+    "terms-8",
+    "Genesis",
+    "EVHome night usage",
+    "multiplier"
+  ],
+  [
+    "terms-9",
+    "Pulse Energy",
+    "Power Shift half-price weekend usage",
+    "multiplier"
+  ]
+]

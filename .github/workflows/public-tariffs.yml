@@ -51,8 +51,17 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npx --no-install patchright install --with-deps chromium
-      - run: node automation/public_scrape.mjs website-tariffs.json
-      - run: python3 automation/merge_catalogue.py --verify-scrape website-tariffs.json
+      - run: |
+          umask 077
+          raw="$(mktemp "$RUNNER_TEMP/powerslop-web.XXXXXX")"
+          logs="$(mktemp "$RUNNER_TEMP/powerslop-log.XXXXXX")"
+          trap 'rm -f "$raw" "$logs"' EXIT
+          if ! node automation/public_scrape.mjs "$raw" >"$logs" 2>&1; then
+            echo 'Public scraper failed; raw diagnostics withheld.'
+            exit 1
+          fi
+          python3 automation/merge_catalogue.py --verify-scrape "$raw"
+          cp "$raw" website-tariffs.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: website-tariffs

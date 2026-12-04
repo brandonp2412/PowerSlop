@@ -35,3 +35,28 @@ class CatalogueHistoryTests(unittest.TestCase):
             write(3)
             rows=json.loads(scrape.read_text()); rows[0]['facts'][0]['plan']='person@example.test'; scrape.write_text(json.dumps(rows))
             with self.assertRaises(AssertionError): normalized_scrape(scrape)
+
+    def test_unknown_website_labels_quarantined_and_history_rejected(self):
+        from merge_catalogue import digest
+        from verify_public import rate_row, website_fact
+        base=("standard anytime","Daily charge","day",2.5,"exclusive",None,None,"")
+        website_fact("telnet",base)
+        for bad in ("UNAPPROVED TOKEN","UNKNOWN-REF","Unreviewed plan"):
+            with self.assertRaises(AssertionError):
+                website_fact("telnet",(bad,*base[1:]))
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"web.json"
+            rows=[dict(id=s,status="source-unavailable-or-changed",facts=[]) for s in SOURCES]
+            row=next(r for r in rows if r["id"]=="telnet")
+            row["status"]="verified-components"
+            row["facts"]=[dict(zip(("plan","component","unit","amount","gst","start","end","days"),("UNAPPROVED TOKEN",*base[1:])))]
+            path.write_text(json.dumps(rows))
+            clean=normalized_scrape(path)
+            self.assertFalse(next(r for r in clean if r["id"]=="telnet")["facts"])
+        from verify_public import CONTACTS
+        rate=[sorted(CONTACTS)[0],"p0-0","t0-0-0","VECT","2026-01-01","","","N","V","kWh","X",0.2,"","ARHSU","VECA1","UN-24","",0,"2026-01-01"]
+        rate_row(rate)
+        for idx,bad in [(1,"a"*64),(13,"UNAPPROVED TOKEN"),(14,"UNKNOWN"),(15,"XX-99")]:
+            row=rate.copy();row[idx]=bad
+            with self.assertRaises(AssertionError):
+                rate_row(row)
