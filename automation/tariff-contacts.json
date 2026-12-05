@@ -80,6 +80,11 @@
     "initialRequestDate": "2026-12-04"
   },
   {
+    "retailer": "Aotea Energy",
+    "email": "support@aoteaenergy.com",
+    "initialRequestDate": ""
+  },
+  {
     "retailer": "Orange Services",
     "email": "info@smartorange.co.nz",
     "initialRequestDate": ""
