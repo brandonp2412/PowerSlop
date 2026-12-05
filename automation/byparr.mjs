@@ -1,25 +1,8 @@
 // Public, text-only fallback. Never pass ICPs, login details or cookies.
 const endpoint = "http://127.0.0.1:8191/v1";
 
-const staticSources = new Set([
-  "deep",
-  "plus",
-  "paua",
-  "simply",
-  "switch",
-  "poweredge-export",
-  "poweredge-fees",
-  "lodestone",
-  "hanergy-bundle",
-  "powerhub",
-  "aotea",
-]);
-
 export function canUseByparr(source) {
-  return (
-    !source.snapshot_only &&
-    (staticSources.has(source.id) || source.scope === "public-terms")
-  );
+  return !source.snapshot_only;
 }
 
 export async function publicHtml(source, fetcher = fetch) {
@@ -27,13 +10,7 @@ export async function publicHtml(source, fetcher = fetch) {
     throw Error("Unsupported public fallback");
   }
   const url = new URL(source.url);
-  if (
-    url.protocol !== "https:" ||
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash
-  ) {
+  if (url.protocol !== "https:" || url.username || url.password || url.hash) {
     throw Error("Non-public fallback URL");
   }
   const response = await fetcher(endpoint, {

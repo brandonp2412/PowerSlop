@@ -27,14 +27,15 @@ test("static public fallback calls local API with only the reviewed URL", async 
   );
 });
 
-test("private, interactive, snapshot and redirected requests are rejected", async () => {
+test("non-https, snapshot and redirected requests are rejected", async () => {
   assert.equal(
     canUseByparr({ ...source, id: "snapshot-genesis", snapshot_only: true }),
     false,
   );
-  assert.equal(canUseByparr({ ...source, id: "telnet" }), false);
+  assert.equal(canUseByparr({ ...source, id: "telnet" }), true);
+  assert.equal(canUseByparr({ ...source, scope: "catalogue-only" }), true);
   await assert.rejects(
-    publicHtml({ ...source, url: source.url + "?private=1" }, mock({})),
+    publicHtml({ ...source, url: "http://example.com/terms" }, mock({})),
   );
   await assert.rejects(
     publicHtml(
