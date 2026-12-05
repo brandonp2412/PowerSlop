@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,parseUsageCSV,sourceFreshness,parseRetailerImport} from './model.js';
+import {retailers,estimates,additionalExamples,parseUsageCSV,sourceFreshness,parseRetailerImport} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
@@ -90,4 +90,13 @@ test('DST spring forward day has 46 actual intervals',()=>{
  const rows=Array.from({length:46},(_,i)=>new Date(start+i*1800000).toISOString()+',1');
  const profile=parseUsageCSV('timestamp,kwh\n'+rows.join('\n'));
  assert.equal(profile.days,1);assert.equal(profile.kwh,46);
+});
+
+test('different network samples stay outside the comparison and preserve explicit assumptions',()=>{
+ const common={source_id:'snapshot-mercury',plan:'Flat Rates — Standard User',gst:'inclusive'};
+ const rs=[{name:'Mercury',sources:[{id:'snapshot-mercury',scope:'sampled-connection-rate'}],web:[{...common,component:'Daily charge',unit:'day',amount:2},{...common,component:'Anytime usage',unit:'kWh',amount:.2}]}];
+ assert.equal(estimates(rs,11332.20,'VECT').length,0);
+ const examples=additionalExamples(rs,11332.20,'VECT','standard');
+ assert.equal(examples.length,1);assert.equal(examples[0].exampleNetwork,'UNET');
+ assert.ok(Math.abs(examples[0].annual-(365.25*2+11332.20*.2))<1e-8);
 });

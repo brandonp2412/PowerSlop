@@ -74,7 +74,7 @@ function completeWeeklySchedule(rows){
 }
 export function estimates(rs,kwh,network,userClass="standard",options={}){
  if(!['VECT','UNET'].includes(network)||!['standard','low'].includes(userClass)||!Number.isFinite(kwh)||kwh<=0||kwh>365000)return [];
- const {profile=null,includeSampled=false}=options;
+ const {profile=null,includeSampled=false,illustrative=false}=options;
  const out=[];
  const days=profile?.days??365.25;
  if(!Number.isFinite(days)||days<=0)return [];
@@ -95,10 +95,10 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
    const hanergy=source?.id==='hanergy-freedom';
    if(sampled){
     // Observed on a single North Shore connection, not a universal network tariff.
-    if(!includeSampled||network!=='UNET'||!/(standard|low[ _-]*user)/.test(plan))continue;
-    if(/evhome|solar|broadband|fibre|1-year credit|power shout|sunday saver/.test(plan)||['snapshot-2degrees','snapshot-wise','snapshot-electric-kiwi','snapshot-ecotricity'].includes(source.id))continue;
+    if((!illustrative&&(!includeSampled||network!=='UNET'))||!/(standard|low[ _-]*user)/.test(plan)&&source.id!=='snapshot-stack')continue;
+    if(/evhome|solar|broadband|fibre|1-year credit|power shout|sunday saver/.test(plan)||(!illustrative&&['snapshot-2degrees','snapshot-wise','snapshot-electric-kiwi','snapshot-ecotricity'].includes(source.id)))continue;
    }else if(monthly){
-    if(network!=='UNET'||!profile||!/standard power rates/.test(plan))continue;
+    if((!illustrative&&(network!=='UNET'||!profile))||!/standard power rates/.test(plan))continue;
    }else if(!['regional-example','regional-list-rate'].includes(source?.scope)||(!hanergy&&network!=='VECT'))continue;
    const daily=rows.filter(x=>x.unit==='day'&&/daily/i.test(x.component));
    if(daily.length!==1)continue;
@@ -120,14 +120,14 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
     // Use the anytime column alone; reject unexpected units or duplicate components.
     const monthlyRateValid=x=>isRate(x)&&x.unit==='kWh'&&x.start==null&&x.end==null&&!x.days;
     if(monthlyRates.some(x=>!x||!monthlyRateValid(x))||rows.filter(x=>/^Anytime month /.test(x.component)).length!==12||alternateRates.some(x=>!monthlyRateValid(x))||new Set(alternateRates.map(x=>x.component)).size!==alternateRates.length||rows.some(x=>x!==daily[0]&&!monthlyRates.includes(x)&&!alternateRates.includes(x)&&!allowedMetadata.has(x.component)))continue;
-    variableCost=profile.readings.reduce((n,x)=>n+x.kwh*gross(monthlyRates[x.month-1]),0);
-    method='Monthly anytime rates';
+    variableCost=profile?profile.readings.reduce((n,x)=>n+x.kwh*gross(monthlyRates[x.month-1]),0):kwh*monthlyRates.reduce((n,x)=>n+gross(x),0)/12;
+    method=profile?'Monthly anytime rates':'Equal monthly consumption assumption';
    }else if(scheduled.length){
-    if(!profile||scheduled.some(x=>!isRate(x))||variable.length)continue;
+    if((!profile&&!illustrative)||scheduled.some(x=>!isRate(x))||variable.length)continue;
     const grid=completeWeeklySchedule(scheduled);if(!grid)continue;
     if(rows.some(x=>x!==daily[0]&&!scheduled.includes(x)&&!allowedMetadata.has(x.component)))continue;
-    variableCost=profile.readings.reduce((n,x)=>n+x.kwh*grid[x.day][x.minute/30],0);
-    method='Half-hour usage';
+    variableCost=profile?profile.readings.reduce((n,x)=>n+x.kwh*grid[x.day][x.minute/30],0):kwh*grid.flat().reduce((n,x)=>n+x,0)/336;
+    method=profile?'Half-hour usage':'Uniform half-hour consumption assumption';
    }else{
     if(variable.length!==1||!isRate(variable[0]))continue;
     if(rows.some(x=>x!==daily[0]&&!variable.includes(x)&&!allowedMetadata.has(x.component)))continue;
@@ -135,7 +135,7 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
    }
    const annual=gross(daily[0])*days+variableCost+fees.reduce((sum,x)=>sum+gross(x)*days/7,0);
    if(!Number.isFinite(annual)||annual<0)continue;
-   out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||'',sourceId:source.id,freshness:sourceFreshness(source)});
+   out.push({name:r.name,plan:daily[0].plan,annual,daily:gross(daily[0]),url:source.url,sampled,method,asOf:source.last_verified||'',sourceId:source.id,exampleNetwork:sampled||monthly?'UNET':network,freshness:sourceFreshness(source)});
   }
  }
  const preferred=out.sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||b.asOf.localeCompare(a.asOf)||Number(a.sourceId.startsWith('snapshot-'))-Number(b.sourceId.startsWith('snapshot-')));
@@ -144,3 +144,38 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
 }
 export const money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',maximumFractionDigits:0}).format(n);
 export function rateText(r){return r.amount==null?'Variable':r.unit==='kWh'?(r.amount*100).toFixed(2)+'¢':['fraction','fraction/month'].includes(r.unit)?(r.amount*100).toFixed(1)+'%':r.unit==='multiplier'?r.amount+'×':r.unit==='boolean'?(r.amount?'Yes':'No'):['months','kWh/year'].includes(r.unit)?String(r.amount):'$'+r.amount.toFixed(2)}
+
+// These are deliberately separate from the network comparison. A sample on another
+// connection is never promoted into a quote or into the matched ranking.
+const examplePlans = {
+ 'snapshot-globug':[/auckland north\/west/i,['Anytime usage'],'Existing customers only; new enrolments paused'],
+ 'snapshot-2degrees':[/standard user plan \(base electricity rates\)$/i,['Anytime usage'],'Broadband required; electricity only'],
+ 'snapshot-wise':[/standard user/i,['Anytime usage'],'Top-up and closure fees excluded'],
+ 'snapshot-electric-kiwi':[/everyday.*standard/i,['Peak usage'],'Before free-hour savings'],
+ 'snapshot-ecotricity':[/ecoanytime.*standard/i,['Peak usage','Off-peak usage'],'Usage allocation unknown'],
+ 'snapshot-adonis':[/standard everyday/i,['Peak including levy','Off peak including levy'],'Advertised example; network not established'],
+ 'billy-pulse-energy':[/power shift plan/i,['Weekdays Peak','Weekdays Off-Peak','Weekdays Night','Weekends Peak','Weekends Off-Peak','Weekends Night'],'Usage allocation unknown'],
+ 'snapshot-stack':[/residential icp pricing plan/i,['Anytime usage'],'Sampled connection'],
+ 'snapshot-octopus':[/octopus flexi.*standard/i,['Peak usage','Off-peak usage','Scheduled usage'],'Usage allocation unknown'],
+};
+export function additionalExamples(rs,kwh,network,userClass,profile=null){
+ if(!Number.isFinite(kwh)||kwh<=0||kwh>365000||!['VECT','UNET'].includes(network))return [];
+ const days=profile?.days??365.25;
+ const all=estimates(rs,kwh,network,userClass,{profile,includeSampled:true,illustrative:true}).filter(x=>x.sampled||x.sourceId==='snapshot-powershop'||x.method.includes('assumption'));
+ if(userClass==='standard')for(const r of rs)for(const source of r.sources){
+  const rule=examplePlans[source.id];if(!rule)continue;
+  const groups=new Map();
+  for(const x of r.web.filter(x=>x.source_id===source.id&&rule[0].test(x.plan))){
+   if(!groups.has(x.plan))groups.set(x.plan,[]);groups.get(x.plan).push(x);
+  }
+  for(const [plan,rows] of groups){
+   const daily=rows.filter(x=>x.unit==='day'&&/daily/i.test(x.component));
+   const usage=rows.filter(x=>x.unit==='kWh'&&rule[1].includes(x.component));
+   if(daily.length!==1||!usage.length||[...daily,...usage].some(x=>!Number.isFinite(x.amount)||x.amount<0||!['inclusive','exclusive'].includes(x.gst)))continue;
+   if(source.id==='snapshot-octopus'&&!completeWeeklySchedule(usage.filter(x=>x.component==='Scheduled usage')))continue;
+   const rates=usage.map(gross),fixed=gross(daily[0])*days,min=fixed+Math.min(...rates)*kwh,max=fixed+Math.max(...rates)*kwh;
+   all.push({name:r.name,plan,annual:min,maximum:max,method:rule[2],url:source.url,sourceId:source.id,asOf:source.last_verified||'',exampleNetwork:source.scope==='sampled-connection-rate'||source.scope==='comparison-source-sample'?'UNET':null,sampled:true,freshness:sourceFreshness(source)});
+  }
+ }
+ return all.sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
+}
