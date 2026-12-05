@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,additionalExamples,parseUsageCSV,sourceFreshness,parseRetailerImport} from './model.js';
+import {retailers,estimates,additionalExamples,comparisonRows,parseUsageCSV,sourceFreshness,parseRetailerImport} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
@@ -99,4 +99,14 @@ test('different network samples stay outside the comparison and preserve explici
  const examples=additionalExamples(rs,11332.20,'VECT','standard');
  assert.equal(examples.length,1);assert.equal(examples[0].exampleNetwork,'UNET');
  assert.ok(Math.abs(examples[0].annual-(365.25*2+11332.20*.2))<1e-8);
+});
+
+test('single comparison table includes every provider exactly once, sorted by cost',()=>{
+ const rs=['A','B','C','D'].map(name=>({name}));
+ const rows=[{name:'A',annual:2000,asOf:'2026-12-04'},{name:'A',annual:3000}];
+ const examples=[{name:'A',annual:1000},{name:'B',annual:1000,maximum:2000,asOf:'2026-12-03'},{name:'C',annual:800}];
+ const result=comparisonRows(rs,{rows,examples});
+ assert.deepEqual(result.map(x=>x.name),['C','B','A','D']);
+ assert.deepEqual(result.map(x=>x.estimate?.cost),[800,1500,2000,undefined]);
+ assert.equal(result[1].estimate.asOf,'2026-12-03');
 });

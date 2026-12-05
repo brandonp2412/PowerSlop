@@ -179,3 +179,16 @@ export function additionalExamples(rs,kwh,network,userClass,profile=null){
  }
  return all.sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
 }
+
+// Prefer the selected-network calculation, then the best available illustrative
+// calculation. A midpoint is an explicit estimate, not a claim about actual TOU usage.
+export function comparisonRows(rs,result){
+ const cost=x=>x.maximum>x.annual?(x.annual+x.maximum)/2:x.annual;
+ const order=(a,b)=>Number(!!a.freshness?.stale)-Number(!!b.freshness?.stale)||Number(a.maximum>a.annual)-Number(b.maximum>b.annual)||cost(a)-cost(b);
+ return rs.map(r=>{
+  const matched=result.rows.filter(x=>x.name===r.name).sort(order);
+  const examples=result.examples.filter(x=>x.name===r.name).sort(order);
+  const x=matched[0]??examples[0];
+  return {name:r.name,estimate:x?{...x,cost:cost(x)}:null};
+ }).sort((a,b)=>(a.estimate?.cost??Infinity)-(b.estimate?.cost??Infinity)||a.name.localeCompare(b.name));
+}
