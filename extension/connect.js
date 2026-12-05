@@ -40,10 +40,10 @@ $("find").onclick = async () => {
 };
 $("properties").onchange = () => { payload = null; busy(false); };
 $("read").onclick = async () => {
-  payload = null; busy(true); status("Retrieving actual meter readings. Keep this tab open.");
+  payload = null; busy(true); status("Downloading readings. Keep this tab open.");
   try {
     payload = await request("readings", { icp: $("properties").value });
-    status(payload.readings.length.toLocaleString("en-NZ") + " half-hour readings retrieved. Ready to compare.");
+    status(payload.readings.length.toLocaleString("en-NZ") + " half-hour readings downloaded.");
   } catch (error) { status(error.message); }
   finally { busy(false); }
 };
@@ -63,7 +63,7 @@ $("send").onclick = async () => {
       }
       await sleep(750);
     }
-    throw Error("Could not deliver usage. Save CSV or retry.");
+    throw Error("Could not import usage. Save the CSV or try again.");
   } catch (error) { status(error.message); }
   finally { busy(false); }
 };
