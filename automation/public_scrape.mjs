@@ -69,10 +69,11 @@ try {
         results.push({ id: source.id, status: "not-attempted", facts: [] });
         continue;
       }
-      const maxAttempts =
-        process.env.POWERSLOP_BYPARR === "1" && canUseByparr(source) ? 3 : 2;
+      const useByparr =
+        process.env.POWERSLOP_BYPARR === "1" && canUseByparr(source);
+      const maxAttempts = useByparr ? 3 : 2;
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
-        const fallback = attempt === 2;
+        const fallback = useByparr && attempt === 0;
         const isolated = fallback
           ? await browser.newContext({
               javaScriptEnabled: false,
