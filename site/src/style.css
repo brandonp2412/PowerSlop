@@ -29,3 +29,5 @@
 @media(max-width:760px){.comparison-table th,.comparison-table td{padding:13px 5px;font-size:.82rem}.comparison-table thead th{font-size:.75rem}}
 
 .comparison-table tbody th a{color:inherit;text-decoration:underline;text-underline-offset:3px}.detail .rate a{color:var(--accent)}.email-evidence{padding-top:12px}
+
+.form-end{justify-content:flex-end}

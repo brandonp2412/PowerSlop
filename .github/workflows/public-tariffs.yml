@@ -187,5 +187,5 @@ jobs:
           if gh release view public-tariffs >/dev/null 2>&1; then
             gh release upload public-tariffs public-tariffs.sqlite --clobber
           else
-            gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Historical public website and email tariff components. No household data. Rates are not a personalized quote.'
+            gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Electricity tariff data from retailer websites and email replies.'
           fi
