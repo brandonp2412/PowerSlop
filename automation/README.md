@@ -24,10 +24,6 @@ The scraper and reviewed snapshots cover the registered sources mapped to all 31
 
 The public code registry is based on Vector’s 1 April 2026 price schedule and the Electricity Authority’s Vector distributor audit (2023). Review new public codes and website labels against official public documentation before adding them; never derive the allowlist automatically from a mailbox response or a private quote. Unknown values remain unpublished. For general unstructured text, [Presidio](https://github.com/data-privacy-stack/presidio) is a supplementary PII detector, not a guarantee. [Yelp detect-secrets](https://github.com/Yelp/detect-secrets) and [Gitleaks](https://github.com/gitleaks/gitleaks) detect credentials, not arbitrary personal names and addresses. No external PII analysis service receives private correspondence.
 
-## Historical backfill
-
-The reviewed tariff backfill contains fixed, allowlisted public rate components and anonymised independently sampled retailer price previews, not Billy results, private household records, or raw source captures. Sampled-connection rates are not guaranteed to apply to other ICPs. Snapshot-only sources retain their original observation date and are never marked as freshly checked by an unrelated fetch. The public scraper uses bounded independent workers and one failed channel does not erase validated data.
-
 ## Reviewed historical backfill
 
 The repository includes reviewed-tariff-backfill.json, a projection of rate components from independent retailer price previews, public schedules and Billy comparison breakdowns. It contains no address, ICP, customer identifiers, consumption, annual bill estimates or raw page text. Source scopes distinguish sampled connection prices and comparison-source samples from region-wide prices. Historical snapshots keep their original observation dates and are not relabelled as freshly scraped. The public comparison must not treat sampled rates as universally applicable. A failed source leaves its last valid data intact.
