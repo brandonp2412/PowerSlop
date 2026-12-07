@@ -95,6 +95,31 @@ var publicDays = regexp.MustCompile(`^(MON|TUE|WED|THU|FRI|SAT|SUN|ANY)$`)
 
 var publicMonths = regexp.MustCompile(`^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|ANY)$`)
 
+var publicPlanNamePattern = regexp.MustCompile(`^[\p{L}\p{N} .,:'’&()+/%$_–|-]{1,100}$`)
+
+var publicPlanNamePrivate = regexp.MustCompile(`(?i)\d{6,}|https?|www\.`)
+
+// publicPlanName accepts a retailer's plan title, and nothing that could carry
+// an address, link, connection or account number.
+func publicPlanName(s string) (string, bool) {
+	s = strings.Join(strings.Fields(s), " ")
+	return s, publicPlanNamePattern.MatchString(s) && !publicPlanNamePrivate.MatchString(s)
+}
+
+// publicDayTypes expands the EIEP14A weekday and weekend day types.
+func publicDayTypes(s string) string {
+	fields := strings.Fields(s)
+	for i, f := range fields {
+		switch f {
+		case "WD":
+			fields[i] = "MON TUE WED THU FRI"
+		case "WE":
+			fields[i] = "SAT SUN"
+		}
+	}
+	return strings.Join(fields, " ")
+}
+
 func publicTokens(s string, pattern *regexp.Regexp) (string, bool) {
 	fields := strings.Fields(s)
 	if len(fields) > 100 {
@@ -219,8 +244,9 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
  CREATE TABLE tariff_rates(retailer TEXT NOT NULL,plan_key TEXT NOT NULL,tariff_key TEXT NOT NULL,network TEXT NOT NULL,valid_from TEXT NOT NULL,valid_until TEXT NOT NULL,close_date TEXT NOT NULL,low_fixed_charge TEXT NOT NULL,kind TEXT NOT NULL,unit TEXT NOT NULL,flow TEXT NOT NULL,rate REAL NOT NULL,nsp TEXT NOT NULL,price_category TEXT NOT NULL,loss_category TEXT NOT NULL,register TEXT NOT NULL,schedule_key TEXT NOT NULL,conditions_present INTEGER NOT NULL,source_date TEXT NOT NULL);
  CREATE TABLE schedules(schedule_key TEXT PRIMARY KEY,dst TEXT NOT NULL,start_minute INTEGER NOT NULL,end_minute INTEGER NOT NULL,days TEXT NOT NULL,months TEXT NOT NULL);
  CREATE INDEX rates_retailer ON tariff_rates(retailer,plan_key);
+ CREATE TABLE plans(retailer TEXT NOT NULL,plan_key TEXT NOT NULL,name TEXT NOT NULL,PRIMARY KEY(retailer,plan_key));
  CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
- INSERT INTO metadata VALUES('network','VECT,UNET'),('scope','generally available residential tariff components; not a household quote'),('gst_basis','as supplied; not assumed inclusive'),('schema_version','1'),('plan_keys','snapshot-local ordinal keys; source identifiers and free text omitted');`)
+ INSERT INTO metadata VALUES('network','VECT,UNET'),('scope','generally available residential tariff components; not a household quote'),('gst_basis','as supplied; not assumed inclusive'),('schema_version','1'),('plan_keys','snapshot-local ordinal keys; plan names kept, source identifiers and other free text omitted');`)
 	if e != nil {
 		return e
 	}
@@ -290,7 +316,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 								}
 								sm, e1 := clock(s.Start, 0)
 								em, e2 := clock(s.End, 1440)
-								days, a := publicTokens(s.Days, publicDays)
+								days, a := publicTokens(publicDayTypes(s.Days), publicDays)
 								months, b := publicTokens(s.Months, publicMonths)
 								if e1 != nil || e2 != nil || !a || !b || !publicEnum(s.DST, "", "0", "1", "2") {
 									valid = false
@@ -329,6 +355,11 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 									return e
 								}
 								count++
+								if name, ok := publicPlanName(plan.Name); ok {
+									if _, e = tx.Exec("INSERT OR IGNORE INTO plans VALUES(?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), name); e != nil {
+										return e
+									}
+								}
 							}
 						}
 					}

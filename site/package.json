@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node ../extension/package.mjs",
     "preview": "vite preview",
-    "test": "node --test src/model.test.js ../extension/*.test.mjs"
+    "test": "node --test src/model.test.js src/email-estimates.test.js ../extension/*.test.mjs"
   },
   "dependencies": {
     "react": "19.2.0",

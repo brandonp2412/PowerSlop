@@ -67,6 +67,9 @@ var pipelineBase = map[string]string{
 	"metadata":     "key,value",
 }
 
+// Datasets published before plan names were kept have no plans table.
+const pipelinePlanColumns = "retailer,plan_key,name"
+
 var pipelineExtra = map[string]string{
 	"website_sources":  "source_id,retailer,url,scope,status,checked_on,last_verified",
 	"website_rates":    "source_id,plan,component,unit,amount,gst,start,end,days",
@@ -481,7 +484,10 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 			return invalid
 		}
 	}
-	full := len(actual) != len(pipelineBase)
+	if actual["plans"] {
+		schema["plans"] = pipelinePlanColumns
+	}
+	full := actual["website_sources"]
 	if full {
 		for k, v := range pipelineExtra {
 			schema[k] = v
@@ -529,7 +535,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 			return invalid
 		}
 	}
-	metadata := map[string][]string{"network": {"VECT", "VECT,UNET"}, "scope": {"generally available residential tariff components; not a household quote"}, "gst_basis": {"as supplied; not assumed inclusive"}, "schema_version": {"1", "2"}, "plan_keys": {"snapshot-local ordinal keys; source identifiers and free text omitted", "hashed source product identifiers; free text deliberately omitted"}}
+	metadata := map[string][]string{"network": {"VECT", "VECT,UNET"}, "scope": {"generally available residential tariff components; not a household quote"}, "gst_basis": {"as supplied; not assumed inclusive"}, "schema_version": {"1", "2"}, "plan_keys": {"snapshot-local ordinal keys; source identifiers and free text omitted", "hashed source product identifiers; free text deliberately omitted", "snapshot-local ordinal keys; plan names kept, source identifiers and other free text omitted"}}
 	for _, r := range all["metadata"] {
 		if !stringRow(r) || !publicEnum(rowStr(r, 1), metadata[rowStr(r, 0)]...) {
 			return invalid
@@ -554,6 +560,12 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 			if !schedules[k] {
 				return invalid
 			}
+		}
+	}
+	for _, r := range all["plans"] {
+		name, ok := publicPlanName(rowStr(r, 2))
+		if _, known := providers[rowStr(r, 0)]; !known || !stringRow(r) || !ok || name != rowStr(r, 2) {
+			return invalid
 		}
 	}
 	for k, n := range providers {
@@ -715,6 +727,7 @@ func pipelineNewDB(path string) (*sql.DB, error) {
  CREATE TABLE schedules(schedule_key TEXT PRIMARY KEY,dst TEXT NOT NULL,start_minute INTEGER NOT NULL,end_minute INTEGER NOT NULL,days TEXT NOT NULL,months TEXT NOT NULL);
  CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
  CREATE INDEX rates_retailer ON tariff_rates(retailer,plan_key);
+ CREATE TABLE plans(retailer TEXT NOT NULL,plan_key TEXT NOT NULL,name TEXT NOT NULL,PRIMARY KEY(retailer,plan_key));
  CREATE TABLE website_sources(source_id TEXT PRIMARY KEY,retailer TEXT,url TEXT,scope TEXT,status TEXT,checked_on TEXT,last_verified TEXT);
  CREATE TABLE website_rates(source_id TEXT,plan TEXT,component TEXT,unit TEXT,amount REAL,gst TEXT,start INTEGER,end INTEGER,days TEXT);
  CREATE INDEX website_rates_source ON website_rates(source_id,plan);
@@ -839,7 +852,7 @@ func pipelineMerge(emailPath, scrapePath, previous, output, backfill string) err
 	if e != nil {
 		return e
 	}
-	for _, tables := range []map[string]string{pipelineBase, pipelineExtra} {
+	for _, tables := range []map[string]string{pipelineBase, pipelineExtra, {"plans": pipelinePlanColumns}} {
 		for table, cols := range tables {
 			existing, e := pipelineRows(old, "select name from sqlite_schema where type='table' and name=?", table)
 			if e != nil {
@@ -900,6 +913,23 @@ func pipelineMerge(emailPath, scrapePath, previous, output, backfill string) err
 			}
 			if e = pipelineInsert(tx, "tariff_rates", rates, ""); e != nil {
 				return e
+			}
+			// Plan keys are local to a snapshot, so names are replaced with the rates.
+			if _, e = tx.Exec("delete from plans where retailer=?", name); e != nil {
+				return e
+			}
+			hasPlans, e := pipelineRows(fresh, "select name from sqlite_schema where type='table' and name='plans'")
+			if e != nil {
+				return e
+			}
+			if len(hasPlans) > 0 {
+				names, e := pipelineRows(fresh, "select "+pipelinePlanColumns+" from plans where retailer=?", name)
+				if e != nil {
+					return e
+				}
+				if e = pipelineInsert(tx, "plans", names, ""); e != nil {
+					return e
+				}
 			}
 			if e = pipelineInsert(tx, "providers", [][]any{r}, "or replace"); e != nil {
 				return e
@@ -1041,7 +1071,7 @@ func pipelineMerge(emailPath, scrapePath, previous, output, backfill string) err
 			return e
 		}
 	}
-	for k, v := range map[string]string{"schema_version": "2", "network": "VECT,UNET", "plan_keys": "snapshot-local ordinal keys; source identifiers and free text omitted"} {
+	for k, v := range map[string]string{"schema_version": "2", "network": "VECT,UNET", "plan_keys": "snapshot-local ordinal keys; plan names kept, source identifiers and other free text omitted"} {
 		if _, e = tx.Exec("insert or replace into metadata values(?,?)", k, v); e != nil {
 			return e
 		}
@@ -1225,6 +1255,16 @@ func pipelineExport(path, output string) error {
 		}
 		data[key], e = pipelineRowMaps(db, table, cols)
 		if e != nil {
+			return e
+		}
+	}
+	data["plans"] = []any{}
+	hasPlans, e := pipelineRows(db, "select name from sqlite_schema where type='table' and name='plans'")
+	if e != nil {
+		return e
+	}
+	if len(hasPlans) > 0 {
+		if data["plans"], e = pipelineRowMaps(db, "plans", pipelinePlanColumns); e != nil {
 			return e
 		}
 	}

@@ -74,3 +74,25 @@ func TestZippedTariffFileOverOldLimitIsAccepted(t *testing.T) {
 		t.Fatalf("got %d bytes, want %d (%v)", got, len(want), err)
 	}
 }
+
+func TestPublicDayTypesExpandWeekdaysAndWeekends(t *testing.T) {
+	for in, want := range map[string]string{"WD": "MON TUE WED THU FRI", "WE": "SAT SUN", "MON FRI": "MON FRI", "": ""} {
+		got, ok := publicTokens(publicDayTypes(in), publicDays)
+		if !ok || got != want {
+			t.Fatalf("%q: got %q %v", in, got, ok)
+		}
+	}
+}
+
+func TestPublicPlanNamesRejectPrivateText(t *testing.T) {
+	for _, name := range []string{"Octopus Flexi - Standard User", "Residential Multisaver Plan MS26", "EV Night (Low User) 9pm–7am"} {
+		if _, ok := publicPlanName(name); !ok {
+			t.Fatalf("rejected %q", name)
+		}
+	}
+	for _, name := range []string{"", "ask someone@example.com", "ICP 0000000000AB123", "see www.example.com", "<script>", strings.Repeat("a", 101)} {
+		if _, ok := publicPlanName(name); ok {
+			t.Fatalf("accepted %q", name)
+		}
+	}
+}

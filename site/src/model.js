@@ -1,9 +1,11 @@
+import {emailEstimates} from './email-estimates.js';
 export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',missing:'No pricing data'};
 export function retailers(d){
+ const planNames=new Map((d.plans??[]).map(p=>[p.retailer+'|'+p.plan_key,p.name]));
  return d.registry.traders.map(name=>{
   const sources=d.manifest.filter(s=>(d.registry.aliases[s.retailer]??s.retailer)===name).map(s=>({...s,...d.sources.find(r=>r.source_id===s.id)}));
   const web=d.websiteRates.filter(r=>sources.some(s=>s.id===r.source_id));
-  const email=d.emailRates.filter(r=>(d.registry.aliases[r.retailer]??r.retailer)===name);
+  const email=d.emailRates.filter(r=>(d.registry.aliases[r.retailer]??r.retailer)===name).map(r=>({...r,plan_name:planNames.get(r.retailer+'|'+r.plan_key)}));
   const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate','regional-monthly-ratecard'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='comparison-source-sample')?'comparison':web.length?'partial':'missing';
   return {name,sources,web,email,level,count:web.length+email.length};
  });
@@ -74,7 +76,7 @@ function completeWeeklySchedule(rows){
 }
 export function estimates(rs,kwh,network,userClass="standard",options={}){
  if(!['VECT','UNET'].includes(network)||!['standard','low'].includes(userClass)||!Number.isFinite(kwh)||kwh<=0||kwh>365000)return [];
- const {profile=null,includeSampled=false,illustrative=false}=options;
+ const {profile=null,includeSampled=false,illustrative=false,schedules=[],now=new Date()}=options;
  const out=[];
  const days=profile?.days??365.25;
  if(!Number.isFinite(days)||days<=0)return [];
@@ -140,7 +142,10 @@ export function estimates(rs,kwh,network,userClass="standard",options={}){
  }
  const preferred=out.sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||b.asOf.localeCompare(a.asOf)||Number(a.sourceId.startsWith('snapshot-'))-Number(b.sourceId.startsWith('snapshot-')));
  const unique=preferred.filter((r,i)=>preferred.findIndex(x=>x.name===r.name&&x.plan.toLowerCase()===r.plan.toLowerCase()&&x.method===r.method)===i);
- return unique.sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||a.annual-b.annual||a.name.localeCompare(b.name)||a.plan.localeCompare(b.plan));
+ // A retailer's own tariff file outranks anything read from a website.
+ const emailed=emailEstimates(rs,schedules,kwh,network,userClass,{profile,now});
+ const supplied=new Set(emailed.map(x=>x.name));
+ return [...emailed,...unique.filter(x=>!supplied.has(x.name))].sort((a,b)=>Number(a.freshness.stale)-Number(b.freshness.stale)||a.annual-b.annual||a.name.localeCompare(b.name)||a.plan.localeCompare(b.plan));
 }
 export const money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',maximumFractionDigits:0}).format(n);
 export function rateText(r){return r.amount==null?'Variable':r.unit==='kWh'?(r.amount*100).toFixed(2)+'¢':['fraction','fraction/month'].includes(r.unit)?(r.amount*100).toFixed(1)+'%':r.unit==='multiplier'?r.amount+'×':r.unit==='boolean'?(r.amount?'Yes':'No'):['months','kWh/year'].includes(r.unit)?String(r.amount):'$'+r.amount.toFixed(2)}
@@ -158,10 +163,10 @@ const examplePlans = {
  'snapshot-stack':[/residential icp pricing plan/i,['Anytime usage'],'Sampled connection'],
  'snapshot-octopus':[/octopus flexi.*standard/i,['Peak usage','Off-peak usage','Scheduled usage'],'Usage allocation unknown'],
 };
-export function additionalExamples(rs,kwh,network,userClass,profile=null){
+export function additionalExamples(rs,kwh,network,userClass,profile=null,schedules=[]){
  if(!Number.isFinite(kwh)||kwh<=0||kwh>365000||!['VECT','UNET'].includes(network))return [];
  const days=profile?.days??365.25;
- const all=estimates(rs,kwh,network,userClass,{profile,includeSampled:true,illustrative:true}).filter(x=>x.sampled||x.sourceId==='snapshot-powershop'||x.method.includes('assumption'));
+ const all=estimates(rs,kwh,network,userClass,{profile,includeSampled:true,illustrative:true,schedules}).filter(x=>x.sampled||x.sourceId==='snapshot-powershop'||x.method.includes('assumption'));
  if(userClass==='standard')for(const r of rs)for(const source of r.sources){
   const rule=examplePlans[source.id];if(!rule)continue;
   const groups=new Map();
@@ -177,7 +182,8 @@ export function additionalExamples(rs,kwh,network,userClass,profile=null){
    all.push({name:r.name,plan,annual:min,maximum:max,method:rule[2],url:source.url,sourceId:source.id,asOf:source.last_verified||'',exampleNetwork:source.scope==='sampled-connection-rate'||source.scope==='comparison-source-sample'?'UNET':null,sampled:true,freshness:sourceFreshness(source)});
   }
  }
- return all.sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
+ const supplied=new Set(emailEstimates(rs,schedules,kwh,network,userClass,{profile}).map(x=>x.name));
+ return all.filter(x=>!supplied.has(x.name)).sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
 }
 
 // Prefer the selected-network calculation, then the best available illustrative
