@@ -58,6 +58,36 @@ func readTariffs(data []byte) ([]*RawRetailer, error) {
 	if len(eiep.Check(data).Findings) > 0 {
 		return nil, errors.New("invalid EIEP file")
 	}
+	return parseTariffs(data)
+}
+
+// The public catalogue also allows two faults in Mercury's file: register lists
+// where a known content code has no hours, and "fixed" charges priced per kWh
+// (the builder skips those). Anything else rejects the file.
+func readPublicTariffs(data []byte) ([]*RawRetailer, error) {
+	findings := eiep.Check(data).Findings
+	for _, finding := range findings {
+		if finding.Code != "bad_rcc_poa" && finding.Code != "fixed_energy" {
+			return nil, errors.New("invalid EIEP file")
+		}
+	}
+	retailers, e := parseTariffs(data)
+	if e != nil || len(findings) == 0 {
+		return retailers, e
+	}
+	for _, rt := range retailers {
+		for _, typ := range rt.Types {
+			for _, token := range strings.Fields(typ.Register) {
+				if !publicEnum(token, publicCodes["register"]...) && !publicEnum(strings.TrimSuffix(token, "-0"), publicCodes["register_content"]...) {
+					return nil, errors.New("invalid EIEP register")
+				}
+			}
+		}
+	}
+	return retailers, nil
+}
+
+func parseTariffs(data []byte) ([]*RawRetailer, error) {
 	if strings.HasPrefix(strings.TrimSpace(string(data)), "{") {
 		return readJSONTariffs(data)
 	}

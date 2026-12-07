@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"mime"
 	"net"
 	"net/mail"
 	"net/smtp"
@@ -37,7 +38,16 @@ type mailboxContact struct {
 type mailboxReservation struct {
 	Retailer string `json:"retailer"`
 	Date     string `json:"date"`
+	Kind     string `json:"kind,omitempty"`
 }
+
+const tariffFollowUpBody = "Thank you for your reply. This is a request under clause 11.32G(1) of the Electricity Industry Participation Code, which applies when any person asks a retailer for information about its current generally available retail tariff plans. That clause does not require an address or ICP, and this is not a request about any individual connection, account or consumption.\r\n\r\nPlease send all of your current generally available residential retail tariff plans, with their product identification codes, that apply on the Vector network in Auckland, in EIEP14A CSV or JSON format, within 5 business days. If a plan varies by location, please include each variation. The data is for a public comparison catalogue; please flag any restrictions on reuse. Thank you."
+
+var (
+	locationRequest = regexp.MustCompile(`(?i)(?:\b(?:provide|supply|send|confirm|give|share|tell|need|require)\b[^.\n]{0,80}\b(?:address|icp)\b|\byour\s+(?:full\s+|supply\s+|property\s+|installation\s+)*(?:address|icp)\b)`)
+	quotedMarker    = regexp.MustCompile(`(?im)^(?:-{2,}\s*original message\s*-{2,}|on .{0,120}wrote:|from:\s.*|>.*)$`)
+	messageIDValue  = regexp.MustCompile(`^<[^<>\s]{1,200}>$`)
+)
 
 var publicTariffSubject = regexp.MustCompile(`(?i)\beiep14a\b`)
 
@@ -80,7 +90,7 @@ func publicTrustedReply(message *mail.Message, mailbox, expected string) bool {
 func publicAttachmentPayloads(message *mail.Message, visit func([]byte)) error {
 	total := 0
 	accept := func(data []byte) {
-		if len(data) > attachmentLimit-total {
+		if len(data) > 2*tariffFileLimit-total {
 			return
 		}
 		total += len(data)
@@ -103,12 +113,12 @@ func publicAttachmentPayloads(message *mail.Message, visit func([]byte)) error {
 			}
 			var size uint64
 			for _, f := range z.File {
-				if f.UncompressedSize64 > attachmentLimit-size {
+				if f.UncompressedSize64 > tariffFileLimit || f.UncompressedSize64 > 2*tariffFileLimit-size {
 					return
 				}
 				size += f.UncompressedSize64
 			}
-			if size > uint64(attachmentLimit-total) {
+			if size > uint64(2*tariffFileLimit-total) {
 				return
 			}
 			for _, f := range z.File {
@@ -122,7 +132,7 @@ func publicAttachmentPayloads(message *mail.Message, visit func([]byte)) error {
 				if e != nil {
 					continue
 				}
-				data, e := io.ReadAll(io.LimitReader(r, attachmentLimit+1))
+				data, e := io.ReadAll(io.LimitReader(r, tariffFileLimit+1))
 				r.Close()
 				if e == nil {
 					accept(data)
@@ -198,6 +208,13 @@ func publicMailboxReservations(c *client.Client) (map[string]string, error) {
 		if !ok || date == "" {
 			return nil, fmt.Errorf("invalid reservation date")
 		}
+		if r.Kind == "followup" {
+			state["followup:"+r.Retailer] = date
+			continue
+		}
+		if r.Kind != "" {
+			return nil, fmt.Errorf("invalid reservation kind")
+		}
 		if date > state[r.Retailer] {
 			state[r.Retailer] = date
 		}
@@ -257,7 +274,7 @@ func publicSendDue(c *client.Client, contacts []mailboxContact, state map[string
 	defer smtpClient.Close()
 	sent := 0
 	for _, contact := range due {
-		reservation, e := json.Marshal(mailboxReservation{contact.Retailer, today})
+		reservation, e := json.Marshal(mailboxReservation{Retailer: contact.Retailer, Date: today})
 		if e != nil {
 			return sent, e
 		}
@@ -288,23 +305,24 @@ func publicSendDue(c *client.Client, contacts []mailboxContact, state map[string
 	return sent, nil
 }
 
-func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, folder string) (int, error) {
+func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, folder string) (int, map[int]publicFollowUpTarget, error) {
+	followUps := map[int]publicFollowUpTarget{}
 	if _, e := c.Select("INBOX", true); e != nil {
-		return 0, e
+		return 0, nil, e
 	}
 	criteria := imap.NewSearchCriteria()
 	criteria.Header.Add("To", mailbox)
 	criteria.Header.Add("Subject", "EIEP14A")
-	criteria.Smaller = 2*attachmentLimit + 1
+	criteria.Smaller = 2*tariffFileLimit + 1
 	uids, e := c.UidSearch(criteria)
 	if e != nil {
-		return 0, e
+		return 0, nil, e
 	}
 	allowed := map[string]int{}
 	for i, contact := range contacts {
 		d := addressDomain(contact.Email)
 		if _, exists := allowed[d]; exists {
-			return 0, fmt.Errorf("ambiguous retailer domain")
+			return 0, nil, fmt.Errorf("ambiguous retailer domain")
 		}
 		allowed[d] = i
 	}
@@ -314,9 +332,9 @@ func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, 
 	for _, uid := range uids {
 		data, size, e := publicIMAPFetch(c, uid, header, 1<<20)
 		if e != nil {
-			return count, e
+			return count, nil, e
 		}
-		if size > 2*attachmentLimit {
+		if size > 2*tariffFileLimit {
 			continue
 		}
 		msg, e := mail.ReadMessage(bytes.NewReader(data))
@@ -328,11 +346,11 @@ func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, 
 		if !ok || !publicTrustedReply(msg, mailbox, domain) {
 			continue
 		}
-		data, size, e = publicIMAPFetch(c, uid, full, 2*attachmentLimit)
+		data, size, e = publicIMAPFetch(c, uid, full, 2*tariffFileLimit)
 		if e != nil {
-			return count, e
+			return count, nil, e
 		}
-		if size > 2*attachmentLimit {
+		if size > 2*tariffFileLimit {
 			continue
 		}
 		msg, e = mail.ReadMessage(bytes.NewReader(data))
@@ -340,6 +358,7 @@ func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, 
 			continue
 		}
 		var archiveErr error
+		archived := 0
 		e = publicAttachmentPayloads(msg, func(data []byte) {
 			if archiveErr != nil {
 				return
@@ -348,16 +367,126 @@ func publicCollectMailbox(c *client.Client, contacts []mailboxContact, mailbox, 
 			archiveErr = writePrivateAtomic(filepath.Join(folder, name), data)
 			if archiveErr == nil {
 				count++
+				archived++
 			}
 		})
 		if archiveErr != nil {
-			return count, archiveErr
+			return count, nil, archiveErr
 		}
 		if e != nil {
 			continue
 		}
+		if archived == 0 {
+			if again, e := mail.ReadMessage(bytes.NewReader(data)); e == nil {
+				if target, ok := publicFollowUpFor(again); ok {
+					followUps[i] = target
+				}
+			}
+		}
 	}
-	return count, nil
+	return count, followUps, nil
+}
+
+type publicFollowUpTarget struct {
+	Subject, MessageID string
+}
+
+func publicAutomated(h mail.Header) bool {
+	if v := strings.ToLower(strings.TrimSpace(h.Get("Auto-Submitted"))); v != "" && v != "no" {
+		return true
+	}
+	switch strings.ToLower(strings.TrimSpace(h.Get("Precedence"))) {
+	case "bulk", "junk", "auto_reply", "list":
+		return true
+	}
+	return h.Get("X-Autoreply") != "" || h.Get("X-Autorespond") != "" || h.Get("List-Id") != ""
+}
+
+// publicFollowUpFor reports whether a trusted reply without tariff data asks
+// for an address or ICP. Only the retailer's own text is examined; quoted
+// copies of our request are removed first.
+func publicFollowUpFor(msg *mail.Message) (publicFollowUpTarget, bool) {
+	if publicAutomated(msg.Header) {
+		return publicFollowUpTarget{}, false
+	}
+	id := strings.TrimSpace(msg.Header.Get("Message-ID"))
+	if !messageIDValue.MatchString(id) {
+		return publicFollowUpTarget{}, false
+	}
+	var text strings.Builder
+	if walkMail(msg.Header, msg.Body, func(part mailPart) {
+		if !part.attachment && part.kind == "text/plain" && text.Len() < 1<<16 {
+			text.Write(part.body)
+			text.WriteByte('\n')
+		}
+	}, 0) != nil {
+		return publicFollowUpTarget{}, false
+	}
+	own := text.String()
+	if loc := quotedMarker.FindStringIndex(own); loc != nil {
+		own = own[:loc[0]]
+	}
+	if !locationRequest.MatchString(own) {
+		return publicFollowUpTarget{}, false
+	}
+	subject := strings.NewReplacer("\r", " ", "\n", " ").Replace(decodedHeader(msg.Header.Get("Subject")))
+	return publicFollowUpTarget{Subject: subject, MessageID: id}, true
+}
+
+// publicSendFollowUps replies once per retailer, to the registry address only.
+func publicSendFollowUps(c *client.Client, contacts []mailboxContact, targets map[int]publicFollowUpTarget, state map[string]string, host, mailbox, password string) (int, error) {
+	if os.Getenv("TARIFF_SEND_ENABLED") != "true" || len(targets) == 0 {
+		return 0, nil
+	}
+	today := time.Now().In(nz).Format("2006-01-02")
+	var smtpClient *smtp.Client
+	sent := 0
+	for i, target := range targets {
+		contact := contacts[i]
+		if state["followup:"+contact.Retailer] != "" {
+			continue
+		}
+		if smtpClient == nil {
+			var e error
+			if smtpClient, e = publicSMTP(host, mailbox, password); e != nil {
+				return sent, e
+			}
+			defer smtpClient.Close()
+		}
+		reservation, e := json.Marshal(mailboxReservation{contact.Retailer, today, "followup"})
+		if e != nil {
+			return sent, e
+		}
+		marker := bytes.NewBuffer(append([]byte("Subject: PowerSlop reservation\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n"), reservation...))
+		// Reserve before sending: an uncertain delivery is never retried.
+		if e = c.Append(tariffMailboxState, nil, time.Now(), marker); e != nil {
+			return sent, e
+		}
+		state["followup:"+contact.Retailer] = today
+		subject := target.Subject
+		if !regexp.MustCompile(`(?i)^re:`).MatchString(subject) {
+			subject = "Re: " + subject
+		}
+		if e = smtpClient.Mail(mailbox); e != nil {
+			return sent, e
+		}
+		if e = smtpClient.Rcpt(contact.Email); e != nil {
+			return sent, e
+		}
+		w, e := smtpClient.Data()
+		if e != nil {
+			return sent, e
+		}
+		message := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\nIn-Reply-To: %s\r\nReferences: %s\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n%s\r\n", mailbox, contact.Email, mime.QEncoding.Encode("utf-8", subject), target.MessageID, target.MessageID, time.Now().Format(time.RFC1123Z), tariffFollowUpBody)
+		if _, e = io.WriteString(w, message); e != nil {
+			return sent, e
+		}
+		if e = w.Close(); e != nil {
+			return sent, e
+		}
+		sent++
+	}
+	return sent, nil
 }
 
 func runPublicTariffMailbox(output string) error {
@@ -404,7 +533,11 @@ func runPublicTariffMailbox(output string) error {
 	if e != nil {
 		return e
 	}
-	count, e := publicCollectMailbox(c, contacts, mailbox, folder)
+	count, followUps, e := publicCollectMailbox(c, contacts, mailbox, folder)
+	if e != nil {
+		return e
+	}
+	followed, e := publicSendFollowUps(c, contacts, followUps, state, host, mailbox, password)
 	if e != nil {
 		return e
 	}
@@ -425,6 +558,6 @@ func runPublicTariffMailbox(output string) error {
 			return fmt.Errorf("private material in output")
 		}
 	}
-	fmt.Printf("Requests submitted: %d; candidate attachments: %d\n", sent, count)
+	fmt.Printf("Requests submitted: %d; follow-ups sent: %d; candidate attachments: %d\n", sent, followed, count)
 	return nil
 }

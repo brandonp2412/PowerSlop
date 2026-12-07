@@ -434,8 +434,14 @@ func factRow(r []any) (publicFact, bool) {
 
 // Only explicitly reviewed historical URLs may be migrated; all other fields
 // and all current output remain subject to the strict manifest.
+var pipelineReplacedURLs = map[string]string{
+	"terms-7":        "https://octopusenergy.nz/plans",
+	"stack":          "https://cnergy.co.nz/",
+	"snapshot-stack": "https://cnergy.co.nz/",
+}
+
 func pipelineSourceURLValid(s publicSource, value string, legacy bool) bool {
-	return value == s.URL || (legacy && s.ID == "terms-7" && value == "https://octopusenergy.nz/plans")
+	return value == s.URL || (legacy && value != "" && value == pipelineReplacedURLs[s.ID])
 }
 
 func verifyPipeline(path string, legacy bool) error {
@@ -519,7 +525,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		providers[name] = n
 	}
 	for k := range pipelineContacts {
-		if _, ok := providers[k]; !ok && !(legacy && k == "Orange Services") {
+		if _, ok := providers[k]; !ok && !legacy {
 			return invalid
 		}
 	}
@@ -856,8 +862,10 @@ func pipelineMerge(emailPath, scrapePath, previous, output, backfill string) err
 	}
 	old.Close()
 	// Preserve verified facts and history, but do not claim a changed URL was refreshed.
-	if _, e = tx.Exec("update website_sources set url=?,status='source-unavailable-or-changed' where source_id=? and url=?", pipelineSources["terms-7"].URL, "terms-7", "https://octopusenergy.nz/plans"); e != nil {
-		return e
+	for id, replaced := range pipelineReplacedURLs {
+		if _, e = tx.Exec("update website_sources set url=?,status='source-unavailable-or-changed' where source_id=? and url=?", pipelineSources[id].URL, id, replaced); e != nil {
+			return e
+		}
 	}
 	for name := range pipelineContacts {
 		if _, e = tx.Exec("insert or ignore into providers values(?,?,?,?)", name, "awaiting-valid-data", "", 0); e != nil {
@@ -1163,10 +1171,10 @@ func pipelineQuality(db *sql.DB) (map[string]any, error) {
 		k := emailCoverageGroup(name, r)
 		g := groups[k]
 		g.name = name
-		if rowStr(r, 8) == "F" && rowStr(r, 9) == "Day" && publicEnum(rowStr(r, 10), "I", "B", "") {
+		if rowStr(r, 8) == "F" && rowStr(r, 9) == "Day" && publicEnum(rowStr(r, 10), "X", "B", "") {
 			g.daily = true
 		}
-		if rowStr(r, 8) == "V" && rowStr(r, 9) == "kWh" && rowStr(r, 10) == "I" {
+		if rowStr(r, 8) == "V" && rowStr(r, 9) == "kWh" && publicEnum(rowStr(r, 10), "X", "B", "") {
 			g.usage = true
 		}
 		groups[k] = g

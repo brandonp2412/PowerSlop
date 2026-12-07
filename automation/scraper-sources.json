@@ -194,7 +194,7 @@
   {
     "id": "stack",
     "retailer": "Stack Energy",
-    "url": "https://cnergy.co.nz/",
+    "url": "https://app.cnergy.co.nz/quote",
     "scope": "catalogue-only"
   },
   {
@@ -404,7 +404,7 @@
   {
     "id": "snapshot-stack",
     "retailer": "Stack Energy",
-    "url": "https://cnergy.co.nz/",
+    "url": "https://app.cnergy.co.nz/quote",
     "scope": "sampled-connection-rate",
     "snapshot_only": true
   },

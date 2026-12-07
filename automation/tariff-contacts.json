@@ -88,5 +88,50 @@
     "retailer": "Orange Services",
     "email": "info@smartorange.co.nz",
     "initialRequestDate": ""
+  },
+  {
+    "retailer": "Contact Energy",
+    "email": "help@contactenergy.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Powershop",
+    "email": "hello@team.powershop.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Mercury",
+    "email": "service@mercury.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Genesis Energy",
+    "email": "info@genesisenergy.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Meridian Energy",
+    "email": "hello@meridianenergy.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Electric Kiwi",
+    "email": "info@electrickiwi.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Octopus Energy",
+    "email": "kiaora@octopusenergy.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Ecotricity",
+    "email": "bring.change@ecotricity.co.nz",
+    "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Nova Energy",
+    "email": "info@novaenergy.co.nz",
+    "initialRequestDate": "2026-12-01"
   }
 ]

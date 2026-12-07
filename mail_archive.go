@@ -25,6 +25,10 @@ import (
 
 const attachmentLimit = 32 << 20
 
+// EIEP14A files expand every plan by network and register; Meridian's are over
+// 100 MiB unzipped.
+const tariffFileLimit = 256 << 20
+
 func notmuchFiles(config, query string) ([]string, error) {
 	out, err := exec.Command("notmuch", "--config="+config, "search", "--format=text0", "--output=files", query).Output()
 	if err != nil {
@@ -84,11 +88,11 @@ func walkMail(header mail.Header, body io.Reader, visit func(mailPart), depth in
 	case "quoted-printable":
 		body = quotedprintable.NewReader(body)
 	}
-	data, err := io.ReadAll(io.LimitReader(body, attachmentLimit+1))
+	data, err := io.ReadAll(io.LimitReader(body, tariffFileLimit+1))
 	if err != nil {
 		return err
 	}
-	if len(data) <= attachmentLimit {
+	if len(data) <= tariffFileLimit {
 		name := fields["filename"]
 		if name == "" {
 			name = params["name"]
@@ -159,7 +163,7 @@ func archivePayloads(part mailPart, visit func(string, []byte)) {
 		return
 	}
 	for _, entry := range reader.File {
-		if entry.FileInfo().IsDir() || entry.UncompressedSize64 > attachmentLimit {
+		if entry.FileInfo().IsDir() || entry.UncompressedSize64 > tariffFileLimit {
 			continue
 		}
 		switch strings.ToLower(filepath.Ext(entry.Name)) {
@@ -171,9 +175,9 @@ func archivePayloads(part mailPart, visit func(string, []byte)) {
 		if err != nil {
 			continue
 		}
-		data, err := io.ReadAll(io.LimitReader(file, attachmentLimit+1))
+		data, err := io.ReadAll(io.LimitReader(file, tariffFileLimit+1))
 		file.Close()
-		if err == nil && len(data) <= attachmentLimit {
+		if err == nil && len(data) <= tariffFileLimit {
 			visit(entry.Name, data)
 		}
 	}
@@ -220,7 +224,7 @@ func archiveIncoming(root string) error {
 		if path == "" {
 			continue
 		}
-		data, err := readMail(path, 2*attachmentLimit)
+		data, err := readMail(path, 2*tariffFileLimit)
 		if err != nil {
 			return err
 		}
@@ -380,7 +384,7 @@ func billsFromMail() ([]Bill, error) {
 		if path == "" {
 			continue
 		}
-		data, err := readMail(path, 2*attachmentLimit)
+		data, err := readMail(path, 2*tariffFileLimit)
 		if err != nil {
 			return nil, err
 		}

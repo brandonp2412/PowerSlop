@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"database/sql"
 	_ "embed"
@@ -23,6 +24,35 @@ type publicContact struct {
 type publicSnapshot struct {
 	revision catalogueRevision
 	hash     string
+	json     bool
+}
+
+// One retailer can send a separate file for each of its trader codes.
+type publicSnapshotKey struct {
+	contact int
+	sender  string
+}
+
+var publicUnits = []string{"Day", "kWh", "kW", "kVA", "kVAr", "QTYDAYS", "CENTSDAYS", "WDAYS", "kVAkm"}
+
+func publicUnit(s string) (string, bool) {
+	for _, unit := range publicUnits {
+		if strings.EqualFold(s, unit) {
+			return unit, true
+		}
+	}
+	return "", false
+}
+
+// Drops tokens with no hours (Mercury sends "WE" and "D-0" among valid registers).
+func publicRegisterTokens(s string) string {
+	var keep []string
+	for _, token := range strings.Fields(s) {
+		if strings.Contains(token, "-") && !strings.HasSuffix(token, "-0") {
+			keep = append(keep, token)
+		}
+	}
+	return strings.Join(keep, " ")
 }
 
 var publicFile = regexp.MustCompile(`^([0-9]+)-([a-f0-9]{64})\.eiep$`)
@@ -35,12 +65,18 @@ var publicCodes = func() map[string][]string {
 	if err := json.Unmarshal(publicCodeJSON, &codes); err != nil {
 		panic("invalid public code registry")
 	}
+	// A register is a content code and its hours of availability, e.g. UN-24.
+	for _, content := range codes["register_content"] {
+		for hours := 1; hours <= 24; hours++ {
+			codes["register"] = append(codes["register"], fmt.Sprintf("%s-%d", content, hours))
+		}
+	}
 	return codes
 }()
 
 func publicAllowedTokens(s, field string) (string, bool) {
 	fields := strings.Fields(s)
-	if len(fields) > 100 {
+	if len(fields) > 200 {
 		return "", false
 	}
 	seen := map[string]bool{}
@@ -114,9 +150,9 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 	if e = json.Unmarshal(b, &contacts); e != nil {
 		return e
 	}
-	snapshots := make(map[int]publicSnapshot)
-	conflicts := map[int]bool{}
-	partial := map[int]time.Time{}
+	snapshots := make(map[publicSnapshotKey]publicSnapshot)
+	conflicts := map[publicSnapshotKey]bool{}
+	partial := map[publicSnapshotKey]time.Time{}
 	entries, e := os.ReadDir(input)
 	if e != nil {
 		return e
@@ -131,7 +167,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 			continue
 		}
 		info, e := entry.Info()
-		if e != nil || !info.Mode().IsRegular() || info.Size() > 32<<20 {
+		if e != nil || !info.Mode().IsRegular() || info.Size() > tariffFileLimit {
 			continue
 		}
 		data, e := os.ReadFile(filepath.Join(input, entry.Name()))
@@ -142,23 +178,28 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 		if e != nil {
 			continue
 		}
-		r.Retailers, e = readTariffs(data)
+		r.Retailers, e = readPublicTariffs(data)
 		if e != nil || len(r.Retailers) == 0 {
 			continue
 		}
+		key := publicSnapshotKey{i, r.Sender}
 		if r.Status == "X" {
-			if r.Run.After(partial[i]) {
-				partial[i] = r.Run
+			if r.Run.After(partial[key]) {
+				partial[key] = r.Run
 			}
 			continue
 		}
-		old, ok := snapshots[i]
-		if ok && r.Run.Equal(old.revision.Run) && match[2] != old.hash {
-			conflicts[i] = true
-		}
-		if !ok || r.Run.After(old.revision.Run) {
-			snapshots[i] = publicSnapshot{r, match[2]}
-			conflicts[i] = false
+		next := publicSnapshot{r, match[2], bytes.HasPrefix(bytes.TrimSpace(data), []byte("{"))}
+		old, ok := snapshots[key]
+		switch {
+		case !ok || r.Run.After(old.revision.Run):
+			snapshots[key], conflicts[key] = next, false
+		case !r.Run.Equal(old.revision.Run) || next.hash == old.hash:
+		case next.json == old.json:
+			conflicts[key] = true
+		case next.json:
+			// The CSV and JSON copies of one run are not a conflict.
+			snapshots[key] = next
 		}
 	}
 	if _, err := os.Stat(output); !os.IsNotExist(err) {
@@ -185,19 +226,34 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 	}
 	for i, c := range contacts {
 		status, sourceDate, count := "awaiting-valid-data", "", 0
-		if snap, ok := snapshots[i]; ok {
-			sourceDate = snap.revision.Run.UTC().Format("2006-01-02")
-			if _, ok := publicDate(sourceDate); !ok {
-				sourceDate = ""
-				conflicts[i] = true
+		var keys []publicSnapshotKey
+		for key := range snapshots {
+			if key.contact == i {
+				keys = append(keys, key)
 			}
-			if conflicts[i] || !partial[i].Before(snap.revision.Run) && !partial[i].IsZero() {
+		}
+		sort.Slice(keys, func(a, b int) bool { return keys[a].sender < keys[b].sender })
+		review := false
+		var retailers []*RawRetailer
+		for _, key := range keys {
+			snap := snapshots[key]
+			date := snap.revision.Run.UTC().Format("2006-01-02")
+			if _, ok := publicDate(date); !ok {
+				review = true
+				continue
+			}
+			sourceDate = max(sourceDate, date)
+			review = review || conflicts[key] || !partial[key].IsZero() && !partial[key].Before(snap.revision.Run)
+			retailers = append(retailers, snap.revision.Retailers...)
+		}
+		if len(keys) > 0 {
+			if review {
 				status = "revision-needs-review"
 			} else {
 				status = "validated-components"
-				for ri, rt := range snap.revision.Retailers {
+				for ri, rt := range retailers {
 					for pi, plan := range rt.Plans {
-						if !publicEnum(strings.ToLower(strings.TrimSpace(plan.Customer)), "residential", "general domestic", "domestic") {
+						if !publicEnum(strings.ToLower(strings.TrimSpace(plan.Customer)), "residential", "residential customers", "general domestic", "domestic") {
 							continue
 						}
 						start, a := publicDate(plan.Start)
@@ -208,14 +264,15 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 						}
 						for ti, tariff := range plan.Rates {
 							typ, ok := rt.Types[tariff.Type]
-							if !ok || !publicEnum(typ.Kind, "F", "V") || !publicEnum(typ.Unit, "Day", "kWh", "kW", "kVA", "kVAr", "QTYDAYS", "CENTSDAYS", "WDAYS", "kVAkm") || !publicEnum(typ.Flow, "I", "X", "B", "") {
+							unit, known := publicUnit(typ.Unit)
+							if !ok || !known || typ.Kind == "F" && unit == "kWh" || !publicEnum(typ.Kind, "F", "V") || !publicEnum(typ.Flow, "I", "X", "B", "") {
 								continue
 							}
 							rate, err := strconv.ParseFloat(tariff.Rate, 64)
 							if err != nil || math.IsNaN(rate) || math.IsInf(rate, 0) || math.Abs(rate) > 1000 || math.Abs(rate*100000000-math.Round(rate*100000000)) > 0.001 {
 								continue
 							}
-							register, ok := publicAllowedTokens(typ.Register, "register")
+							register, ok := publicAllowedTokens(publicRegisterTokens(typ.Register), "register")
 							if !ok {
 								continue
 							}
@@ -267,7 +324,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 								}
 
 								conditions := strings.TrimSpace(plan.Attr+plan.CustomerAttr+tariff.Attr+typ.Attr) != ""
-								_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), fmt.Sprintf("t%d-%d-%d", ri, pi, ti), n[0], start, end, closeDate, plan.Low, typ.Kind, typ.Unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
+								_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), fmt.Sprintf("t%d-%d-%d", ri, pi, ti), n[0], start, end, closeDate, plan.Low, typ.Kind, unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
 								if e != nil {
 									return e
 								}
