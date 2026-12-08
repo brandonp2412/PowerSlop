@@ -125,10 +125,11 @@ const pageLinks = async (page) =>
         .filter((x) => x.href.startsWith("https://")),
     );
 
-const extractPdf = async (bytes) => {
+// Raw order keeps table rows together; Telnet's policy parser reads the default.
+const extractPdf = async (bytes, mode = "raw-text") => {
   const p = spawnSync(
     fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
-    ["pdf-text", "text"],
+    ["pdf-text", mode],
     { input: bytes, encoding: "utf8", timeout: 30000, maxBuffer: 5000000 },
   );
   if (p.status !== 0) {
@@ -137,7 +138,7 @@ const extractPdf = async (bytes) => {
   return p.stdout;
 };
 
-const pdfText = async (page, url) => {
+const pdfText = async (page, url, mode) => {
   const u = new URL(url);
   if (u.protocol !== "https:") {
     throw Error("Non-HTTPS document refused");
@@ -149,7 +150,7 @@ const pdfText = async (page, url) => {
       "Official PDF unavailable: " + r.status() + " " + type + " " + url,
     );
   }
-  return extractPdf(await r.body());
+  return extractPdf(await r.body(), mode);
 };
 
 const rateSources = Object.fromEntries(
@@ -240,13 +241,17 @@ try {
           return page.evaluate(() => document.body.innerText);
         })();
       } catch (error) {
-        const observed = await page
-          .evaluate(() => ({
+        // A frozen page never answers evaluate, which has no timeout of its own.
+        const observed = await Promise.race([
+          page.evaluate(() => ({
             url: location.href,
             title: document.title,
             text: document.body?.innerText ?? "",
-          }))
-          .catch(() => ({ url: "", title: "", text: "" }));
+          })),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(Error("page frozen")), 5000),
+          ),
+        ]).catch(() => ({ url: page.url(), title: "", text: "" }));
         if (/powercompare\.co\.nz/.test(observed.url)) {
           powerCompareUnavailable = `Patchright could not read the expected estimated-price disclosure on Power Compare (HTTP ${powerCompareHTTPStatus ?? "unknown"}; page title=${observed.title || "blank"}). This refresh omits the secondary reference.`;
         } else {
@@ -1169,10 +1174,12 @@ try {
       const termsText = await pdfText(
         page,
         assignedPublicSources["Telnet Energy"][2],
+        "text",
       );
       const consumerPolicy = await pdfText(
         page,
         assignedPublicSources["Telnet Energy"][3],
+        "text",
       );
       const accountResponse = await page.request.get(
         "https://energy.telnetnz.co.nz/api/account",

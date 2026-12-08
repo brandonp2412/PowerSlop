@@ -277,13 +277,14 @@ func archiveIncoming(root string) error {
 	return nil
 }
 
-func pdfText(data []byte, layout bool) (string, error) {
+// pdfText runs pdftotext. mode is "-layout", "-raw" or empty for its default.
+func pdfText(data []byte, mode string) (string, error) {
 	if !bytes.HasPrefix(data, []byte("%PDF-")) || len(data) > attachmentLimit {
 		return "", fmt.Errorf("unexpected PDF input")
 	}
 	args := []string{"-enc", "UTF-8"}
-	if layout {
-		args = append(args, "-layout")
+	if mode != "" {
+		args = append(args, mode)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
@@ -298,18 +299,24 @@ func pdfText(data []byte, layout bool) (string, error) {
 
 func runPDFText(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("provide PDF output mode: text, flat or pages")
+		return fmt.Errorf("provide PDF output mode: text, flat or pages, optionally prefixed raw-")
 	}
 	data, err := io.ReadAll(io.LimitReader(os.Stdin, attachmentLimit+1))
 	if err != nil {
 		return err
 	}
-	text, err := pdfText(data, false)
+	// Table rows stay on one line in raw order, whatever the Poppler version.
+	kind, raw := strings.CutPrefix(args[0], "raw-")
+	mode := ""
+	if raw {
+		mode = "-raw"
+	}
+	text, err := pdfText(data, mode)
 	if err != nil {
 		return err
 	}
 	pages := strings.Split(strings.TrimSuffix(text, "\f"), "\f")
-	switch args[0] {
+	switch kind {
 	case "pages":
 		return json.NewEncoder(os.Stdout).Encode(pages)
 	case "flat":
@@ -396,7 +403,7 @@ func billsFromMail() ([]Bill, error) {
 			if part.kind != "application/pdf" {
 				return
 			}
-			text, err := pdfText(part.body, true)
+			text, err := pdfText(part.body, "-layout")
 			if err == nil {
 				bill, parseErr := parseBill(part.body, text)
 				if parseErr == nil {

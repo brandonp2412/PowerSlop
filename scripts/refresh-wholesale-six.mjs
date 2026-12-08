@@ -360,7 +360,7 @@ try {
       }
       const pdf = spawnSync(
         fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
-        ["pdf-text", "pages"],
+        ["pdf-text", "raw-pages"],
         {
           input: await response.body(),
           encoding: "utf8",

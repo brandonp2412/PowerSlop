@@ -290,7 +290,7 @@ func refreshPowershopCard(root, source string) error {
 	if err != nil || len(pdf) > 5_000_000 {
 		return fmt.Errorf("invalid ratecard PDF")
 	}
-	text, err := pdfText(pdf, true)
+	text, err := pdfText(pdf, "-layout")
 	if err != nil {
 		return err
 	}
