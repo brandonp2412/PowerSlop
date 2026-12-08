@@ -13,7 +13,7 @@ Retailers are asked for tariff files under clause 11.32G of the Electricity Indu
 - Genesis Energy and Ecotricity did not supply tariff data by the deadline.
 - Mercury supplied a file that gives two prices for the same dates.
 
-Public estimates are not quotes for your address. A self-hosted copy set up with your own ICP can collect address-specific quotes from the retailers whose quote tools it supports.
+Public estimates are not quotes for your address. A self-hosted copy set up with your own ICP can collect address-specific quotes from the retailers whose quote tools it supports. A retailer's tool can be down or not recognise an address. Self-hosting also needs `pdftotext` (Poppler).
 
 Go CLI: `go build -o bin/powerslop .`
 
