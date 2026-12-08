@@ -85,7 +85,10 @@ if [[ -f data/enable-meter-api ]]; then
     echo 'Portal data unavailable; existing meter history retained' >&2
   fi
 fi
-POWERSLOP_CDP="$public_cdp" timeout 120 node scripts/refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
+# The rate card is matched against the account's own Powershop agreement.
+if grep -qiE '"CurrentRetailer": *"Powershop"' data/household.json; then
+  POWERSLOP_CDP="$public_cdp" timeout 120 node scripts/refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
+fi
 out=$(mktemp reports/.report.XXXXXX)
 ./bin/powerslop report > "$out"
 mv "$out" reports/latest.md
