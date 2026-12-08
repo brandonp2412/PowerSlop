@@ -125,7 +125,7 @@ func readElectricKiwiCSV(data []byte) (catalogueRevision, error) {
 			continue
 		}
 		if family == "SS" {
-			title += " (needs their broadband or mobile; free Sundays for 12 months)"
+			title += " (needs broadband or mobile, free Sundays)"
 		}
 		rt.Regions[region] = &TariffRegion{Networks: [][]string{{network, "", category, ""}}}
 		plan := &RawPlan{Name: title, Start: get("start_date"), Close: get("close_date"), Low: get("low_user"), Customer: "Residential", Attr: "terms"}

@@ -25,7 +25,7 @@ func TestElectricKiwiCSVAppliesPublishedHours(t *testing.T) {
 	data := []byte(`"id_ek_pricing_plan","pricing_plan_name","pricing_plan_desc","low_user","start_date","close_date","fixed_charges_value","variable_charge_flat","variable_charge_peak","variable_charge_off_peak","variable_charge_off_peak_shoulder","variable_charge_off_peak_night"
 "1","E - VECT - ARHSU - UN","Everyday","N","2026-08-12","","1.8","","0.4","0.4","",""
 "2","MM - VECT - ARHSU - UN","MoveMaster","N","2026-08-19","","2.1","","0.4","","0.3","0.1"
-"3","SS - VECT - ARHSU - UN","Sunday Saver","N","2026-06-02","","2.7","","0.3","0.27","",""
+"3","SS - VECT - ARHSU - UN","Sunday Saver All Inclusive Residential (Standard User)","N","2026-06-02","","2.7","","0.3","0.27","",""
 "4","SH - VECT - ARHSU - UN","Half Price","N","2026-06-02","","2.7","","0.3","0.27","",""
 "5","E - VECT - ABSH - UN","Everyday General","N","2026-07-14","","3.2","","0.2","0.2","",""
 `)
@@ -34,6 +34,9 @@ func TestElectricKiwiCSVAppliesPublishedHours(t *testing.T) {
 		t.Fatalf("%v %+v", e, r)
 	}
 	rt := r.Retailers[0]
+	if name, ok := publicPlanName(rt.Plans[2].Name); !ok {
+		t.Fatal("unpublishable name", name)
+	}
 	// Every half hour of the week has exactly one price in each timed plan.
 	for _, p := range rt.Plans[1:] {
 		covered := map[string]int{}

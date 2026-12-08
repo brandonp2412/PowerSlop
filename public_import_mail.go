@@ -135,17 +135,25 @@ func importLocalMail(mailbox, previous, output string) error {
 	return nil
 }
 
-// tariffDigest identifies the emailed rates in a dataset, ignoring bookkeeping.
+// tariffDigest identifies the emailed rates and plan names in a dataset,
+// ignoring bookkeeping.
 func tariffDigest(path string) (string, error) {
 	db, e := pipelineReadDB(path)
 	if e != nil {
 		return "", e
 	}
 	defer db.Close()
-	rows, e := pipelineRows(db, "select * from tariff_rates order by retailer,tariff_key,network,nsp,price_category,loss_category,valid_from,rate")
-	if e != nil {
-		return "", e
+	var all []any
+	for _, query := range []string{
+		"select * from tariff_rates order by retailer,tariff_key,network,nsp,price_category,loss_category,valid_from,rate",
+		"select * from plans order by 1,2,3",
+	} {
+		rows, e := pipelineRows(db, query)
+		if e != nil {
+			return "", e
+		}
+		all = append(all, rows)
 	}
-	b, e := json.Marshal(rows)
+	b, e := json.Marshal(all)
 	return publicID(string(b)), e
 }
