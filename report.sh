@@ -18,7 +18,12 @@ cleanup() {
     kill "$browser_pid" 2>/dev/null || true
     wait "$browser_pid" 2>/dev/null || true
   fi
-  if [[ -n "$browser_profile" ]]; then rm -rf -- "$browser_profile"; fi
+  # Brave's child processes can still be writing just after the parent exits. A
+  # leftover temporary profile must not fail a finished report.
+  if [[ -n "$browser_profile" ]]; then
+    rm -rf -- "$browser_profile" 2>/dev/null ||
+      { sleep 2; rm -rf -- "$browser_profile" || true; }
+  fi
   if [[ -n "$out" ]]; then rm -f -- "$out"; fi
 }
 trap cleanup EXIT
