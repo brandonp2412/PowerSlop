@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { readFile, stat } from "node:fs/promises";
 import {
+  onboardingAdapter,
   prepareOnboarding,
   submitOnboarding,
 } from "./providers/onboarding.mjs";
@@ -66,9 +67,16 @@ try {
   const page = await context.newPage();
   if (mode === "--prepare") {
     // Only the explicitly authorised mode can submit an application.
-    await page.route("**/*", (route) =>
-      route.request().method() === "GET" ? route.continue() : route.abort(),
-    );
+    // Besides reads, allow only the lookups the adapter names.
+    const { lookups } = onboardingAdapter(providerId);
+    await page.route("**/*", (route) => {
+      const request = route.request();
+      return request.method() === "GET" ||
+        request.method() === "OPTIONS" ||
+        lookups?.test(new URL(request.url()).pathname)
+        ? route.continue()
+        : route.abort();
+    });
     await prepareOnboarding(page, providerId, customer);
     console.log(
       "Review the prepared application in the private browser window. Press Enter to close.",

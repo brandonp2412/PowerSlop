@@ -1,8 +1,11 @@
 // Provider onboarding is independent of pricing, supply confirmation and payment.
 import { requireCapability } from "./automation-policy.mjs";
 import { localEnergyOnboarding } from "./local-energy-onboarding.mjs";
+import { stackOnboarding } from "./stack-onboarding.mjs";
 
-const adapters = new Map([[localEnergyOnboarding.id, localEnergyOnboarding]]);
+const adapters = new Map(
+  [localEnergyOnboarding, stackOnboarding].map((a) => [a.id, a]),
+);
 
 export function onboardingProviders() {
   return [...adapters.keys()];

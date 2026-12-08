@@ -10,6 +10,14 @@ export function retailers(d){
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
+// Characters 11-12 of an ICP name the distributor that created it. Checked
+// against the Electricity Authority meter lookup; other codes stay unselected.
+export function networkFromICP(icp){
+ const match=/^\d{10}(LC|UN)[0-9A-F]{3}$/i.exec(String(icp).trim());
+ return match?{LC:'VECT',UN:'UNET'}[match[1].toUpperCase()]:'';
+}
+// A typical household, used until the visitor enters their own figure.
+export const typicalAnnualKWh=8000;
 const nzClock = new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const stampPattern=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::00(?:\.000)?)?(?:Z|[+-]\d{2}:\d{2})$/;

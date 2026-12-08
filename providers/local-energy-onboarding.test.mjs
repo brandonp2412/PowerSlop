@@ -22,7 +22,7 @@ const sample = {
 };
 
 test("generic adapter lookup and strict validation", () => {
-  assert.deepEqual(onboardingProviders(), ["local-energy"]);
+  assert.deepEqual(onboardingProviders(), ["local-energy", "stack-energy"]);
   assert.throws(() => onboardingAdapter("unknown"));
   assert.doesNotThrow(() => validateLocalEnergyApplication(sample));
   for (const patch of [

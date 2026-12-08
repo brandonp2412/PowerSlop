@@ -301,6 +301,15 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 		extra = append(extra, telnet...)
 	}
 	writePublishedRanking(w, d, months, totalKWh, extra...)
+	complete := 0
+	for _, month := range months {
+		if month.full() {
+			complete++
+		}
+	}
+	if err := writeSwitchCheck(w, root, append(publishedCosts(d, months, totalKWh), extra...), complete, today); err != nil {
+		return err
+	}
 	return writeWholesaleReplay(w, root, icp, rows, a, z)
 }
 

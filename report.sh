@@ -43,7 +43,8 @@ if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
     exit 1
   fi
 fi
-./bin/powerslop bills
+# Bills already imported are kept, so a failed import must not stop the report.
+./bin/powerslop bills || echo 'Bill import failed; using bills already imported' >&2
 if ! ./bin/powerslop incoming > reports/incoming-files.txt; then
   echo 'Mailbox scan failed; processing previously archived attachments' >&2
 fi
