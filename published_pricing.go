@@ -372,18 +372,21 @@ func stackPublicRate(root string) (*stackPublishedRate, error) {
 		return nil, err
 	}
 	entry, ok := all["Stack Energy"]
-	if !ok || entry.Status != "scraped" || len(entry.Rates) != 1 || !strings.Contains(entry.Rates[0].TaxBasis, "GST-inclusive") {
+	if !ok || entry.Status != "scraped" || len(entry.Rates) != 1 || !strings.Contains(entry.Rates[0].TaxBasis, "GST-exclusive") {
 		return nil, nil
 	}
 	rate := entry.Rates[0]
 	if rate.DailyUnit != "NZD/day" || rate.VolumeUnit != "NZD/kWh" || !validMarketAmount(rate.Daily) || !validMarketAmount(rate.Volume) {
 		return nil, nil
 	}
+	// C+nergy quotes these rates before GST and before its $0.0019/kWh levy.
+	rate.Daily *= 1.15
+	rate.Volume = (rate.Volume + 0.0019) * 1.15
 	return &rate, nil
 }
 
 // Stack/C+nergy exposes the configured-ICP residential rates through its
-// public RPC. These GST-inclusive rates are a complete displayed daily and
+// public RPC. With GST and levy added they are a complete displayed daily and
 // usage tariff and belong in the same observed-month ranking as rate cards.
 func stackMonthlyCosts(root string, months []observedMonth) ([]publishedCost, error) {
 	rate, err := stackPublicRate(root)
@@ -409,7 +412,7 @@ func stackMonthlyCosts(root string, months []observedMonth) ([]publishedCost, er
 	if count == 0 {
 		return nil, nil
 	}
-	return []publishedCost{{Retailer: "Stack Energy", Name: "C+nergy Residential ICP tariff", Source: source, Monthly: total / float64(count), Basis: "Public configured-ICP GST-inclusive daily and usage rates applied to actual half-hour consumption", Note: "The public rate RPC returned $2.60/day and $0.21/kWh. The response gives no separate effective date or itemised levy. The estimate uses only the charges returned.", Unconditional: true}}, nil
+	return []publishedCost{{Retailer: "Stack Energy", Name: "C+nergy Residential ICP tariff", Source: source, Monthly: total / float64(count), Basis: "Public configured-ICP daily and usage rates, plus GST and EA levy, applied to actual half-hour consumption", Note: "The public rate RPC returned $2.60/day and $0.21/kWh, which C+nergy quotes before GST and its $0.0019/kWh levy. The response gives no effective date.", Unconditional: true}}, nil
 }
 
 // This comparison uses public prices and does not submit applications. Only a

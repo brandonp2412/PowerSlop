@@ -3612,6 +3612,12 @@
     "day"
   ],
   [
+    "snapshot-stack",
+    "Residential ICP pricing plan",
+    "Usage including levy",
+    "kWh"
+  ],
+  [
     "snapshot-tensor",
     "Service fees",
     "After hours on-site reconnection / disconnection (weekdays 4pm-8am + weekends/public holidays)",

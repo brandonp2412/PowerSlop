@@ -45,6 +45,11 @@
     "Pulse Energy": "Pulse Energy Alliance",
     "Adonis Energy": "Gallagher & Co Consultants"
   },
+  "caveats": {
+    "Genesis Energy": "Did not supply tariff data by 8 December 2026",
+    "Ecotricity": "Did not supply tariff data by 8 December 2026",
+    "Mercury": "Its tariff data gives conflicting prices"
+  },
   "unavailable": {
     "Simply Energy": "No generally available residential plans (retailer reply, 4 December 2026)",
     "Tensor NZ": "Not taking new customers or residential plans (retailer reply, 4 December 2026)",

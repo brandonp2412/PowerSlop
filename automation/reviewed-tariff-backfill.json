@@ -5493,24 +5493,24 @@
   },
   {
     "id": "snapshot-stack",
-    "observed_on": "2026-12-04",
+    "observed_on": "2026-12-07",
     "facts": [
       {
         "plan": "Residential ICP pricing plan",
         "component": "Daily charge",
         "unit": "day",
         "amount": 2.6,
-        "gst": "inclusive",
+        "gst": "exclusive",
         "start": null,
         "end": null,
         "days": ""
       },
       {
         "plan": "Residential ICP pricing plan",
-        "component": "Anytime usage",
+        "component": "Usage including levy",
         "unit": "kWh",
-        "amount": 0.21,
-        "gst": "inclusive",
+        "amount": 0.2119,
+        "gst": "exclusive",
         "start": null,
         "end": null,
         "days": ""

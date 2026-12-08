@@ -1902,12 +1902,12 @@ export function parseCnergyPublicRates(payload) {
     Volume: volume,
     DailyUnit: "NZD/day",
     VolumeUnit: "NZD/kWh",
-    TaxBasis: "GST-inclusive per C+nergy residential terms section 7.6",
+    TaxBasis: "GST-exclusive per C+nergy quote",
     EffectiveDate: null,
     OtherMandatoryRecurringCharges:
       "No separate recurring charge fields returned by the public pricing plan RPC.",
     LevyTreatment:
-      "The response has no separate EA levy field. The comparison uses the published plan rates without adding a levy.",
+      "The response has no EA levy field. C+nergy quotes add a $0.0019/kWh levy and GST to these rates.",
   };
 }
 
@@ -1932,7 +1932,7 @@ export function captureStackRates(home, terms, quote, apply, scripts, payload) {
   return {
     ...captured,
     Status: "scraped",
-    Note: "Live residential ICP tariff returned by C+nergy’s public get_public_intake_rates RPC. Its terms say the Pricing Plan sets rates and charges, all available plans are published, and all charges include GST unless otherwise indicated. The public response contains daily and volumetric rates only; no separate levy, effective date or other recurring charge field is returned.",
+    Note: "Live residential ICP tariff returned by C+nergy’s public get_public_intake_rates RPC. The public response contains daily and volumetric rates only. A C+nergy quote for the same rates says they exclude GST and that a $0.0019/kWh EA levy is charged separately.",
     rates: [rate],
     public_rpc: {
       endpoint:
@@ -1943,7 +1943,7 @@ export function captureStackRates(home, terms, quote, apply, scripts, payload) {
       client_key_type:
         "Supabase sb_publishable public client key; extracted from live first-party JS",
     },
-    tax_basis: "GST-inclusive per current residential terms section 7.6",
+    tax_basis: "GST-exclusive per C+nergy quote",
     rate_effective_date: null,
     source_effective_date:
       "Residential terms version 1.2, October 2026; RPC does not return rate effective date.",

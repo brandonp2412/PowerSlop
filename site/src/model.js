@@ -1,4 +1,5 @@
 import {emailEstimates} from './email-estimates.js';
+import {wholesaleEstimates} from './wholesale-estimates.js';
 export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',unavailable:'No residential plans',missing:'No pricing data'};
 export function retailers(d){
  const planNames=new Map((d.plans??[]).map(p=>[p.retailer+'|'+p.plan_key,p.name]));
@@ -10,7 +11,8 @@ export function retailers(d){
   // A retailer's own statement that it has nothing to sell here beats any sample.
   const unavailable=d.registry.unavailable?.[name];
   if(unavailable)return {name,sources,web:[],email:[],level:'unavailable',unavailable,count:0};
-  return {name,sources,web,email,level,count:web.length+email.length};
+  const caveat=d.registry.caveats?.[name];
+  return {name,sources,web,email,level,count:web.length+email.length,...(caveat&&{caveat})};
  });
 }
 // Characters 11-12 of an ICP name the distributor that created it. Checked
@@ -171,17 +173,20 @@ const examplePlans = {
  'snapshot-ecotricity':[/ecoanytime.*standard/i,['Peak usage','Off-peak usage'],'Usage allocation unknown'],
  'snapshot-adonis':[/standard everyday/i,['Peak including levy','Off peak including levy'],'Advertised example; network not established'],
  'billy-pulse-energy':[/power shift plan/i,['Weekdays Peak','Weekdays Off-Peak','Weekdays Night','Weekends Peak','Weekends Off-Peak','Weekends Night'],'Usage allocation unknown'],
- 'snapshot-stack':[/residential icp pricing plan/i,['Anytime usage'],'Sampled connection'],
+ 'snapshot-stack':[/residential icp pricing plan/i,['Usage including levy'],'Sampled connection'],
  'snapshot-octopus':[/octopus flexi.*standard/i,['Peak usage','Off-peak usage','Scheduled usage'],'Usage allocation unknown'],
 };
 export function additionalExamples(rs,kwh,network,userClass,profile=null,schedules=[]){
  if(!Number.isFinite(kwh)||kwh<=0||kwh>365000||!['VECT','UNET'].includes(network))return [];
  const days=profile?.days??365.25;
  const all=estimates(rs,kwh,network,userClass,{profile,includeSampled:true,illustrative:true,schedules}).filter(x=>x.sampled||x.sourceId==='snapshot-powershop'||x.method.includes('assumption'));
- if(userClass==='standard')for(const r of rs)for(const source of r.sources){
+ for(const r of rs)for(const source of r.sources){
   const rule=examplePlans[source.id];if(!rule)continue;
+  // A rule naming the standard plan has a low-user twin; others have none.
+  if(userClass==='low'&&!rule[0].source.includes('standard'))continue;
+  const pattern=userClass==='low'?new RegExp(rule[0].source.replace('standard','low'),'i'):rule[0];
   const groups=new Map();
-  for(const x of r.web.filter(x=>x.source_id===source.id&&rule[0].test(x.plan))){
+  for(const x of r.web.filter(x=>x.source_id===source.id&&pattern.test(x.plan))){
    if(!groups.has(x.plan))groups.set(x.plan,[]);groups.get(x.plan).push(x);
   }
   for(const [plan,rows] of groups){
@@ -194,11 +199,22 @@ export function additionalExamples(rs,kwh,network,userClass,profile=null,schedul
   }
  }
  const supplied=new Set(emailEstimates(rs,schedules,kwh,network,userClass,{profile}).map(x=>x.name));
- return all.filter(x=>!supplied.has(x.name)).sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
+ const found=[...all.filter(x=>!supplied.has(x.name)),...wholesaleEstimates(rs,kwh,network,userClass,{profile})];
+ // Rather than leave a retailer out, show its nearest published price and say so.
+ const priced=new Set([...found,...estimates(rs,kwh,network,userClass,{profile,schedules})].map(x=>x.name));
+ const nearest=(otherNetwork,otherClass,note)=>{
+  const others=[...estimates(rs,kwh,otherNetwork,otherClass,{profile,schedules}),...additionalExamples(rs,kwh,otherNetwork,otherClass,profile,schedules)];
+  for(const x of others)if(!priced.has(x.name))found.push({...x,method:note+'. '+x.method,sampled:true});
+  for(const x of others)priced.add(x.name);
+ };
+ if(userClass==='low')nearest(network,'standard','Standard-user price; no low-user price found');
+ if(network==='UNET')nearest('VECT',userClass,'Price for the other Auckland network');
+ return found.sort((a,b)=>a.name.localeCompare(b.name)||a.annual-b.annual);
 }
 
 // Prefer the selected-network calculation, then the best available illustrative
 // calculation. A midpoint is an explicit estimate, not a claim about actual TOU usage.
+const rank=x=>x.estimate?Number(x.estimate.sourceId==='wholesale'):2;
 export function comparisonRows(rs,result){
  const cost=x=>x.maximum>x.annual?(x.annual+x.maximum)/2:x.annual;
  const order=(a,b)=>Number(!!a.freshness?.stale)-Number(!!b.freshness?.stale)||Number(a.maximum>a.annual)-Number(b.maximum>b.annual)||cost(a)-cost(b);
@@ -206,6 +222,9 @@ export function comparisonRows(rs,result){
   const matched=result.rows.filter(x=>x.name===r.name).sort(order);
   const examples=result.examples.filter(x=>x.name===r.name).sort(order);
   const x=matched[0]??examples[0];
-  return {name:r.name,...(r.unavailable&&{unavailable:r.unavailable}),estimate:x?{...x,cost:cost(x)}:null};
- }).sort((a,b)=>(a.estimate?.cost??Infinity)-(b.estimate?.cost??Infinity)||a.name.localeCompare(b.name));
+  // A caveat about missing tariff data lapses once a usable file arrives.
+  const caveat=x?.sourceId==='email'?undefined:r.caveat;
+  return {name:r.name,...(r.unavailable&&{unavailable:r.unavailable}),...(caveat&&{caveat}),estimate:x?{...x,cost:cost(x)}:null};
+ // Prices that move with the wholesale market are listed after the rest.
+ }).sort((a,b)=>rank(a)-rank(b)||(a.estimate?.cost??Infinity)-(b.estimate?.cost??Infinity)||a.name.localeCompare(b.name));
 }

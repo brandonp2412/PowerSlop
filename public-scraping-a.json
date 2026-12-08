@@ -1753,7 +1753,7 @@
       "https://app.cnergy.co.nz/apply",
       "https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates"
     ],
-    "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
+    "live_validation": "Live configured-ICP C+nergy plan: $2.60/day; $0.21/kWh; GST-exclusive per C+nergy quote, plus its EA levy; public RPC returned one applicable residential plan. Effective date and separate levy are not returned.",
     "adapter": "providers/assigned-public-a.mjs",
     "captured_at": "2026-12-03T20:44:04.556Z",
     "rates": [
@@ -1763,10 +1763,10 @@
         "Volume": 0.21,
         "DailyUnit": "NZD/day",
         "VolumeUnit": "NZD/kWh",
-        "TaxBasis": "GST-inclusive per C+nergy residential terms section 7.6",
+        "TaxBasis": "GST-exclusive per C+nergy quote",
         "EffectiveDate": null,
         "OtherMandatoryRecurringCharges": "No separate recurring charge fields returned by the public pricing plan RPC.",
-        "LevyTreatment": "The response has no separate EA levy field. The comparison uses the published plan rates without adding a levy."
+        "LevyTreatment": "The response has no EA levy field. C+nergy quotes add a $0.0019/kWh levy and GST to these rates."
       }
     ],
     "public_rpc": {
@@ -1776,7 +1776,7 @@
       "lookup": "Exact configured ICP; no ICP retained in output",
       "client_key_type": "Supabase sb_publishable public client key; extracted from live first-party JS"
     },
-    "tax_basis": "GST-inclusive per current residential terms section 7.6",
+    "tax_basis": "GST-exclusive per C+nergy quote",
     "rate_effective_date": null,
     "source_effective_date": "Residential terms version 1.2, October 2026; RPC does not return rate effective date.",
     "pricing_gaps": [

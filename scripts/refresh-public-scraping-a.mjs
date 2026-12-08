@@ -1016,7 +1016,7 @@ try {
     result["Stack Energy"] = publicScrapingEntry(
       "Stack Energy",
       captured,
-      `Live configured-ICP C+nergy plan: $${rate.Daily.toFixed(2)}/day; $${rate.Volume.toFixed(2)}/kWh; GST-inclusive per residential terms v1.2 (October 2026); public RPC returned one applicable residential plan. Effective date and separate levy are not returned.`,
+      `Live configured-ICP C+nergy plan: $${rate.Daily.toFixed(2)}/day; $${rate.Volume.toFixed(2)}/kWh; GST-exclusive per C+nergy quote, plus its EA levy; public RPC returned one applicable residential plan. Effective date and separate levy are not returned.`,
       rateSources["Stack Energy"],
       {
         captured_at: new Date().toISOString(),

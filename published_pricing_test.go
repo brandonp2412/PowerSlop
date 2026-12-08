@@ -11,7 +11,7 @@ import (
 
 func TestStackPublicICPPriceIsInMonthlyComparison(t *testing.T) {
 	root := t.TempDir()
-	if err := os.WriteFile(filepath.Join(root, "public-scraping-a.json"), []byte(`{"Stack Energy":{"status":"scraped","rates":[{"Name":"Residential ICP pricing plan","Daily":2.6,"Volume":0.21,"DailyUnit":"NZD/day","VolumeUnit":"NZD/kWh","TaxBasis":"GST-inclusive"}]}}`), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "public-scraping-a.json"), []byte(`{"Stack Energy":{"status":"scraped","rates":[{"Name":"Residential ICP pricing plan","Daily":2.6,"Volume":0.21,"DailyUnit":"NZD/day","VolumeUnit":"NZD/kWh","TaxBasis":"GST-exclusive"}]}}`), 0600); err != nil {
 		t.Fatal(err)
 	}
 	start, _ := day("2026-01-01")
@@ -24,7 +24,7 @@ func TestStackPublicICPPriceIsInMonthlyComparison(t *testing.T) {
 	if err != nil || len(got) != 1 {
 		t.Fatalf("cost=%+v err=%v", got, err)
 	}
-	if math.Abs(got[0].Monthly-(2.6*31+0.21*1488)) > 1e-8 || !got[0].Unconditional {
+	if math.Abs(got[0].Monthly-1.15*(2.6*31+(0.21+0.0019)*1488)) > 1e-8 || !got[0].Unconditional {
 		t.Fatalf("unexpected stack cost: %+v", got[0])
 	}
 }

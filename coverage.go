@@ -245,7 +245,7 @@ func writeCoverage(w io.Writer, root string, m MarketComparison, b BillBaseline,
 	}
 	if stackRate != nil {
 		exact["stack energy"] = true
-		status["stack energy"] = "Public configured-ICP rates $" + fmt.Sprintf("%.2f/day + $%.2f/kWh", stackRate.Daily, stackRate.Volume) + "; effective date and separate levy are not itemised ([rate API](https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates))"
+		status["stack energy"] = "Public configured-ICP rates $" + fmt.Sprintf("%.2f/day + $%.2f/kWh", stackRate.Daily, stackRate.Volume) + "; including GST and EA levy; effective date not stated ([rate API](https://qgnbvaayrqqwhkiwzmbx.supabase.co/rest/v1/rpc/get_public_intake_rates))"
 	}
 	var ws wholesaleMarket
 	if ok, err := readOptionalJSON(root, "wholesale-six-market.json", &ws); err != nil {

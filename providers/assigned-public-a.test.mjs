@@ -1005,7 +1005,7 @@ test("Stack records failed Jev and Patchright quote preview without submitting l
   );
 });
 
-test("C+nergy public ICP RPC captures full GST-inclusive daily and usage tariff", () => {
+test("C+nergy public ICP RPC captures the daily and usage tariff before GST", () => {
   const scripts = [
     '(0,t.eI)("https://pricing.supabase.co","sb_publishable_publickey123")',
     'o.O.rpc("get_public_intake_rates",{p_type:eS.account_type,p_icp:eF})',
@@ -1029,10 +1029,7 @@ test("C+nergy public ICP RPC captures full GST-inclusive daily and usage tariff"
     fixture,
   );
   assert.equal(result.Status, "scraped");
-  assert.equal(
-    result.rates[0].TaxBasis,
-    "GST-inclusive per C+nergy residential terms section 7.6",
-  );
+  assert.equal(result.rates[0].TaxBasis, "GST-exclusive per C+nergy quote");
   assert.equal(result.rates[0].EffectiveDate, null);
   assert.throws(() => parseCnergyPublicRates([]));
   assert.throws(() => parseCnergyPublicRates([{ daily_rate: 2.6 }]));
