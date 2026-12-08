@@ -155,6 +155,10 @@ func publicDate(s string) (string, bool) {
 
 func publicID(s string) string { return fmt.Sprintf("%x", sha256.Sum256([]byte(s))) }
 
+func publicResidential(group string) bool {
+	return publicEnum(strings.ToLower(strings.TrimSpace(group)), "residential", "residential customers", "general domestic", "domestic", "domestic - residential")
+}
+
 func publicEnum(v string, choices ...string) bool {
 	for _, x := range choices {
 		if v == x {
@@ -279,7 +283,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 				status = "validated-components"
 				for ri, rt := range retailers {
 					for pi, plan := range rt.Plans {
-						if !publicEnum(strings.ToLower(strings.TrimSpace(plan.Customer)), "residential", "residential customers", "general domestic", "domestic") {
+						if !publicResidential(plan.Customer) {
 							continue
 						}
 						start, a := publicDate(plan.Start)

@@ -133,5 +133,25 @@
     "retailer": "Nova Energy",
     "email": "info@novaenergy.co.nz",
     "initialRequestDate": "2026-12-01"
+  },
+  {
+    "retailer": "Pulse Energy Alliance",
+    "email": "customer.care@pulseenergy.co.nz",
+    "initialRequestDate": ""
+  },
+  {
+    "retailer": "Glo-Bug",
+    "email": "helpdesk@globug.co.nz",
+    "initialRequestDate": ""
+  },
+  {
+    "retailer": "Deep Energy",
+    "email": "info@deepenergy.co.nz",
+    "initialRequestDate": ""
+  },
+  {
+    "retailer": "Local Energy",
+    "email": "hello@local.energy",
+    "initialRequestDate": ""
   }
 ]

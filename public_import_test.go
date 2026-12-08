@@ -96,3 +96,11 @@ func TestPublicPlanNamesRejectPrivateText(t *testing.T) {
 		}
 	}
 }
+
+func TestPublicResidentialCustomerGroups(t *testing.T) {
+	for group, want := range map[string]bool{"Residential": true, "Domestic - residential": true, "Business": false, "Domestic - business": false} {
+		if publicResidential(group) != want {
+			t.Fatalf("%q: want %v", group, want)
+		}
+	}
+}
