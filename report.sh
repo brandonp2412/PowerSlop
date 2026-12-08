@@ -30,7 +30,9 @@ trap cleanup EXIT
 if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
   mkdir -p "$HOME/slop/powerslop"
   browser_profile=$(mktemp -d "$HOME/slop/powerslop/refresh-brave.XXXXXX")
+  # The default headless window is small enough to get cut-down page layouts.
   "$POWERSLOP_REFRESH_BRAVE" --headless --no-first-run --disable-dev-shm-usage \
+    --window-size=1920,1080 \
     --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 \
     --user-data-dir="$browser_profile" about:blank > reports/refresh-browser.log 2>&1 &
   browser_pid=$!
