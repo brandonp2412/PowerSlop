@@ -1,5 +1,5 @@
 import {emailEstimates} from './email-estimates.js';
-export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',missing:'No pricing data'};
+export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',unavailable:'No residential plans',missing:'No pricing data'};
 export function retailers(d){
  const planNames=new Map((d.plans??[]).map(p=>[p.retailer+'|'+p.plan_key,p.name]));
  return d.registry.traders.map(name=>{
@@ -7,6 +7,9 @@ export function retailers(d){
   const web=d.websiteRates.filter(r=>sources.some(s=>s.id===r.source_id));
   const email=d.emailRates.filter(r=>(d.registry.aliases[r.retailer]??r.retailer)===name).map(r=>({...r,plan_name:planNames.get(r.retailer+'|'+r.plan_key)}));
   const level=email.length?'email':web.some(r=>['regional-example','regional-list-rate','regional-monthly-ratecard'].includes(sources.find(s=>s.id===r.source_id)?.scope))?'regional':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='sampled-connection-rate')?'sampled':web.some(r=>sources.find(s=>s.id===r.source_id)?.scope==='comparison-source-sample')?'comparison':web.length?'partial':'missing';
+  // A retailer's own statement that it has nothing to sell here beats any sample.
+  const unavailable=d.registry.unavailable?.[name];
+  if(unavailable)return {name,sources,web:[],email:[],level:'unavailable',unavailable,count:0};
   return {name,sources,web,email,level,count:web.length+email.length};
  });
 }
@@ -203,6 +206,6 @@ export function comparisonRows(rs,result){
   const matched=result.rows.filter(x=>x.name===r.name).sort(order);
   const examples=result.examples.filter(x=>x.name===r.name).sort(order);
   const x=matched[0]??examples[0];
-  return {name:r.name,estimate:x?{...x,cost:cost(x)}:null};
+  return {name:r.name,...(r.unavailable&&{unavailable:r.unavailable}),estimate:x?{...x,cost:cost(x)}:null};
  }).sort((a,b)=>(a.estimate?.cost??Infinity)-(b.estimate?.cost??Infinity)||a.name.localeCompare(b.name));
 }

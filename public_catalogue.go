@@ -203,11 +203,7 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 		if e != nil || publicID(string(data)) != match[2] {
 			continue
 		}
-		r, e := catalogueHeader(data)
-		if e != nil {
-			continue
-		}
-		r.Retailers, e = readPublicTariffs(data)
+		r, e := readTariffRevision(data)
 		if e != nil || len(r.Retailers) == 0 {
 			continue
 		}
@@ -292,7 +288,18 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 						if !a || !b || !d || !publicEnum(plan.Low, "", "0", "1", "Y", "N", "Yes", "No", "TRUE", "FALSE") {
 							continue
 						}
+						windows := publicRateWindows(rt, plan)
+						split := publicHasDiscountOption(rt, plan)
 						for ti, tariff := range plan.Rates {
+							from, until := windows[ti].within(start, end)
+							from, a = publicDate(from)
+							until, b = publicDate(until)
+							if !a || !b || until != "" && from > until {
+								continue
+							}
+							if publicBeyondHousehold(rt, tariff) {
+								continue
+							}
 							typ, ok := rt.Types[tariff.Type]
 							unit, known := publicUnit(typ.Unit)
 							if !ok || !known || typ.Kind == "F" && unit == "kWh" || !publicEnum(typ.Kind, "F", "V") || !publicEnum(typ.Flow, "I", "X", "B", "") {
@@ -320,8 +327,8 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 								}
 								sm, e1 := clock(s.Start, 0)
 								em, e2 := clock(s.End, 1440)
-								days, a := publicTokens(publicDayTypes(s.Days), publicDays)
-								months, b := publicTokens(s.Months, publicMonths)
+								days, a := publicTokens(publicDayTypes(strings.ToUpper(s.Days)), publicDays)
+								months, b := publicTokens(strings.ToUpper(s.Months), publicMonths)
 								if e1 != nil || e2 != nil || !a || !b || !publicEnum(s.DST, "", "0", "1", "2") {
 									valid = false
 									break
@@ -354,14 +361,28 @@ func buildPublicCatalogue(input, contactsPath, output string) error {
 								}
 
 								conditions := strings.TrimSpace(plan.Attr+plan.CustomerAttr+tariff.Attr+typ.Attr) != ""
-								_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), fmt.Sprintf("t%d-%d-%d", ri, pi, ti), n[0], start, end, closeDate, plan.Low, typ.Kind, unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
-								if e != nil {
-									return e
+								// A conditional discount is its own option, beside the standard rates.
+								options := []int{pi}
+								if split && typ.Kind == "F" {
+									options = append(options, pi+len(rt.Plans))
+								} else if split && publicDiscounted(rt, tariff) {
+									options = []int{pi + len(rt.Plans)}
 								}
-								count++
-								if name, ok := publicPlanName(plan.Name); ok {
-									if _, e = tx.Exec("INSERT OR IGNORE INTO plans VALUES(?,?,?)", c.Retailer, fmt.Sprintf("p%d-%d", ri, pi), name); e != nil {
+								for _, option := range options {
+									key := fmt.Sprintf("p%d-%d", ri, option)
+									_, e = tx.Exec("INSERT INTO tariff_rates VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", c.Retailer, key, fmt.Sprintf("t%d-%d-%d", ri, option, ti), n[0], from, until, closeDate, plan.Low, typ.Kind, unit, typ.Flow, rate, nsp, cat, loss, register, strings.Join(schedules, " "), conditions, sourceDate)
+									if e != nil {
 										return e
+									}
+									count++
+									title := plan.Name
+									if option != pi {
+										title += " (with conditional discount)"
+									}
+									if name, ok := publicPlanName(title); ok {
+										if _, e = tx.Exec("INSERT OR IGNORE INTO plans VALUES(?,?,?)", c.Retailer, key, name); e != nil {
+											return e
+										}
 									}
 								}
 							}

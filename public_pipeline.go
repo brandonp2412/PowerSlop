@@ -1284,6 +1284,10 @@ func publicPipelineCLI(args []string) error {
 		if len(args) == 2 {
 			return runPublicTariffMailbox(args[1])
 		}
+	case "import-mail":
+		if len(args) == 4 {
+			return importLocalMail(args[1], args[2], args[3])
+		}
 	case "empty-scrape":
 		if len(args) == 2 {
 			rows := []publicScrape{}

@@ -12,28 +12,26 @@ const residential=/^[AW]R/;
 const uncontrolled=/^[AW]R(?:[HN][LS]U|U[LS])$/;
 const nzDate=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland'}).format(now);
 
-// One price for every month, weekday and half hour, or null.
-function grid(rows,schedules){
- const out=Array.from({length:12},()=>Array.from({length:7},()=>Array(48).fill(null)));
+// One price for every weekday and half hour of a month, or null.
+function grid(rows,schedules,month){
+ const out=Array.from({length:7},()=>Array(48).fill(null));
  for(const x of rows)for(const key of words(x.schedule_key)){
   const s=schedules.get(key);
   if(!s||s.start_minute%30||s.end_minute%30||s.start_minute>=s.end_minute)return null;
-  for(let m=0;m<12;m++){
-   if(!matches(s.months,monthNames[m]))continue;
-   for(let d=0;d<7;d++){
-    if(!matches(s.days,dayNames[d]))continue;
-    for(let i=s.start_minute/30;i<s.end_minute/30;i++){
-     if(out[m][d][i]!==null&&out[m][d][i]!==x.rate)return null;
-     out[m][d][i]=x.rate;
-    }
+  if(!matches(s.months,monthNames[month]))continue;
+  for(let d=0;d<7;d++){
+   if(!matches(s.days,dayNames[d]))continue;
+   for(let i=s.start_minute/30;i<s.end_minute/30;i++){
+    if(out[d][i]!==null&&out[d][i]!==x.rate)return null;
+    out[d][i]=x.rate;
    }
   }
  }
- return out.every(m=>m.every(d=>d.every(v=>v!==null)))?out:null;
+ return out.every(d=>d.every(v=>v!==null))?out:null;
 }
 
-function usageCost(rows,schedules,kwh,profile){
- const usage=rows.filter(x=>x.kind==='V');
+// The usage price in one calendar month: by day and half hour, and on average.
+function monthPrice(usage,schedules,month){
  const timed=usage.filter(x=>x.schedule_key);
  const untimed=usage.filter(x=>!x.schedule_key);
  const registered=untimed.filter(x=>x.register);
@@ -44,10 +42,8 @@ function usageCost(rows,schedules,kwh,profile){
  if(timed.length){
   // Separate controlled-load registers may be ignored; other flat rates make it ambiguous.
   if(registered.some(x=>!words(x.register).every(t=>/^(CN|NO)-/.test(t))))return null;
-  const g=grid(timed,schedules);if(!g)return null;
-  if(profile)return {cost:profile.readings.reduce((n,x)=>n+x.kwh*(g[x.month-1][x.day][x.minute/30]+extra),0),method:'Half-hour usage'};
-  const average=g.reduce((n,month,m)=>n+monthDays[m]*month.flat().reduce((a,b)=>a+b,0)/336,0)/365.25;
-  return {cost:kwh*(average+extra),method:'Uniform half-hour consumption assumption'};
+  const g=grid(timed,schedules,month);if(!g)return null;
+  return {at:(day,minute)=>g[day][minute/30]+extra,average:g.flat().reduce((a,b)=>a+b,0)/336+extra,timed:true};
  }
  let anytime=usage;
  if(registered.length){
@@ -55,7 +51,32 @@ function usageCost(rows,schedules,kwh,profile){
   anytime=has('UN-24').length?has('UN-24'):has('IN-24');
  }
  const found=prices(anytime);
- return found.length===1?{cost:kwh*(found[0]+extra),method:'Flat usage'}:null;
+ return found.length===1?{at:()=>found[0]+extra,average:found[0]+extra,timed:false}:null;
+}
+
+// Today and the middle of each of the next eleven months.
+function monthsAhead(today){
+ const [year,month]=today.split('-').map(Number);
+ return Array.from({length:12},(_,i)=>{
+  const m=(month-1+i)%12;
+  return {month:m,date:i?`${year+Math.floor((month-1+i)/12)}-${String(m+1).padStart(2,'0')}-15`:today};
+ });
+}
+
+// The daily and usage price of each of the next twelve months, or null. Where a
+// file stops short of a month, the last published price carries on.
+function yearPrices(rows,schedules,months){
+ const out=[];let daily,usage,carried=false;
+ for(const {month,date} of months){
+  const live=rows.filter(x=>x.valid_from<=date&&(!x.valid_until||x.valid_until>=date));
+  const fixed=live.filter(x=>x.kind==='F'),variable=live.filter(x=>x.kind==='V');
+  if(fixed.length){const found=prices(fixed);if(found.length!==1)return null;daily=found[0]}else carried=true;
+  if(variable.length){usage=variable}else carried=true;
+  if(daily===undefined||!usage)return null;
+  const price=monthPrice(usage,schedules,month);if(!price)return null;
+  out[month]={daily,...price};
+ }
+ return {months:out,carried};
 }
 
 export function emailEstimates(rs,schedules,kwh,network,userClass,{profile=null,now=new Date()}={}){
@@ -69,22 +90,35 @@ export function emailEstimates(rs,schedules,kwh,network,userClass,{profile=null,
    const categories=words(x.price_category);
    if(x.network!==network||x.flow==='I'||low!==(userClass==='low'))continue;
    if(categories.length&&!categories.some(c=>residential.test(c)&&uncontrolled.test(c)))continue;
-   if(x.valid_from>today||(x.valid_until&&x.valid_until<today)||(x.close_date&&x.close_date<=today))continue;
+   if(x.close_date&&x.close_date<=today)continue;
    const key=JSON.stringify([x.plan_key,x.nsp,x.price_category,x.loss_category]);
    if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push(x);
   }
+  const months=monthsAhead(today);
+  const seen=new Set();
   for(const rows of groups.values()){
    if(rows.some(x=>!Number.isFinite(x.rate)||x.rate<0||!(x.kind==='F'&&/^day$/i.test(x.unit)||x.kind==='V'&&x.unit==='kWh')))continue;
-   const daily=prices(rows.filter(x=>x.kind==='F'));
-   if(daily.length!==1)continue;
-   const usage=usageCost(rows,byKey,kwh,profile);
-   if(!usage)continue;
+   const year=yearPrices(rows,byKey,months);
+   if(!year)continue;
+   const share=m=>monthDays[m]/365.25;
+   const daily=year.months.reduce((n,x,m)=>n+x.daily*share(m),0);
+   const usage=profile
+    ?profile.readings.reduce((n,x)=>n+x.kwh*year.months[x.month-1].at(x.day,x.minute),0)
+    :year.months.reduce((n,x,m)=>n+kwh*share(m)*x.average,0);
+   let method=year.months.some(x=>x.timed)?(profile?'Half-hour usage':'Uniform half-hour consumption assumption'):'Flat usage';
+   if(year.carried)method+=', last published price carried forward';
+   const plan=rows[0].plan_name||'Plan from retailer tariff file';
+   const annual=(daily*days+usage)*GST;
+   // The same plan repeats for every connection point it covers.
+   const identity=plan+'|'+annual.toFixed(2);
+   if(seen.has(identity))continue;
+   seen.add(identity);
    const asOf=rows[0].source_date||'';
    // Retailers are asked again every 90 days.
    const age=(Date.parse(today)-Date.parse(asOf))/86400000;
    const stale=!(age>=0&&age<=100);
-   out.push({name:r.name,plan:rows[0].plan_name||'Plan from retailer tariff file',annual:(daily[0]*days+usage.cost)*GST,daily:daily[0]*GST,url:'',sampled:false,method:usage.method,asOf,sourceId:'email',exampleNetwork:network,freshness:{label:stale?'Older than 100 days':'Supplied by retailer '+asOf,stale,age}});
+   out.push({name:r.name,plan,annual,daily:year.months[months[0].month].daily*GST,url:'',sampled:false,method,asOf,sourceId:'email',exampleNetwork:network,freshness:{label:stale?'Older than 100 days':'Supplied by retailer '+asOf,stale,age}});
   }
  }
  return out.sort((a,b)=>a.annual-b.annual);

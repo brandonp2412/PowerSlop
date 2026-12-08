@@ -44,5 +44,10 @@
     "Contact Good Charge": "Contact Energy",
     "Pulse Energy": "Pulse Energy Alliance",
     "Adonis Energy": "Gallagher & Co Consultants"
+  },
+  "unavailable": {
+    "Simply Energy": "No generally available residential plans (retailer reply, 4 December 2026)",
+    "Tensor NZ": "Not taking new customers or residential plans (retailer reply, 4 December 2026)",
+    "Toast Electric": "Does not supply the Vector network (retailer reply, 7 December 2026)"
   }
 }

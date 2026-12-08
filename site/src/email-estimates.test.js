@@ -35,3 +35,12 @@ test('emailed rates replace website samples for the same retailer',()=>{
  assert.deepEqual(rows.map(x=>x.sourceId),['email']);
  assert.equal(additionalExamples(rs,1000,'VECT','standard').filter(x=>x.name==='A').length,0);
 });
+
+test('each month is priced with the rates in force then',()=>{
+ const rows=[day,use(.2,{valid_until:'2027-05-31'}),use(.4,{valid_from:'2027-06-01',valid_until:'2027-08-31'}),use(.2,{valid_from:'2027-09-01'})];
+ const winter=(30+31+31)/365.25;
+ near(run(rows)[0].annual,(2*365.25+1000*(.2+.2*winter))*1.15);
+ assert.equal(run(rows)[0].method,'Flat usage');
+ assert.match(run([day,use(.2,{valid_until:'2027-01-31'})])[0].method,/carried forward/);
+ assert.equal(run([day,use(.2),use(.3,{valid_from:'2027-02-01'})]).length,0);
+});

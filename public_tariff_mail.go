@@ -61,6 +61,11 @@ func publicTrustedReply(message *mail.Message, mailbox, expected string) bool {
 	if !publicTariffSubject.MatchString(subject) || unrelatedTariffSubject.MatchString(subject) {
 		return false
 	}
+	return publicAuthenticated(message, mailbox, expected)
+}
+
+// publicAuthenticated reports whether our own mail server verified the sender.
+func publicAuthenticated(message *mail.Message, mailbox, expected string) bool {
 	auth := message.Header["Authentication-Results"]
 	if len(auth) == 0 {
 		return false
@@ -86,7 +91,7 @@ func publicAttachmentPayloads(message *mail.Message, visit func([]byte)) error {
 		}
 		total += len(data)
 		head := bytes.TrimSpace(data)
-		if bytes.HasPrefix(head, []byte("HDR,PRCSCHD,")) || bytes.HasPrefix(head, []byte("{")) {
+		if bytes.HasPrefix(head, []byte("HDR,PRCSCHD,")) || bytes.HasPrefix(head, []byte("{")) || isElectricKiwiCSV(data) {
 			visit(data)
 		}
 	}

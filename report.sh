@@ -48,6 +48,7 @@ fi
 if ! ./bin/powerslop incoming > reports/incoming-files.txt; then
   echo 'Mailbox scan failed; processing previously archived attachments' >&2
 fi
+scripts/publish-replies.sh || echo 'Publishing emailed tariffs failed; the public data is unchanged' >&2
 shopt -s nullglob
 for file in data/incoming/*.eiep; do
   if [[ ! -f "$file.ok" ]]; then
