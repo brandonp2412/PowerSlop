@@ -503,7 +503,11 @@ func main() {
 	}
 	if len(os.Args) > 1 && os.Args[1] == "public-pipeline" {
 		if e := publicPipelineCLI(os.Args[2:]); e != nil {
-			fmt.Fprintln(os.Stderr, "Public pipeline failed; output withheld.")
+			command := "unknown command"
+			if len(os.Args) > 2 {
+				command = os.Args[2]
+			}
+			fmt.Fprintln(os.Stderr, pipelineFailure(command, e))
 			os.Exit(1)
 		}
 		return

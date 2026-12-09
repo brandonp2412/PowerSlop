@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"sort"
 	"strings"
 	"time"
@@ -457,14 +458,13 @@ func verifyPipeline(path string, legacy bool) error {
 }
 
 func verifyPipelineDB(db *sql.DB, legacy bool) error {
-	invalid := errors.New("invalid public database")
 	integrity, e := pipelineRows(db, "pragma integrity_check")
 	if e != nil || len(integrity) != 1 || rowStr(integrity[0], 0) != "ok" {
-		return invalid
+		return invalidHere()
 	}
 	tables, e := pipelineRows(db, "select name,type,sql from sqlite_schema")
 	if e != nil {
-		return invalid
+		return invalidHere()
 	}
 	schema := map[string]string{}
 	for k, v := range pipelineBase {
@@ -478,10 +478,10 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 			actual[name] = true
 		case "index":
 			if r[2] != nil && !publicEnum(name, "rates_retailer", "website_rates_source", "revision_source") {
-				return invalid
+				return invalidHere()
 			}
 		default:
-			return invalid
+			return invalidHere()
 		}
 	}
 	if actual["plans"] {
@@ -494,27 +494,27 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		}
 	}
 	if len(schema) != len(actual) {
-		return invalid
+		return invalidHere()
 	}
 	all := map[string][][]any{}
 	for name, cols := range schema {
 		if !actual[name] {
-			return invalid
+			return invalidHere()
 		}
 		info, e := pipelineRows(db, "pragma table_info("+name+")")
 		if e != nil {
-			return invalid
+			return invalidHere()
 		}
 		var got []string
 		for _, r := range info {
 			got = append(got, rowStr(r, 1))
 		}
 		if strings.Join(got, ",") != cols {
-			return invalid
+			return invalidHere()
 		}
 		rows, e := pipelineRows(db, "select "+cols+" from "+name)
 		if e != nil {
-			return invalid
+			return invalidHere()
 		}
 		all[name] = rows
 	}
@@ -526,51 +526,51 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		n, ok := rowInt(r[3])
 		_, dup := providers[name]
 		if !stringRow(r, 3) || !pipelineContacts[name] || dup || !publicEnum(rowStr(r, 1), "awaiting-valid-data", "revision-needs-review", "validated-components", "no-publishable-vector-components", "retained-last-validated") || !datesValid(r, 2) || !ok || n < 0 || n > 1000000 {
-			return invalid
+			return invalidHere()
 		}
 		providers[name] = n
 	}
 	for k := range pipelineContacts {
 		if _, ok := providers[k]; !ok && !legacy {
-			return invalid
+			return invalidHere()
 		}
 	}
 	metadata := map[string][]string{"network": {"VECT", "VECT,UNET"}, "scope": {"generally available residential tariff components; not a household quote"}, "gst_basis": {"as supplied; not assumed inclusive"}, "schema_version": {"1", "2"}, "plan_keys": {"snapshot-local ordinal keys; source identifiers and free text omitted", "hashed source product identifiers; free text deliberately omitted", "snapshot-local ordinal keys; plan names kept, source identifiers and other free text omitted"}}
 	for _, r := range all["metadata"] {
 		if !stringRow(r) || !publicEnum(rowStr(r, 1), metadata[rowStr(r, 0)]...) {
-			return invalid
+			return invalidHere()
 		}
 	}
 	for _, r := range all["schedules"] {
 		if !scheduleRowValid(r) || schedules[rowStr(r, 0)] {
-			return invalid
+			return invalidHere()
 		}
 		schedules[rowStr(r, 0)] = true
 	}
 	for _, r := range all["tariff_rates"] {
 		if !rateRowValid(r) {
-			return invalid
+			return invalidHere()
 		}
 		name := rowStr(r, 0)
 		if _, ok := providers[name]; !ok {
-			return invalid
+			return invalidHere()
 		}
 		counts[name]++
 		for _, k := range strings.Fields(rowStr(r, 16)) {
 			if !schedules[k] {
-				return invalid
+				return invalidHere()
 			}
 		}
 	}
 	for _, r := range all["plans"] {
 		name, ok := publicPlanName(rowStr(r, 2))
 		if _, known := providers[rowStr(r, 0)]; !known || !stringRow(r) || !ok || name != rowStr(r, 2) {
-			return invalid
+			return invalidHere()
 		}
 	}
 	for k, n := range providers {
 		if counts[k] != n {
-			return invalid
+			return invalidHere()
 		}
 	}
 	if !full {
@@ -582,7 +582,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		sid := rowStr(r, 0)
 		s, ok := pipelineSources[sid]
 		if !ok || sources[sid] || !stringRow(r) || s.Retailer != rowStr(r, 1) || !pipelineSourceURLValid(s, rowStr(r, 2), legacy) || s.Scope != rowStr(r, 3) || !publicEnum(rowStr(r, 4), publicStatuses...) || !datesValid(r, 5, 6) || rowStr(r, 6) > rowStr(r, 5) {
-			return invalid
+			return invalidHere()
 		}
 		sources[sid] = true
 	}
@@ -591,7 +591,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		f, ok := factRow(r[1:])
 		key := sid + "|" + factIdentity(f)
 		if !sources[sid] || !ok || !factValid(sid, f) || facts[key] {
-			return invalid
+			return invalidHere()
 		}
 		facts[key] = true
 	}
@@ -600,7 +600,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 	for _, r := range all["historical_facts"] {
 		h, p := rowStr(r, 0), rowStr(r, 1)
 		if !stringRow(r) || !pipelineHash.MatchString(h) || publicID(p) != h || payloads[h] != "" {
-			return invalid
+			return invalidHere()
 		}
 		payloads[h] = p
 	}
@@ -611,7 +611,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		id, ok := rowInt(r[0])
 		channel, source := rowStr(r, 1), rowStr(r, 2)
 		if !ok || id <= 0 || revs[id] != nil || !stringRow(r, 0) || !((channel == "email" && pipelineContacts[source]) || (channel == "website" && pipelineSources[source].ID != "")) || !pipelineHash.MatchString(rowStr(r, 3)) || !datesValid(r, 4, 5) || rowStr(r, 4) > rowStr(r, 5) {
-			return invalid
+			return invalidHere()
 		}
 		revs[id] = r
 	}
@@ -620,7 +620,7 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 		h := rowStr(r, 1)
 		key := fmt.Sprintf("%d|%s", id, h)
 		if !ok || revs[id] == nil || payloads[h] == "" || seenLink[key] {
-			return invalid
+			return invalidHere()
 		}
 		seenLink[key] = true
 		links[id] = append(links[id], h)
@@ -628,46 +628,46 @@ func verifyPipelineDB(db *sql.DB, legacy bool) error {
 	}
 	for h := range payloads {
 		if !referenced[h] {
-			return invalid
+			return invalidHere()
 		}
 	}
 	for id, r := range revs {
 		hashes := links[id]
 		if len(hashes) == 0 {
-			return invalid
+			return invalidHere()
 		}
 		sort.Slice(hashes, func(i, j int) bool { return payloads[hashes[i]] < payloads[hashes[j]] })
 		if publicID(strings.Join(hashes, "|")) != rowStr(r, 3) {
-			return invalid
+			return invalidHere()
 		}
 		for _, h := range hashes {
 			var v []any
 			d := json.NewDecoder(strings.NewReader(payloads[h]))
 			d.UseNumber()
 			if d.Decode(&v) != nil || len(v) == 0 {
-				return invalid
+				return invalidHere()
 			}
 			var trailing any
 			if !errors.Is(d.Decode(&trailing), io.EOF) || !canonicalHistory(payloads[h], v) {
-				return invalid
+				return invalidHere()
 			}
 			// Re-encoding is not used to compare historical numbers: legacy Python
 			// JSON uses a different canonical spelling for integral floating values.
 			if rowStr(r, 1) == "website" {
 				f, ok := factRow(v)
 				if !ok || !factValid(rowStr(r, 2), f) {
-					return invalid
+					return invalidHere()
 				}
 			} else if rowStr(v, 0) == "rate" {
 				if !rateRowValid(v[1:]) || rowStr(v, 1) != rowStr(r, 2) {
-					return invalid
+					return invalidHere()
 				}
 			} else if rowStr(v, 0) == "schedule" {
 				if !scheduleRowValid(v[1:]) {
-					return invalid
+					return invalidHere()
 				}
 			} else {
-				return invalid
+				return invalidHere()
 			}
 		}
 	}
@@ -1379,4 +1379,34 @@ func publicPipelineCLI(args []string) error {
 		}
 	}
 	return fmt.Errorf("invalid public pipeline arguments")
+}
+
+// pipelineInvalid reports which validation check rejected a database, by source
+// line, so a failed run can be diagnosed without printing any data.
+type pipelineInvalid struct{ where string }
+
+func (e pipelineInvalid) Error() string { return "invalid public database" }
+
+func invalidHere() error {
+	_, file, line, _ := runtime.Caller(1)
+	return pipelineInvalid{fmt.Sprintf("%s:%d", filepath.Base(file), line)}
+}
+
+// Commands that only handle public data. Their errors are safe to print in full.
+// Mailbox and scrape-normalising commands may touch credentials, so they stay terse.
+var pipelinePublicCommands = map[string]bool{
+	"verify": true, "merge": true, "quality": true, "nonempty": true,
+	"empty-scrape": true, "empty-email": true,
+}
+
+// pipelineFailure is the only text printed when a pipeline command fails.
+func pipelineFailure(command string, err error) string {
+	var invalid pipelineInvalid
+	if errors.As(err, &invalid) {
+		return fmt.Sprintf("Public pipeline failed in %s: validation check at %s.", command, invalid.where)
+	}
+	if pipelinePublicCommands[command] {
+		return fmt.Sprintf("Public pipeline failed in %s: %v", command, err)
+	}
+	return fmt.Sprintf("Public pipeline failed in %s; output withheld.", command)
 }

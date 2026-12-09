@@ -3,6 +3,7 @@ package main
 import (
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"net/mail"
 	"os"
 	"path/filepath"
@@ -221,5 +222,20 @@ func TestLegacyOctopusSourceURLMigration(t *testing.T) {
 	}
 	if pipelineSourceURLValid(pipelineSources["terms-7"], "https://example.test", true) {
 		t.Fatal("unknown URL accepted")
+	}
+}
+
+func TestPipelineFailureMessages(t *testing.T) {
+	got := pipelineFailure("merge", invalidHere())
+	if !strings.HasPrefix(got, "Public pipeline failed in merge: validation check at public_pipeline_test.go:") {
+		t.Fatalf("unexpected message %q", got)
+	}
+	fileErr := errors.New("open previous/public-tariffs.sqlite: no such file")
+	if got = pipelineFailure("merge", fileErr); got != "Public pipeline failed in merge: "+fileErr.Error() {
+		t.Fatalf("public command should explain itself, got %q", got)
+	}
+	secret := errors.New("login failed for user@example.com")
+	if got = pipelineFailure("mail", secret); strings.Contains(got, "example.com") || got != "Public pipeline failed in mail; output withheld." {
+		t.Fatalf("mailbox command leaked or wrong message %q", got)
 	}
 }

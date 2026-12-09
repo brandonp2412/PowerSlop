@@ -189,3 +189,25 @@ jobs:
           else
             gh release create public-tariffs public-tariffs.sqlite --title 'Public Vector tariff catalogue' --notes 'Electricity tariff data from retailer websites and email replies.'
           fi
+  alert:
+    needs: [collect, scrape, publish]
+    if: always() && (needs.publish.result == 'failure' || needs.scrape.result == 'failure')
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or update the failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Tariff data refresh failed'
+          body="The daily tariff refresh failed: $RUN_URL"
+          number="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
