@@ -1392,21 +1392,18 @@ func invalidHere() error {
 	return pipelineInvalid{fmt.Sprintf("%s:%d", filepath.Base(file), line)}
 }
 
-// Commands that only handle public data. Their errors are safe to print in full.
-// Mailbox and scrape-normalising commands may touch credentials, so they stay terse.
-var pipelinePublicCommands = map[string]bool{
-	"verify": true, "merge": true, "quality": true, "nonempty": true,
-	"empty-scrape": true, "empty-email": true,
-}
-
-// pipelineFailure is the only text printed when a pipeline command fails.
+// pipelineFailure is the text printed when a pipeline command fails. Errors are
+// shown in full, with the mailbox address and its credentials removed.
 func pipelineFailure(command string, err error) string {
 	var invalid pipelineInvalid
 	if errors.As(err, &invalid) {
 		return fmt.Sprintf("Public pipeline failed in %s: validation check at %s.", command, invalid.where)
 	}
-	if pipelinePublicCommands[command] {
-		return fmt.Sprintf("Public pipeline failed in %s: %v", command, err)
+	text := err.Error()
+	for _, name := range []string{"TARIFF_MAIL_ADDRESS", "TARIFF_MAIL_HOST", "TARIFF_MAIL_PASSWORD", "TARIFF_SAMPLE_ICP"} {
+		if value := os.Getenv(name); value != "" {
+			text = strings.ReplaceAll(text, value, "[redacted]")
+		}
 	}
-	return fmt.Sprintf("Public pipeline failed in %s; output withheld.", command)
+	return fmt.Sprintf("Public pipeline failed in %s: %s", command, text)
 }

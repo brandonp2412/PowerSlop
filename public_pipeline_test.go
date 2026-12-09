@@ -232,10 +232,13 @@ func TestPipelineFailureMessages(t *testing.T) {
 	}
 	fileErr := errors.New("open previous/public-tariffs.sqlite: no such file")
 	if got = pipelineFailure("merge", fileErr); got != "Public pipeline failed in merge: "+fileErr.Error() {
-		t.Fatalf("public command should explain itself, got %q", got)
+		t.Fatalf("expected the real error, got %q", got)
 	}
-	secret := errors.New("login failed for user@example.com")
-	if got = pipelineFailure("mail", secret); strings.Contains(got, "example.com") || got != "Public pipeline failed in mail; output withheld." {
-		t.Fatalf("mailbox command leaked or wrong message %q", got)
+	t.Setenv("TARIFF_MAIL_ADDRESS", "tariffs@example.test")
+	t.Setenv("TARIFF_MAIL_HOST", "imap.example.test")
+	mailErr := errors.New("login tariffs@example.test failed at imap.example.test:993")
+	got = pipelineFailure("mail", mailErr)
+	if strings.Contains(got, "example.test") || !strings.Contains(got, "login [redacted] failed at [redacted]:993") {
+		t.Fatalf("mailbox details leaked or message lost: %q", got)
 	}
 }

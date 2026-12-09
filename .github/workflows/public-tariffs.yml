@@ -79,7 +79,8 @@ jobs:
           logs="$(mktemp "$RUNNER_TEMP/powerslop-log.XXXXXX")"
           trap 'rm -f "$raw" "$logs"' EXIT
           if ! node automation/public_scrape.mjs "$raw" >"$logs" 2>&1; then
-            echo 'Public scraper failed; raw diagnostics withheld.'
+            echo 'Public scraper failed:'
+            tail -n 40 "$logs"
             exit 1
           fi
           bin/powerslop public-pipeline normalize "$raw"
@@ -104,6 +105,7 @@ jobs:
             grep -E '^Sample (source snapshot-[a-z-]+: ([0-9]+ components|retained previous data)|refresh: [0-9]+ of [0-9]+ reviewed sources)$' "$logs" || true
           else
             echo 'Connection refresh unavailable; previous rates retained.'
+            tail -n 20 "$logs"
           fi
           bin/powerslop public-pipeline normalize website-tariffs.json
       - name: Refresh reviewed Billy tariff facts
@@ -118,6 +120,7 @@ jobs:
             grep -E '^Billy refresh: [0-9]+ reviewed sources, [0-9]+ rate components$' "$logs" || true
           else
             echo 'Billy refresh unavailable; previous rates retained.'
+            tail -n 20 "$logs"
           fi
           bin/powerslop public-pipeline normalize website-tariffs.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
