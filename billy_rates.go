@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -26,6 +27,7 @@ type billyPlanRates struct {
 
 type billyRates struct {
 	VerifiedOn, ICP, Source string
+	ForecastKWh             float64
 	Plans                   []billyPlanRates
 }
 
@@ -55,8 +57,8 @@ func billyMonthlyCosts(root, icp string, months []observedMonth, covered map[str
 		if covered[canonicalRetailer(p.Retailer)] || p.Retailer == "" || p.Name == "" || !validMarketAmount(p.IntroCredit) {
 			continue
 		}
-		var dailyCost, dailyDays, usageCost, usageKWh float64
-		usageBands, dailyLines := 0, 0
+		var dailyCost, dailyDays, usageCost float64
+		usageBands, dailyLines, wholeLines := 0, 0, 0
 		for _, c := range p.Charges {
 			if !validMarketAmount(c.Quantity) || !validMarketAmount(c.Cost) || c.Quantity <= 0 {
 				dailyLines = -100
@@ -69,14 +71,19 @@ func billyMonthlyCosts(root, icp string, months []observedMonth, covered map[str
 				dailyLines++
 			case "kWh":
 				usageCost += c.Cost
-				usageKWh += c.Quantity
 				usageBands++
+				// A line covering all of Billy's forecast use is a flat rate or a
+				// per-kWh add-on such as the levy; lines that split the use are bands.
+				if math.Abs(c.Quantity-b.ForecastKWh) < 1 {
+					wholeLines++
+				}
 			}
 		}
-		if dailyLines < 1 || usageBands < 1 || dailyDays <= 0 || usageKWh <= 0 {
+		if dailyLines < 1 || usageBands < 1 || dailyDays <= 0 || b.ForecastKWh <= 0 {
 			continue
 		}
-		daily, usage := dailyCost/dailyDays, usageCost/usageKWh
+		daily, usage := dailyCost/dailyDays, usageCost/b.ForecastKWh
+		flat := wholeLines == usageBands
 		total, n := 0.0, 0
 		for _, m := range months {
 			if m.full() {
@@ -88,7 +95,7 @@ func billyMonthlyCosts(root, icp string, months []observedMonth, covered map[str
 			continue
 		}
 		note := fmt.Sprintf("Billy's modelled GST-inclusive rates for this ICP: $%.4f/day and %.2f¢/kWh", daily, usage*100)
-		if usageBands > 1 {
+		if !flat {
 			note += " blended across Billy's own time-of-use split, so the figure is approximate"
 		}
 		if p.Terms != "" {
@@ -97,7 +104,7 @@ func billyMonthlyCosts(root, icp string, months []observedMonth, covered map[str
 		costs = append(costs, publishedCost{
 			Retailer: p.Retailer, Name: p.Name + " (Billy)", Source: b.Source,
 			Monthly: total / float64(n), Basis: "Billy-modelled rates applied to actual half-hour consumption",
-			Note: note, Unconditional: !p.Excluded && usageBands == 1 && dailyLines == 1,
+			Note: note, Unconditional: !p.Excluded && flat && dailyLines == 1,
 			FirstYearCredit: p.IntroCredit,
 		})
 	}

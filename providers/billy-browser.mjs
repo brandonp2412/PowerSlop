@@ -364,6 +364,20 @@ export async function captureBillyFromBill(page, pdfPath) {
     .locator('main [data-slot=card-title][aria-level="3"]')
     .first()
     .waitFor({ timeout: 40000 });
+  // An optional "add extra info" dialog opens over the results. Close it so the
+  // plan previews below are the only dialogs.
+  const optional = page
+    .locator("[role=dialog][data-state=open]")
+    .filter({ hasText: "These questions are optional" });
+
+  for (let i = 0; i < 6 && (await optional.count()) === 0; i++) {
+    await page.waitForTimeout(500);
+  }
+
+  if ((await optional.count()) > 0) {
+    await page.keyboard.press("Escape");
+    await optional.waitFor({ state: "hidden", timeout: 8000 });
+  }
   await page.evaluate(() =>
     [...document.querySelectorAll("main [role=radio]")]
       .find((e) => e.innerText.trim() === "Next 12 months")
