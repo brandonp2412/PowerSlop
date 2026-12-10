@@ -92,8 +92,10 @@ try {
   ));
 }
 
+// Hosts without Playwright's own browser (Nox) point this at the system Brave.
 const browser = await chromium.launch({
   headless: true,
+  executablePath: process.env.POWERSLOP_REFRESH_BRAVE || undefined,
   args: ["--class=hidden"],
 });
 
