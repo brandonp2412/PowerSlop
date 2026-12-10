@@ -1,0 +1,37 @@
+// Residential connections in Auckland and the change over the month, from the
+// Electricity Authority. Refreshed with scripts/refresh-connections.mjs.
+export const connectionsPeriod='2026-10-31';
+export const connectionsSource='https://www.emi.ea.govt.nz/Retail/Reports/HR5D1V?MarketSegment=Res&ParentCompany=N&RegionType=REG_COUNCIL&Show=ICPs';
+export const connections={
+ "Mercury":[211098,558],
+ "Genesis Energy":[113814,224],
+ "Contact Energy":[139365,218],
+ "Meridian Energy":[30632,-23],
+ "Powershop":[34152,-329],
+ "Pulse Energy Alliance":[10847,-48],
+ "Electric Kiwi":[21350,-4],
+ "Switch":[21942,528],
+ "Nova Energy":[11872,-137],
+ "Ecotricity":[5534,47],
+ "Glo-Bug":[8115,-143],
+ "For Our Good":[2426,56],
+ "Octopus Energy":[2035,111],
+ "Wise Prepay Energy":[3168,5],
+ "Toast Electric":[2,0],
+ "Hanergy":[1834,100],
+ "Simply Energy":[233,32],
+ "Paua to the People":[6,0],
+ "Lodestone Energy":[11,2],
+ "Gallagher & Co Consultants":[124,8],
+ "Plus Energy":[155,3],
+ "Power Edge":[41,0],
+ "PowerHub":[49,4],
+ "Ecosmart":[20,9],
+ "Deep Energy":[85,-1],
+ "Stack Energy":[62,7],
+ "Aotea Energy":[30,6],
+ "Local Energy":[30,7],
+ "Telnet Energy":[17,-1],
+ "Tensor NZ":[4,0],
+ "Orange Services":[1,0],
+};
