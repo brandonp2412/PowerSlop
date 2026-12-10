@@ -21,8 +21,10 @@ import { livePulsePreview, pulseSource } from "../providers/pulse.mjs";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { readFile, writeFile, rename } from "node:fs/promises";
+import { access, readFile, writeFile, rename } from "node:fs/promises";
 import {
+  billyRatesSnapshot,
+  captureBillyFromBill,
   captureCards,
   captureDetails,
   importBilly,
@@ -170,6 +172,34 @@ try {
           String(e.message).split("\n")[0],
       );
     }
+  }
+
+  // Billy's modelled rates for this ICP fill in retailers no exact adapter
+  // could price. A bill for this ICP drives it; the retailer on it is irrelevant.
+  try {
+    const bill = new URL("../data/billy-recent-bill.pdf", import.meta.url)
+      .pathname;
+    await access(bill);
+    const snapshot = billyRatesSnapshot(
+      await captureBillyFromBill(page, bill),
+      now,
+    );
+    if (snapshot.ICP !== household.ICP) {
+      throw Error("Billy read a different ICP from the bill");
+    }
+    await atomic("billy-rates.json", snapshot);
+    console.log(
+      "Billy rates: " +
+        snapshot.Plans.length +
+        " plans, " +
+        new Set(snapshot.Plans.map((p) => p.Retailer)).size +
+        " retailers",
+    );
+  } catch (e) {
+    console.error(
+      "Billy rates unavailable; keeping the previous snapshot: " +
+        String(e.message).split("\n")[0].replaceAll(household.ICP, "[ICP]"),
+    );
   }
 
   try {

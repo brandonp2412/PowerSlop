@@ -290,3 +290,87 @@ export function importBilly(capture, prior, household, now) {
     PublicRate: null,
   };
 }
+
+// Sign-up credits Billy's own card text states. Credits that need a bundle or
+// a term other than the plan's own are not counted here.
+export function billyIntroCredit(text) {
+  const once = /\$(\d+) credit for new customers/i.exec(text);
+  if (once) {
+    return Number(once[1]);
+  }
+  const monthly = /\$(\d+) monthly credit for 12 months/i.exec(text);
+  return monthly ? Number(monthly[1]) * 12 : 0;
+}
+
+// Plan rates Billy models for one ICP, kept apart from the user's own saved
+// comparison so any retailer's bill can drive it. Only the rates are used.
+export function billyRatesSnapshot(capture, now) {
+  const bill = parseOverview(capture.overview);
+  const plans = capture.plans.map((c) => {
+    if (c.period !== "Next 12 months" || !c.text.includes("Includes GST")) {
+      throw Error("Wrong price scope");
+    }
+    const detail = parseDetail(c.detail);
+    if (Math.abs(detail.annual - money(c.price)) >= 1.01) {
+      throw Error("Card and detail estimate disagree");
+    }
+    return {
+      Retailer: c.retailer,
+      Name: c.name,
+      Annual: detail.annual,
+      IntroCredit: billyIntroCredit(c.text),
+      Excluded:
+        /\bEV required\b|\(Low User\)|battery homes exporting/i.test(c.text) ||
+        c.name === "ecoSOLAR",
+      Terms: c.text
+        .split("\n")
+        .map((x) => x.trim())
+        .filter((x) => x && /contract|term|credit|discount/i.test(x))
+        .join("; ")
+        .replace(/\|/g, "/")
+        .slice(0, 300),
+      Charges: detail.charges,
+    };
+  });
+  if (!plans.length) {
+    throw Error("No Billy plans");
+  }
+  return {
+    VerifiedOn: now,
+    ICP: bill.ICP,
+    Source: "https://billy.govt.nz/",
+    ForecastKWh: plans[0].Charges.filter((x) => x.unit === "kWh").reduce(
+      (a, x) => a + x.quantity,
+      0,
+    ),
+    Plans: plans,
+  };
+}
+
+// Upload a bill PDF to Billy, read the annual plan cards and their breakdowns.
+export async function captureBillyFromBill(page, pdfPath) {
+  await page.goto("https://billy.govt.nz/start", {
+    waitUntil: "networkidle",
+    timeout: 30000,
+  });
+  await page
+    .getByRole("button", { name: /Upload a recent power bill/ })
+    .click({ timeout: 10000 });
+  await page.locator("input[type=file]").first().setInputFiles(pdfPath);
+  await page.waitForTimeout(1500);
+  await page.getByRole("button", { name: "Upload", exact: true }).click();
+  await page.waitForURL(/\/compare\/[^/]+\/plans\/[^/]+/, { timeout: 60000 });
+  await page
+    .locator('main [data-slot=card-title][aria-level="3"]')
+    .first()
+    .waitFor({ timeout: 40000 });
+  await page.evaluate(() =>
+    [...document.querySelectorAll("main [role=radio]")]
+      .find((e) => e.innerText.trim() === "Next 12 months")
+      .click(),
+  );
+  await page.waitForTimeout(5000);
+  const capture = await page.evaluate(captureCards);
+  await captureDetails(page, capture.plans);
+  return capture;
+}

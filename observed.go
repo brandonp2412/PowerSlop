@@ -293,6 +293,15 @@ func writeObservedComparison(w io.Writer, db *sql.DB, root, icp string, bills []
 		return err
 	}
 	extra = append(extra, pulse...)
+	covered := map[string]bool{}
+	for _, c := range append(publishedCosts(d, months, totalKWh), extra...) {
+		covered[canonicalRetailer(c.Retailer)] = true
+	}
+	billy, err := billyMonthlyCosts(root, icp, months, covered, today)
+	if err != nil {
+		return err
+	}
+	extra = append(extra, billy...)
 	if err == nil && household.ICP == icp {
 		telnet, err := telnetMonthlyCosts(root, household.Network, months, totalKWh, days)
 		if err != nil {
