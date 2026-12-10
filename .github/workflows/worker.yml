@@ -24,7 +24,7 @@ jobs:
       - run: node --test src/model.test.js
         working-directory: site
       # EMI_KEY stays a Cloudflare secret; a deploy keeps it.
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          workingDirectory: worker
+      - run: npx -y wrangler@4 deploy
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
