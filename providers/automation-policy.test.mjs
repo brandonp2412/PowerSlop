@@ -11,6 +11,7 @@ test("missing policy is recommendation email only", () => {
   assert.equal(defaultPolicy.notificationChannel, "email");
   for (const key of [
     "allowSwitch",
+    "allowQuoteRequests",
     "allowCreditCheck",
     "allowDirectDebit",
     "allowPurchases",

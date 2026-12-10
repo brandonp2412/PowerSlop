@@ -55,6 +55,9 @@ fi
 if ! ./bin/powerslop incoming > reports/incoming-files.txt; then
   echo 'Mailbox scan failed; processing previously archived attachments' >&2
 fi
+# Quote-by-request retailers get one request per household, then their emailed
+# offers are archived by the mailbox scan above on the next run.
+timeout 300 node quote-requests.mjs || echo 'Quote requests incomplete; see the output above' >&2
 scripts/publish-replies.sh || echo 'Publishing emailed tariffs failed; the public data is unchanged' >&2
 shopt -s nullglob
 for file in data/incoming/*.eiep; do

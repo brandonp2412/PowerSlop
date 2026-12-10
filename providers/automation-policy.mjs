@@ -3,6 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 export const defaultPolicy = Object.freeze({
   notificationChannel: "email",
   allowSwitch: false,
+  allowQuoteRequests: false,
   allowCreditCheck: false,
   allowDirectDebit: false,
   allowPurchases: false,
@@ -26,6 +27,7 @@ export function parsePolicy(input = {}) {
 
   for (const key of [
     "allowSwitch",
+    "allowQuoteRequests",
     "allowCreditCheck",
     "allowDirectDebit",
     "allowPurchases",

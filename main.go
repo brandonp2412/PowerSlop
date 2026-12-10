@@ -404,6 +404,9 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	if err := writeIncomingEvidence(w, root); err != nil {
 		return err
 	}
+	if err := writeQuoteReplies(w, root); err != nil {
+		return err
+	}
 	if err := writeMajorTerms(w, root, asOf); err != nil {
 		return err
 	}
@@ -541,6 +544,7 @@ func main() {
 			return
 		case "incoming":
 			must(archiveIncoming(root))
+			must(archiveQuoteReplies(root))
 			return
 		case "refresh-powershop-card":
 			must(check(len(os.Args) == 3, "provide the ratecard source URL"))
