@@ -1,5 +1,5 @@
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { mkdir, readFile, writeFile, rename, chmod } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { summarizeStayingPower } from "./providers/powershop-discounts.mjs";
@@ -10,13 +10,11 @@ import {
   normalizeMeasurements,
 } from "./providers/powershop.mjs";
 
-const home = homedir();
-
 const app = "https://app.powershop.nz";
 
 const privateDir =
   process.env.WATTSNIPE_PRIVATE_DATA_DIR ??
-  join(home, "slop", "wattsnipe", "meter-data");
+  fileURLToPath(new URL("data/meter-data", import.meta.url));
 
 const household = await readFile(
   new URL("data/household.json", import.meta.url),
@@ -242,9 +240,7 @@ async function runMeter() {
     "Configure the household ICP before reading Powershop data.",
   );
   const full = args.includes("--full");
-  const { openPinnedPage } = await import(
-    join(home, "slop", "wattsnipe", "pinned-patchright.mjs")
-  );
+  const { openPinnedPage } = await import("./providers/pinned-patchright.mjs");
   const pinned = await openPinnedPage();
   const page = pinned.page;
 

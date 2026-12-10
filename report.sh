@@ -28,8 +28,7 @@ cleanup() {
 }
 trap cleanup EXIT
 if [[ -n "${WATTSNIPE_REFRESH_BRAVE:-}" ]]; then
-  mkdir -p "$HOME/slop/wattsnipe"
-  browser_profile=$(mktemp -d "$HOME/slop/wattsnipe/refresh-brave.XXXXXX")
+  browser_profile=$(mktemp -d)
   # The default headless window is small enough to get cut-down page layouts.
   "$WATTSNIPE_REFRESH_BRAVE" --headless --no-first-run --disable-dev-shm-usage \
     --window-size=1920,1080 \
@@ -85,7 +84,7 @@ WATTSNIPE_CDP="$public_cdp" timeout 150 node scripts/refresh-public-scraping-a.m
 # and never starts an email login.
 if [[ -f data/enable-meter-api ]]; then
   if timeout 180 node meter.mjs --full; then
-    meter_csv="${WATTSNIPE_PRIVATE_DATA_DIR:-$HOME/slop/wattsnipe/meter-data}/powershop-half-hour.csv"
+    meter_csv="${WATTSNIPE_PRIVATE_DATA_DIR:-$PWD/data/meter-data}/powershop-half-hour.csv"
     if [[ -f "$meter_csv" ]] && ./bin/wattsnipe check-meter-manifest "${meter_csv%/*}/powershop-meter-manifest.json"; then
       ./bin/wattsnipe import-meter "$meter_csv" || echo 'Meter import needs review' >&2
     else

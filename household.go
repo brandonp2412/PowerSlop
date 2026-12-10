@@ -145,11 +145,15 @@ func meterManifestPath() string {
 	if p := os.Getenv("WATTSNIPE_PRIVATE_DATA_DIR"); p != "" {
 		return filepath.Join(p, "powershop-meter-manifest.json")
 	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
+	root := os.Getenv("WATTSNIPE_HOME")
+	if root == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return ""
+		}
+		root = filepath.Join(home, "wattsnipe")
 	}
-	return filepath.Join(home, "slop", "wattsnipe", "meter-data", "powershop-meter-manifest.json")
+	return filepath.Join(root, "data", "meter-data", "powershop-meter-manifest.json")
 }
 
 func writeMeterCoverage(w io.Writer) error {
