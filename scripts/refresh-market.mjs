@@ -2,6 +2,10 @@ import { createHash } from "node:crypto";
 import { refreshAssigned } from "../providers/assigned-auckland.mjs";
 import { liveGenesis, genesisSource } from "../providers/genesis-exact.mjs";
 import { liveOctopus, octopusSource } from "../providers/octopus.mjs";
+import {
+  livePowershopJoin,
+  powershopJoinSource,
+} from "../providers/powershop-join.mjs";
 import { liveContact, contactSource } from "../providers/contact.mjs";
 import {
   liveToastRates,
@@ -288,6 +292,21 @@ try {
       Retailer: "Genesis Energy",
       Source: genesisSource,
       Status: "Genesis exact quote refresh failed; no prices inferred",
+    });
+  }
+
+  try {
+    direct.Catalogues.push(await livePowershopJoin(page, household));
+    console.log("Powershop: exact-ICP join prices refreshed");
+  } catch (e) {
+    console.error(
+      "Powershop join quote unavailable: " +
+        String(e.message).split("\n")[0].replaceAll(household.ICP, "[ICP]"),
+    );
+    direct.Catalogues.push({
+      Retailer: "Powershop",
+      Source: powershopJoinSource,
+      Status: "Powershop join price preview failed",
     });
   }
 
