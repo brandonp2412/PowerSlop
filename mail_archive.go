@@ -185,7 +185,7 @@ func archivePayloads(part mailPart, visit func(string, []byte)) {
 
 func writePrivateAtomic(path string, data []byte) error {
 	dir := filepath.Dir(path)
-	file, err := os.CreateTemp(dir, ".powerslop-*")
+	file, err := os.CreateTemp(dir, ".wattsnipe-*")
 	if err != nil {
 		return err
 	}

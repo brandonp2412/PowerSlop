@@ -1,5 +1,5 @@
 {
-  "name": "powerslop",
+  "name": "wattsnipe",
   "private": true,
   "scripts": {
     "check": "biome check --error-on-warnings && npm run spacing && npm run spacing:go && npm test",

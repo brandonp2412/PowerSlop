@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 export const credentialRoot = fileURLToPath(new URL("../", import.meta.url));
 
-export const powerslopBinary =
-  process.env.POWERSLOP_BINARY ?? join(credentialRoot, "bin", "powerslop");
+export const wattsnipeBinary =
+  process.env.WATTSNIPE_BINARY ?? join(credentialRoot, "bin", "wattsnipe");
 
 export function resolveCredentials(value, root = credentialRoot) {
   // Avoid launching a process for unchanged legacy configuration.
@@ -24,7 +24,7 @@ export function resolveCredentials(value, root = credentialRoot) {
   try {
     return JSON.parse(
       execFileSync(
-        powerslopBinary,
+        wattsnipeBinary,
         ["credentials", "resolve", "--root", root],
         {
           input: JSON.stringify(value),

@@ -26,16 +26,16 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go test ./... && go build -o bin/powerslop .
+      - run: go test ./... && go build -o bin/wattsnipe .
       - name: Collect and sanitize dedicated mailbox
         env:
           TARIFF_MAIL_ADDRESS: ${{ secrets.TARIFF_MAIL_ADDRESS }}
           TARIFF_MAIL_PASSWORD: ${{ secrets.TARIFF_MAIL_PASSWORD }}
           TARIFF_MAIL_HOST: ${{ secrets.TARIFF_MAIL_HOST }}
           TARIFF_SEND_ENABLED: ${{ vars.TARIFF_SEND_ENABLED }}
-        run: bin/powerslop public-pipeline mail public-tariffs.sqlite
+        run: bin/wattsnipe public-pipeline mail public-tariffs.sqlite
       - name: Verify public database
-        run: bin/powerslop public-pipeline verify public-tariffs.sqlite
+        run: bin/wattsnipe public-pipeline verify public-tariffs.sqlite
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: public-tariffs
@@ -54,7 +54,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go build -o bin/powerslop .
+      - run: go build -o bin/wattsnipe .
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
@@ -63,10 +63,10 @@ jobs:
       - run: npx --no-install patchright install --with-deps chromium
       - name: Start optional Byparr public renderer
         run: |
-          if docker run -d --rm --name powerslop-byparr -p 127.0.0.1:8191:8191 ghcr.io/thephaseless/byparr:3.1.1@sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b >/dev/null; then
+          if docker run -d --rm --name wattsnipe-byparr -p 127.0.0.1:8191:8191 ghcr.io/thephaseless/byparr:3.1.1@sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b >/dev/null; then
             for i in $(seq 1 30); do
               if curl -fsS --max-time 2 http://127.0.0.1:8191/docs >/dev/null; then
-                echo "POWERSLOP_BYPARR=1" >> "$GITHUB_ENV"
+                echo "WATTSNIPE_BYPARR=1" >> "$GITHUB_ENV"
                 exit 0
               fi
               sleep 2
@@ -75,15 +75,15 @@ jobs:
           echo 'Byparr unavailable; direct scraper continues.'
       - run: |
           umask 077
-          raw="$(mktemp "$RUNNER_TEMP/powerslop-web.XXXXXX")"
-          logs="$(mktemp "$RUNNER_TEMP/powerslop-log.XXXXXX")"
+          raw="$(mktemp "$RUNNER_TEMP/wattsnipe-web.XXXXXX")"
+          logs="$(mktemp "$RUNNER_TEMP/wattsnipe-log.XXXXXX")"
           trap 'rm -f "$raw" "$logs"' EXIT
           if ! node automation/public_scrape.mjs "$raw" >"$logs" 2>&1; then
             echo 'Public scraper failed:'
             tail -n 40 "$logs"
             exit 1
           fi
-          bin/powerslop public-pipeline normalize "$raw"
+          bin/wattsnipe public-pipeline normalize "$raw"
           cp "$raw" website-tariffs.json
           grep -E '^Public diagnostic [a-z0-9-]+: (navigation|extraction)$' "$logs" || true
           grep -E '^Public scrape: [0-9]+/[0-9]+ sources returned numeric components$' "$logs" || true
@@ -91,14 +91,14 @@ jobs:
       - name: Stop public renderer before private refresh
         if: always()
         run: |
-          docker rm -f powerslop-byparr >/dev/null 2>&1 || true
-          echo "POWERSLOP_BYPARR=0" >> "$GITHUB_ENV"
+          docker rm -f wattsnipe-byparr >/dev/null 2>&1 || true
+          echo "WATTSNIPE_BYPARR=0" >> "$GITHUB_ENV"
       - name: Refresh reviewed connection tariff facts
         env:
           TARIFF_SAMPLE_ICP: ${{ secrets.TARIFF_SAMPLE_ICP }}
         run: |
           umask 077
-          logs="$(mktemp "$RUNNER_TEMP/powerslop-sample.XXXXXX")"
+          logs="$(mktemp "$RUNNER_TEMP/wattsnipe-sample.XXXXXX")"
           trap 'rm -f "$logs" website-tariffs.json.sample-tmp' EXIT
           if timeout 300 node automation/sample_refresh.mjs website-tariffs.json >"$logs" 2>&1; then
             grep -E '^Sample diagnostic snapshot-[a-z-]+: (fetch|projection)$' "$logs" || true
@@ -107,13 +107,13 @@ jobs:
             echo 'Connection refresh unavailable; previous rates retained.'
             tail -n 20 "$logs"
           fi
-          bin/powerslop public-pipeline normalize website-tariffs.json
+          bin/wattsnipe public-pipeline normalize website-tariffs.json
       - name: Refresh reviewed Billy tariff facts
         env:
           BILLY_RESULTS_URL: ${{ secrets.BILLY_RESULTS_URL }}
         run: |
           umask 077
-          logs="$(mktemp "$RUNNER_TEMP/powerslop-billy.XXXXXX")"
+          logs="$(mktemp "$RUNNER_TEMP/wattsnipe-billy.XXXXXX")"
           trap 'rm -f "$logs" website-tariffs.json.billy-tmp' EXIT
           if timeout 300 node automation/billy_refresh.mjs website-tariffs.json >"$logs" 2>&1; then
             # Print only fixed status lines with numeric counters, not browser output.
@@ -122,7 +122,7 @@ jobs:
             echo 'Billy refresh unavailable; previous rates retained.'
             tail -n 20 "$logs"
           fi
-          bin/powerslop public-pipeline normalize website-tariffs.json
+          bin/wattsnipe public-pipeline normalize website-tariffs.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: website-tariffs
@@ -144,7 +144,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go build -o bin/powerslop .
+      - run: go build -o bin/wattsnipe .
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         continue-on-error: true
         with:
@@ -171,22 +171,22 @@ jobs:
         run: |
           if [ ! -f incoming-email/public-tariffs.sqlite ]; then
             mkdir -p incoming-email
-            bin/powerslop public-pipeline empty-email incoming-email/public-tariffs.sqlite
+            bin/wattsnipe public-pipeline empty-email incoming-email/public-tariffs.sqlite
           fi
           if [ ! -f incoming-web/website-tariffs.json ]; then
             mkdir -p incoming-web
-            bin/powerslop public-pipeline empty-scrape incoming-web/website-tariffs.json
+            bin/wattsnipe public-pipeline empty-scrape incoming-web/website-tariffs.json
           fi
-          bin/powerslop public-pipeline merge incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
+          bin/wattsnipe public-pipeline merge incoming-email/public-tariffs.sqlite incoming-web/website-tariffs.json previous/public-tariffs.sqlite public-tariffs.sqlite automation/reviewed-tariff-backfill.json
       - name: Report actual retailer coverage
-        run: bin/powerslop public-pipeline quality public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
+        run: bin/wattsnipe public-pipeline quality public-tariffs.sqlite >> "$GITHUB_STEP_SUMMARY"
       - name: Publish sanitized database only
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           # Never replace an existing public dataset with an empty snapshot.
-          bin/powerslop public-pipeline nonempty public-tariffs.sqlite || { echo 'No validated rates; existing release retained.'; exit 0; }
+          bin/wattsnipe public-pipeline nonempty public-tariffs.sqlite || { echo 'No validated rates; existing release retained.'; exit 0; }
           if gh release view public-tariffs >/dev/null 2>&1; then
             gh release upload public-tariffs public-tariffs.sqlite --clobber
           else

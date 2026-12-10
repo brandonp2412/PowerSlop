@@ -112,7 +112,7 @@ test("disabled, expired, unsigned and invalid scopes fail closed", () => {
 });
 
 test("private configuration rejects public files and path traversal", async () => {
-  const root = await mkdtemp(join(tmpdir(), "powerslop-delegation-"));
+  const root = await mkdtemp(join(tmpdir(), "wattsnipe-delegation-"));
   try {
     await mkdir(join(root, "data"), { mode: 0o700 });
     await writeFile(join(root, "data", "test.json"), "{}", { mode: 0o644 });

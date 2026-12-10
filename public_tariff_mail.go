@@ -22,7 +22,7 @@ import (
 	"github.com/emersion/go-imap/client"
 )
 
-const tariffMailboxState = "PowerSlopRequests"
+const tariffMailboxState = "WattSnipeRequests"
 
 const tariffMailboxSubject = "EIEP14A request for generally available residential tariffs - Vector Auckland"
 
@@ -274,7 +274,7 @@ func publicSendDue(c *client.Client, contacts []mailboxContact, state map[string
 		if e != nil {
 			return sent, e
 		}
-		marker := bytes.NewBuffer(append([]byte("Subject: PowerSlop reservation\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n"), reservation...))
+		marker := bytes.NewBuffer(append([]byte("Subject: WattSnipe reservation\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n"), reservation...))
 		// An uncertain delivery is never automatically retried during the cooldown.
 		if e = c.Append(tariffMailboxState, nil, time.Now(), marker); e != nil {
 			return sent, e
@@ -443,7 +443,7 @@ func runPublicTariffMailbox(output string) error {
 			return fmt.Errorf("invalid contact")
 		}
 	}
-	folder, e := os.MkdirTemp("", "powerslop-mail-")
+	folder, e := os.MkdirTemp("", "wattsnipe-mail-")
 	if e != nil {
 		return e
 	}

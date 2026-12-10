@@ -114,7 +114,7 @@ func writeMarketComparison(w io.Writer, root string, c Household, bills []Bill, 
 			best = p
 		}
 	}
-	fmt.Fprintf(w, "\n## Billy's estimated annual costs\n\nPowerslop uses Billy's modelled costs only to cross-check pricing, outside the recommendation ranking. Billy's estimates do not come from independent retailer quotes.\n\nSource: [%s](%s), checked %s using the invoice for %s to %s (%g kWh, $%.2f). Billy displayed %d plans. The forecast assumes %.0f kWh/year and estimates when that electricity is used. It does not use a year of measured half-hourly consumption. Amounts include GST; some source prices are rounded.\n", m.Source, m.Source, m.VerifiedOn, m.BillStart, m.BillEnd, m.BillKWh, m.BillPaid, len(m.Plans), m.ForecastKWh)
+	fmt.Fprintf(w, "\n## Billy's estimated annual costs\n\nWattsnipe uses Billy's modelled costs only to cross-check pricing, outside the recommendation ranking. Billy's estimates do not come from independent retailer quotes.\n\nSource: [%s](%s), checked %s using the invoice for %s to %s (%g kWh, $%.2f). Billy displayed %d plans. The forecast assumes %.0f kWh/year and estimates when that electricity is used. It does not use a year of measured half-hourly consumption. Amounts include GST; some source prices are rounded.\n", m.Source, m.Source, m.VerifiedOn, m.BillStart, m.BillEnd, m.BillKWh, m.BillPaid, len(m.Plans), m.ForecastKWh)
 	if m.Method != "" {
 		fmt.Fprintln(w, "\nRetrieved automatically from the existing Billy results page. The retailer's effective dates and whether Billy recalculates cached profiles are not independently verified.")
 	}

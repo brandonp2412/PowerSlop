@@ -19,7 +19,7 @@ jobs:
           go-version-file: go.mod
       - run: go test -race ./...
       - run: go vet ./...
-      - run: go build -o bin/powerslop .
+      - run: go build -o bin/wattsnipe .
       - run: npm ci
       - run: npm run check
       - run: node --test automation/*.test.mjs

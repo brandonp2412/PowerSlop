@@ -30,7 +30,7 @@ try {
   }
 
   browser = await chromium.connectOverCDP(
-    process.env.POWERSLOP_CDP ?? "http://127.0.0.1:9223",
+    process.env.WATTSNIPE_CDP ?? "http://127.0.0.1:9223",
   );
   session = await browser.newBrowserCDPSession();
   const context = browser.contexts()[0];
@@ -68,11 +68,11 @@ try {
     throw Error("Invalid ratecard PDF");
   }
   execFileSync(
-    join(root, "bin", "powerslop"),
+    join(root, "bin", "wattsnipe"),
     ["refresh-powershop-card", url],
     {
       cwd: root,
-      env: { ...process.env, POWERSLOP_HOME: root },
+      env: { ...process.env, WATTSNIPE_HOME: root },
       input: bytes,
       stdio: ["pipe", "inherit", "inherit"],
       timeout: 45000,

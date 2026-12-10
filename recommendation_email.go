@@ -89,10 +89,10 @@ func recommendationMessage(c recommendationEmailConfig, s, old notificationSnaps
 	if !validMailbox(c.From) || !validMailbox(c.To) || c.SMTPAccount == "" || strings.ContainsAny(c.SMTPAccount, "\r\n") {
 		return "", errors.New("configure valid sender, recipient and SMTP account")
 	}
-	subject := "Powerslop: cheaper electricity recommendation"
-	body := fmt.Sprintf("Current plan: %s\nRecommended plan: %s\nEstimated annual savings: $%.2f\nFirst-year savings: $%.2f\n\nReview the retailer's current terms and arrange the switch yourself. Powerslop has not applied to a supplier, authorised payment or made a purchase.\n", s.Current.Plan, s.Best.Plan, s.Current.Ongoing-s.Best.Ongoing, s.Current.FirstYear-s.Best.FirstYear)
+	subject := "Wattsnipe: cheaper electricity recommendation"
+	body := fmt.Sprintf("Current plan: %s\nRecommended plan: %s\nEstimated annual savings: $%.2f\nFirst-year savings: $%.2f\n\nReview the retailer's current terms and arrange the switch yourself. Wattsnipe has not applied to a supplier, authorised payment or made a purchase.\n", s.Current.Plan, s.Best.Plan, s.Current.Ongoing-s.Best.Ongoing, s.Current.FirstYear-s.Best.FirstYear)
 	if reason == "current tariff changed" {
-		subject = "Powerslop: current electricity tariff changed"
+		subject = "Wattsnipe: current electricity tariff changed"
 		body = fmt.Sprintf("Current plan: %s\nAnnual cost on identical consumption: $%.2f -> $%.2f\n\nNo supplier or payment action has been taken.\n", s.Current.Plan, old.Current.Ongoing, s.Current.Ongoing)
 	}
 	return fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n%s", c.From, c.To, subject, time.Now().Format(time.RFC1123Z), strings.ReplaceAll(body, "\n", "\r\n")), nil
@@ -228,8 +228,8 @@ func notifyPublishedEmail(root string, c recommendationEmailConfig, report, curr
 	if offer.Retailer == old.Retailer && offer.Plan == old.Plan && math.Abs(offer.Monthly-old.Monthly) < materialAnnualChange/12 {
 		return nil
 	}
-	body := fmt.Sprintf("Current retailer: %s\r\nLowest comparable published offer: %s — %s\r\nEstimated recurring cost on observed consumption: $%.2f/month\r\nSource: %s\r\n\r\nSome retailers may be missing from the comparison. Actual savings may differ. Check eligibility, terms and any switching fees before applying. Powerslop has not submitted an application or payment authority.\r\n", current, offer.Retailer, offer.Plan, offer.Monthly, offer.Source)
-	message := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: Powerslop: published electricity recommendation\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n%s", c.From, c.To, time.Now().Format(time.RFC1123Z), body)
+	body := fmt.Sprintf("Current retailer: %s\r\nLowest comparable published offer: %s — %s\r\nEstimated recurring cost on observed consumption: $%.2f/month\r\nSource: %s\r\n\r\nSome retailers may be missing from the comparison. Actual savings may differ. Check eligibility, terms and any switching fees before applying. Wattsnipe has not submitted an application or payment authority.\r\n", current, offer.Retailer, offer.Plan, offer.Monthly, offer.Source)
+	message := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: Wattsnipe: published electricity recommendation\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n%s", c.From, c.To, time.Now().Format(time.RFC1123Z), body)
 	return deliverRecommendation(root, c, message, func() error {
 		b, e := json.Marshal(offer)
 		if e != nil {

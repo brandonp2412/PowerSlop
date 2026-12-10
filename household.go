@@ -22,10 +22,10 @@ func loadHousehold(root string) (Household, error) {
 	} else if !os.IsNotExist(e) {
 		return c, e
 	}
-	if v := os.Getenv("POWERSLOP_ICP"); v != "" {
+	if v := os.Getenv("WATTSNIPE_ICP"); v != "" {
 		c.ICP = v
 	}
-	if v := os.Getenv("POWERSLOP_NETWORK"); v != "" {
+	if v := os.Getenv("WATTSNIPE_NETWORK"); v != "" {
 		c.Network = v
 	}
 	if c.ICP == "" || c.Network == "" {
@@ -142,14 +142,14 @@ type meterManifest struct {
 }
 
 func meterManifestPath() string {
-	if p := os.Getenv("POWERSLOP_PRIVATE_DATA_DIR"); p != "" {
+	if p := os.Getenv("WATTSNIPE_PRIVATE_DATA_DIR"); p != "" {
 		return filepath.Join(p, "powershop-meter-manifest.json")
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, "slop", "powerslop", "meter-data", "powershop-meter-manifest.json")
+	return filepath.Join(home, "slop", "wattsnipe", "meter-data", "powershop-meter-manifest.json")
 }
 
 func writeMeterCoverage(w io.Writer) error {

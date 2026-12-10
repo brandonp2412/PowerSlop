@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-cd "$HOME/powerslop"
+cd "$HOME/wattsnipe"
 mkdir -p reports data/incoming
 # A second invocation must not race imports or publish over an active refresh.
 exec 9>data/report.lock
 if ! flock -n 9; then
-  echo "Powerslop refresh already running; skipping" >&2
+  echo "Wattsnipe refresh already running; skipping" >&2
   exit 0
 fi
 browser_pid=
 browser_profile=
-public_cdp="${POWERSLOP_CDP:-http://127.0.0.1:9223}"
+public_cdp="${WATTSNIPE_CDP:-http://127.0.0.1:9223}"
 out=
 cleanup() {
   if [[ -n "$browser_pid" ]]; then
@@ -27,11 +27,11 @@ cleanup() {
   if [[ -n "$out" ]]; then rm -f -- "$out"; fi
 }
 trap cleanup EXIT
-if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
-  mkdir -p "$HOME/slop/powerslop"
-  browser_profile=$(mktemp -d "$HOME/slop/powerslop/refresh-brave.XXXXXX")
+if [[ -n "${WATTSNIPE_REFRESH_BRAVE:-}" ]]; then
+  mkdir -p "$HOME/slop/wattsnipe"
+  browser_profile=$(mktemp -d "$HOME/slop/wattsnipe/refresh-brave.XXXXXX")
   # The default headless window is small enough to get cut-down page layouts.
-  "$POWERSLOP_REFRESH_BRAVE" --headless --no-first-run --disable-dev-shm-usage \
+  "$WATTSNIPE_REFRESH_BRAVE" --headless --no-first-run --disable-dev-shm-usage \
     --window-size=1920,1080 \
     --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 \
     --user-data-dir="$browser_profile" about:blank > reports/refresh-browser.log 2>&1 &
@@ -51,8 +51,8 @@ if [[ -n "${POWERSLOP_REFRESH_BRAVE:-}" ]]; then
   fi
 fi
 # Bills already imported are kept, so a failed import must not stop the report.
-./bin/powerslop bills || echo 'Bill import failed; using bills already imported' >&2
-if ! ./bin/powerslop incoming > reports/incoming-files.txt; then
+./bin/wattsnipe bills || echo 'Bill import failed; using bills already imported' >&2
+if ! ./bin/wattsnipe incoming > reports/incoming-files.txt; then
   echo 'Mailbox scan failed; processing previously archived attachments' >&2
 fi
 # Quote-by-request retailers get one request per household, then their emailed
@@ -62,7 +62,7 @@ scripts/publish-replies.sh || echo 'Publishing emailed tariffs failed; the publi
 shopt -s nullglob
 for file in data/incoming/*.eiep; do
   if [[ ! -f "$file.ok" ]]; then
-    if ./bin/powerslop import-eiep "$file" > "$file.log.tmp" 2>&1; then
+    if ./bin/wattsnipe import-eiep "$file" > "$file.log.tmp" 2>&1; then
       mv "$file.log.tmp" "$file.log"
       touch "$file.ok"
     else
@@ -72,22 +72,22 @@ for file in data/incoming/*.eiep; do
   fi
 done
 shopt -u nullglob
-./bin/powerslop convert-tariffs
+./bin/wattsnipe convert-tariffs
 # Refresh the user's existing Billy results and public retail price pages.
 # Use a new comparison profile when the invoice or supplier changes.
-POWERSLOP_CDP="$public_cdp" timeout 210 node scripts/refresh-market.mjs || echo 'Market refresh failed. Keeping the previous evidence with its original source dates.' >&2
+WATTSNIPE_CDP="$public_cdp" timeout 210 node scripts/refresh-market.mjs || echo 'Market refresh failed. Keeping the previous evidence with its original source dates.' >&2
 # Refresh provider evidence independently without initiating a switch.
-POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
-POWERSLOP_CDP="$public_cdp" timeout 150 node scripts/refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
+WATTSNIPE_CDP="$public_cdp" timeout 150 node scripts/refresh-major-terms.mjs || echo "Public offer terms refresh incomplete" >&2
+WATTSNIPE_CDP="$public_cdp" timeout 150 node scripts/refresh-remaining-nine.mjs || echo "Additional retailer refresh incomplete" >&2
+WATTSNIPE_CDP="$public_cdp" timeout 150 node scripts/refresh-wholesale-six.mjs || echo "Wholesale retailer evidence refresh incomplete" >&2
+WATTSNIPE_CDP="$public_cdp" timeout 150 node scripts/refresh-public-scraping-a.mjs || echo "Assigned public pricing scrape incomplete; previous evidence retained" >&2
 # The daily timer uses an existing authenticated session for API refreshes
 # and never starts an email login.
 if [[ -f data/enable-meter-api ]]; then
   if timeout 180 node meter.mjs --full; then
-    meter_csv="${POWERSLOP_PRIVATE_DATA_DIR:-$HOME/slop/powerslop/meter-data}/powershop-half-hour.csv"
-    if [[ -f "$meter_csv" ]] && ./bin/powerslop check-meter-manifest "${meter_csv%/*}/powershop-meter-manifest.json"; then
-      ./bin/powerslop import-meter "$meter_csv" || echo 'Meter import needs review' >&2
+    meter_csv="${WATTSNIPE_PRIVATE_DATA_DIR:-$HOME/slop/wattsnipe/meter-data}/powershop-half-hour.csv"
+    if [[ -f "$meter_csv" ]] && ./bin/wattsnipe check-meter-manifest "${meter_csv%/*}/powershop-meter-manifest.json"; then
+      ./bin/wattsnipe import-meter "$meter_csv" || echo 'Meter import needs review' >&2
     else
       echo 'Fresh actual half-hour export unavailable; no import performed' >&2
     fi
@@ -97,10 +97,10 @@ if [[ -f data/enable-meter-api ]]; then
 fi
 # The rate card is matched against the account's own Powershop agreement.
 if grep -qiE '"CurrentRetailer": *"Powershop"' data/household.json; then
-  POWERSLOP_CDP="$public_cdp" timeout 120 node scripts/refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
+  WATTSNIPE_CDP="$public_cdp" timeout 120 node scripts/refresh-powershop-ratecard.mjs || echo "Powershop ratecard refresh incomplete" >&2
 fi
 out=$(mktemp reports/.report.XXXXXX)
-./bin/powerslop report > "$out"
+./bin/wattsnipe report > "$out"
 mv "$out" reports/latest.md
-./bin/powerslop render-html
-./bin/powerslop notify
+./bin/wattsnipe render-html
+./bin/wattsnipe notify

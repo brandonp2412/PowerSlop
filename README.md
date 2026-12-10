@@ -1,8 +1,8 @@
-# PowerSlop
+# WattSnipe
 
 Compare New Zealand electricity plans using your usage and retailer tariffs.
 
-[Compare plans](https://brandonp2412.github.io/PowerSlop/) · [Tariff data](https://github.com/brandonp2412/PowerSlop/releases/tag/public-tariffs)
+[Compare plans](https://brandonp2412.github.io/WattSnipe/) · [Tariff data](https://github.com/brandonp2412/WattSnipe/releases/tag/public-tariffs)
 
 ## What the public estimates cover
 
@@ -15,7 +15,7 @@ Retailers are asked for tariff files under clause 11.32G of the Electricity Indu
 
 Public estimates are not quotes for your address. A self-hosted copy set up with your own ICP can collect address-specific quotes from the retailers whose quote tools it supports. A retailer's tool can be down or not recognise an address. Self-hosting also needs `pdftotext` (Poppler).
 
-Go CLI: `go build -o bin/powerslop .`
+Go CLI: `go build -o bin/wattsnipe .`
 
 Website: `cd site && npm ci && npm run build`
 

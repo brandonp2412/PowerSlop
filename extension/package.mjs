@@ -29,7 +29,7 @@ await cp(
   path.join(target, "powershop.mjs"),
 );
 
-const archive = path.join(root, "../site/dist/powerslop-extension.zip");
+const archive = path.join(root, "../site/dist/wattsnipe-extension.zip");
 
 await mkdir(path.dirname(archive), { recursive: true });
 

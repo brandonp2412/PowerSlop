@@ -10,8 +10,8 @@ import (
 )
 
 func TestHouseholdConfig(t *testing.T) {
-	t.Setenv("POWERSLOP_ICP", "")
-	t.Setenv("POWERSLOP_NETWORK", "")
+	t.Setenv("WATTSNIPE_ICP", "")
+	t.Setenv("WATTSNIPE_NETWORK", "")
 	root := t.TempDir()
 	if _, e := loadHousehold(root); e == nil {
 		t.Fatal("accepted missing config")
@@ -39,7 +39,7 @@ func TestHouseholdConfig(t *testing.T) {
 
 func TestPrivateMeterEvidenceInReport(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("POWERSLOP_PRIVATE_DATA_DIR", dir)
+	t.Setenv("WATTSNIPE_PRIVATE_DATA_DIR", dir)
 	if err := writeMeterCoverage(&bytes.Buffer{}); err != nil {
 		t.Fatal(err)
 	}

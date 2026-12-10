@@ -27,7 +27,7 @@ import {
 const root = new URL("../data/", import.meta.url),
   h = JSON.parse(await readFile(new URL("household.json", root), "utf8"));
 
-h.ICP = process.env.POWERSLOP_ICP ?? h.ICP;
+h.ICP = process.env.WATTSNIPE_ICP ?? h.ICP;
 
 const require = createRequire(import.meta.url);
 
@@ -45,7 +45,7 @@ try {
 }
 
 const browser = await chromium.connectOverCDP(
-    process.env.POWERSLOP_CDP ?? "http://127.0.0.1:9223",
+    process.env.WATTSNIPE_CDP ?? "http://127.0.0.1:9223",
   ),
   context = browser.contexts()[0],
   session = await browser.newBrowserCDPSession();
@@ -205,7 +205,7 @@ async function visit(name) {
               throw Error("Pricing policy HTTP " + response.status());
             }
             const pdf = spawnSync(
-              fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+              fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
               ["pdf-text", "flat"],
               {
                 input: await response.body(),
@@ -359,7 +359,7 @@ try {
         throw Error("Distributor HTTP " + response.status());
       }
       const pdf = spawnSync(
-        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
         ["pdf-text", "raw-pages"],
         {
           input: await response.body(),
@@ -402,7 +402,7 @@ try {
           continue;
         }
         const pdf = spawnSync(
-          fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+          fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
           ["pdf-text", "text"],
           {
             input: await response.body(),

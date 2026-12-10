@@ -202,7 +202,7 @@ func dbOpen(root string) (*sql.DB, error) {
 	if e := os.MkdirAll(dir, 0700); e != nil {
 		return nil, e
 	}
-	path := filepath.Join(dir, "powerslop.sqlite")
+	path := filepath.Join(dir, "wattsnipe.sqlite")
 	db, e := sql.Open("sqlite", path)
 	if e != nil {
 		return nil, e
@@ -362,7 +362,7 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 	if e != nil {
 		return e
 	}
-	fmt.Fprintln(w, "# Powerslop electricity report\n\n## Actual bills (GST inclusive)\n\n| Period | kWh | Cost (before separate credits) | Pack savings |\n|---|---:|---:|---:|")
+	fmt.Fprintln(w, "# Wattsnipe electricity report\n\n## Actual bills (GST inclusive)\n\n| Period | kWh | Cost (before separate credits) | Pack savings |\n|---|---:|---:|---:|")
 	var bills []Bill
 	for rows.Next() {
 		var b Bill
@@ -498,11 +498,11 @@ func report(db *sql.DB, root string, household Household, w io.Writer) error {
 }
 
 func main() {
-	root := os.Getenv("POWERSLOP_HOME")
+	root := os.Getenv("WATTSNIPE_HOME")
 	if root == "" {
 		h, e := os.UserHomeDir()
 		must(e)
-		root = filepath.Join(h, "powerslop")
+		root = filepath.Join(h, "wattsnipe")
 	}
 	if len(os.Args) > 1 && os.Args[1] == "public-pipeline" {
 		if e := publicPipelineCLI(os.Args[2:]); e != nil {
@@ -516,7 +516,7 @@ func main() {
 		return
 	}
 	if len(os.Args) > 1 && os.Args[1] == "public-catalogue" {
-		must(check(len(os.Args) == 5, "usage: powerslop public-catalogue INPUT CONTACTS OUTPUT"))
+		must(check(len(os.Args) == 5, "usage: wattsnipe public-catalogue INPUT CONTACTS OUTPUT"))
 		must(buildPublicCatalogue(os.Args[2], os.Args[3], os.Args[4]))
 		return
 	}
@@ -569,7 +569,7 @@ func main() {
 	must(e)
 	icp := household.ICP
 	if len(os.Args) < 2 {
-		must(errors.New("usage: powerslop bills | import-meter FILE | import-eiep FILE | report"))
+		must(errors.New("usage: wattsnipe bills | import-meter FILE | import-eiep FILE | report"))
 	}
 	db, e := dbOpen(root)
 	must(e)

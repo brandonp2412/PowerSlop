@@ -105,9 +105,9 @@ func notifyMatrix(root string) error {
 	if e = cli.StateEvent(ctx, id.RoomID(c.RoomID), event.StateJoinRules, "", &join); e != nil || join.JoinRule != event.JoinRuleInvite {
 		return errors.New("Matrix room is not confirmed invite-only")
 	}
-	msg := fmt.Sprintf("Powerslop: %s is cheaper. Ongoing savings: $%.2f/year. First-year savings: $%.2f. Full private report: ~/powerslop/reports/latest.md", snapshot.Best.Plan, snapshot.Current.Ongoing-snapshot.Best.Ongoing, snapshot.Current.FirstYear-snapshot.Best.FirstYear)
+	msg := fmt.Sprintf("Wattsnipe: %s is cheaper. Ongoing savings: $%.2f/year. First-year savings: $%.2f. Full private report: ~/wattsnipe/reports/latest.md", snapshot.Best.Plan, snapshot.Current.Ongoing-snapshot.Best.Ongoing, snapshot.Current.FirstYear-snapshot.Best.FirstYear)
 	if reason == "current tariff changed" {
-		msg = fmt.Sprintf("Powerslop: %s changed its rates. Annual cost for the same consumption: $%.2f to $%.2f. Full private report: ~/powerslop/reports/latest.md", snapshot.Current.Plan, old.Current.Ongoing, snapshot.Current.Ongoing)
+		msg = fmt.Sprintf("Wattsnipe: %s changed its rates. Annual cost for the same consumption: $%.2f to $%.2f. Full private report: ~/wattsnipe/reports/latest.md", snapshot.Current.Plan, old.Current.Ongoing, snapshot.Current.Ongoing)
 	}
 	if _, e = cli.SendMessageEvent(ctx, id.RoomID(c.RoomID), event.EventMessage, &event.MessageEventContent{MsgType: event.MsgNotice, Body: msg}); e != nil {
 		return errors.New("Matrix delivery failed")

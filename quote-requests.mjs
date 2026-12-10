@@ -27,10 +27,10 @@ if (!policy.allowQuoteRequests) {
 }
 
 // The household's contact details live in an AliasVault note named
-// PowerSlopCustomer whose notes field is JSON. When the vault is unlocked the
+// WattSnipeCustomer whose notes field is JSON. When the vault is unlocked the
 // note is read and cached in data/quote-customer.json (mode 0600), so an
 // unattended host such as Nox keeps working between syncs.
-const vaultItem = "PowerSlopCustomer";
+const vaultItem = "WattSnipeCustomer";
 
 const config = new URL("quote-customer.json", privateDir);
 
@@ -95,7 +95,7 @@ try {
 // Hosts without Playwright's own browser (Nox) point this at the system Brave.
 const browser = await chromium.launch({
   headless: true,
-  executablePath: process.env.POWERSLOP_REFRESH_BRAVE || undefined,
+  executablePath: process.env.WATTSNIPE_REFRESH_BRAVE || undefined,
   args: ["--class=hidden"],
 });
 

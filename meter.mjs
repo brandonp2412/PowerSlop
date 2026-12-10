@@ -15,8 +15,8 @@ const home = homedir();
 const app = "https://app.powershop.nz";
 
 const privateDir =
-  process.env.POWERSLOP_PRIVATE_DATA_DIR ??
-  join(home, "slop", "powerslop", "meter-data");
+  process.env.WATTSNIPE_PRIVATE_DATA_DIR ??
+  join(home, "slop", "wattsnipe", "meter-data");
 
 const household = await readFile(
   new URL("data/household.json", import.meta.url),
@@ -236,14 +236,14 @@ async function runMeter() {
     !args.includes("--login"),
     "Automatic email sign-in is disabled. Use a Brave session where you are already signed in.",
   );
-  const icp = process.env.POWERSLOP_ICP ?? household.ICP;
+  const icp = process.env.WATTSNIPE_ICP ?? household.ICP;
   check(
     typeof icp === "string" && icp.length > 0,
     "Configure the household ICP before reading Powershop data.",
   );
   const full = args.includes("--full");
   const { openPinnedPage } = await import(
-    join(home, "slop", "powerslop", "pinned-patchright.mjs")
+    join(home, "slop", "wattsnipe", "pinned-patchright.mjs")
   );
   const pinned = await openPinnedPage();
   const page = pinned.page;

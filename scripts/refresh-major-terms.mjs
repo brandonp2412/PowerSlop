@@ -20,7 +20,7 @@ try {
 }
 
 const browser = await chromium.connectOverCDP(
-  process.env.POWERSLOP_CDP ?? "http://127.0.0.1:9223",
+  process.env.WATTSNIPE_CDP ?? "http://127.0.0.1:9223",
 );
 
 const context = browser.contexts()[0],

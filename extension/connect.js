@@ -1,4 +1,4 @@
-const site = "https://brandonp2412.github.io/PowerSlop/";
+const site = "https://brandonp2412.github.io/WattSnipe/";
 const shop = "https://app.powershop.nz/dashboard";
 const $ = id => document.getElementById(id);
 let tabId, payload;
@@ -48,7 +48,7 @@ $("read").onclick = async () => {
   finally { busy(false); }
 };
 $("send").onclick = async () => {
-  busy(true); status("Opening PowerSlop…");
+  busy(true); status("Opening WattSnipe…");
   try {
     const tab = await chrome.tabs.create({ url: "about:blank" });
     await chrome.tabs.update(tab.id, { url: site });
@@ -56,10 +56,10 @@ $("send").onclick = async () => {
     for (let attempt = 0; attempt < 8; attempt++) {
       try {
         response = await chrome.tabs.sendMessage(tab.id, { action: "import-usage", payload });
-        if (response?.ok) { status("Imported into PowerSlop."); return; }
-        if (response?.error && response.error !== "PowerSlop is not ready. Try again.") throw Error(response.error);
+        if (response?.ok) { status("Imported into WattSnipe."); return; }
+        if (response?.error && response.error !== "WattSnipe is not ready. Try again.") throw Error(response.error);
       } catch (error) {
-        if (response?.error && response.error !== "PowerSlop is not ready. Try again.") throw error;
+        if (response?.error && response.error !== "WattSnipe is not ready. Try again.") throw error;
       }
       await sleep(750);
     }
@@ -70,6 +70,6 @@ $("send").onclick = async () => {
 $("save").onclick = () => {
   const csv = "timestamp,kwh\n" + payload.readings.map(r => r.timestamp + "," + r.kwh).join("\n") + "\n";
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  const a = document.createElement("a"); a.href = url; a.download = "powerslop-usage.csv"; a.click();
+  const a = document.createElement("a"); a.href = url; a.download = "wattsnipe-usage.csv"; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

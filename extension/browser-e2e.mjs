@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const profile = await mkdtemp(
-  path.join(os.tmpdir(), "powerslop-extension-test-"),
+  path.join(os.tmpdir(), "wattsnipe-extension-test-"),
 );
 
 const ctx = await chromium.launchPersistentContext(profile, {
@@ -120,10 +120,10 @@ try {
   await ctx.route(
     (url) =>
       url.origin === "https://brandonp2412.github.io" &&
-      url.pathname.startsWith("/PowerSlop/"),
+      url.pathname.startsWith("/WattSnipe/"),
     async (route) => {
       let pathname =
-        new URL(route.request().url()).pathname.slice("/PowerSlop/".length) ||
+        new URL(route.request().url()).pathname.slice("/WattSnipe/".length) ||
         "index.html";
       // Chromium may begin extension-created navigation before Patchright installs routing.
       // Serve the new bundle even if an older deployed HTML started loading.
@@ -167,18 +167,18 @@ try {
     {},
     { timeout: 60000 },
   );
-  if (process.env.POWERSLOP_SCREENSHOTS) {
+  if (process.env.WATTSNIPE_SCREENSHOTS) {
     await connect.screenshot({
       path: path.join(
-        process.env.POWERSLOP_SCREENSHOTS,
-        "powerslop-extension-connect.png",
+        process.env.WATTSNIPE_SCREENSHOTS,
+        "wattsnipe-extension-connect.png",
       ),
     });
   }
   const incoming = ctx.waitForEvent("page");
   await connect.locator("#send").click();
   const site = await incoming;
-  await site.waitForURL("https://brandonp2412.github.io/PowerSlop/");
+  await site.waitForURL("https://brandonp2412.github.io/WattSnipe/");
   await site.waitForFunction(
     () => document.querySelector("#property")?.value === "0000000000XX001",
     {},
@@ -191,11 +191,11 @@ try {
   await site
     .getByRole("heading", { name: "Estimated costs for observed days" })
     .waitFor();
-  if (process.env.POWERSLOP_SCREENSHOTS) {
+  if (process.env.WATTSNIPE_SCREENSHOTS) {
     await site.locator(".form-section").screenshot({
       path: path.join(
-        process.env.POWERSLOP_SCREENSHOTS,
-        "powerslop-extension-site.png",
+        process.env.WATTSNIPE_SCREENSHOTS,
+        "wattsnipe-extension-site.png",
       ),
     });
   }

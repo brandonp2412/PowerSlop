@@ -482,7 +482,7 @@ export async function liveVectorDistributionForICP(page, icp, asOf) {
       throw Error("Vector schedule HTTP " + response.status());
     }
     const pdf = spawnSync(
-      fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+      fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
       ["pdf-text", "raw-pages"],
       {
         input: await response.body(),
@@ -1279,7 +1279,7 @@ export async function captureProvider(page, name, registry, household) {
         throw Error("EA guidance PDF HTTP " + response.status());
       }
       const extracted = spawnSync(
-        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
         ["pdf-text", "pages"],
         {
           input: await response.body(),
@@ -1481,7 +1481,7 @@ export async function captureProvider(page, name, registry, household) {
         throw Error("Paua customer-care policy PDF is not publicly served");
       }
       const extracted = spawnSync(
-        fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+        fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
         ["pdf-text", "pages"],
         {
           input: await careResponse.body(),

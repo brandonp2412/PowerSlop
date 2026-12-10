@@ -52,7 +52,7 @@ const fs = require("node:fs"),
   await p.reload({ waitUntil: "domcontentloaded", timeout: 15000 });
   await p.waitForTimeout(5000);
   console.log("network requests", n, "ops", Array.from(ops.keys()));
-  const dir = path.join(process.env.HOME, "powerslop/data/powershop-discovery");
+  const dir = path.join(process.env.HOME, "wattsnipe/data/powershop-discovery");
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   fs.writeFileSync(
     path.join(dir, "dashboard-operations.json"),

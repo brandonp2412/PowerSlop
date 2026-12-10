@@ -86,7 +86,7 @@ func importLocalMail(mailbox, previous, output string) error {
 	if e != nil {
 		return e
 	}
-	folder, e := os.MkdirTemp("", "powerslop-import-")
+	folder, e := os.MkdirTemp("", "wattsnipe-import-")
 	if e != nil {
 		return e
 	}

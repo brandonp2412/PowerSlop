@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 gh release download public-tariffs --pattern public-tariffs.sqlite --dir "$work/live"
-result=$(./bin/powerslop public-pipeline import-mail "$(<data/public-mailbox)" "$work/live/public-tariffs.sqlite" "$work/public-tariffs.sqlite")
+result=$(./bin/wattsnipe public-pipeline import-mail "$(<data/public-mailbox)" "$work/live/public-tariffs.sqlite" "$work/public-tariffs.sqlite")
 if [[ "$result" == changed ]]; then
   gh release upload public-tariffs "$work/public-tariffs.sqlite" --clobber
   gh workflow run pages.yml

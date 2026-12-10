@@ -1,7 +1,7 @@
 [Unit]
-Description=Powerslop opt-in credit consent
+Description=Wattsnipe opt-in credit consent
 
 [Service]
 Type=oneshot
 UMask=0077
-ExecStart=%h/powerslop/bin/powerslop credit-consent --automatic
+ExecStart=%h/wattsnipe/bin/wattsnipe credit-consent --automatic

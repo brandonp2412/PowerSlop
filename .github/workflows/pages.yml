@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: powerslop-pages
+  group: wattsnipe-pages
   cancel-in-progress: false
 jobs:
   build:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - run: go build -o bin/powerslop .
+      - run: go build -o bin/wattsnipe .
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/catalogue"
           gh release download public-tariffs --pattern public-tariffs.sqlite --dir "$RUNNER_TEMP/catalogue"
-          bin/powerslop public-pipeline export "$RUNNER_TEMP/catalogue/public-tariffs.sqlite" site/public/catalogue.json
+          bin/wattsnipe public-pipeline export "$RUNNER_TEMP/catalogue/public-tariffs.sqlite" site/public/catalogue.json
       - name: Refresh wholesale price averages
         continue-on-error: true
         run: node scripts/refresh-wholesale-reference.mjs

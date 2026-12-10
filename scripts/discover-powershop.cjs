@@ -19,7 +19,7 @@ const path = require("node:path");
   const base = "https://app.powershop.nz";
   const out = path.join(
     process.env.HOME,
-    "powerslop",
+    "wattsnipe",
     "data",
     "powershop-discovery",
   );

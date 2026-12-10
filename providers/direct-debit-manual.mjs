@@ -1,7 +1,7 @@
 // Explicit one-account manual request; never called by unattended onboarding.
 import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
-import { credentialRoot, powerslopBinary } from "./credentials.mjs";
+import { credentialRoot, wattsnipeBinary } from "./credentials.mjs";
 import { requireCapability } from "./automation-policy.mjs";
 import { validateDelegation } from "./direct-debit-delegation.mjs";
 
@@ -122,7 +122,7 @@ export function composeManualEmail(request, details) {
 export async function checkSMTP(request) {
   await new Promise((resolve, reject) => {
     const child = spawn(
-      powerslopBinary,
+      wattsnipeBinary,
       [
         "credentials",
         "check-smtp",
@@ -163,7 +163,7 @@ export async function checkSMTP(request) {
 export async function deliverEmail(request, message) {
   await new Promise((resolve, reject) => {
     const child = spawn(
-      powerslopBinary,
+      wattsnipeBinary,
       [
         "credentials",
         "send",

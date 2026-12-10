@@ -12,13 +12,13 @@ import (
 
 func TestCredentialReferencesAndPrivateSettings(t *testing.T) {
 	root := t.TempDir()
-	t.Setenv("POWERSLOP_TEST_SECRET", "synthetic")
+	t.Setenv("WATTSNIPE_TEST_SECRET", "synthetic")
 	dir := filepath.Join(root, "data")
 	if err := os.Mkdir(dir, 0700); err != nil {
 		t.Fatal(err)
 	}
 	path := filepath.Join(dir, "credentials.json")
-	if err := os.WriteFile(path, []byte(`{"secrets":{"demo":{"provider":"env","name":"POWERSLOP_TEST_SECRET"}},"smtpProfiles":{"demo":{"host":"smtp.example.invalid","port":587,"security":"starttls","username":"demo","from":"sender@example.invalid","password":{"secretRef":"demo"}}}}`), 0600); err != nil {
+	if err := os.WriteFile(path, []byte(`{"secrets":{"demo":{"provider":"env","name":"WATTSNIPE_TEST_SECRET"}},"smtpProfiles":{"demo":{"host":"smtp.example.invalid","port":587,"security":"starttls","username":"demo","from":"sender@example.invalid","password":{"secretRef":"demo"}}}}`), 0600); err != nil {
 		t.Fatal(err)
 	}
 	settings, err := loadCredentials(root)

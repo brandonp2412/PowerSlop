@@ -27,7 +27,7 @@ const household = await readFile(new URL("data/household.json", root), "utf8")
     throw error;
   });
 
-const property = process.env.POWERSLOP_PROPERTY ?? household.Property;
+const property = process.env.WATTSNIPE_PROPERTY ?? household.Property;
 
 const args = process.argv.slice(2);
 
@@ -135,7 +135,7 @@ function command(file, argv) {
 }
 
 function vaultEmail() {
-  const configured = process.env.POWERSLOP_POWERSHOP_EMAIL;
+  const configured = process.env.WATTSNIPE_POWERSHOP_EMAIL;
   if (configured) {
     return configured;
   }
@@ -370,7 +370,7 @@ async function main() {
   }
 
   const browser = await chromium.connectOverCDP(
-    process.env.POWERSLOP_CDP ?? "http://127.0.0.1:9223",
+    process.env.WATTSNIPE_CDP ?? "http://127.0.0.1:9223",
   );
   const context = browser.contexts()[0];
   check(context, "No Brave browser context");

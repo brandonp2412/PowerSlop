@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "PowerSlop",
+  "name": "WattSnipe",
   "version": "0.1.0",
-  "description": "Read your own Powershop consumption and send it locally to PowerSlop.",
+  "description": "Read your own Powershop consumption and send it locally to WattSnipe.",
   "action": {
     "default_title": "Connect Powershop"
   },
@@ -11,7 +11,7 @@
   },
   "host_permissions": [
     "https://app.powershop.nz/*",
-    "https://brandonp2412.github.io/PowerSlop/*"
+    "https://brandonp2412.github.io/WattSnipe/*"
   ],
   "content_scripts": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "matches": [
-        "https://brandonp2412.github.io/PowerSlop/*"
+        "https://brandonp2412.github.io/WattSnipe/*"
       ],
       "js": [
         "bridge.js"

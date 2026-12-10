@@ -1,6 +1,6 @@
 package main
 
-// Dry-run switching rules. They record what Powerslop would do from the report's
+// Dry-run switching rules. They record what Wattsnipe would do from the report's
 // own ranking and never submit anything.
 
 import (
@@ -187,7 +187,7 @@ func writeSwitchCheck(w io.Writer, root string, costs []publishedCost, completeM
 	if e = writePrivateAtomic(path, []byte(log.String())); e != nil {
 		return e
 	}
-	fmt.Fprintf(w, "\n## Would Powerslop switch? (dry run)\n\n**%s**", strings.ReplaceAll(d.Action, "-", " "))
+	fmt.Fprintf(w, "\n## Would Wattsnipe switch? (dry run)\n\n**%s**", strings.ReplaceAll(d.Action, "-", " "))
 	if d.To != "" {
 		fmt.Fprintf(w, ": %s to %s — %s, saving about $%.0f a year", d.From, d.To, d.Plan, d.AnnualSaving)
 	}

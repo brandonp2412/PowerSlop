@@ -50,7 +50,7 @@ try {
 }
 
 const browser = await chromium.connectOverCDP(
-  process.env.POWERSLOP_CDP ?? "http://127.0.0.1:9223",
+  process.env.WATTSNIPE_CDP ?? "http://127.0.0.1:9223",
 );
 
 const context = browser.contexts()[0],
@@ -128,7 +128,7 @@ const pageLinks = async (page) =>
 // Raw order keeps table rows together; Telnet's policy parser reads the default.
 const extractPdf = async (bytes, mode = "raw-text") => {
   const p = spawnSync(
-    fileURLToPath(new URL("../bin/powerslop", import.meta.url)),
+    fileURLToPath(new URL("../bin/wattsnipe", import.meta.url)),
     ["pdf-text", mode],
     { input: bytes, encoding: "utf8", timeout: 30000, maxBuffer: 5000000 },
   );
