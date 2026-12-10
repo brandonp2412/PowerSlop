@@ -1,0 +1,11 @@
+{
+  "name": "wattsnipe-icp",
+  "account_id": "bb1ea645e5b920fc38592ac2ab791bff",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // 20 lookups a minute per visitor keeps the EA subscription quota safe.
+  "ratelimits": [{ "name": "LOOKUPS", "namespace_id": "4207", "simple": { "limit": 20, "period": 60 } }]
+  // EMI_KEY is a secret: wrangler secret put EMI_KEY
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,additionalExamples,comparisonRows,parseUsageCSV,sourceFreshness,parseRetailerImport,networkFromICP,addressSearch,matchICPs} from './model.js';
+import {retailers,estimates,additionalExamples,comparisonRows,parseUsageCSV,sourceFreshness,parseRetailerImport,networkFromICP,addressSearch,matchICPs,registryQuery} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
@@ -136,4 +136,11 @@ test('registry matches keep the typed number, unit and street',()=>{
  assert.ok(!icps('41 Example Road').includes('E'));
  assert.equal(icps('41A Example Road')[0],'C');
  assert.deepEqual(icps('nowhere'),[]);
+ assert.deepEqual(icps('9/41 Example Road'),[]);
+ assert.equal(matchICPs('10/150 Example Road',[rec('F','','150-10','EXAMPLE ROAD','SAMPLEVILLE')])[0].icp,'F');
+});
+test('registry query spells out the street and stays in Auckland',()=>{
+ assert.deepEqual(registryQuery('3/41A Example Rd, Sampleville'),{streetNumber:'41',streetName:'example road',region:'Auckland',suburbOrTown:'Sampleville'});
+ assert.deepEqual(registryQuery('41 Example St, Auckland'),{streetNumber:'41',streetName:'example street',region:'Auckland'});
+ assert.equal(registryQuery('Example Road'),null);
 });

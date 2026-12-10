@@ -22,6 +22,17 @@ export function addressSearch(address){
  return a&&{streetNumber:a.unit?a.number+'-'+a.unit:a.number,streetName:a.street,suburbOrTown:a.place};
 }
 
+// The registry search returns at most 200 records and treats each field as a
+// wildcard, so it is asked for the bare number in Auckland, where WattSnipe
+// prices plans, with the street type spelled out as the registry stores it.
+export function registryQuery(address){
+ const a=parseAddress(address);
+ if(!a)return null;
+ const q={streetNumber:a.number.replace(/[A-Z]+$/,''),streetName:street(a.street),region:'Auckland'};
+ if(a.place&&!/^auckland$/i.test(a.place))q.suburbOrTown=a.place;
+ return q;
+}
+
 // Keeps registry records at the typed number and street, closest first. The
 // registry search is a wildcard, so "4" also returns 40, 41 and other regions.
 export function matchICPs(address,records){
@@ -30,14 +41,17 @@ export function matchICPs(address,records){
  const want=street(a.street),place=words(a.place).join(' ');
  return records.map(r=>{
   const at=r.Address??{};
-  const num=number(at.PhysicalAddressNumber),unit=number(at.PhysicalAddressUnit);
+  // Some units sit in the number field, written "150-10".
+  const [num,inline]=number(at.PhysicalAddressNumber).split('-'),unit=number(at.PhysicalAddressUnit)||inline||'';
   if(!num.startsWith(a.number.replace(/[A-Z]+$/,'')))return null;
   const road=street(at.PhysicalAddressStreet);
   if(!(road===want||road.startsWith(want+' ')||want.startsWith(road+' ')||road.split(' ')[0]===want.split(' ')[0]&&!want.includes(' ')))return null;
   if(num!==a.number&&num.replace(/[A-Z]+$/,'')!==a.number)return null;
+  // A typed unit must match; another flat's ICP would price the wrong meter.
+  if(a.unit&&unit!==a.unit)return null;
   let score=0;
   if(num===a.number)score+=4;
-  if(a.unit?unit===a.unit:!unit)score+=8;else if(a.unit)score-=8;
+  if(!a.unit&&!unit)score+=8;
   if(road===want)score+=2;
   if(place&&[at.PhysicalAddressSuburb,at.PhysicalAddressTown].some(p=>words(p).join(' ')===place))score+=2;
   if(at.PhysicalAddressRegion==='Auckland')score+=1;
