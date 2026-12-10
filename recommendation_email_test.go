@@ -46,7 +46,7 @@ func TestRecommendationMessageNoSensitiveData(t *testing.T) {
 }
 
 func TestPublishedRecommendationFallback(t *testing.T) {
-	report := "**Lowest comparable recurring published tariff: [Local Energy](https://switch.local.energy/en_NZ) — Standard ($110.25/month).** This is modeled."
+	report := "**Cheapest comparable first-year plan: [Local Energy](https://switch.local.energy/en_NZ) — Standard ($110.25/month).** This is modeled."
 	o, e := parsePublishedEmailOffer(report)
 	if e != nil || o.Retailer != "Local Energy" || o.Monthly != 110.25 {
 		t.Fatal(o, e)

@@ -180,7 +180,7 @@ func deliverRecommendation(root string, c recommendationEmailConfig, message str
 
 // For a partial year, email only the ranking's explicit unconditional
 // recommendation and omit annual savings.
-var publishedRecommendation = regexp.MustCompile(`(?m)^\*\*Lowest comparable recurring published tariff: \[([^\]\r\n]+)\]\((https://[^)\r\n]+)\) — ([^\r\n]+) \(\$([0-9]+\.[0-9]{2})/month\)\.\*\*`)
+var publishedRecommendation = regexp.MustCompile(`(?m)^\*\*Cheapest comparable first-year plan: \[([^\]\r\n]+)\]\((https://[^)\r\n]+)\) — ([^\r\n]+) \(\$([0-9]+\.[0-9]{2})/month\)\.\*\*`)
 
 type publishedEmailOffer struct {
 	Retailer, Source, Plan string

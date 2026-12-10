@@ -17,6 +17,50 @@ type publishedCost struct {
 	Monthly                float64
 	Basis, Note            string
 	Unconditional          bool
+	// FirstYearCredit is the total of sign-up credits in the first 12 months.
+	FirstYearCredit float64
+	// MonthlyDiscount is a recurring saving every month, such as a pack.
+	MonthlyDiscount float64
+}
+
+// Effective is what the first year costs per month once credits and
+// recurring discounts count, which is the figure plans are ranked on.
+func (c publishedCost) Effective() float64 {
+	return c.Monthly - c.MonthlyDiscount - c.FirstYearCredit/12
+}
+
+// Ongoing is the monthly cost for a customer who already has the plan: sign-up
+// credits are gone, recurring discounts stay.
+func (c publishedCost) Ongoing() float64 { return c.Monthly - c.MonthlyDiscount }
+
+// introCredit sums the sign-up credits that land in the first 12 months.
+func introCredit(r ConditionalRate) float64 {
+	total := 0.0
+	if r.IntroCreditMonthly != nil && validMarketAmount(*r.IntroCreditMonthly) && r.IntroCreditMonths > 0 {
+		total += *r.IntroCreditMonthly * float64(min(r.IntroCreditMonths, 12))
+	}
+	if r.IntroCreditOnce != nil && validMarketAmount(*r.IntroCreditOnce) {
+		total += *r.IntroCreditOnce
+	}
+	return total
+}
+
+// stayingPowerMonthlyDiscount is what one monthly Staying Power pack has saved
+// on this account, from the redeemed packs. Zero when there is no history.
+func stayingPowerMonthlyDiscount() float64 {
+	path := meterManifestPath()
+	if path == "" {
+		return 0
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return 0
+	}
+	var m meterManifest
+	if json.Unmarshal(data, &m) != nil || m.StayingPower.Redeemed < 1 || m.StayingPower.RealizedDiscountNZD <= 0 {
+		return 0
+	}
+	return m.StayingPower.RealizedDiscountNZD / float64(m.StayingPower.Redeemed)
 }
 
 type stackPublishedRate struct {
@@ -515,7 +559,16 @@ func publishedCosts(d DirectMarket, months []observedMonth, kwh float64) []publi
 		if adonisPublished && r.Name != "Go Green (solar)" {
 			unconditional = true
 		}
-		costs = append(costs, publishedCost{Retailer: retailer, Name: r.Name, Source: source, Monthly: total / float64(n), Basis: basis, Note: note, Unconditional: unconditional})
+		cost := publishedCost{Retailer: retailer, Name: r.Name, Source: source, Monthly: total / float64(n), Basis: basis, Note: note, Unconditional: unconditional, FirstYearCredit: introCredit(r)}
+		if canonicalRetailer(retailer) == "powershop" {
+			// Powershop customers buy a Staying Power pack each month; the
+			// saving is what the packs on this account actually realised.
+			if saving := stayingPowerMonthlyDiscount(); saving > 0 {
+				cost.MonthlyDiscount = saving
+				cost.Note += fmt.Sprintf("; includes a $%.2f/month Staying Power pack saving, the average realised on this account, which needs a pack bought every month", saving)
+			}
+		}
+		costs = append(costs, cost)
 	}
 	for _, r := range d.Rates {
 		if r.GSTInclusive {
@@ -641,7 +694,7 @@ func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, 
 	if len(costs) == 0 {
 		return
 	}
-	sort.SliceStable(costs, func(i, j int) bool { return costs[i].Monthly < costs[j].Monthly })
+	sort.SliceStable(costs, func(i, j int) bool { return costs[i].Effective() < costs[j].Effective() })
 	completeMonths := 0
 	for _, month := range months {
 		if month.full() {
@@ -656,9 +709,12 @@ func writePublishedRanking(w io.Writer, d DirectMarket, months []observedMonth, 
 			best = &v
 		}
 		basis := strings.TrimSpace(c.Basis + ". " + c.Note)
-		fmt.Fprintf(w, "| [%s](%s) — %s | $%.2f | %s |\n", c.Retailer, c.Source, c.Name, c.Monthly, basis)
+		if c.FirstYearCredit > 0 || c.MonthlyDiscount > 0 {
+			basis += fmt.Sprintf(" First-year cost after credits and discounts; the plain tariff is $%.2f/month, with $%.2f of sign-up credit and $%.2f/month of recurring discount.", c.Monthly, c.FirstYearCredit, c.MonthlyDiscount)
+		}
+		fmt.Fprintf(w, "| [%s](%s) — %s | $%.2f | %s |\n", c.Retailer, c.Source, c.Name, c.Effective(), basis)
 	}
 	if best != nil {
-		fmt.Fprintf(w, "\n**Lowest comparable recurring published tariff: [%s](%s) — %s ($%.2f/month).** This is the lowest price among the plans ranked without conditions. The report ranks estimates and conditional hardware scenarios separately, with no guarantee of savings. The comparison does not cover the whole market.\n", best.Retailer, best.Source, best.Name, best.Monthly)
+		fmt.Fprintf(w, "\n**Cheapest comparable first-year plan: [%s](%s) — %s ($%.2f/month).** This is the lowest price among the plans ranked without conditions. The report ranks estimates and conditional hardware scenarios separately, with no guarantee of savings. The comparison does not cover the whole market.\n", best.Retailer, best.Source, best.Name, best.Effective())
 	}
 }

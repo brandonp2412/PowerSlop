@@ -149,7 +149,16 @@ func meterManifestPath() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, "slop", "wattsnipe", "meter-data", "powershop-meter-manifest.json")
+	current := filepath.Join(home, "slop", "wattsnipe", "meter-data", "powershop-meter-manifest.json")
+	if _, err := os.Stat(current); err == nil {
+		return current
+	}
+	// The data directory kept its old name when the project was renamed.
+	legacy := filepath.Join(home, "slop", "powerslop", "meter-data", "powershop-meter-manifest.json")
+	if _, err := os.Stat(legacy); err == nil {
+		return legacy
+	}
+	return current
 }
 
 func writeMeterCoverage(w io.Writer) error {

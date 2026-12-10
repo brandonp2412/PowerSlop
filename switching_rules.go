@@ -61,7 +61,7 @@ func loadSwitchRules(root string) (switchRules, bool, error) {
 func decideSwitch(r switchRules, costs []publishedCost, completeMonths int, history []switchDecision, today time.Time) switchDecision {
 	d := switchDecision{Date: today.Format("2006-01-02"), Action: "cannot-decide", From: r.CurrentRetailer}
 	sorted := slices.Clone(costs)
-	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Monthly < sorted[j].Monthly })
+	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Effective() < sorted[j].Effective() })
 	var current, best *publishedCost
 	for i := range sorted {
 		c := &sorted[i]
@@ -89,7 +89,9 @@ func decideSwitch(r switchRules, costs []publishedCost, completeMonths int, hist
 		return d
 	}
 	d.Action, d.To, d.Plan = "stay", best.Retailer, best.Name
-	d.AnnualSaving = (current.Monthly - best.Monthly) * 12
+	// Sign-up credits are gone for a customer who already has the plan, but a
+	// switch earns the new plan's first-year credits.
+	d.AnnualSaving = (current.Ongoing() - best.Effective()) * 12
 	if d.AnnualSaving < r.MinAnnualSaving {
 		d.Reasons = append(d.Reasons, fmt.Sprintf("saving $%.0f a year is under the $%.0f minimum", d.AnnualSaving, r.MinAnnualSaving))
 		return d
