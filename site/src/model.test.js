@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {retailers,estimates,additionalExamples,comparisonRows,parseUsageCSV,sourceFreshness,parseRetailerImport,networkFromICP} from './model.js';
+import {retailers,estimates,additionalExamples,comparisonRows,parseUsageCSV,sourceFreshness,parseRetailerImport,networkFromICP,addressSearch,matchICPs} from './model.js';
 const data={registry:{traders:['A','B'],aliases:{}},manifest:[{id:'x',retailer:'A',scope:'regional-example'}],sources:[],emailRates:[],websiteRates:[{source_id:'x',plan:'Flat',unit:'day',component:'Daily charge',amount:2,gst:'exclusive'},{source_id:'x',plan:'Flat',unit:'kWh',component:'Anytime usage',amount:.2,gst:'exclusive',start:null}]};
 test('GST and missing provider',()=>{const r=retailers(data);assert.equal(r[1].level,'missing');assert.ok(Math.abs(estimates(r,8000,'VECT')[0].annual-(2*365.25+.2*8000)*1.15)<.00001);assert.deepEqual(estimates(r,8000,'other'),[]);});
 test('does not rank ambiguous tariffs',()=>{const r=retailers(data);r[0].web[0].gst='unknown';assert.equal(estimates(r,8000,'VECT').length,0)});
@@ -115,4 +115,25 @@ test('an ICP selects its Vector network and nothing else',()=>{
  assert.equal(networkFromICP('0000000000LC001'),'VECT');
  assert.equal(networkFromICP(' 0000000000un0Af '),'UNET');
  for(const icp of ['0000000000WE001','0000000000LC00','LC','',null])assert.equal(networkFromICP(icp),'');
+});
+test('addresses use the Electricity Authority unit form',()=>{
+ const f=(a,b,c='')=>({streetNumber:a,streetName:b,suburbOrTown:c});
+ assert.deepEqual(addressSearch('3/41 Example Road'),f('41-3','Example Road'));
+ assert.deepEqual(addressSearch(' 3 / 41a Example Road, Sampleville, Auckland 1010'),f('41A-3','Example Road','Sampleville'));
+ assert.deepEqual(addressSearch('Unit 3, 41 Example Road'),f('41-3','Example Road'));
+ assert.deepEqual(addressSearch('Flat 3B 41 Example Road, Auckland'),f('41-3B','Example Road','Auckland'));
+ assert.deepEqual(addressSearch('10 Example Street, Auckland'),f('10','Example Street','Auckland'));
+ for(const a of ['Example Road','','41',null])assert.equal(addressSearch(a),null);
+});
+test('registry matches keep the typed number, unit and street',()=>{
+ const rec=(icp,unit,num,road,suburb,town='AUCKLAND',region='Auckland')=>({ICPIdentifier:icp,ICPStatus:2,Address:{PhysicalAddressUnit:unit,PhysicalAddressNumber:num,PhysicalAddressStreet:road,PhysicalAddressSuburb:suburb,PhysicalAddressTown:town,PhysicalAddressRegion:region}});
+ const records=[rec('A','', '414','EXAMPLE ROAD','FARAWAY EAST','FARAWAY','Nelson & Bays'),rec('B','','41','EXAMPLE ROAD','OTHERTON'),rec('C','','41 A','EXAMPLE ROAD','SAMPLEVILLE'),rec('D','3','41','EXAMPLE ROAD','SAMPLEVILLE'),rec('E','','41','EXAMPLE RIDGE','FARAWAY EAST','FARAWAY','Nelson & Bays')];
+ const icps=a=>matchICPs(a,records).map(m=>m.icp);
+ assert.equal(icps('3/41 Example Road')[0],'D');
+ assert.equal(matchICPs('3/41 Example Rd',records)[0].address,'3/41 Example Road, Sampleville, Auckland');
+ assert.deepEqual(icps('41 Example Road').slice(0,1),['B']);
+ assert.ok(!icps('41 Example Road').includes('A'));
+ assert.ok(!icps('41 Example Road').includes('E'));
+ assert.equal(icps('41A Example Road')[0],'C');
+ assert.deepEqual(icps('nowhere'),[]);
 });

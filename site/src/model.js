@@ -1,5 +1,6 @@
 import {emailEstimates} from './email-estimates.js';
 import {wholesaleEstimates} from './wholesale-estimates.js';
+export {parseAddress,addressSearch,matchICPs} from './address.js';
 export const labels={email:'Email tariff data',regional:'Regional example',sampled:'Sampled connection rates',comparison:'Comparison source rates',partial:'Partial evidence',unavailable:'No residential plans',missing:'No pricing data'};
 export function retailers(d){
  const planNames=new Map((d.plans??[]).map(p=>[p.retailer+'|'+p.plan_key,p.name]));
